@@ -91,3 +91,18 @@ Choices made while building WAPT, with the reason for each. The newest step is a
   every static file. On an API it's "low".
 - **`*` together with credentials isn't treated as a leak of logged-in data**, because browsers refuse
   that combination.
+
+## Step 8: the API
+
+- **There is no option to listen on another address.** It's 127.0.0.1 only, so nobody else on your
+  network can reach it.
+- **Requests from other sites are refused in three ways**: the `Host` header, the `Origin` header, and the
+  browser's own `Sec-Fetch-Site` label. The last one also blocks other apps running on
+  localhost, which browsers treat as the same "site".
+- **Every request that isn't a plain read needs the session token**, not only "start a scan". The token is
+  new each time WAPT starts. The dashboard gets it from `/api/session`, which other websites can't read.
+- **One scan runs at a time**, so two scans can't add up to more traffic than the rate limit allows.
+- **The API only passes an address to the engine.** It has no setting for the scope file, limits or
+  ownership, so it can't get around them.
+- **The API also serves `/plain`** (step 10), since the pages belong together and it's the fallback
+  until the dashboard exists.

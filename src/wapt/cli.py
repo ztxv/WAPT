@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+import threading
 import time
 import webbrowser
 from pathlib import Path
@@ -86,6 +87,24 @@ def _demo(args: argparse.Namespace) -> int:
     return code
 
 
+def _serve(args: argparse.Namespace) -> int:
+    try:
+        from wapt.api.app import make_server
+    except ImportError:
+        raise WaptError('The dashboard needs two more packages. Run: python -m pip install -e ".[all]"') from None
+
+    load_scope(args.scope)  # say so now if the scope file is missing or wrong
+    server, listener = make_server(_settings(args), args.port)
+    address = f"http://127.0.0.1:{listener.getsockname()[1]}/"
+    print(f"WAPT dashboard:  {address}")
+    print(f"Plain view:      {address}plain")
+    print("Press Ctrl+C to stop.", flush=True)
+    if args.open:
+        threading.Timer(1, webbrowser.open, [address]).start()
+    server.run(sockets=[listener])
+    return EXIT_OK
+
+
 def _token(args: argparse.Namespace) -> int:
     host = parse_url(args.host).host if "://" in args.host else normalise_host(args.host)
     token = ownership.create_token(host, args.tokens, renew=args.new)
@@ -143,6 +162,11 @@ def build_parser() -> argparse.ArgumentParser:
     demo.add_argument("--serve", action="store_true", help="only run the app, so you can scan it yourself")
     demo.add_argument("--port", type=int, help="port for HTTP; HTTPS uses the next one up")
     demo.set_defaults(run=_demo)
+
+    serve = commands.add_parser("serve", help="start the dashboard")
+    serve.add_argument("--port", type=int, default=8787, help="default: 8787")
+    serve.add_argument("--open", action="store_true", help="open the dashboard in your browser")
+    serve.set_defaults(run=_serve)
 
     token = commands.add_parser("token", help="make the token that proves a site is yours")
     token.add_argument("host", help="for example myapp.example.com")

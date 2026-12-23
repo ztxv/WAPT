@@ -235,17 +235,27 @@ def test_nothing_listening_is_a_clear_error(tmp_path):
 
 
 def test_only_one_module_opens_connections():
-    """If this fails, a check has found a way around the safety rules."""
+    """If this fails, something has found a way around the safety rules."""
     from pathlib import Path
 
     import wapt
 
+    banned = ["http.client", "urllib.request", "import requests", "import httpx", "create_connection", ".connect("]
     for path in Path(wapt.__file__).parent.rglob("*.py"):
         if path.name == "client.py" or "demo" in path.parts:
             continue
         text = path.read_text("utf-8")
-        for word in ("import socket", "http.client", "urllib.request", "import requests", "import httpx"):
+        # The API needs a socket to listen on. It still may not connect to anything.
+        for word in banned + ([] if path.parent.name == "api" else ["import socket"]):
             assert word not in text, f"{path.name} uses {word}"
+
+
+def test_the_engine_does_not_need_the_api_or_the_demo():
+    import subprocess
+    import sys
+
+    code = "import sys, wapt.cli, wapt.engine; print([m for m in ('fastapi', 'uvicorn', 'cryptography') if m in sys.modules])"
+    assert subprocess.run([sys.executable, "-c", code], capture_output=True, text=True).stdout.strip() == "[]"
 
 
 def test_urls_cannot_smuggle_headers():
