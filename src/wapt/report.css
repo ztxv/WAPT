@@ -1,0 +1,65 @@
+/* Shared by the saved HTML reports and the API's /plain page. No outside files, no scripts. */
+:root {
+  --ink: #13282c; --soft: #4a6065; --line: #c3d0d1; --ground: #e6edec; --sheet: #fff;
+  --brand: #0b3b47;
+  --critical: #a80f1c; --high: #e2650b; --medium: #f5bd1f; --low: #1d5c9e; --info: #58696d;
+  --ok: #17693f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 1.0625rem/1.55 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: var(--brand); text-underline-offset: .15em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--low); outline-offset: 3px; }
+main, header > div { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+header { background: var(--brand); color: #fff; padding: 2rem 0 2.25rem; }
+header a { color: #fff; }
+header p { margin: .25rem 0; color: #cfe0e2; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.1; margin: .4rem 0 .75rem; letter-spacing: -.02em; }
+h2 { font-size: 1.5rem; line-height: 1.2; margin: 3rem 0 1rem; letter-spacing: -.01em; }
+h3 { font-size: 1rem; margin: 1.25rem 0 .25rem; }
+p { max-width: 44rem; }
+.verdict { font-size: 1.25rem; margin: 2rem 0 0; }
+.notice { background: #fff6d9; border-left: 8px solid var(--medium); padding: .75rem 1rem; max-width: none; }
+
+/* Severity is always a word on a sign-coloured panel, never colour alone. */
+.sign { display: inline-block; min-width: 5.6rem; padding: .2rem .6rem; border-radius: 4px; text-align: center; font-weight: 700; color: #fff; }
+.critical { background: var(--critical); } .low { background: var(--low); } .info { background: var(--info); }
+.high { background: var(--high); color: #1c0d00; } .medium { background: var(--medium); color: #221800; }
+
+.first { list-style: none; margin: 0; padding: 0; background: var(--sheet); border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
+.first li { display: grid; grid-template-columns: 8rem 1fr; }
+.first li + li { border-top: 2px solid var(--ink); }
+.first .sign { border-radius: 0; display: grid; place-items: center; font-size: 1.1rem; }
+.first div { padding: 1rem 1.25rem; }
+.first strong { font-size: 1.2rem; line-height: 1.25; }
+.first p { margin: .35rem 0 0; }
+
+details { background: var(--sheet); border-radius: 8px; margin: .5rem 0; }
+summary { cursor: pointer; padding: .8rem 1rem; display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: center; }
+summary b { flex: 1 1 16rem; }
+summary span:last-child { color: var(--soft); font-size: .9375rem; }
+details > div { padding: 0 1rem 1.25rem; border-top: 1px solid var(--line); }
+dl { margin: 0; } dt { font-weight: 600; margin-top: .5rem; } dd { margin: 0; }
+code, pre { font-family: Consolas, Menlo, monospace; font-size: .9375rem; }
+pre { background: var(--ground); padding: .6rem .8rem; margin: .2rem 0 0; border-radius: 4px; white-space: pre-wrap; }
+.text { white-space: pre-line; }
+
+table { border-collapse: collapse; width: 100%; background: var(--sheet); border-radius: 8px; }
+th, td { text-align: left; vertical-align: top; padding: .7rem 1rem; border-bottom: 1px solid var(--line); }
+tr:last-child > * { border-bottom: 0; }
+td p { margin: .3rem 0 0; color: var(--soft); font-size: .9375rem; }
+.passed { color: var(--ok); font-weight: 700; } .findings { color: var(--critical); font-weight: 700; }
+.could_not_check { color: #7a4b00; font-weight: 700; } .not_applicable { color: var(--soft); font-weight: 700; }
+footer { max-width: 62rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; color: var(--soft); font-size: .9375rem; }
+@media (max-width: 40rem) {
+  .first li { grid-template-columns: 1fr; }
+  .first .sign { place-items: start; padding: .35rem 1.25rem; }
+  .stack, .stack tbody, .stack tr, .stack td, .stack th { display: block; }
+  .stack thead { display: none; }
+  .stack td, .stack th { border: 0; padding: .15rem 1rem; }
+  .stack tr { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+}
+@media print { body { background: #fff; } header { background: none; color: var(--ink); } header p { color: inherit; } }

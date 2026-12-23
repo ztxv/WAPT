@@ -1,0 +1,253 @@
+"""The safety rules about network traffic."""
+
+import gzip
+
+import pytest
+from helpers import HTML, client_for, pretend_remote, serve
+
+from wapt.client import USER_AGENT
+from wapt.errors import FetchError, OwnershipError, RequestLimitError, ScopeError
+from wapt.ownership import WELL_KNOWN_PATH, create_token, proof_text
+from wapt.urls import parse_url
+
+OK = (200, HTML, "<p>hello</p>")
+
+
+def redirect(to):
+    return (302, [("Location", to)], "")
+
+
+# -- scope ---------------------------------------------------------------------------------
+
+
+def test_a_host_outside_the_scope_is_refused_before_anything_is_sent(tmp_path):
+    client = client_for(tmp_path, "http://evil.test/", resolve=pytest.fail, connect=pytest.fail)
+    with pytest.raises(ScopeError, match="not in the scope file"):
+        client.fetch(client.target)
+    assert client.requests_sent == 0
+
+
+@pytest.mark.parametrize("to", ["http://evil.test/", "//evil.test/", "https://evil.test/x", "file:///etc/passwd"])
+def test_redirects_out_of_scope_are_not_followed(tmp_path, to):
+    with serve({"/": redirect(to)}) as site:
+        client = client_for(tmp_path, site.url)
+        with pytest.raises(ScopeError):
+            client.fetch(client.target)
+    assert site.paths == ["/"] and client.requests_sent == 1
+
+
+def test_a_redirect_to_another_local_app_is_not_followed(tmp_path):
+    with serve({"/": OK}) as other, serve({"/": redirect(other.url)}) as site:
+        client = client_for(tmp_path, site.url)
+        with pytest.raises(ScopeError, match="different app"):
+            client.fetch(client.target)
+    assert other.requests == []
+
+
+def test_redirects_inside_the_site_are_followed_and_remembered(tmp_path):
+    with serve({"/": redirect("/home"), "/home": OK}) as site:
+        client = client_for(tmp_path, site.url)
+        reply = client.fetch(client.target)
+    assert reply.url.path == "/home" and [r.status for r in reply.history] == [302]
+
+
+def test_redirect_loops_end(tmp_path):
+    with serve({"/": redirect("/")}) as site:
+        client = client_for(tmp_path, site.url)
+        with pytest.raises(FetchError, match="too many times"):
+            client.fetch(client.target)
+    assert len(site.requests) == 6
+
+
+# -- ownership -----------------------------------------------------------------------------
+
+
+def remote(tmp_path, port, **options):
+    options = {**pretend_remote(port), "txt_lookup": lambda name: [], **options}
+    return client_for(tmp_path, "http://myapp.example/", "myapp.example", **options)
+
+
+def test_a_remote_host_without_a_token_gets_no_requests_at_all(tmp_path):
+    with serve({"/": OK}) as site:
+        client = remote(tmp_path, site.port)
+        with pytest.raises(OwnershipError, match="python -m wapt token myapp.example"):
+            client.fetch(client.target)
+    assert site.requests == []
+
+
+def test_a_remote_host_that_does_not_show_the_token_is_not_scanned(tmp_path):
+    create_token("myapp.example", tmp_path / "tokens.json")
+    wrong = (200, [], proof_text("0" * 48))
+    for routes in ({"/": OK}, {"/": OK, WELL_KNOWN_PATH: wrong}, {"/": OK, WELL_KNOWN_PATH: redirect("/proof")}):
+        with serve(routes) as site:
+            client = remote(tmp_path, site.port)
+            with pytest.raises(OwnershipError, match="was not found"):
+                client.fetch(client.target)
+        assert site.paths == [WELL_KNOWN_PATH]
+
+
+def test_the_token_file_unlocks_the_host_and_is_checked_once(tmp_path):
+    token = create_token("myapp.example", tmp_path / "tokens.json")
+    with serve({"/": OK, WELL_KNOWN_PATH: (200, [], proof_text(token) + "\n")}) as site:
+        client = remote(tmp_path, site.port)
+        client.fetch(client.target)
+        client.fetch(client.target)
+    assert site.paths == [WELL_KNOWN_PATH, "/", "/"]
+
+
+def test_the_dns_record_unlocks_the_host(tmp_path):
+    token = create_token("myapp.example", tmp_path / "tokens.json")
+    asked = []
+
+    def lookup(name):
+        asked.append(name)
+        return ["v=spf1 -all", proof_text(token)]
+
+    with serve({"/": OK}) as site:
+        client = remote(tmp_path, site.port, txt_lookup=lookup)
+        client.fetch(client.target)
+    assert asked == ["_wapt.myapp.example"] and site.paths == ["/"]
+
+
+def test_a_redirect_to_a_second_host_needs_its_own_token(tmp_path):
+    token = create_token("myapp.example", tmp_path / "tokens.json")
+    routes = {"/": redirect("http://other.example/"), WELL_KNOWN_PATH: (200, [], proof_text(token))}
+    with serve(routes) as site:
+        options = {**pretend_remote(site.port), "txt_lookup": lambda name: []}
+        client = client_for(tmp_path, "http://myapp.example/", "myapp.example", "other.example", **options)
+        with pytest.raises(OwnershipError, match="other.example"):
+            client.fetch(client.target)
+
+
+@pytest.mark.parametrize("address", ["127.0.0.1", "10.1.2.3", "192.168.1.1", "169.254.169.254", "::1", "::ffff:127.0.0.1"])
+def test_a_remote_name_may_not_point_inside_this_network(tmp_path, address):
+    create_token("myapp.example", tmp_path / "tokens.json")
+    client = remote(tmp_path, 1, resolve=lambda host, port: [address], connect=pytest.fail)
+    with pytest.raises(ScopeError, match="private network"):
+        client.fetch(client.target)
+
+
+def test_localhost_must_really_be_this_computer(tmp_path):
+    client = client_for(tmp_path, "http://localhost/", resolve=lambda h, p: ["93.184.215.14"], connect=pytest.fail)
+    with pytest.raises(ScopeError, match="should be this computer"):
+        client.fetch(client.target)
+
+
+def test_the_address_is_looked_up_once_so_dns_cannot_switch_it(tmp_path):
+    lookups = []
+
+    def resolve(host, port):
+        lookups.append(host)
+        return ["127.0.0.1"]
+
+    with serve({"/": OK}) as site:
+        client = client_for(tmp_path, site.url, resolve=resolve)
+        client.fetch(client.target)
+        client.fetch(client.target)
+    assert lookups == ["localhost"]
+
+
+# -- gentle by default ---------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("method", ["POST", "PUT", "PATCH", "DELETE", "TRACE"])
+def test_only_read_only_methods_can_be_sent(tmp_path, method):
+    client = client_for(tmp_path, "http://localhost/", connect=pytest.fail)
+    with pytest.raises(ScopeError, match="read-only"):
+        client.fetch(client.target, method=method)
+
+
+@pytest.mark.parametrize("name", ["Cookie", "Authorization", "X-Forwarded-For", "User-Agent"])
+def test_login_and_disguise_headers_cannot_be_sent(tmp_path, name):
+    client = client_for(tmp_path, "http://localhost/", connect=pytest.fail)
+    with pytest.raises(ScopeError, match="custom headers"):
+        client.fetch(client.target, headers={name: "x"})
+
+
+def test_the_user_agent_names_the_tool_and_no_cookies_are_kept(tmp_path):
+    with serve({"/": (200, [*HTML, ("Set-Cookie", "a=b")], "")}) as site:
+        client = client_for(tmp_path, site.url)
+        client.fetch(client.target)
+        client.fetch(client.target)
+    assert all(headers["User-Agent"] == USER_AGENT and "Cookie" not in headers for _, _, headers in site.requests)
+    assert USER_AGENT.startswith("WAPT/")
+
+
+def test_requests_are_spaced_out(tmp_path):
+    now, waits = [0.0], []
+
+    def sleep(seconds):
+        waits.append(round(seconds, 3))
+        now[0] += seconds
+
+    with serve({"/": OK}) as site:
+        client = client_for(tmp_path, site.url, clock=lambda: now[0], sleep=sleep)
+        for _ in range(4):
+            client.fetch(client.target)
+    assert waits == [0.2, 0.2, 0.2]  # 5 a second
+
+
+def test_the_total_number_of_requests_is_capped(tmp_path):
+    with serve({"/": OK}) as site:
+        client = client_for(tmp_path, site.url, extra="[limits]\nmax_requests = 3\n")
+        for _ in range(3):
+            client.fetch(client.target)
+        with pytest.raises(RequestLimitError):
+            client.fetch(client.target)
+    assert len(site.requests) == 3
+
+
+def test_slow_sites_time_out(tmp_path):
+    import time
+
+    with serve({"/": lambda headers: time.sleep(0.6) or OK}) as site:
+        client = client_for(tmp_path, site.url, extra="[limits]\ntimeout_seconds = 0.2\n")
+        with pytest.raises(FetchError) as caught:
+            client.fetch(client.target)
+    assert caught.value.kind == "timeout"
+
+
+# -- reading answers -----------------------------------------------------------------------
+
+
+def test_large_answers_are_cut_short(tmp_path):
+    with serve({"/": (200, [], b"x" * 500_000)}) as site:
+        client = client_for(tmp_path, site.url)
+        reply = client.fetch(client.target, max_bytes=1000)
+    assert len(reply.body) == 1000 and reply.cut_short
+
+
+def test_a_gzip_bomb_does_not_fill_memory(tmp_path):
+    bomb = gzip.compress(b"\0" * 50_000_000)
+    with serve({"/": (200, [("Content-Encoding", "gzip")], bomb)}) as site:
+        client = client_for(tmp_path, site.url)
+        reply = client.fetch(client.target, max_bytes=10_000)
+    assert len(reply.body) == 10_000 and reply.cut_short
+
+
+def test_nothing_listening_is_a_clear_error(tmp_path):
+    with serve({}) as site:
+        pass
+    client = client_for(tmp_path, site.url)
+    with pytest.raises(FetchError, match="Nothing is answering") as caught:
+        client.fetch(client.target)
+    assert caught.value.kind == "refused"
+
+
+def test_only_one_module_opens_connections():
+    """If this fails, a check has found a way around the safety rules."""
+    from pathlib import Path
+
+    import wapt
+
+    for path in Path(wapt.__file__).parent.rglob("*.py"):
+        if path.name == "client.py" or "demo" in path.parts:
+            continue
+        text = path.read_text("utf-8")
+        for word in ("import socket", "http.client", "urllib.request", "import requests", "import httpx"):
+            assert word not in text, f"{path.name} uses {word}"
+
+
+def test_urls_cannot_smuggle_headers():
+    with pytest.raises(ScopeError):
+        parse_url("http://localhost/").join("/a\r\nHost: evil.test")

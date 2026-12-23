@@ -1,0 +1,34 @@
+"""The checks, in the order they run and appear in reports.
+
+A check is a function that takes a `Context` and returns an `Outcome`. It reports problems
+by naming a rule and giving evidence; the wording and severity live in the rules files.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass
+
+from wapt.client import SafeClient
+from wapt.models import Outcome
+from wapt.rulebook import RuleBook
+from wapt.site import SiteContent
+
+
+@dataclass(frozen=True)
+class Context:
+    client: SafeClient
+    site: SiteContent
+    rules: RuleBook
+    http_port: int | None = None
+
+
+@dataclass(frozen=True)
+class Check:
+    id: str
+    title: str
+    run: Callable[[Context], Outcome]
+
+
+def all_checks() -> tuple[Check, ...]:
+    return ()

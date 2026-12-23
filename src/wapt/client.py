@@ -1,0 +1,279 @@
+"""The only code in WAPT that opens a network connection to a site.
+
+Every safety rule about network traffic is enforced here, on every request and on every
+step of a redirect. Checks receive a `SafeClient` and have no other way to reach a site.
+
+For each request, in this order:
+  1. the method and headers must be on the short read-only list
+  2. the host must be in the scope file, on a port this scan is about
+  3. a host that isn't this computer must have proved its ownership token
+  4. the request must fit in the scan's allowance, and waits its turn under the rate limit
+  5. the connection goes to an address checked once per scan, so DNS can't switch it later
+"""
+
+from __future__ import annotations
+
+import http.client
+import ipaddress
+import logging
+import socket
+import ssl
+import time
+import zlib
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+
+import certifi
+
+from wapt import __version__, ownership
+from wapt.errors import FetchError, RequestLimitError, ScopeError
+from wapt.scope import Limits, Scope
+from wapt.urls import Url
+
+log = logging.getLogger("wapt.client")
+
+USER_AGENT = f"WAPT/{__version__} (web app security scanner; run by the site's owner)"
+ALLOWED_METHODS = frozenset({"GET", "OPTIONS"})
+ALLOWED_EXTRA_HEADERS = frozenset({"Origin", "Access-Control-Request-Method"})
+MAX_REDIRECTS = 5
+MAX_BODY = 5_000_000
+_REDIRECT_STATUSES = frozenset({301, 302, 303, 307, 308})
+
+
+@dataclass(frozen=True)
+class Response:
+    url: Url
+    status: int
+    headers: tuple[tuple[str, str], ...]
+    body: bytes = b""
+    cut_short: bool = False  # the body was longer than we were willing to read
+    history: tuple[Response, ...] = ()  # the redirects that led here
+
+    def get_all(self, name: str) -> list[str]:
+        return [value for key, value in self.headers if key.lower() == name.lower()]
+
+    def header(self, name: str) -> str | None:
+        values = self.get_all(name)
+        return ", ".join(values) if values else None
+
+    @property
+    def is_html(self) -> bool:
+        kind = (self.header("Content-Type") or "").lower()
+        return "html" in kind or self.body[:200].lstrip().lower().startswith((b"<!doctype html", b"<html"))
+
+    @property
+    def redirect_target(self) -> str | None:
+        return self.header("Location") if self.status in _REDIRECT_STATUSES else None
+
+    @property
+    def text(self) -> str:
+        return self.body.decode("utf-8", "replace")
+
+
+def _resolve(host: str, port: int) -> list[str]:
+    infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    return list(dict.fromkeys(str(info[4][0]) for info in infos))
+
+
+def _connect(address: str, port: int, timeout: float) -> socket.socket:
+    return socket.create_connection((address, port), timeout)
+
+
+class SafeClient:
+    """`resolve`, `connect`, `txt_lookup`, `clock` and `sleep` exist so tests can run offline."""
+
+    def __init__(
+        self,
+        scope: Scope,
+        target: Url,
+        *,
+        token_file: Path = ownership.DEFAULT_TOKEN_FILE,
+        http_port: int | None = None,
+        local_ca_file: Path | None = None,
+        resolve: Callable[[str, int], list[str]] = _resolve,
+        connect: Callable[[str, int, float], socket.socket] = _connect,
+        txt_lookup: Callable[[str], list[str]] = ownership.lookup_txt,
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], None] = time.sleep,
+    ):
+        self.scope = scope
+        self.target = target
+        self.limits: Limits = scope.limits
+        self.requests_sent = 0
+        self._token_file = token_file
+        self._ports = {target.port} | ({http_port} if http_port else set())
+        self._local_ca_file = local_ca_file
+        self._resolve, self._connect = resolve, connect
+        self._txt_lookup, self._clock, self._sleep = txt_lookup, clock, sleep
+        self._owned: dict[str, str] = {}
+        self._addresses: dict[str, list[str]] = {}
+        self._next_slot = clock()
+
+    # -- rules ---------------------------------------------------------------------------
+
+    def check_allowed(self, url: Url) -> None:
+        """Raise ScopeError unless this address may be contacted. Sends nothing."""
+        self.scope.require(url)
+        allowed = self._ports if url.is_local else self._ports | {80, 443}
+        if url.port not in allowed:
+            raise ScopeError(
+                f"Refused: port {url.port} on {url.host} is a different app from the one being scanned."
+            )
+
+    def prove_ownership(self, url: Url) -> None:
+        if url.is_local or url.host in self._owned:
+            return
+
+        def fetch_file() -> str | None:
+            try:
+                reply = self._send(url.with_path(ownership.WELL_KNOWN_PATH), "GET", {}, 1_000)
+            except FetchError as error:
+                log.info("Ownership file could not be fetched: %s", error)
+                return None
+            return reply.text if reply.status == 200 else None
+
+        self._owned[url.host] = ownership.verify(
+            url.host, self._token_file, fetch_file, self._txt_lookup
+        )
+
+    def _pinned_addresses(self, url: Url) -> list[str]:
+        """Look the host up once per scan and refuse addresses that don't fit the kind of host."""
+        if url.host not in self._addresses:
+            try:
+                addresses = self._resolve(url.host, url.port)
+            except OSError:
+                raise FetchError("dns", f"The name {url.host} could not be found.") from None
+            for address in addresses:
+                ip = ipaddress.ip_address(address.split("%")[0])
+                if url.is_local and not ip.is_loopback:
+                    raise ScopeError(f"Refused: {url.host} should be this computer but points to {ip}.")
+                if not url.is_local and not ip.is_global:
+                    raise ScopeError(
+                        f"Refused: {url.host} points to {ip}, which is a private network address."
+                    )
+            # IPv4 first: on Windows, trying ::1 when nothing listens there wastes seconds.
+            self._addresses[url.host] = sorted(addresses, key=lambda a: ":" in a)
+        return self._addresses[url.host]
+
+    def _take_turn(self) -> None:
+        if self.requests_sent >= self.limits.max_requests:
+            raise RequestLimitError(
+                f"The scan reached its limit of {self.limits.max_requests} requests."
+            )
+        now = self._clock()
+        if now < self._next_slot:
+            self._sleep(self._next_slot - now)
+        self._next_slot = max(now, self._next_slot) + 1 / self.limits.requests_per_second
+        self.requests_sent += 1
+
+    # -- sending -------------------------------------------------------------------------
+
+    def fetch(
+        self,
+        url: Url,
+        *,
+        method: str = "GET",
+        headers: dict[str, str] | None = None,
+        follow: bool = True,
+        max_bytes: int = MAX_BODY,
+    ) -> Response:
+        """Send one read-only request, following redirects only while they stay in scope."""
+        headers = headers or {}
+        if method not in ALLOWED_METHODS:
+            raise ScopeError(f"Refused: WAPT only sends read-only requests, not {method}.")
+        if not set(headers) <= ALLOWED_EXTRA_HEADERS:
+            raise ScopeError("Refused: WAPT doesn't send custom headers beyond its CORS test.")
+
+        history: list[Response] = []
+        while True:
+            self.check_allowed(url)
+            self.prove_ownership(url)
+            reply = self._send(url, method, headers, max_bytes)
+            location = reply.redirect_target
+            if not follow or location is None:
+                return Response(
+                    reply.url, reply.status, reply.headers, reply.body, reply.cut_short, tuple(history)
+                )
+            history.append(reply)
+            if len(history) > MAX_REDIRECTS:
+                raise FetchError("redirects", f"{history[0].url.display} redirects too many times.")
+            url = url.join(location)
+
+    def _send(self, url: Url, method: str, headers: dict[str, str], max_bytes: int) -> Response:
+        addresses = self._pinned_addresses(url)
+        self._take_turn()
+        log.info("%s %s", method, url.display)
+        connection = http.client.HTTPConnection(url.host, url.port, timeout=self.limits.timeout_seconds)
+        try:
+            connection.sock = self._open(url, addresses)
+            connection.putrequest(method, url.request_path, skip_host=True, skip_accept_encoding=True)
+            for name, value in {
+                "Host": url.host_header,
+                "User-Agent": USER_AGENT,
+                "Accept": "*/*",
+                "Accept-Encoding": "gzip, identity",
+                "Connection": "close",
+                **headers,
+            }.items():
+                connection.putheader(name, value)
+            connection.endheaders()
+            raw = connection.getresponse()
+            body, cut_short = self._read(raw, max_bytes)
+            return Response(url, raw.status, tuple(raw.getheaders()), body, cut_short)
+        except TimeoutError:
+            raise FetchError("timeout", f"{url.display} took too long to answer.") from None
+        except ConnectionRefusedError:
+            raise FetchError("refused", f"Nothing is answering at {url.origin}.") from None
+        except ssl.SSLCertVerificationError as error:
+            raise FetchError(
+                "tls", f"The HTTPS certificate for {url.host} isn't trusted: {error.verify_message}."
+            ) from None
+        except ssl.SSLError:
+            raise FetchError("tls", f"A secure connection to {url.origin} could not be made.") from None
+        except (OSError, http.client.HTTPException, zlib.error, ValueError) as error:
+            raise FetchError(
+                "protocol", f"{url.display} gave an answer that couldn't be read ({type(error).__name__})."
+            ) from None
+        finally:
+            connection.close()
+
+    def _open(self, url: Url, addresses: list[str]) -> socket.socket:
+        failure: OSError = ConnectionRefusedError()
+        for address in addresses:
+            try:
+                sock = self._connect(address, url.port, self.limits.timeout_seconds)
+            except OSError as error:
+                failure = error
+                continue
+            self._addresses[url.host] = [address]  # stay on the address that worked
+            if url.scheme == "http":
+                return sock
+            context = ssl.create_default_context(cafile=certifi.where())
+            context.load_default_certs()
+            if self._local_ca_file and url.is_local:
+                context.load_verify_locations(self._local_ca_file)
+            try:
+                return context.wrap_socket(sock, server_hostname=url.host)
+            except BaseException:
+                sock.close()
+                raise
+        raise failure
+
+    def _read(self, raw: http.client.HTTPResponse, max_bytes: int) -> tuple[bytes, bool]:
+        """Read up to max_bytes, unpacking gzip, and give up on answers that drip in forever."""
+        deadline = self._clock() + 3 * self.limits.timeout_seconds
+        packed = (raw.getheader("Content-Encoding") or "").strip().lower()
+        if packed not in ("", "identity", "gzip"):
+            raise ValueError("unsupported compression")
+        unpack = zlib.decompressobj(wbits=31) if packed == "gzip" else None
+        body = b""
+        while chunk := raw.read1(65_536):
+            body += unpack.decompress(chunk, max_bytes + 1 - len(body)) if unpack else chunk
+            if len(body) > max_bytes:
+                return body[:max_bytes], True
+            if self._clock() > deadline:
+                raise TimeoutError
+        if raw.length:
+            raise ValueError("connection closed early")
+        return body, False

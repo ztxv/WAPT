@@ -1,0 +1,44 @@
+# How WAPT decides how serious and how certain a finding is, plus the references rules can cite.
+# The rules themselves are in the other files in this folder, one file per check.
+#
+# Raise `version` whenever a rule's trigger, severity or confidence changes, because results
+# from different rule versions can't be compared directly.
+version = "1"
+
+[severity]
+critical = "Someone could get in or take data right now, using only what is already public. Fix it today."
+high = "A real weakness that exposes private data or accounts, though an attacker may need one more step."
+medium = "A missing layer of protection. It turns another mistake into a much bigger problem."
+low = "Good practice that is missing. The risk is small by itself."
+info = "Worth knowing about. Not a problem by itself."
+
+[confidence]
+high = "WAPT saw direct proof. There is very little room for error."
+medium = "The evidence is strong, but part of it relies on names or common patterns."
+low = "This looks like a problem, but a person has to check it."
+
+[references]
+"OWASP A01:2025" = { title = "Broken Access Control", url = "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/" }
+"OWASP A02:2025" = { title = "Security Misconfiguration", url = "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" }
+"OWASP A03:2025" = { title = "Software Supply Chain Failures", url = "https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/" }
+"OWASP A04:2025" = { title = "Cryptographic Failures", url = "https://top10.owasp.org/2025/A04_2025-Cryptographic_Failures/" }
+"OWASP A05:2025" = { title = "Injection", url = "https://top10.owasp.org/2025/A05_2025-Injection/" }
+"OWASP A07:2025" = { title = "Authentication Failures", url = "https://top10.owasp.org/2025/A07_2025-Authentication_Failures/" }
+"CWE-20" = { title = "Improper Input Validation", url = "https://cwe.mitre.org/data/definitions/20.html" }
+"CWE-79" = { title = "Cross-site Scripting", url = "https://cwe.mitre.org/data/definitions/79.html" }
+"CWE-200" = { title = "Exposure of Sensitive Information to an Unauthorized Actor", url = "https://cwe.mitre.org/data/definitions/200.html" }
+"CWE-306" = { title = "Missing Authentication for Critical Function", url = "https://cwe.mitre.org/data/definitions/306.html" }
+"CWE-319" = { title = "Cleartext Transmission of Sensitive Information", url = "https://cwe.mitre.org/data/definitions/319.html" }
+"CWE-527" = { title = "Exposure of Version-Control Repository to an Unauthorized Control Sphere", url = "https://cwe.mitre.org/data/definitions/527.html" }
+"CWE-530" = { title = "Exposure of Backup File to an Unauthorized Control Sphere", url = "https://cwe.mitre.org/data/definitions/530.html" }
+"CWE-538" = { title = "Insertion of Sensitive Information into Externally-Accessible File or Directory", url = "https://cwe.mitre.org/data/definitions/538.html" }
+"CWE-540" = { title = "Inclusion of Sensitive Information in Source Code", url = "https://cwe.mitre.org/data/definitions/540.html" }
+"CWE-614" = { title = "Sensitive Cookie in HTTPS Session Without 'Secure' Attribute", url = "https://cwe.mitre.org/data/definitions/614.html" }
+"CWE-693" = { title = "Protection Mechanism Failure", url = "https://cwe.mitre.org/data/definitions/693.html" }
+"CWE-798" = { title = "Use of Hard-coded Credentials", url = "https://cwe.mitre.org/data/definitions/798.html" }
+"CWE-862" = { title = "Missing Authorization", url = "https://cwe.mitre.org/data/definitions/862.html" }
+"CWE-942" = { title = "Permissive Cross-domain Security Policy with Untrusted Domains", url = "https://cwe.mitre.org/data/definitions/942.html" }
+"CWE-1004" = { title = "Sensitive Cookie Without 'HttpOnly' Flag", url = "https://cwe.mitre.org/data/definitions/1004.html" }
+"CWE-1021" = { title = "Improper Restriction of Rendered UI Layers or Frames", url = "https://cwe.mitre.org/data/definitions/1021.html" }
+"CWE-1275" = { title = "Sensitive Cookie with Improper SameSite Attribute", url = "https://cwe.mitre.org/data/definitions/1275.html" }
+"CWE-1395" = { title = "Dependency on Vulnerable Third-Party Component", url = "https://cwe.mitre.org/data/definitions/1395.html" }

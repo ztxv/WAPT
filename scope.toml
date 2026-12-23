@@ -1,0 +1,27 @@
+# WAPT scope file
+#
+# WAPT only ever contacts the hosts listed here. Anything else is refused.
+# Only add sites that you own. Edit this file by hand; no part of WAPT writes to it.
+#
+# To add one of your own sites:
+#
+#   [[sites]]
+#   host = "myapp.example.com"            # exact host name, no wildcards
+#   name = "My app"                       # optional, shown in the dashboard
+#   url  = "https://myapp.example.com/"   # optional, where scans start
+#
+# Then run:  python -m wapt token myapp.example.com
+# and follow the instructions to prove the site is yours. A site that is not on this
+# computer can't be scanned until that is done.
+
+[[sites]]
+host = "localhost"
+name = "This computer"
+
+# Limits. These can be lowered freely, but WAPT refuses values above its built-in maximums
+# (10 requests a second, 30 seconds, 500 requests, 25 pages).
+[limits]
+requests_per_second = 5
+timeout_seconds = 10
+max_requests = 200
+max_pages = 10
