@@ -82,3 +82,12 @@ Choices made while building WAPT, with the reason for each. The newest step is a
 - **Unknown random values are "medium" severity with "low" confidence**, and only when the name also
   sounds secret. Guessing from randomness alone would flood the report.
 - **Scripts from other hosts aren't read**, since WAPT stays on your site. A note says so.
+
+## Step 7: CORS
+
+- **The test is an ordinary GET with an `Origin` header**, exactly what a browser would send. Up to 10 API
+  addresses are tested, taken from the site's own code, and names that sound like actions are skipped.
+- **`Access-Control-Allow-Origin: *` on ordinary pages isn't reported**, because several hosts send it for
+  every static file. On an API it's "low".
+- **`*` together with credentials isn't treated as a leak of logged-in data**, because browsers refuse
+  that combination.

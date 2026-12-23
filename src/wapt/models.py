@@ -25,6 +25,11 @@ class Finding:
     rule: Rule
     location: str
     evidence: tuple[tuple[str, str], ...]
+    subject: str = ""  # which key or cookie it is, when one rule can apply to several
+
+    @property
+    def title(self) -> str:
+        return f"{self.rule.title}: {self.subject}" if self.subject else self.rule.title
 
     @property
     def id(self) -> str:
@@ -48,7 +53,7 @@ class Finding:
             "id": self.id,
             "rule_id": rule.id,
             "check": rule.check,
-            "title": rule.title,
+            "title": self.title,
             "severity": rule.severity,
             "confidence": rule.confidence,
             "location": self.location,
@@ -69,9 +74,9 @@ class Outcome:
     notes: list[str] = field(default_factory=list)
     skipped: str | None = None  # why this check doesn't apply to this target
 
-    def add(self, rule: Rule, location: str, *evidence: tuple[str, str]) -> None:
+    def add(self, rule: Rule, location: str, *evidence: tuple[str, str], subject: str = "") -> None:
         cleaned = tuple((label, clean(value)) for label, value in evidence)
-        finding = Finding(rule, clean(location), cleaned)
+        finding = Finding(rule, clean(location), cleaned, clean(subject, limit=80))
         if finding not in self.findings:
             self.findings.append(finding)
 

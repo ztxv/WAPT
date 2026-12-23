@@ -84,5 +84,10 @@ def run(context: Context) -> Outcome:
             evidence.append(("Name in the code", entry.name))
         shown = entry.places[:10] + ([f"and {len(entry.places) - 10} more"] if len(entry.places) > 10 else [])
         evidence.append(("Found in", "\n".join(shown)))
-        outcome.add(context.rules[RULES[entry.kind.exposure]], entry.places[0].rsplit(" (line", 1)[0], *evidence)
+        outcome.add(
+            context.rules[RULES[entry.kind.exposure]],
+            entry.places[0].rsplit(" (line", 1)[0],
+            *evidence,
+            subject={RESTRICT: "", "unknown": entry.name}.get(entry.kind.exposure, entry.kind.label),
+        )
     return outcome

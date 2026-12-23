@@ -54,12 +54,20 @@ def test_a_busy_port_is_a_clear_error(demos):
             pass
 
 
+def test_the_demo_can_be_started_again_straight_away(tmp_path):
+    ports = (0, 0)
+    for _ in range(2):
+        with run_demo("insecure", ports) as demo:
+            client = client_for(tmp_path, demo.http_url)
+            assert client.fetch(client.target).status == 200
+            ports = (demo.http_port, demo.https_port)
+
+
 def test_the_demo_command_scans_and_saves_a_report(tmp_path, monkeypatch, capsys):
     from helpers import settings_for
 
-    settings_for(tmp_path)
+    settings_for(tmp_path, extra="[limits]\nrequests_per_second = 10\n")
     monkeypatch.chdir(tmp_path)
     monkeypatch.setitem(DEFAULT_PORTS, "insecure", (0, 0))
-    monkeypatch.setattr("time.sleep", lambda seconds: None)
     assert main(["demo"]) == 0
     assert "Report:" in capsys.readouterr().out and list((tmp_path / "scans").glob("*/report.html"))

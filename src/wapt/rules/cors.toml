@@ -1,0 +1,43 @@
+# CORS: the setting that decides which other websites may read answers from this one.
+
+[[rule]]
+id = "CORS-001"
+check = "cors"
+title = "Any website can read your logged-in users' data"
+severity = "high"
+confidence = "high"
+trigger = "An address answers a made-up Origin by repeating it in Access-Control-Allow-Origin and also sends Access-Control-Allow-Credentials: true."
+what = "The app tells browsers that every website may read its answers, and may do so using the visitor's login."
+why = "If a logged-in user opens a bad website, that website can quietly load their private data from your app and keep a copy."
+fix = """
+Allow only the exact addresses that need access.
+Keep a short list such as ["https://myapp.com"] on the server, compare the whole Origin value with it, and send Access-Control-Allow-Origin only when it matches. Don't copy the Origin header back, and don't check just how it starts or ends. If only your own site uses this API, remove the CORS settings completely, because you don't need them."""
+references = ["OWASP A01:2025", "CWE-942"]
+
+[[rule]]
+id = "CORS-002"
+check = "cors"
+title = "Pages with a hidden origin can read logged-in users' data"
+severity = "medium"
+confidence = "high"
+trigger = "An address answers 'Origin: null' with Access-Control-Allow-Origin: null and Access-Control-Allow-Credentials: true."
+what = "The app accepts the special origin \"null\", together with the visitor's login."
+why = "\"null\" sounds like nobody, but any website can make its requests look that way by using a sandboxed frame. It has the same effect as letting everyone in."
+fix = """
+Remove "null" from the list of allowed origins.
+It often gets added to make a page opened from a local file work. Run that page from a local web server instead."""
+references = ["OWASP A01:2025", "CWE-942"]
+
+[[rule]]
+id = "CORS-003"
+check = "cors"
+title = "Any website can read this API's public answers"
+severity = "low"
+confidence = "medium"
+trigger = "An API address answers a made-up Origin with Access-Control-Allow-Origin: *, or repeats the origin, without a working combination with credentials."
+what = "Every website may read what this API sends to someone who isn't logged in."
+why = "That's fine for data meant for everyone. It's a problem if the API returns anything private, or if it relies on only being reachable from a certain network."
+fix = """
+Decide whether this API is meant for other websites.
+If it is, you can leave this as it is. If only your own site uses it, remove the Access-Control-Allow-Origin header."""
+references = ["OWASP A02:2025", "CWE-942"]

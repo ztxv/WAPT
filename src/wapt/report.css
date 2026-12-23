@@ -19,7 +19,7 @@ header a { color: #fff; }
 header p { margin: .25rem 0; color: #cfe0e2; }
 h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.1; margin: .4rem 0 .75rem; letter-spacing: -.02em; }
 h2 { font-size: 1.5rem; line-height: 1.2; margin: 3rem 0 1rem; letter-spacing: -.01em; }
-h3 { font-size: 1rem; margin: 1.25rem 0 .25rem; }
+h3 { font-size: 1rem; margin: 1.5rem 0 .2rem; }
 p { max-width: 44rem; }
 .verdict { font-size: 1.25rem; margin: 2rem 0 0; }
 .notice { background: #fff6d9; border-left: 8px solid var(--medium); padding: .75rem 1rem; max-width: none; }
@@ -45,6 +45,7 @@ details[open] > summary::after { content: "\2212"; }
 summary b { flex: 1 1 16rem; }
 summary span:last-of-type { color: var(--soft); font-size: .9375rem; }
 details > div { padding: 0 1rem 1.25rem; border-top: 1px solid var(--line); }
+details p { margin: 0; }
 dl { margin: 0; } dt { font-weight: 600; margin-top: .5rem; } dd { margin: 0; }
 code, pre { font-family: Consolas, Menlo, monospace; font-size: .9375rem; }
 pre { background: var(--ground); padding: .6rem .8rem; margin: .2rem 0 0; border-radius: 4px; white-space: pre-wrap; }

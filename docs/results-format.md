@@ -56,7 +56,7 @@ checks real scan results against it.
 | `id` | The rule id plus 8 hex digits. The same problem in the same place keeps the same id |
 | `rule_id` | The rule that triggered, such as `HEADERS-001` |
 | `check` | The `id` of the check it came from |
-| `title`, `what`, `why`, `fix` | Plain-English text from the rules files |
+| `title`, `what`, `why`, `fix` | Plain-English text from the rules files. The title can end with which key or cookie it is |
 | `severity`, `confidence` | From the rules files, explained in `src/wapt/rules/guide.toml` |
 | `location` | The address or file where it was found |
 | `evidence` | A list of `label` and `value` pairs. Keys and passwords are already masked |

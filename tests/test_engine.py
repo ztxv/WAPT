@@ -106,7 +106,7 @@ def test_damaged_and_foreign_results_are_skipped_in_the_list(tmp_path):
 def test_command_line_exit_codes_and_messages(tmp_path, capsys, monkeypatch):
     monkeypatch.chdir(tmp_path)
     assert main(["scan", "http://localhost:3000"]) == 2 and "No scope file" in capsys.readouterr().err
-    settings_for(tmp_path)
+    settings_for(tmp_path, extra="[limits]\nrequests_per_second = 10\n")
     assert main(["scan", "http://example.com"]) == 2 and "not in the scope file" in capsys.readouterr().err
     with serve({"/": (200, HTML, "<html>")}) as site:
         assert main(["scan", site.url]) == 0 and "report.html" in capsys.readouterr().out

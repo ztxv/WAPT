@@ -70,7 +70,7 @@ def run(context: Context) -> Outcome:
                     missing = {"COOKIES-004": missing["COOKIES-001"] or cookie.flag("samesite") is None}
                 for rule_id, broken in missing.items():
                     if broken:
-                        outcome.add(context.rules[rule_id], response.url.display, ("Cookie", cookie.shown))
+                        outcome.add(context.rules[rule_id], response.url.display, ("Cookie", cookie.shown), subject=cookie.name)
     if not seen:
         outcome.note("No cookies were set on the pages WAPT saw. Cookies set after logging in weren't checked.")
     elif local_http:

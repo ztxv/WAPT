@@ -32,7 +32,7 @@ class Check:
 
 def all_checks() -> tuple[Check, ...]:
     # Imported here because each check module imports Context from this one.
-    from wapt.checks import cookies, exposed_files, frontend_secrets, headers, https
+    from wapt.checks import cookies, cors, exposed_files, frontend_secrets, headers, https
 
     return (
         Check("headers", "Security headers", headers.run),
@@ -40,4 +40,5 @@ def all_checks() -> tuple[Check, ...]:
         Check("cookies", "Cookies", cookies.run),
         Check("https", "HTTP to HTTPS redirect", https.run),
         Check("secrets", "Secrets in front-end code", frontend_secrets.run),
+        Check("cors", "Access from other websites (CORS)", cors.run),
     )

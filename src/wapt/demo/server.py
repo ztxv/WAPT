@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ipaddress
+import os
 import ssl
 import tempfile
 import threading
@@ -130,8 +131,9 @@ def _handler(app: App, tls: ssl.SSLContext | None) -> type[BaseHTTPRequestHandle
 
 class _Server(ThreadingHTTPServer):
     daemon_threads = True
-    # On Windows, SO_REUSEADDR lets two programs share a port, which would hide a clash.
-    allow_reuse_address = False
+    # Mac and Linux need this to restart soon after stopping. On Windows the same setting means
+    # something else: it lets two programs share a port, which would hide a clash.
+    allow_reuse_address = os.name != "nt"
 
     def handle_error(self, request: object, client_address: object) -> None:
         pass  # a dropped connection or a browser that dislikes the certificate
