@@ -73,11 +73,13 @@ class Outcome:
     problems: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     skipped: str | None = None  # why this check doesn't apply to this target
+    _seen: set[Finding] = field(default_factory=set, repr=False)
 
     def add(self, rule: Rule, location: str, *evidence: tuple[str, str], subject: str = "") -> None:
         cleaned = tuple((label, clean(value)) for label, value in evidence)
         finding = Finding(rule, clean(location), cleaned, clean(subject, limit=80))
-        if finding not in self.findings:
+        if finding not in self._seen:
+            self._seen.add(finding)
             self.findings.append(finding)
 
     def problem(self, text: object) -> None:

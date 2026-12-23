@@ -84,8 +84,9 @@ def create_app(settings: Settings, port: int = DEFAULT_PORT, web_dir: Path = WEB
     @app.get("/api/scans/{scan_id}/progress")
     def progress(scan_id: str) -> dict:
         job = jobs.get(scan_id)
-        if job is None:
-            raise HTTPException(404, "That scan isn't running.")
+        if job is None:  # from before the dashboard was started, or not a scan at all
+            job = {"id": scan_id, "target": result(scan_id)["scan"]["target"], "state": "finished"}
+            job |= {"step": 1, "total": 1, "message": "Done"}
         return job
 
     @app.get("/api/scans/{scan_id}")

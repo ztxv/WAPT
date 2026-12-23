@@ -9,6 +9,7 @@ from __future__ import annotations
 import base64
 import hashlib
 from datetime import datetime
+from functools import cache
 from html import escape
 from pathlib import Path
 
@@ -56,10 +57,15 @@ def render_page(title: str, header: str, body: str) -> str:
 <body>
 <header><div>{header}</div></header>
 <main>{body}</main>
-<footer>WAPT looks for common mistakes from the outside. A clean report doesn't prove that an app is secure.</footer>
+<footer>WAPT looks for common mistakes. A clean report doesn't prove that an app is secure.</footer>
 </body>
 </html>
 """
+
+
+def needs_a_look(finding: dict) -> bool:
+    """Low confidence means a person has to decide whether it's really a problem."""
+    return finding["confidence"] == "low"
 
 
 def verdict(result: dict) -> str:
@@ -72,6 +78,8 @@ def verdict(result: dict) -> str:
         return f"WAPT found no problems in the things it was able to check.{ending}"
     counts = [f"{n} {name}" for name in SEVERITIES if (n := summary["by_severity"][name])]
     listed = counts[0] if len(counts) == 1 else f"{', '.join(counts[:-1])} and {counts[-1]}"
+    if scan["mode"] == "source":
+        return f"WAPT found {count(summary['total'], 'thing')} that need a look: {listed}." if summary["total"] > 1 else f"WAPT found one thing that needs a look: {listed}."
     return f"WAPT found {count(summary['total'], 'problem')}: {listed}."
 
 
@@ -88,9 +96,10 @@ def _finding(finding: dict) -> str:
         f'<li><a href="{esc(r["url"])}" rel="noreferrer">{esc(r["id"])}: {esc(r["title"])}</a></li>'
         for r in finding["references"]
     )
+    look = ' <i class="look">Needs a look</i>' if needs_a_look(finding) else ""
     is_open = " open" if finding["severity"] in ("critical", "high") else ""
     return f"""<details id="{esc(finding["id"])}"{is_open}>
-<summary>{_sign(finding["severity"])}<b>{esc(finding["title"])}</b><span>{esc(finding["rule_id"])}</span></summary>
+<summary>{_sign(finding["severity"])}<b>{esc(finding["title"])}{look}</b><span>{esc(finding["rule_id"])}</span></summary>
 <div>
 <h3>What is wrong</h3><p class="text">{esc(finding["what"])}</p>
 <h3>Where</h3><p><code>{esc(finding["location"])}</code></p>
@@ -103,6 +112,7 @@ def _finding(finding: dict) -> str:
 </details>"""
 
 
+@cache
 def _guide() -> dict[str, str]:
     return load_rules().confidence_guide
 
@@ -158,11 +168,13 @@ def render_report(result: dict) -> str:
 
     seen = "".join(f"<li><code>{esc(item)}</code></li>" for item in coverage["pages"] + coverage["scripts"])
     notes = "".join(f"<p>{esc(note)}</p>" for note in coverage["notes"])
-    body.append(
-        "<h2>What WAPT looked at</h2>"
-        f"<p>{count(len(coverage['pages']), 'page')} and {count(len(coverage['scripts']), 'script')}, "
-        f"using {count(coverage['requests_sent'], 'request')}.</p>{notes}<ul>{seen}</ul>"
+    amount = (
+        count(len(coverage["pages"]), "file")
+        if scan["mode"] == "source"
+        else f"{count(len(coverage['pages']), 'page')} and {count(len(coverage['scripts']), 'script')}, "
+        f"using {count(coverage['requests_sent'], 'request')}"
     )
+    body.append(f"<h2>What WAPT looked at</h2><p>{amount}.</p>{notes}<ul>{seen}</ul>")
     tool = result["tool"]
     body.append(
         f"<p>Scan {esc(scan['id'])}, WAPT {esc(tool['version'])}, rules version {esc(tool['rules_version'])}.</p>"

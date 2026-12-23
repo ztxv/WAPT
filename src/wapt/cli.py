@@ -16,7 +16,7 @@ from wapt import __version__, ownership, storage
 from wapt.engine import FinishedScan, Settings, run_scan
 from wapt.errors import WaptError
 from wapt.masking import RedactingFormatter, clean
-from wapt.report import STATUS_WORDS, verdict
+from wapt.report import STATUS_WORDS, needs_a_look, verdict
 from wapt.rulebook import load_rules
 from wapt.scope import DEFAULT_SCOPE_FILE, load_scope
 from wapt.urls import is_local_host, normalise_host, parse_url
@@ -41,7 +41,8 @@ def print_summary(scan: FinishedScan) -> int:
         print(result["scan"]["error"])
     print()
     for finding in result["findings"]:
-        print(f"  {finding['severity'].upper():<9} {finding['rule_id']:<12} {finding['title']}")
+        look = " (needs a look)" if needs_a_look(finding) else ""
+        print(f"  {finding['severity'].upper():<9} {finding['rule_id']:<12} {finding['title']}{look}")
         print(f"  {'':<22} {finding['location']}")
     print()
     for check in result["checks"]:
@@ -124,6 +125,12 @@ def _self_scan(args: argparse.Namespace) -> int:
     return print_summary(scan)
 
 
+def _source(args: argparse.Namespace) -> int:
+    from wapt.source import run_source_scan
+
+    return print_summary(run_source_scan(args.folder, _settings(args)))
+
+
 def _token(args: argparse.Namespace) -> int:
     host = parse_url(args.host).host if "://" in args.host else normalise_host(args.host)
     token = ownership.create_token(host, args.tokens, renew=args.new)
@@ -190,6 +197,10 @@ def build_parser() -> argparse.ArgumentParser:
     self_scan = commands.add_parser("self-scan", help="start the dashboard and run WAPT against it")
     self_scan.add_argument("--port", type=int, default=8786, help="default: 8786")
     self_scan.set_defaults(run=_self_scan)
+
+    source = commands.add_parser("source", help="look through a project folder for things that need a look")
+    source.add_argument("folder", type=Path, help="for example ../my-app")
+    source.set_defaults(run=_source)
 
     token = commands.add_parser("token", help="make the token that proves a site is yours")
     token.add_argument("host", help="for example myapp.example.com")

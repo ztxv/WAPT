@@ -1,0 +1,9075 @@
+{
+ "packages": {
+  "PyPI": {
+   "aiohttp": [
+    {
+     "id": "GHSA-24c4-3p7v-29cm",
+     "ranges": [
+      [
+       "0",
+       "3.14.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "AIOHTTP: Base64 multipart parts bypass client_max_size"
+    },
+    {
+     "id": "GHSA-28qf-cpwq-vmc2",
+     "ranges": [
+      [
+       "0",
+       "3.14.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "AIOHTTP: Pure-Python parser request replay and buffer growth behind a declined upgrade"
+    },
+    {
+     "id": "GHSA-2g87-pp6c-29x5",
+     "ranges": [
+      [
+       "0",
+       "3.14.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "aiohttp: Multiple instances of excessive or unbounded memory/CPU use"
+    },
+    {
+     "id": "GHSA-3rp8-rxj8-mvjw",
+     "ranges": [
+      [
+       "0",
+       "3.14.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "AIOHTTP: WebSocket max_msg_size bypass via integer overflow"
+    },
+    {
+     "id": "GHSA-5h86-8mv2-jq9f",
+     "ranges": [
+      [
+       "1.0.5",
+       "3.9.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "aiohttp is vulnerable to directory traversal"
+    },
+    {
+     "id": "GHSA-5m98-qgg9-wh84",
+     "ranges": [
+      [
+       "0",
+       "3.9.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "aiohttp vulnerable to Denial of Service when trying to parse malformed POST requests"
+    },
+    {
+     "id": "GHSA-5rmc-48h2-hvcm",
+     "ranges": [
+      [
+       "0",
+       "3.14.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "AIOHTTP: WebSocket receive queue limits bypassed by small or compressed messages"
+    },
+    {
+     "id": "GHSA-5wr8-gcqf-gqf3",
+     "ranges": [
+      [
+       "0",
+       "3.14.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "aiohttp server lacks an initial request/header timeout"
+    },
+    {
+     "id": "GHSA-6mq8-rvhq-8wgg",
+     "ranges": [
+      [
+       "0",
+       "3.13.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "AIOHTTP's HTTP Parser auto_decompress feature is vulnerable to zip bomb"
+    },
+    {
+     "id": "GHSA-9xw5-w5jj-pvcg",
+     "ranges": [
+      [
+       "2.0.0",
+       "3.14.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "AIOHTTP: File descriptor exhaustion in multipart requests"
+    },
+    {
+     "id": "GHSA-cq5v-8q36-5273",
+     "ranges": [
+      [
+       "0",
+       "3.14.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "AIOHTTP: Out-of-bounds heap read in C HTTP response parser error path (malformed chunked response)"
+    },
+    {
+     "id": "GHSA-h4cc-hm5h-fmm9",
+     "ranges": [
+      [
+       "0",
+       "3.14.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "AIOHTTP: Concatenated compressed streams cause excessive CPU use"
+    },
+    {
+     "id": "GHSA-jm3w-gw2p-xjfj",
+     "ranges": [
+      [
+       "0",
+       "3.14.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "AIOHTTP: Event loop stall in add_domain() wildcard matching"
+    },
+    {
+     "id": "GHSA-pw86-h8fm-j323",
+     "ranges": [
+      [
+       "0",
+       "3.14.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "AIOHTTP: Unbounded buffering of data received during an upgrade request"
+    },
+    {
+     "id": "GHSA-xgw8-8ccx-rmqh",
+     "ranges": [
+      [
+       "0",
+       "3.14.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "AIOHTTP: Too many URL-encoded form fields block the event loop"
+    }
+   ],
+   "cryptography": [
+    {
+     "id": "GHSA-3ww4-gg4f-jr7f",
+     "ranges": [
+      [
+       "0",
+       "42.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Python Cryptography package vulnerable to Bleichenbacher timing oracle attack"
+    },
+    {
+     "id": "GHSA-537c-gmf6-5ccf",
+     "ranges": [
+      [
+       "0.5.0",
+       "48.0.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Vulnerable OpenSSL included in cryptography wheels"
+    },
+    {
+     "id": "GHSA-6vqw-3v5j-54x4",
+     "ranges": [
+      [
+       "38.0.0",
+       "42.0.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "cryptography NULL pointer dereference with pkcs12.serialize_key_and_certificates when called with a non-matching certificate and private key and an hmac_hash override"
+    },
+    {
+     "id": "GHSA-cf7p-gm2m-833m",
+     "ranges": [
+      [
+       "40.0.0",
+       "41.0.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "cryptography mishandles SSH certificates"
+    },
+    {
+     "id": "GHSA-fcf9-3qw3-gxmj",
+     "ranges": [
+      [
+       "1.9.0",
+       "2.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "PyCA Cryptography vulnerable to GCM tag forgery"
+    },
+    {
+     "id": "GHSA-g6cj-pr64-35w5",
+     "ranges": [
+      [
+       "44.0.0",
+       "50.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "cryptography: PKCS#7 EnvelopedData decryption exposes a Bleichenbacher oracle through distinguishable errors and timing"
+    },
+    {
+     "id": "GHSA-hggm-jpg3-v476",
+     "ranges": [
+      [
+       "0",
+       "3.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "RSA decryption vulnerable to Bleichenbacher timing vulnerability"
+    },
+    {
+     "id": "GHSA-jwv3-5hgf-82ww",
+     "ranges": [
+      [
+       "42.0.0",
+       "49.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "python-cryptography: Duplicate self-signed intermediates can cause exponential path-building"
+    },
+    {
+     "id": "GHSA-q3cj-2r34-2cwc",
+     "ranges": [
+      [
+       "0",
+       "1.5.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Improper input validation in cryptography"
+    },
+    {
+     "id": "GHSA-r6ph-v2qm-q3c2",
+     "ranges": [
+      [
+       "0",
+       "46.0.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "cryptography Vulnerable to a Subgroup Attack Due to Missing Subgroup Validation for SECT Curves"
+    },
+    {
+     "id": "GHSA-rhm9-p9w5-fwm7",
+     "ranges": [
+      [
+       "3.1",
+       "3.3.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "PyCA Cryptography symmetrically encrypting large values can lead to integer overflow"
+    },
+    {
+     "id": "GHSA-x4qr-2fvf-3mr5",
+     "ranges": [
+      [
+       "0.8.1",
+       "39.0.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Vulnerable OpenSSL included in cryptography wheels"
+    }
+   ],
+   "django": [
+    {
+     "id": "GHSA-2655-q453-22f9",
+     "ranges": [
+      [
+       "1.3",
+       "1.3.4"
+      ],
+      [
+       "1.4",
+       "1.4.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Allows Arbitrary URL Generation"
+    },
+    {
+     "id": "GHSA-296w-6qhq-gf92",
+     "ranges": [
+      [
+       "0",
+       "1.4.14"
+      ],
+      [
+       "1.5",
+       "1.5.9"
+      ],
+      [
+       "1.6",
+       "1.6.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django denial of service via file upload naming"
+    },
+    {
+     "id": "GHSA-2gwj-7jmv-h26r",
+     "ranges": [
+      [
+       "2.2",
+       "2.2.28"
+      ],
+      [
+       "3.2",
+       "3.2.13"
+      ],
+      [
+       "4.0",
+       "4.0.4"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "SQL Injection in Django"
+    },
+    {
+     "id": "GHSA-2hrw-hx67-34x6",
+     "ranges": [
+      [
+       "3.2a1",
+       "3.2.18"
+      ],
+      [
+       "4.0a1",
+       "4.0.10"
+      ],
+      [
+       "4.1a1",
+       "4.1.7"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Resource exhaustion in Django"
+    },
+    {
+     "id": "GHSA-337x-4q8g-prc5",
+     "ranges": [
+      [
+       "1.11a1",
+       "1.11.18"
+      ],
+      [
+       "2.0a1",
+       "2.0.10"
+      ],
+      [
+       "2.1a1",
+       "2.1.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Improper Input Validation in Django"
+    },
+    {
+     "id": "GHSA-3f2c-jm6v-cr35",
+     "ranges": [
+      [
+       "1.10a1",
+       "1.10.3"
+      ],
+      [
+       "1.8a1",
+       "1.8.16"
+      ],
+      [
+       "1.9a1",
+       "1.9.11"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Django DNS Rebinding Vulnerability"
+    },
+    {
+     "id": "GHSA-3gh2-xw74-jmcw",
+     "ranges": [
+      [
+       "1.11",
+       "1.11.29"
+      ],
+      [
+       "2.2",
+       "2.2.11"
+      ],
+      [
+       "3.0",
+       "3.0.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "SQL injection in Django"
+    },
+    {
+     "id": "GHSA-3jqw-crqj-w8qw",
+     "ranges": [
+      [
+       "0",
+       "1.2.7"
+      ],
+      [
+       "1.3",
+       "1.3.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Denial of service in django"
+    },
+    {
+     "id": "GHSA-46x4-9jmv-jc8p",
+     "ranges": [
+      [
+       "1.9",
+       "1.9.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Access Restrictions Bypass "
+    },
+    {
+     "id": "GHSA-4c42-4rxm-x6qf",
+     "ranges": [
+      [
+       "1.4",
+       "1.4.8"
+      ],
+      [
+       "1.5",
+       "1.5.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Denial of Service Vulnerability in the authentication framework "
+    },
+    {
+     "id": "GHSA-53qw-q765-4fww",
+     "ranges": [
+      [
+       "2.2a1",
+       "2.2.26"
+      ],
+      [
+       "3.2a1",
+       "3.2.11"
+      ],
+      [
+       "4.0a1",
+       "4.0.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Denial-of-service in Django"
+    },
+    {
+     "id": "GHSA-59w8-4wm2-4xw8",
+     "ranges": [
+      [
+       "0",
+       "1.3.2"
+      ],
+      [
+       "1.4",
+       "1.4.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Image Field Vulnerable to Image Decompression Bombs"
+    },
+    {
+     "id": "GHSA-5h2q-4hrp-v9rr",
+     "ranges": [
+      [
+       "0",
+       "1.3.2"
+      ],
+      [
+       "1.4",
+       "1.4.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django vulnerable to Improper Restriction of Operations within the Bounds of a Memory Buffer"
+    },
+    {
+     "id": "GHSA-5j2h-h5hg-3wf8",
+     "ranges": [
+      [
+       "1.1",
+       "1.1.4"
+      ],
+      [
+       "1.2",
+       "1.2.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Cross-site request forgery in Django"
+    },
+    {
+     "id": "GHSA-6cw3-g6wv-c2xv",
+     "ranges": [
+      [
+       "2.2",
+       "2.2.27"
+      ],
+      [
+       "3.2",
+       "3.2.12"
+      ],
+      [
+       "4.0",
+       "4.0.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Infinite Loop in Django"
+    },
+    {
+     "id": "GHSA-6g95-x6cj-mg4v",
+     "ranges": [
+      [
+       "1.6",
+       "1.6.10"
+      ],
+      [
+       "1.7",
+       "1.7.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django database denial-of-service with ModelMultipleChoiceField"
+    },
+    {
+     "id": "GHSA-6r97-cj55-9hrq",
+     "ranges": [
+      [
+       "1.11a1",
+       "1.11.23"
+      ],
+      [
+       "2.1a1",
+       "2.1.11"
+      ],
+      [
+       "2.2a1",
+       "2.2.4"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "SQL Injection in Django"
+    },
+    {
+     "id": "GHSA-6w2r-r2m5-xq5w",
+     "ranges": [
+      [
+       "0",
+       "4.2.24"
+      ],
+      [
+       "5.0a1",
+       "5.1.12"
+      ],
+      [
+       "5.2a1",
+       "5.2.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django is subject to SQL injection through its column aliases"
+    },
+    {
+     "id": "GHSA-78vx-ggch-wghm",
+     "ranges": [
+      [
+       "0",
+       "1.3.2"
+      ],
+      [
+       "1.4",
+       "1.4.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Django Allows Redirect via Data URL"
+    },
+    {
+     "id": "GHSA-7g9h-c88w-r7h2",
+     "ranges": [
+      [
+       "1.1",
+       "1.1.4"
+      ],
+      [
+       "1.2",
+       "1.2.5"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Directory traversal in Django"
+    },
+    {
+     "id": "GHSA-89hj-xfx5-7q66",
+     "ranges": [
+      [
+       "0",
+       "1.4.11"
+      ],
+      [
+       "1.5",
+       "1.5.6"
+      ],
+      [
+       "1.6",
+       "1.6.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Reuses Cached CSRF Token"
+    },
+    {
+     "id": "GHSA-8c5j-9r9f-c6w8",
+     "ranges": [
+      [
+       "2.2",
+       "2.2.26"
+      ],
+      [
+       "3.2",
+       "3.2.11"
+      ],
+      [
+       "4.0",
+       "4.0.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Information disclosure in Django"
+    },
+    {
+     "id": "GHSA-8p8v-wh79-9r56",
+     "ranges": [
+      [
+       "4.2",
+       "4.2.29"
+      ],
+      [
+       "5.2",
+       "5.2.12"
+      ],
+      [
+       "6.0",
+       "6.0.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django vulnerable to Uncontrolled Resource Consumption"
+    },
+    {
+     "id": "GHSA-8x94-hmjh-97hq",
+     "ranges": [
+      [
+       "0",
+       "3.2.15"
+      ],
+      [
+       "4.0",
+       "4.0.7"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django vulnerable to Reflected File Download attack"
+    },
+    {
+     "id": "GHSA-933h-hp56-hf7m",
+     "ranges": [
+      [
+       "4.2",
+       "4.2.30"
+      ],
+      [
+       "5.2",
+       "5.2.13"
+      ],
+      [
+       "6.0",
+       "6.0.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django: SGI requests with a missing or understated `Content-Length` header could bypass the `DATA_UPLOAD_MAX_MEMORY_SIZE` limit"
+    },
+    {
+     "id": "GHSA-9jmf-237g-qf46",
+     "ranges": [
+      [
+       "4.2",
+       "4.2.14"
+      ],
+      [
+       "5.0",
+       "5.0.7"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Path Traversal vulnerability"
+    },
+    {
+     "id": "GHSA-9v8h-57gv-qch6",
+     "ranges": [
+      [
+       "0.91.0",
+       "0.91.1"
+      ],
+      [
+       "0.95",
+       "0.95.2"
+      ],
+      [
+       "0.96.0",
+       "0.96.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django vulnerable to Denial of Service via i18n middleware component"
+    },
+    {
+     "id": "GHSA-9xg7-gg9m-rmq9",
+     "ranges": [
+      [
+       "0.96.0",
+       "0.96.4"
+      ],
+      [
+       "1.0",
+       "1.0.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Admin Media Handler Vulnerable to Directory Traversal"
+    },
+    {
+     "id": "GHSA-c4qh-4vgv-qc6g",
+     "ranges": [
+      [
+       "1.11a1",
+       "1.11.23"
+      ],
+      [
+       "2.1a1",
+       "2.1.11"
+      ],
+      [
+       "2.2a1",
+       "2.2.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Denial-of-service in django.utils.text.Truncator"
+    },
+    {
+     "id": "GHSA-c7wh-8726-4mmj",
+     "ranges": [
+      [
+       "5.2",
+       "5.2.20"
+      ],
+      [
+       "6.0",
+       "6.0.11"
+      ],
+      [
+       "6.1",
+       "6.1.4"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Django vulnerable to SQL injection in range and in lookups involving percent signs"
+    },
+    {
+     "id": "GHSA-cqf7-ff9h-7967",
+     "ranges": [
+      [
+       "1.8a1",
+       "1.8.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django ReDoS in validators.URLValidator"
+    },
+    {
+     "id": "GHSA-crhm-qpjc-cm64",
+     "ranges": [
+      [
+       "0",
+       "1.8.15"
+      ],
+      [
+       "1.9",
+       "1.9.10"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django CSRF Protection Bypass"
+    },
+    {
+     "id": "GHSA-f6f8-9mx6-9mx2",
+     "ranges": [
+      [
+       "4.2",
+       "4.2.14"
+      ],
+      [
+       "5.0",
+       "5.0.7"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django vulnerable to Denial of Service"
+    },
+    {
+     "id": "GHSA-f7cm-ccfp-3q4r",
+     "ranges": [
+      [
+       "0",
+       "1.4.14"
+      ],
+      [
+       "1.5",
+       "1.5.9"
+      ],
+      [
+       "1.6",
+       "1.6.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Incorrectly Validates URLs"
+    },
+    {
+     "id": "GHSA-fh3p-824r-m74q",
+     "ranges": [
+      [
+       "5.2",
+       "5.2.20"
+      ],
+      [
+       "6.0",
+       "6.0.11"
+      ],
+      [
+       "6.1",
+       "6.1.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django GIS RasterField allows arbitrary file creation at attacker-controlled locations"
+    },
+    {
+     "id": "GHSA-frmv-pr5f-9mcr",
+     "ranges": [
+      [
+       "0",
+       "4.2.26"
+      ],
+      [
+       "5.0a1",
+       "5.1.14"
+      ],
+      [
+       "5.2a1",
+       "5.2.8"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Django vulnerable to SQL injection via _connector keyword argument in QuerySet and Q objects."
+    },
+    {
+     "id": "GHSA-fwr5-q9rx-294f",
+     "ranges": [
+      [
+       "0",
+       "1.1.3"
+      ],
+      [
+       "1.2",
+       "1.2.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Improper query string handling in Django"
+    },
+    {
+     "id": "GHSA-gvg8-93h5-g6qq",
+     "ranges": [
+      [
+       "4.2a1",
+       "4.2.28"
+      ],
+      [
+       "5.2a1",
+       "5.2.11"
+      ],
+      [
+       "6.0a1",
+       "6.0.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django has an SQL Injection issue"
+    },
+    {
+     "id": "GHSA-h582-2pch-3xv3",
+     "ranges": [
+      [
+       "0",
+       "1.4.21"
+      ],
+      [
+       "1.5",
+       "1.7.9"
+      ],
+      [
+       "1.8",
+       "1.8.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Denial-of-service by filling session store"
+    },
+    {
+     "id": "GHSA-h5jv-4p7w-64jg",
+     "ranges": [
+      [
+       "1.11a1",
+       "1.11.23"
+      ],
+      [
+       "2.1a1",
+       "2.1.11"
+      ],
+      [
+       "2.2a1",
+       "2.2.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Denial-of-service in strip_tags()"
+    },
+    {
+     "id": "GHSA-h8gc-pgj2-vjm3",
+     "ranges": [
+      [
+       "3.2a1",
+       "3.2.22"
+      ],
+      [
+       "4.1a1",
+       "4.1.12"
+      ],
+      [
+       "4.2a1",
+       "4.2.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Denial-of-service in django.utils.text.Truncator"
+    },
+    {
+     "id": "GHSA-hmr4-m2h5-33qx",
+     "ranges": [
+      [
+       "0",
+       "1.11.28"
+      ],
+      [
+       "2.0",
+       "2.2.10"
+      ],
+      [
+       "3.0",
+       "3.0.3"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "SQL injection in Django"
+    },
+    {
+     "id": "GHSA-hpr9-3m2g-3j9p",
+     "ranges": [
+      [
+       "4.2",
+       "4.2.25"
+      ],
+      [
+       "5.1",
+       "5.1.13"
+      ],
+      [
+       "5.2",
+       "5.2.7"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django vulnerable to SQL injection in column aliases"
+    },
+    {
+     "id": "GHSA-hvmf-r92r-27hr",
+     "ranges": [
+      [
+       "2.1",
+       "2.1.15"
+      ],
+      [
+       "2.2",
+       "2.2.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django allows unintended model editing"
+    },
+    {
+     "id": "GHSA-j3j3-jrfh-cm2w",
+     "ranges": [
+      [
+       "1.6",
+       "1.6.11"
+      ],
+      [
+       "1.7",
+       "1.7.7"
+      ],
+      [
+       "1.8a1",
+       "1.8c1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Denial-of-service possibility with strip_tags"
+    },
+    {
+     "id": "GHSA-jh3w-4vvf-mjgr",
+     "ranges": [
+      [
+       "3.2a1",
+       "3.2.20"
+      ],
+      [
+       "4.0a1",
+       "4.1.10"
+      ],
+      [
+       "4.2a1",
+       "4.2.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django has regular expression denial of service vulnerability in EmailValidator/URLValidator"
+    },
+    {
+     "id": "GHSA-jhjg-w2cp-5j44",
+     "ranges": [
+      [
+       "0",
+       "1.4.18"
+      ],
+      [
+       "1.6",
+       "1.6.10"
+      ],
+      [
+       "1.7",
+       "1.7.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django DoS in django.views.static.serve"
+    },
+    {
+     "id": "GHSA-m6gj-h9gm-gw44",
+     "ranges": [
+      [
+       "2.2a1",
+       "2.2.16"
+      ],
+      [
+       "3.0a1",
+       "3.0.10"
+      ],
+      [
+       "3.1a1",
+       "3.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Incorrect Default Permissions"
+    },
+    {
+     "id": "GHSA-m9g8-fxxm-xg86",
+     "ranges": [
+      [
+       "4.2",
+       "4.2.17"
+      ],
+      [
+       "4.2.0",
+       "4.2.17"
+      ],
+      [
+       "5.0",
+       "5.0.10"
+      ],
+      [
+       "5.0.0",
+       "5.0.10"
+      ],
+      [
+       "5.1",
+       "5.1.4"
+      ],
+      [
+       "5.1.0",
+       "5.1.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django SQL injection in HasKey(lhs, rhs) on Oracle"
+    },
+    {
+     "id": "GHSA-mv8g-fhh6-6267",
+     "ranges": [
+      [
+       "1.10a1",
+       "1.10.3"
+      ],
+      [
+       "1.8a1",
+       "1.8.16"
+      ],
+      [
+       "1.9a1",
+       "1.9.11"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Django user with hardcoded password created when running tests on Oracle"
+    },
+    {
+     "id": "GHSA-mvfq-ggxm-9mc5",
+     "ranges": [
+      [
+       "4.2",
+       "4.2.30"
+      ],
+      [
+       "5.2",
+       "5.2.13"
+      ],
+      [
+       "6.0",
+       "6.0.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django vulnerable to ASGI header spoofing via underscore/hyphen conflation"
+    },
+    {
+     "id": "GHSA-mwm9-4648-f68q",
+     "ranges": [
+      [
+       "4.2a1",
+       "4.2.28"
+      ],
+      [
+       "5.2a1",
+       "5.2.11"
+      ],
+      [
+       "6.0a1",
+       "6.0.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django has an SQL Injection issue"
+    },
+    {
+     "id": "GHSA-p64x-8rxx-wf6q",
+     "ranges": [
+      [
+       "3.2a1",
+       "3.2.14"
+      ],
+      [
+       "4.0a1",
+       "4.0.6"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Django `Trunc()` and `Extract()` database functions vulnerable to SQL Injection"
+    },
+    {
+     "id": "GHSA-p6m5-h7pp-v2x5",
+     "ranges": [
+      [
+       "1.0",
+       "1.0.4"
+      ],
+      [
+       "1.1",
+       "1.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Regex Algorithmic Complexity Causes Denial of Service"
+    },
+    {
+     "id": "GHSA-p99v-5w3c-jqq9",
+     "ranges": [
+      [
+       "2.2a1",
+       "2.2.24"
+      ],
+      [
+       "3.0a1",
+       "3.1.12"
+      ],
+      [
+       "3.2a1",
+       "3.2.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Access Control Bypass possibly leading to SSRF, RFI, and LFI attacks "
+    },
+    {
+     "id": "GHSA-pv4p-cwwg-4rph",
+     "ranges": [
+      [
+       "4.2",
+       "4.2.15"
+      ],
+      [
+       "5.0",
+       "5.0.8"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Django SQL injection vulnerability"
+    },
+    {
+     "id": "GHSA-q2jf-h9jm-m7p4",
+     "ranges": [
+      [
+       "3.2a1",
+       "3.2.17"
+      ],
+      [
+       "4.0a1",
+       "4.0.9"
+      ],
+      [
+       "4.1a1",
+       "4.1.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django contains Uncontrolled Resource Consumption via cached header"
+    },
+    {
+     "id": "GHSA-q5qw-4364-5hhm",
+     "ranges": [
+      [
+       "0",
+       "1.4.21"
+      ],
+      [
+       "1.5",
+       "1.7.9"
+      ],
+      [
+       "1.8a1",
+       "1.8.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Vulnerable to HTTP Response Splitting Attack"
+    },
+    {
+     "id": "GHSA-q7q2-qf2q-rw3w",
+     "ranges": [
+      [
+       "1.4",
+       "1.4.13"
+      ],
+      [
+       "1.5",
+       "1.5.8"
+      ],
+      [
+       "1.6",
+       "1.6.5"
+      ],
+      [
+       "1.7a1",
+       "1.7b4"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Django Vulnerable to Cache Poisoning"
+    },
+    {
+     "id": "GHSA-qc99-g3wm-hgxr",
+     "ranges": [
+      [
+       "0.95",
+       "1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Arbitrary Code Execution"
+    },
+    {
+     "id": "GHSA-qg2p-9jwr-mmqf",
+     "ranges": [
+      [
+       "4.2",
+       "4.2.14"
+      ],
+      [
+       "5.0",
+       "5.0.7"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django vulnerable to Denial of Service"
+    },
+    {
+     "id": "GHSA-qmf9-6jqf-j8fq",
+     "ranges": [
+      [
+       "3.2a1",
+       "3.2.23"
+      ],
+      [
+       "4.1a1",
+       "4.1.13"
+      ],
+      [
+       "4.2a1",
+       "4.2.7"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django potential denial of service vulnerability in UsernameField on Windows"
+    },
+    {
+     "id": "GHSA-qrw5-5h28-6cmg",
+     "ranges": [
+      [
+       "3.2",
+       "3.2.16"
+      ],
+      [
+       "4.0",
+       "4.0.8"
+      ],
+      [
+       "4.1",
+       "4.1.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django denial-of-service vulnerability in internationalized URLs"
+    },
+    {
+     "id": "GHSA-qw25-v68c-qjf3",
+     "ranges": [
+      [
+       "0",
+       "4.2.26"
+      ],
+      [
+       "5.0a1",
+       "5.1.14"
+      ],
+      [
+       "5.2a1",
+       "5.2.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django has a denial-of-service vulnerability in HttpResponseRedirect and HttpResponsePermanentRedirect on Windows"
+    },
+    {
+     "id": "GHSA-r3xc-prgr-mg9p",
+     "ranges": [
+      [
+       "3.2a1",
+       "3.2.19"
+      ],
+      [
+       "4.0a1",
+       "4.1.9"
+      ],
+      [
+       "4.2a1",
+       "4.2.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Django bypasses validation when using one form field to upload multiple files"
+    },
+    {
+     "id": "GHSA-r5cj-wv24-92p5",
+     "ranges": [
+      [
+       "0.91.0",
+       "0.91.3"
+      ],
+      [
+       "0.95.0",
+       "0.95.4"
+      ],
+      [
+       "0.96.0",
+       "0.96.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django cross-site request forgery (CSRF) vulnerability"
+    },
+    {
+     "id": "GHSA-rf4j-j272-fj86",
+     "ranges": [
+      [
+       "1.11.8",
+       "1.11.10"
+      ],
+      [
+       "2.0a1",
+       "2.0.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django vulnerable to information leakage in AuthenticationForm"
+    },
+    {
+     "id": "GHSA-rm2j-x595-q9cj",
+     "ranges": [
+      [
+       "0",
+       "1.2.7"
+      ],
+      [
+       "1.3",
+       "1.3.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Vulnerable to Cache Poisoning"
+    },
+    {
+     "id": "GHSA-rvq6-mrpv-m6rm",
+     "ranges": [
+      [
+       "0",
+       "1.4.11"
+      ],
+      [
+       "1.5",
+       "1.5.6"
+      ],
+      [
+       "1.6",
+       "1.6.3"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Code Injection in Django"
+    },
+    {
+     "id": "GHSA-rxjp-mfm9-w4wr",
+     "ranges": [
+      [
+       "2.2",
+       "2.2.21"
+      ],
+      [
+       "3.0",
+       "3.1.9"
+      ],
+      [
+       "3.2",
+       "3.2.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Path Traversal in Django"
+    },
+    {
+     "id": "GHSA-v9qg-3j8p-r63v",
+     "ranges": [
+      [
+       "1.11a1",
+       "1.11.23"
+      ],
+      [
+       "2.1a1",
+       "2.1.11"
+      ],
+      [
+       "2.2a1",
+       "2.2.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Uncontrolled Recursion in Django"
+    },
+    {
+     "id": "GHSA-vfq6-hq5r-27r6",
+     "ranges": [
+      [
+       "0",
+       "1.11.27"
+      ],
+      [
+       "2.0",
+       "2.2.9"
+      ],
+      [
+       "3.0",
+       "3.0.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Django Potential account hijack via password reset form"
+    },
+    {
+     "id": "GHSA-vjjp-9r83-22rc",
+     "ranges": [
+      [
+       "1.4",
+       "1.4.7"
+      ],
+      [
+       "1.5",
+       "1.5.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Directory Traversal via ssi template tag"
+    },
+    {
+     "id": "GHSA-vq3h-3q7v-9prw",
+     "ranges": [
+      [
+       "1.4",
+       "1.4.13"
+      ],
+      [
+       "1.5",
+       "1.5.8"
+      ],
+      [
+       "1.6",
+       "1.6.5"
+      ],
+      [
+       "1.7a1",
+       "1.7b4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Allows Open Redirects"
+    },
+    {
+     "id": "GHSA-w24h-v9qh-8gxj",
+     "ranges": [
+      [
+       "2.2",
+       "2.2.28"
+      ],
+      [
+       "3.2",
+       "3.2.13"
+      ],
+      [
+       "4.0",
+       "4.0.4"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "SQL Injection in Django"
+    },
+    {
+     "id": "GHSA-wh4h-v3f2-r2pp",
+     "ranges": [
+      [
+       "1.11",
+       "1.11.19"
+      ],
+      [
+       "2.0",
+       "2.0.11"
+      ],
+      [
+       "2.1",
+       "2.1.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Uncontrolled Memory Consumption in Django"
+    },
+    {
+     "id": "GHSA-wpjr-j57x-wxfw",
+     "ranges": [
+      [
+       "2.2",
+       "2.2.13"
+      ],
+      [
+       "3.0",
+       "3.0.7"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Data leakage via cache key collision in Django"
+    },
+    {
+     "id": "GHSA-wqjj-hx84-v449",
+     "ranges": [
+      [
+       "0",
+       "1.4.11"
+      ],
+      [
+       "1.5",
+       "1.5.6"
+      ],
+      [
+       "1.6",
+       "1.6.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Vulnerable to MySQL Injection"
+    },
+    {
+     "id": "GHSA-wvqv-fj8w-qmhm",
+     "ranges": [
+      [
+       "0",
+       "5.2.17"
+      ],
+      [
+       "6.0a1",
+       "6.0.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django GeoDjango spatial lookups allow file writes and outbound requests through GDAL raster parsing"
+    },
+    {
+     "id": "GHSA-wxg3-mfph-qg9w",
+     "ranges": [
+      [
+       "0",
+       "1.2.7"
+      ],
+      [
+       "1.3",
+       "1.3.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django Might Allow CSRF Requests via URL Verification"
+    },
+    {
+     "id": "GHSA-xpfp-f569-q3p2",
+     "ranges": [
+      [
+       "3.0a1",
+       "3.1.13"
+      ],
+      [
+       "3.2a1",
+       "3.2.5"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "SQL Injection in Django"
+    },
+    {
+     "id": "GHSA-xxj9-f6rv-m3x4",
+     "ranges": [
+      [
+       "3.2",
+       "3.2.24"
+      ],
+      [
+       "4.2",
+       "4.2.10"
+      ],
+      [
+       "5.0",
+       "5.0.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Django denial-of-service attack in the intcomma template filter"
+    }
+   ],
+   "fastapi": [
+    {
+     "id": "GHSA-8h2j-cgx8-6xv7",
+     "ranges": [
+      [
+       "0",
+       "0.65.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Cross-Site Request Forgery (CSRF) in FastAPI"
+    }
+   ],
+   "flask": [
+    {
+     "id": "GHSA-562c-5r94-xh97",
+     "ranges": [
+      [
+       "0",
+       "0.12.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Flask is vulnerable to Denial of Service via incorrect encoding of JSON data"
+    },
+    {
+     "id": "GHSA-5wv5-4vpf-pj6m",
+     "ranges": [
+      [
+       "0",
+       "1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pallets Project Flask is vulnerable to Denial of Service via Unexpected memory usage"
+    },
+    {
+     "id": "GHSA-m2qf-hxjv-5gpq",
+     "ranges": [
+      [
+       "0",
+       "2.2.5"
+      ],
+      [
+       "2.3.0",
+       "2.3.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Flask vulnerable to possible disclosure of permanent session cookie due to missing Vary: Cookie header"
+    }
+   ],
+   "flask-cors": [
+    {
+     "id": "GHSA-hxwh-jpp2-84pm",
+     "ranges": [
+      [
+       "0",
+       "4.0.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Flask-CORS allows the `Access-Control-Allow-Private-Network` CORS header to be set to true by default"
+    },
+    {
+     "id": "GHSA-xc3p-ff3m-f46v",
+     "ranges": [
+      [
+       "0",
+       "3.0.9"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Flask-Cors Directory Traversal vulnerability"
+    }
+   ],
+   "gradio": [
+    {
+     "id": "GHSA-279j-x4gx-hfrh",
+     "ranges": [
+      [
+       "0",
+       "5.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Gradio uses insecure communication between the FRP client and server"
+    },
+    {
+     "id": "GHSA-39mp-8hj3-5c49",
+     "ranges": [
+      [
+       "0",
+       "6.7.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Gradio is Vulnerable to Absolute Path Traversal on Windows with Python 3.13+"
+    },
+    {
+     "id": "GHSA-3c67-5hwx-f6wx",
+     "ranges": [
+      [
+       "0",
+       "4.44.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Gradios's CORS origin validation is not performed when the request has a cookie"
+    },
+    {
+     "id": "GHSA-4cx6-qfwr-9vfq",
+     "ranges": [
+      [
+       "6.27.0",
+       "6.32.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Gradio run-history endpoints can use the operator's Hugging Face token through a forged Host header"
+    },
+    {
+     "id": "GHSA-6qm2-wpxq-7qh2",
+     "ranges": [
+      [
+       "0",
+       "4.11.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Gradio makes the `/file` secure against file traversal and server-side request forgery attacks"
+    },
+    {
+     "id": "GHSA-6v6g-j5fq-hpvw",
+     "ranges": [
+      [
+       "0",
+       "4.31.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Local file inclusion in gradio"
+    },
+    {
+     "id": "GHSA-7hp7-4p35-3cx2",
+     "ranges": [
+      [
+       "0",
+       "6.15.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Gradio contains a cookie injection vulnerability"
+    },
+    {
+     "id": "GHSA-8c87-gvhj-xm8m",
+     "ranges": [
+      [
+       "0",
+       "5.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Gradio lacks integrity checking on the downloaded FRP client"
+    },
+    {
+     "id": "GHSA-f3h9-8phc-6gvh",
+     "ranges": [
+      [
+       "0",
+       "4.9.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Gradio Path Traversal vulnerability"
+    },
+    {
+     "id": "GHSA-f8xq-q7px-wg8c",
+     "ranges": [
+      [
+       "0",
+       "2.8.11"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Improper Neutralization of Formula Elements in a CSV File in Gradio Flagging"
+    },
+    {
+     "id": "GHSA-g9cj-cfpp-4g2x",
+     "ranges": [
+      [
+       "0",
+       "4.13.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "gradio vulnerable to Path Traversal"
+    },
+    {
+     "id": "GHSA-gqvf-3hgp-5hxv",
+     "ranges": [
+      [
+       "0",
+       "4.14.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Gradio Exposure of Sensitive Information to an Unauthorized Actor vulnerability"
+    },
+    {
+     "id": "GHSA-j2jg-fq62-7c3h",
+     "ranges": [
+      [
+       "0",
+       "5.11.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Gradio Blocked Path ACL Bypass Vulnerability"
+    },
+    {
+     "id": "GHSA-j36p-7w88-g82j",
+     "ranges": [
+      [
+       "0",
+       "6.16.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": " Gradio FileExplorer preprocess path traversal allows files outside root_dir to reach callbacks"
+    },
+    {
+     "id": "GHSA-jmh7-g254-2cq9",
+     "ranges": [
+      [
+       "0",
+       "6.6.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Gradio has SSRF via Malicious `proxy_url` Injection in `gr.load()` Config Processing"
+    },
+    {
+     "id": "GHSA-m842-4qm8-7gpq",
+     "ranges": [
+      [
+       "0",
+       "4.19.2"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Gradio allows users to access arbitrary files"
+    },
+    {
+     "id": "GHSA-r364-m2j9-mf4h",
+     "ranges": [
+      [
+       "0",
+       "4.18.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "gradio Server-Side Request Forgery vulnerability"
+    },
+    {
+     "id": "GHSA-rhq2-3vr9-6mcr",
+     "ranges": [
+      [
+       "0",
+       "2.5.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Files on the host computer can be accessed from the Gradio interface"
+    },
+    {
+     "id": "GHSA-rvfh-h6c7-fc3c",
+     "ranges": [
+      [
+       "0",
+       "4.20.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Gradio allows credential leakage on Windows"
+    },
+    {
+     "id": "GHSA-xh2x-3mrm-fwqm",
+     "ranges": [
+      [
+       "0",
+       "5.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Gradio has a race condition in update_root_in_config may redirect user traffic"
+    }
+   ],
+   "gunicorn": [
+    {
+     "id": "GHSA-32pc-xphx-q4f6",
+     "ranges": [
+      [
+       "0",
+       "19.5.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Gunicorn contains Improper Neutralization of CRLF sequences in HTTP headers"
+    },
+    {
+     "id": "GHSA-hc5x-x2vx-497g",
+     "ranges": [
+      [
+       "0",
+       "22.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Gunicorn HTTP Request/Response Smuggling vulnerability"
+    },
+    {
+     "id": "GHSA-w3h3-4rj7-4ph4",
+     "ranges": [
+      [
+       "0",
+       "22.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Request smuggling leading to endpoint restriction bypass in Gunicorn"
+    }
+   ],
+   "jinja2": [
+    {
+     "id": "GHSA-462w-v97r-4m45",
+     "ranges": [
+      [
+       "0",
+       "2.10.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Jinja2 sandbox escape via string formatting"
+    },
+    {
+     "id": "GHSA-8r7q-cvjq-x353",
+     "ranges": [
+      [
+       "0",
+       "2.7.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Incorrect Privilege Assignment in Jinja2"
+    },
+    {
+     "id": "GHSA-hj2j-77xm-mc5v",
+     "ranges": [
+      [
+       "0",
+       "2.8.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Jinja2 sandbox escape vulnerability"
+    }
+   ],
+   "langchain": [
+    {
+     "id": "GHSA-2qmj-7962-cjq8",
+     "ranges": [
+      [
+       "0",
+       "0.0.247"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "langchain arbitrary code execution vulnerability"
+    },
+    {
+     "id": "GHSA-3644-q5cj-c5c7",
+     "ranges": [
+      [
+       "0",
+       "0.3.30"
+      ]
+     ],
+     "severity": "high",
+     "summary": "LangSmith SDK: Public prompt pull deserializes untrusted manifests without trust boundary warning"
+    },
+    {
+     "id": "GHSA-57fc-8q82-gfp3",
+     "ranges": [
+      [
+       "0",
+       "0.0.247"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "langchain vulnerable to arbitrary code execution"
+    },
+    {
+     "id": "GHSA-655w-fm8m-m478",
+     "ranges": [
+      [
+       "0",
+       "0.0.317"
+      ]
+     ],
+     "severity": "high",
+     "summary": "LangChain Server Side Request Forgery vulnerability"
+    },
+    {
+     "id": "GHSA-6643-h7h5-x9wh",
+     "ranges": [
+      [
+       "0",
+       "0.0.247"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Langchain vulnerable to arbitrary code execution"
+    },
+    {
+     "id": "GHSA-6h8p-4hx9-w66c",
+     "ranges": [
+      [
+       "0",
+       "0.0.329"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Langchain Server-Side Request Forgery vulnerability"
+    },
+    {
+     "id": "GHSA-7gfq-f96f-g85j",
+     "ranges": [
+      [
+       "0",
+       "0.0.312"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "langchain vulnerable to arbitrary code execution"
+    },
+    {
+     "id": "GHSA-7q94-qpjr-xpgm",
+     "ranges": [
+      [
+       "0",
+       "0.0.247"
+      ]
+     ],
+     "severity": "high",
+     "summary": "langchain SQL Injection vulnerability"
+    },
+    {
+     "id": "GHSA-8h5w-f6q9-wg35",
+     "ranges": [
+      [
+       "0",
+       "0.0.247"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Langchain SQL Injection vulnerability"
+    },
+    {
+     "id": "GHSA-92j5-3459-qgp4",
+     "ranges": [
+      [
+       "0",
+       "0.0.236"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "LangChain vulnerable to arbitrary code execution"
+    },
+    {
+     "id": "GHSA-f73w-4m7g-ch9x",
+     "ranges": [
+      [
+       "0",
+       "0.0.308"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Langchain vulnerable to arbitrary code execution via the evaluate function in the numexpr library"
+    },
+    {
+     "id": "GHSA-fj32-q626-pjjc",
+     "ranges": [
+      [
+       "0",
+       "0.0.247"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "LangChain vulnerable to arbitrary code execution"
+    },
+    {
+     "id": "GHSA-gwqq-6vq7-5j86",
+     "ranges": [
+      [
+       "0",
+       "0.0.236"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "langchain Code Injection vulnerability"
+    },
+    {
+     "id": "GHSA-prgp-w7vf-ch62",
+     "ranges": [
+      [
+       "0",
+       "0.0.325"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "LangChain vulnerable to arbitrary code execution"
+    },
+    {
+     "id": "GHSA-x32c-59v5-h7fg",
+     "ranges": [
+      [
+       "0",
+       "0.0.225"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Langchain OS Command Injection vulnerability"
+    }
+   ],
+   "pillow": [
+    {
+     "id": "GHSA-22hg-r758-rrw9",
+     "ranges": [
+      [
+       "7.2.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Infinite loop in MIC n_frames when the embedded TIFF"
+    },
+    {
+     "id": "GHSA-27h8-gf7j-v5hc",
+     "ranges": [
+      [
+       "0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: NULL dereference in ImagingExpand via rank filters on zero-size images"
+    },
+    {
+     "id": "GHSA-332p-7hrc-92wf",
+     "ranges": [
+      [
+       "2.0.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Pillow: Heap buffer overflow in _tiffWriteProc when saving TIFF to BytesIO"
+    },
+    {
+     "id": "GHSA-3c5c-7235-994j",
+     "ranges": [
+      [
+       "0",
+       "3.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow buffer overflow in ImagingPcdDecode"
+    },
+    {
+     "id": "GHSA-3f63-hfp8-52jq",
+     "ranges": [
+      [
+       "0",
+       "10.2.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Arbitrary Code Execution in Pillow"
+    },
+    {
+     "id": "GHSA-3j72-p6qg-6xp7",
+     "ranges": [
+      [
+       "0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: TarIO negative size field causes infinite CPU-spin loop"
+    },
+    {
+     "id": "GHSA-3wvg-mj6g-m9cv",
+     "ranges": [
+      [
+       "0",
+       "8.1.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow Uncontrolled Resource Consumption"
+    },
+    {
+     "id": "GHSA-3xv8-3j54-hgrp",
+     "ranges": [
+      [
+       "0",
+       "7.1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Out-of-bounds read in Pillow"
+    },
+    {
+     "id": "GHSA-43fq-w8qq-v88h",
+     "ranges": [
+      [
+       "0",
+       "7.1.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Out-of-bounds read in Pillow"
+    },
+    {
+     "id": "GHSA-44wm-f244-xhp3",
+     "ranges": [
+      [
+       "0",
+       "10.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow buffer overflow vulnerability"
+    },
+    {
+     "id": "GHSA-45hq-cxwh-f6vc",
+     "ranges": [
+      [
+       "0",
+       "12.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow `BdfFontFile`: `Image.new()` called without `_decompression_bomb_check()` \u2014 bomb protection bypass via font loading"
+    },
+    {
+     "id": "GHSA-57h3-9rgr-c24m",
+     "ranges": [
+      [
+       "0",
+       "8.1.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Out of bounds write in Pillow"
+    },
+    {
+     "id": "GHSA-58r4-6rv3-gfh8",
+     "ranges": [
+      [
+       "0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Out-of-bounds access in _imagingmorph on a zero-width image"
+    },
+    {
+     "id": "GHSA-5gm3-px64-rw72",
+     "ranges": [
+      [
+       "0",
+       "6.2.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Uncontrolled Resource Consumption in Pillow"
+    },
+    {
+     "id": "GHSA-5x8w-8jj5-q52h",
+     "ranges": [
+      [
+       "0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Pillow: Heap buffer overflow in FlashPix (FPX) JPEG decoding leads to code execution"
+    },
+    {
+     "id": "GHSA-5x94-69rx-g8h2",
+     "ranges": [
+      [
+       "0",
+       "12.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: `FontFile.compile()`: `Image.new()` called without `_decompression_bomb_check()`"
+    },
+    {
+     "id": "GHSA-5xm2-6676-qcp9",
+     "ranges": [
+      [
+       "8.1.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: APNG background disposal allocates full canvas before decompression bomb check"
+    },
+    {
+     "id": "GHSA-62p4-gmf7-7g93",
+     "ranges": [
+      [
+       "0",
+       "12.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Out-of-bounds read via attacker-controlled row stride on Pillow's mmap path (McIdas AREA files)"
+    },
+    {
+     "id": "GHSA-65qm-jvmh-6pqg",
+     "ranges": [
+      [
+       "9.2.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS"
+    },
+    {
+     "id": "GHSA-6r8x-57c9-28j4",
+     "ranges": [
+      [
+       "0",
+       "12.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Heap out-of-bounds write `Image.paste()` / `Image.crop()` via signed coordinate overflow"
+    },
+    {
+     "id": "GHSA-7534-mm45-c74v",
+     "ranges": [
+      [
+       "0",
+       "8.3.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Buffer Overflow in Pillow"
+    },
+    {
+     "id": "GHSA-77gc-v2xv-rvvh",
+     "ranges": [
+      [
+       "2.4.0",
+       "8.2.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Out-of-bounds Read in Pillow"
+    },
+    {
+     "id": "GHSA-78g4-xqwv-q3g8",
+     "ranges": [
+      [
+       "11.1.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Bundled libopenjp2 2.5.4 in all wheels since 11.1.0 carries OSV-2025-219 heap-buffer-overflow write reachable from Image.open().load()"
+    },
+    {
+     "id": "GHSA-7mwm-ghpf-9vrm",
+     "ranges": [
+      [
+       "0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform"
+    },
+    {
+     "id": "GHSA-7r7m-5h27-29hp",
+     "ranges": [
+      [
+       "0",
+       "8.2.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Potential infinite loop in Pillow"
+    },
+    {
+     "id": "GHSA-8843-m7mw-mxqm",
+     "ranges": [
+      [
+       "0",
+       "7.1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Buffer overflow in Pillow"
+    },
+    {
+     "id": "GHSA-8g5g-8vmr-9782",
+     "ranges": [
+      [
+       "0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Pillow: Heap buffer overflow in ImagingJpegDecode"
+    },
+    {
+     "id": "GHSA-8ghj-p4vj-mr35",
+     "ranges": [
+      [
+       "0",
+       "10.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow Denial of Service vulnerability"
+    },
+    {
+     "id": "GHSA-8m9x-pxwq-j236",
+     "ranges": [
+      [
+       "0",
+       "2.5.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Pillow command injection"
+    },
+    {
+     "id": "GHSA-8v84-f9pq-wr9x",
+     "ranges": [
+      [
+       "0",
+       "12.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow `PcfFontFile._load_bitmaps()`: `Image.frombytes()` called without `_decompression_bomb_check()` \u2014 bomb protection bypass via PCF font loading"
+    },
+    {
+     "id": "GHSA-8vj2-vxx3-667w",
+     "ranges": [
+      [
+       "0",
+       "9.0.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Arbitrary expression injection in Pillow"
+    },
+    {
+     "id": "GHSA-8xjq-8fcg-g5hw",
+     "ranges": [
+      [
+       "0",
+       "8.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Out-of-bounds Write in Pillow"
+    },
+    {
+     "id": "GHSA-8xjv-v9xq-m5h9",
+     "ranges": [
+      [
+       "0",
+       "3.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow Buffer overflow in ImagingFliDecode"
+    },
+    {
+     "id": "GHSA-95q3-8gr9-gm8w",
+     "ranges": [
+      [
+       "0",
+       "8.1.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow Denial of Service by Uncontrolled Resource Consumption"
+    },
+    {
+     "id": "GHSA-98vv-pw6r-q6q4",
+     "ranges": [
+      [
+       "5.2.0",
+       "8.3.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Uncontrolled Resource Consumption in pillow"
+    },
+    {
+     "id": "GHSA-9hw9-ch79-4vh6",
+     "ranges": [
+      [
+       "0",
+       "12.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch"
+    },
+    {
+     "id": "GHSA-9j59-75qj-795w",
+     "ranges": [
+      [
+       "0",
+       "9.0.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Path traversal in Pillow"
+    },
+    {
+     "id": "GHSA-9v9v-9qvf-h2hj",
+     "ranges": [
+      [
+       "0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Heap over-read in WMF/EMF rendering via 16-bit dimension truncation (Windows builds)"
+    },
+    {
+     "id": "GHSA-c6hw-5grf-ff96",
+     "ranges": [
+      [
+       "8.1.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: OOB read in TiffDecode.c tile and RGBA paths leaks heap memory into pixels"
+    },
+    {
+     "id": "GHSA-cfh3-3jmp-rvhc",
+     "ranges": [
+      [
+       "10.3.0",
+       "12.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow affected by out-of-bounds write when loading PSD images"
+    },
+    {
+     "id": "GHSA-cfmr-38g9-f2h7",
+     "ranges": [
+      [
+       "0",
+       "2.3.2"
+      ],
+      [
+       "2.5",
+       "2.5.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow denial of service via Crafted Block Size"
+    },
+    {
+     "id": "GHSA-cp9v-662q-vvx9",
+     "ranges": [
+      [
+       "12.0.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: NULL pointer dereference in Image.merge via an unvalidated band 0"
+    },
+    {
+     "id": "GHSA-cqhg-xjhh-p8hf",
+     "ranges": [
+      [
+       "0",
+       "7.1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Out-of-bounds reads in Pillow"
+    },
+    {
+     "id": "GHSA-f2g6-542v-9j58",
+     "ranges": [
+      [
+       "5.1.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle"
+    },
+    {
+     "id": "GHSA-f4w8-cv6p-x6r5",
+     "ranges": [
+      [
+       "0",
+       "8.1.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow Denial of Service by Uncontrolled Resource Consumption"
+    },
+    {
+     "id": "GHSA-f5g8-5qq7-938w",
+     "ranges": [
+      [
+       "0",
+       "8.1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow Out-of-bounds Read"
+    },
+    {
+     "id": "GHSA-g4qv-2jxx-769h",
+     "ranges": [
+      [
+       "11.0.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: PNG eXIf chunk makes EXIF parsing run in quadratic time"
+    },
+    {
+     "id": "GHSA-g6rj-rv7j-xwp4",
+     "ranges": [
+      [
+       "0",
+       "8.2.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow denial of service"
+    },
+    {
+     "id": "GHSA-g7cr-3p24-7wf7",
+     "ranges": [
+      [
+       "9.4.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Heap buffer overflow writing JPEG comment after ICC profile fills buffer"
+    },
+    {
+     "id": "GHSA-g842-9rc4-69pw",
+     "ranges": [
+      [
+       "0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Decompression bomb check bypass in SpiderImagePlugin.seek() leads to unbounded allocation DoS"
+    },
+    {
+     "id": "GHSA-gg2r-wvfm-q9rx",
+     "ranges": [
+      [
+       "4.1.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: MSP RLE decoder expands a tiny file into unbounded memory"
+    },
+    {
+     "id": "GHSA-h5rf-vgqx-wjv2",
+     "ranges": [
+      [
+       "0",
+       "2.7.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow denial of service via PNG bomb"
+    },
+    {
+     "id": "GHSA-hj69-c76v-86wr",
+     "ranges": [
+      [
+       "0",
+       "6.2.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Out-of-bounds Read in Pillow"
+    },
+    {
+     "id": "GHSA-hr8g-f6r6-mr22",
+     "ranges": [
+      [
+       "9.1.0",
+       "9.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Buffer over-flow in Pillow"
+    },
+    {
+     "id": "GHSA-hvr8-466p-75rh",
+     "ranges": [
+      [
+       "0",
+       "3.1.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Pillow Integer overflow in ImagingResampleHorizontal"
+    },
+    {
+     "id": "GHSA-j4m9-6w36-pw47",
+     "ranges": [
+      [
+       "10.0.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Invalid free in FreeType glyph rendering when a stroker is active"
+    },
+    {
+     "id": "GHSA-j6f7-g425-4gmx",
+     "ranges": [
+      [
+       "0",
+       "2.5.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow is vulnerable to Denial of Service (DOS) in the Jpeg2KImagePlugin"
+    },
+    {
+     "id": "GHSA-j7hp-h8jx-5ppr",
+     "ranges": [
+      [
+       "0",
+       "10.0.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "libwebp: OOB write in BuildHuffmanTable"
+    },
+    {
+     "id": "GHSA-j7mj-748x-7p78",
+     "ranges": [
+      [
+       "0",
+       "6.2.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "DOS attack in Pillow when processing specially crafted image files"
+    },
+    {
+     "id": "GHSA-jg86-v3jv-hrpm",
+     "ranges": [
+      [
+       "5.1.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)"
+    },
+    {
+     "id": "GHSA-jjj6-mw9f-p565",
+     "ranges": [
+      [
+       "5.1.0",
+       "12.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()"
+    },
+    {
+     "id": "GHSA-m2vv-5vj5-2hm7",
+     "ranges": [
+      [
+       "0",
+       "9.2.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow vulnerable to Data Amplification attack."
+    },
+    {
+     "id": "GHSA-mrfp-p49p-3hf2",
+     "ranges": [
+      [
+       "5.1.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow PDF append accepts malformed shared page-tree DAG causing resource exhaustion"
+    },
+    {
+     "id": "GHSA-mvg9-xffr-p774",
+     "ranges": [
+      [
+       "0",
+       "8.2.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Out of bounds read in Pillow"
+    },
+    {
+     "id": "GHSA-p43w-g3c5-g5mq",
+     "ranges": [
+      [
+       "4.3.0",
+       "8.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Out of bounds read in Pillow"
+    },
+    {
+     "id": "GHSA-p49h-hjvm-jg3h",
+     "ranges": [
+      [
+       "0",
+       "6.2.2"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "PCX P mode buffer overflow in Pillow"
+    },
+    {
+     "id": "GHSA-p4wg-p73j-c528",
+     "ranges": [
+      [
+       "5.1.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Unbounded recursion parsing a PDF page tree or trailer chain (incomplete fix for CVE-2026-42310)"
+    },
+    {
+     "id": "GHSA-pchr-8j38-3x4p",
+     "ranges": [
+      [
+       "0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: TIFF encoder ColorMap plane-size mismatch causes a heap out-of-bounds read"
+    },
+    {
+     "id": "GHSA-phj9-mv4w-65pm",
+     "ranges": [
+      [
+       "0",
+       "12.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow `GdImageFile._open()`: image dimensions accepted without `_decompression_bomb_check()`"
+    },
+    {
+     "id": "GHSA-pwv6-vv43-88gr",
+     "ranges": [
+      [
+       "10.3.0",
+       "12.2.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow has an OOB Write with Invalid PSD Tile Extents (Integer Overflow)"
+    },
+    {
+     "id": "GHSA-q45j-58j2-45rg",
+     "ranges": [
+      [
+       "5.3.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: TiffDecode returns uninitialized memory as pixels for short JPEG strips"
+    },
+    {
+     "id": "GHSA-q4mp-jvh2-76fj",
+     "ranges": [
+      [
+       "9.2.0",
+       "9.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow subject to DoS via SAMPLESPERPIXEL tag"
+    },
+    {
+     "id": "GHSA-q5hq-fp76-qmrc",
+     "ranges": [
+      [
+       "0",
+       "8.2.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Uncontrolled Resource Consumption in Pillow"
+    },
+    {
+     "id": "GHSA-r7rm-8j6h-r933",
+     "ranges": [
+      [
+       "0",
+       "6.2.2"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Buffer Copy without Checking Size of Input in Pillow"
+    },
+    {
+     "id": "GHSA-rwv7-3v45-hg29",
+     "ranges": [
+      [
+       "2.4.0",
+       "8.2.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow Out-of-bounds Read vulnerability"
+    },
+    {
+     "id": "GHSA-v9pc-9mvp-x87g",
+     "ranges": [
+      [
+       "2.5.0",
+       "3.1.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow Buffer overflow in Jpeg2KEncode.c"
+    },
+    {
+     "id": "GHSA-v9pv-5gc8-w2m6",
+     "ranges": [
+      [
+       "11.0.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Pillow multi-frame loaders can reuse stale native image storage after mode transitions"
+    },
+    {
+     "id": "GHSA-vcqg-3p29-xw73",
+     "ranges": [
+      [
+       "0",
+       "6.2.2"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Integer overflow in Pillow"
+    },
+    {
+     "id": "GHSA-vj42-xq3r-hr3r",
+     "ranges": [
+      [
+       "0",
+       "7.1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Out-of-bounds reads in Pillow"
+    },
+    {
+     "id": "GHSA-vjc4-5qp5-m44j",
+     "ranges": [
+      [
+       "8.2.0",
+       "12.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow JPEG2000 tiled decode retains a growing scratch buffer and can be used for denial of service"
+    },
+    {
+     "id": "GHSA-vqcj-wrf2-7v73",
+     "ranges": [
+      [
+       "0",
+       "8.1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow Out-of-bounds Write"
+    },
+    {
+     "id": "GHSA-w4vg-rf63-f3j3",
+     "ranges": [
+      [
+       "0",
+       "3.3.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Arbitrary code using \"crafted image file\" approach affecting Pillow"
+    },
+    {
+     "id": "GHSA-w889-685w-c8fh",
+     "ranges": [
+      [
+       "2.6.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Pillow: Argument Injection in Ghostscript call, potentially leading into RCE"
+    },
+    {
+     "id": "GHSA-whj4-6x5x-4v2j",
+     "ranges": [
+      [
+       "10.3.0",
+       "12.2.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "FITS GZIP decompression bomb in Pillow"
+    },
+    {
+     "id": "GHSA-x895-2wrm-hvp7",
+     "ranges": [
+      [
+       "0",
+       "2.3.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "PIL and Pillow Vulnerable to Symlink Attack on Tmpfiles"
+    },
+    {
+     "id": "GHSA-xcvg-w56q-r89m",
+     "ranges": [
+      [
+       "0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Heap buffer overflow saving TIFF with libtiff when tags override image size"
+    },
+    {
+     "id": "GHSA-xg8h-j46f-w952",
+     "ranges": [
+      [
+       "11.2.0",
+       "11.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow vulnerability can cause write buffer overflow on BCn encoding"
+    },
+    {
+     "id": "GHSA-xj96-63gp-2gmr",
+     "ranges": [
+      [
+       "0",
+       "12.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pillow: Heap out-of-bounds write in `ImageFilter.RankFilter` via integer overflow in `ImagingExpand`"
+    },
+    {
+     "id": "GHSA-xvh5-g6gv-559v",
+     "ranges": [
+      [
+       "5.4.0",
+       "13.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": " Pillow: Memory disclosure and segfault in libtiff encoder via crafted TIFF tags"
+    }
+   ],
+   "pyjwt": [
+    {
+     "id": "GHSA-752w-5fwx-jx9f",
+     "ranges": [
+      [
+       "0",
+       "2.12.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "PyJWT accepts unknown `crit` header extensions"
+    },
+    {
+     "id": "GHSA-9j54-fg26-wv3r",
+     "ranges": [
+      [
+       "2.13.0",
+       "2.14.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "PyJWT: PyJWK accepts empty HMAC keys, bypassing PyJWT's empty-key validation"
+    },
+    {
+     "id": "GHSA-9v7f-9g4p-ffgj",
+     "ranges": [
+      [
+       "0",
+       "2.14.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "PyJWT: PyJWKClient follows redirects when fetching JWKS"
+    },
+    {
+     "id": "GHSA-ffc3-869f-jxw9",
+     "ranges": [
+      [
+       "0",
+       "2.14.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "PyJWT: Asymmetric-PEM detection bypass: whitespace/line-ending-mutated public keys skip the HS/asymmetric confusion guard"
+    },
+    {
+     "id": "GHSA-ffqj-6fqr-9h24",
+     "ranges": [
+      [
+       "1.5.0",
+       "2.4.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Key confusion through non-blocklisted public key formats"
+    },
+    {
+     "id": "GHSA-p4g4-x82p-q773",
+     "ranges": [
+      [
+       "2.4.0",
+       "2.14.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "PyJWT: Public keys in DER form are accepted as HMAC secrets, bypassing the CVE-2022-29217 guard"
+    },
+    {
+     "id": "GHSA-pxh4-856f-4h89",
+     "ranges": [
+      [
+       "0",
+       "2.14.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "PyJWT: HS256/384/512 verify accepts empty HMAC key via oct JWK (PyJWK/PyJWKClient) enabling token forgery"
+    },
+    {
+     "id": "GHSA-r6x4-923q-g947",
+     "ranges": [
+      [
+       "2.13.0",
+       "2.14.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "PyJWT BOM Bypass"
+    },
+    {
+     "id": "GHSA-r9jw-mwhq-wp62",
+     "ranges": [
+      [
+       "0",
+       "1.5.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "PyJWT vulnerable to key confusion attacks"
+    },
+    {
+     "id": "GHSA-w2cx-738m-mc7w",
+     "ranges": [
+      [
+       "2.13.0",
+       "2.14.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "PyJWT accepts public JWK containers as HMAC secrets"
+    },
+    {
+     "id": "GHSA-xgmm-8j9v-c9wx",
+     "ranges": [
+      [
+       "0",
+       "2.13.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "PyJWT: Public-key JWK accepted as HMAC secret enables forged HS256 tokens when mixed families are allowed"
+    }
+   ],
+   "python-jose": [
+    {
+     "id": "GHSA-6c5p-j8vq-pqhj",
+     "ranges": [
+      [
+       "0",
+       "3.4.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "python-jose algorithm confusion with OpenSSH ECDSA keys"
+    },
+    {
+     "id": "GHSA-w799-prg3-cx77",
+     "ranges": [
+      [
+       "0",
+       "1.3.2"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "python-jose failure to use a constant time comparison for HMAC keys"
+    }
+   ],
+   "python-multipart": [
+    {
+     "id": "GHSA-2jv5-9r88-3w3p",
+     "ranges": [
+      [
+       "0",
+       "0.0.7"
+      ]
+     ],
+     "severity": "high",
+     "summary": "python-multipart vulnerable to Content-Type Header ReDoS"
+    },
+    {
+     "id": "GHSA-59g5-xgcq-4qw3",
+     "ranges": [
+      [
+       "0",
+       "0.0.18"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Denial of service (DoS) via deformation `multipart/form-data` boundary"
+    },
+    {
+     "id": "GHSA-5rvq-cxj2-64vf",
+     "ranges": [
+      [
+       "0",
+       "0.0.30"
+      ]
+     ],
+     "severity": "high",
+     "summary": "python-multipart: Quadratic-time querystring parsing with semicolon separators causes CPU denial of service"
+    },
+    {
+     "id": "GHSA-pp6c-gr5w-3c5g",
+     "ranges": [
+      [
+       "0",
+       "0.0.27"
+      ]
+     ],
+     "severity": "high",
+     "summary": "python-multipart has Denial of Service via unbounded multipart part headers"
+    },
+    {
+     "id": "GHSA-wp53-j4wj-2cfg",
+     "ranges": [
+      [
+       "0",
+       "0.0.22"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Python-Multipart has Arbitrary File Write via Non-Default Configuration"
+    }
+   ],
+   "requests": [
+    {
+     "id": "GHSA-x84v-xcm2-53pg",
+     "ranges": [
+      [
+       "0",
+       "2.20.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Insufficiently Protected Credentials in Requests"
+    }
+   ],
+   "sqlalchemy": [
+    {
+     "id": "GHSA-38fc-9xqv-7f7q",
+     "ranges": [
+      [
+       "0",
+       "1.2.19"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "SQLAlchemy is vulnerable to SQL Injection via group_by parameter "
+    },
+    {
+     "id": "GHSA-887w-45rq-vxgf",
+     "ranges": [
+      [
+       "0",
+       "1.3.0b3"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "SQLAlchemy vulnerable to SQL Injection via order_by parameter"
+    },
+    {
+     "id": "GHSA-hfg2-wf6j-x53p",
+     "ranges": [
+      [
+       "0",
+       "0.7.0b4"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "SQLAlchemy vulnerable to SQL injection"
+    }
+   ],
+   "starlette": [
+    {
+     "id": "GHSA-74m5-2c7w-9w3x",
+     "ranges": [
+      [
+       "0",
+       "0.25.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "MultipartParser denial of service with too many fields or files"
+    },
+    {
+     "id": "GHSA-7f5h-v6xp-fcq8",
+     "ranges": [
+      [
+       "0.39.0",
+       "0.49.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Starlette vulnerable to O(n^2) DoS via Range header merging in ``starlette.responses.FileResponse``"
+    },
+    {
+     "id": "GHSA-82w8-qh3p-5jfq",
+     "ranges": [
+      [
+       "0.4.1",
+       "1.3.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Starlette: request.form() limits silently ignored for application/x-www-form-urlencoded enable DoS"
+    },
+    {
+     "id": "GHSA-f96h-pmfr-66vw",
+     "ranges": [
+      [
+       "0",
+       "0.40.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Starlette Denial of service (DoS) via multipart/form-data"
+    },
+    {
+     "id": "GHSA-wqp7-x3pw-xc5r",
+     "ranges": [
+      [
+       "0",
+       "1.1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Starlette: SSRF and NTLM credential theft via UNC paths in StaticFiles on Windows"
+    }
+   ],
+   "streamlit": [],
+   "tornado": [
+    {
+     "id": "GHSA-3x9g-8vmp-wqvf",
+     "ranges": [
+      [
+       "0",
+       "6.5.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Tornado: Authorization header forwarded across cross-origin redirects in SimpleAsyncHTTPClient"
+    },
+    {
+     "id": "GHSA-7cx3-6m66-7c5m",
+     "ranges": [
+      [
+       "0",
+       "6.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Tornado vulnerable to excessive logging caused by malformed multipart form data"
+    },
+    {
+     "id": "GHSA-8vpw-mgpf-mpvv",
+     "ranges": [
+      [
+       "0",
+       "3.2.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Tornado XSRF cookie allows side-channel attack against TLS (BREACH attack)"
+    },
+    {
+     "id": "GHSA-8w49-h785-mj3c",
+     "ranges": [
+      [
+       "0",
+       "6.4.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Tornado has an HTTP cookie parsing DoS vulnerability"
+    },
+    {
+     "id": "GHSA-c2m8-h5v5-343r",
+     "ranges": [
+      [
+       "0",
+       "6.5.9"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Tornado: StaticFileHandler follows symlinks outside static root (path traversal)"
+    },
+    {
+     "id": "GHSA-c98p-7wgm-6p64",
+     "ranges": [
+      [
+       "0",
+       "6.5.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Tornado: Quadratic DoS via Repeated Header Coalescing"
+    },
+    {
+     "id": "GHSA-chx6-46f5-w4vp",
+     "ranges": [
+      [
+       "0",
+       "6.5.9"
+      ]
+     ],
+     "severity": "high",
+     "summary": "tornado: CurlAsyncHTTPClient enforces no response-size limit \u2014 decompression bomb drives unbounded memory accumulation to OOM"
+    },
+    {
+     "id": "GHSA-f7fv-v9rh-prvc",
+     "ranges": [
+      [
+       "0",
+       "2.2.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Tornado CRLF injection vulnerability"
+    },
+    {
+     "id": "GHSA-fqwm-6jpj-5wxc",
+     "ranges": [
+      [
+       "0",
+       "6.5.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Tornado has cookie attribute injection via .RequestHandler.set_cookie"
+    },
+    {
+     "id": "GHSA-jhmp-mqwm-3gq8",
+     "ranges": [
+      [
+       "0",
+       "6.5.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Tornado: Quadratic DoS via Crafted Multipart Parameters"
+    },
+    {
+     "id": "GHSA-mgf9-4vpg-hj56",
+     "ranges": [
+      [
+       "0",
+       "6.5.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "tornado AsyncHTTPClient accumulates decompressed chunks without size limit (gzip bomb)"
+    },
+    {
+     "id": "GHSA-mpf4-983q-p7j4",
+     "ranges": [
+      [
+       "0",
+       "6.5.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": " Tornado: Urlencoded body parsing omits max_num_fields, so one request can stall the event loop"
+    },
+    {
+     "id": "GHSA-qjxf-f2mg-c6mc",
+     "ranges": [
+      [
+       "0",
+       "6.5.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Tornado is vulnerable to DoS due to too many multipart parts"
+    }
+   ],
+   "urllib3": [
+    {
+     "id": "GHSA-2xpw-w6gg-jr37",
+     "ranges": [
+      [
+       "1.0",
+       "2.6.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "urllib3 streaming API improperly handles highly compressed data"
+    },
+    {
+     "id": "GHSA-38jv-5279-wg99",
+     "ranges": [
+      [
+       "1.22",
+       "2.6.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)"
+    },
+    {
+     "id": "GHSA-8988-9cw3-xx77",
+     "ranges": [
+      [
+       "1.26.0",
+       "2.8.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "urllib3: HTTPS proxy TLS configuration may be ignored or overridden"
+    },
+    {
+     "id": "GHSA-gm62-xv2j-4w53",
+     "ranges": [
+      [
+       "1.24",
+       "2.6.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "urllib3 allows an unbounded number of links in the decompression chain"
+    },
+    {
+     "id": "GHSA-hmv2-79q8-fv6g",
+     "ranges": [
+      [
+       "1.25.2",
+       "1.25.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Uncontrolled Resource Consumption in urllib3"
+    },
+    {
+     "id": "GHSA-mf9v-mfxr-j63j",
+     "ranges": [
+      [
+       "2.6.0",
+       "2.7.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "urllib3: Decompression-bomb safeguards bypassed in parts of the streaming API"
+    },
+    {
+     "id": "GHSA-mh33-7rrq-662w",
+     "ranges": [
+      [
+       "0",
+       "1.24.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Improper Certificate Validation in urllib3"
+    },
+    {
+     "id": "GHSA-q2q7-5pp4-w6pg",
+     "ranges": [
+      [
+       "1.25.4",
+       "1.26.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Catastrophic backtracking in URL authority parser when passed URL containing many @ characters"
+    },
+    {
+     "id": "GHSA-qccp-gfcp-xxvc",
+     "ranges": [
+      [
+       "1.23",
+       "2.7.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "urllib3: Sensitive headers forwarded across origins in proxied low-level redirects"
+    },
+    {
+     "id": "GHSA-v845-jxx5-vc9f",
+     "ranges": [
+      [
+       "0",
+       "1.26.17"
+      ],
+      [
+       "2.0.0",
+       "2.0.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "`Cookie` HTTP header isn't stripped on cross-origin redirects"
+    },
+    {
+     "id": "GHSA-vxq7-64xx-v4gw",
+     "ranges": [
+      [
+       "1.10.3",
+       "2.8.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory"
+    },
+    {
+     "id": "GHSA-www2-v7xj-xrc6",
+     "ranges": [
+      [
+       "0",
+       "1.23"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Exposure of Sensitive Information to an Unauthorized Actor in urllib3"
+    }
+   ],
+   "werkzeug": [
+    {
+     "id": "GHSA-2g68-c3qc-8985",
+     "ranges": [
+      [
+       "0",
+       "3.0.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain"
+    },
+    {
+     "id": "GHSA-gq9m-qvpx-68hc",
+     "ranges": [
+      [
+       "0",
+       "0.15.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pallets Werkzeug Insufficient Entropy"
+    },
+    {
+     "id": "GHSA-j544-7q9p-6xp8",
+     "ranges": [
+      [
+       "0",
+       "0.15.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Pallets Werkzeug vulnerable to Path Traversal"
+    },
+    {
+     "id": "GHSA-xg9f-g7g7-2323",
+     "ranges": [
+      [
+       "0",
+       "2.2.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "High resource usage when parsing multipart form data with many fields"
+    }
+   ]
+  },
+  "npm": {
+   "@auth/core": [
+    {
+     "id": "GHSA-7rqj-j65f-68wh",
+     "ranges": [
+      [
+       "0.1.0",
+       "0.41.3"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Auth.js: Email normalizer validates the address before Unicode normalization, allowing a homoglyph @ bypass"
+    },
+    {
+     "id": "GHSA-xmf8-cvqr-rfgj",
+     "ranges": [
+      [
+       "0.1.0",
+       "0.41.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Auth.js: getToken() throws an uncaught exception on malformed Bearer authorization headers"
+    }
+   ],
+   "@clerk/backend": [
+    {
+     "id": "GHSA-9mp4-77wg-rwx9",
+     "ranges": [
+      [
+       "2.0.0",
+       "2.4.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "@clerk/backend Performs Insufficient Verification of Data Authenticity"
+    },
+    {
+     "id": "GHSA-gjxx-92w9-8v8f",
+     "ranges": [
+      [
+       "3.0.0",
+       "3.2.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Clerk: SSRF in the opt-in clerkFrontendApiProxy feature may leak secret keys to unintended host"
+    },
+    {
+     "id": "GHSA-w24r-5266-9c3c",
+     "ranges": [
+      [
+       "2.0.0",
+       "2.33.3"
+      ],
+      [
+       "3.0.0",
+       "3.2.14"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Clerk has an authorization bypass when combining organization, billing, or reverification checks"
+    }
+   ],
+   "@clerk/nextjs": [
+    {
+     "id": "GHSA-9mp4-77wg-rwx9",
+     "ranges": [
+      [
+       "6.2.10",
+       "6.23.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "@clerk/backend Performs Insufficient Verification of Data Authenticity"
+    },
+    {
+     "id": "GHSA-q6w5-jg5q-47vg",
+     "ranges": [
+      [
+       "4.7.0",
+       "4.29.3"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "@clerk/nextjs auth() and getAuth() methods vulnerable to insecure direct object reference (IDOR) "
+    },
+    {
+     "id": "GHSA-vqx2-fgx2-5wq9",
+     "ranges": [
+      [
+       "5.0.0",
+       "5.7.6"
+      ],
+      [
+       "6.0.0-snapshot.vb87a27f",
+       "6.39.2"
+      ],
+      [
+       "7.0.0",
+       "7.2.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Official Clerk JavaScript SDKs: Middleware-based route protection bypass"
+    },
+    {
+     "id": "GHSA-w24r-5266-9c3c",
+     "ranges": [
+      [
+       "6.0.0",
+       "6.39.3"
+      ],
+      [
+       "7.0.0",
+       "7.2.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Clerk has an authorization bypass when combining organization, billing, or reverification checks"
+    }
+   ],
+   "@remix-run/node": [
+    {
+     "id": "GHSA-9583-h5hc-x8cw",
+     "ranges": [
+      [
+       "0",
+       "2.17.2"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "React Router has Path Traversal in File Session Storage"
+    }
+   ],
+   "@supabase/auth-js": [],
+   "@sveltejs/kit": [
+    {
+     "id": "GHSA-2crg-3p73-43xp",
+     "ranges": [
+      [
+       "0",
+       "2.57.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "@sveltejs/adapter-node has a BODY_SIZE_LIMIT bypass"
+    },
+    {
+     "id": "GHSA-3r8g-jcqq-3p5j",
+     "ranges": [
+      [
+       "2.42.0",
+       "3.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "SvelteKit: DoS while parsing form data from a remote functions `form`"
+    },
+    {
+     "id": "GHSA-5p75-vc5g-8rv2",
+     "ranges": [
+      [
+       "0",
+       "1.15.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "SvelteKit vulnerable to Cross-Site Request Forgery"
+    },
+    {
+     "id": "GHSA-g5m6-hxpp-fc49",
+     "ranges": [
+      [
+       "2.0.0",
+       "2.4.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Sending a GET or HEAD request with a body crashes SvelteKit"
+    },
+    {
+     "id": "GHSA-gv7g-x59x-wf8f",
+     "ranges": [
+      [
+       "0",
+       "1.15.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "SvelteKit framework has Insufficient CSRF protection for CORS requests"
+    },
+    {
+     "id": "GHSA-j2f3-wq62-6q46",
+     "ranges": [
+      [
+       "2.49.0",
+       "2.49.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "@sveltejs/kit has memory amplification DoS vulnerability in Remote Functions binary form deserializer (application/x-sveltekit-formdata)"
+    },
+    {
+     "id": "GHSA-j62c-4x62-9r35",
+     "ranges": [
+      [
+       "2.19.0",
+       "2.49.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "SvelteKit is vulnerable to denial of service and possible SSRF when using prerendering"
+    },
+    {
+     "id": "GHSA-m9j8-jcmv-hp69",
+     "ranges": [
+      [
+       "3.0.0",
+       "3.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "SvelteKit: Build-time server-only module import guard could fail, resulting in server secrets being statically replaced in client bundle"
+    }
+   ],
+   "astro": [
+    {
+     "id": "GHSA-26w7-cxv4-gfx2",
+     "ranges": [
+      [
+       "0",
+       "7.2.8"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Astro: Remote code execution through AVIF image optimization"
+    },
+    {
+     "id": "GHSA-2pvr-wf23-7pc7",
+     "ranges": [
+      [
+       "0",
+       "6.4.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Astro: Host header SSRF in prerendered error page fetch"
+    },
+    {
+     "id": "GHSA-49w6-73cw-chjr",
+     "ranges": [
+      [
+       "0",
+       "4.16.18"
+      ],
+      [
+       "5.0.0-alpha.0",
+       "5.0.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Astro's server source code is exposed to the public if sourcemaps are enabled"
+    },
+    {
+     "id": "GHSA-8hv8-536x-4wqp",
+     "ranges": [
+      [
+       "0",
+       "6.3.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Astro: Reflected XSS via unescaped slot name"
+    },
+    {
+     "id": "GHSA-qcpr-679q-rhm2",
+     "ranges": [
+      [
+       "5.13.4",
+       "5.13.10"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Astro's bypass of image proxy domain validation leads to SSRF and potential XSS"
+    },
+    {
+     "id": "GHSA-vj59-8hwv-xxmv",
+     "ranges": [
+      [
+       "6.4.7",
+       "6.4.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Astro: Authorization Bypass via Decode Iteration Limit and Rewrite Path Canonicalization Mismatch"
+    },
+    {
+     "id": "GHSA-wrwg-2hg8-v723",
+     "ranges": [
+      [
+       "0",
+       "5.15.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Astro vulnerable to reflected XSS via the server islands feature"
+    }
+   ],
+   "axios": [
+    {
+     "id": "GHSA-35jp-ww65-95wh",
+     "ranges": [
+      [
+       "1.0.0",
+       "1.16.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "axios Vulnerable to Full Man-in-the-Middle via Prototype Pollution Gadget in `config.proxy`"
+    },
+    {
+     "id": "GHSA-3g43-6gmg-66jw",
+     "ranges": [
+      [
+       "0.19.0",
+       "0.31.1"
+      ],
+      [
+       "1.0.0",
+       "1.15.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "axios Vulnerable to Credential Theft and Response Hijacking via Prototype Pollution Gadget in Config Merge"
+    },
+    {
+     "id": "GHSA-3pq3-5fj3-cg6v",
+     "ranges": [
+      [
+       "1.13.0",
+       "1.20.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios: HTTP/2 adapter bypasses configured DNS lookup and proxy controls"
+    },
+    {
+     "id": "GHSA-42xw-2xvc-qx8m",
+     "ranges": [
+      [
+       "0",
+       "0.18.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Denial of Service in axios"
+    },
+    {
+     "id": "GHSA-43fc-jf86-j433",
+     "ranges": [
+      [
+       "0",
+       "0.30.3"
+      ],
+      [
+       "1.0.0",
+       "1.13.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios is Vulnerable to Denial of Service via __proto__ Key in mergeConfig"
+    },
+    {
+     "id": "GHSA-4hjh-wcwx-xvwj",
+     "ranges": [
+      [
+       "0.28.0",
+       "0.30.2"
+      ],
+      [
+       "1.0.0",
+       "1.12.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios is vulnerable to DoS attack through lack of data size check"
+    },
+    {
+     "id": "GHSA-542g-h47m-68v8",
+     "ranges": [
+      [
+       "1.13.0",
+       "1.20.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios: Denial of Service via Unhandled 'error' Event in HTTP/2 ClientHttp2Session Initialization"
+    },
+    {
+     "id": "GHSA-6746-99mh-37fc",
+     "ranges": [
+      [
+       "1.7.6",
+       "1.21.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup"
+    },
+    {
+     "id": "GHSA-6chq-wfr3-2hj9",
+     "ranges": [
+      [
+       "0",
+       "0.31.1"
+      ],
+      [
+       "1.0.0",
+       "1.15.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios: Header Injection via Prototype Pollution"
+    },
+    {
+     "id": "GHSA-777c-7fjr-54vf",
+     "ranges": [
+      [
+       "1.7.0",
+       "1.16.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Allocation of Resources Without Limits or Throttling in Axios"
+    },
+    {
+     "id": "GHSA-8hc4-vh64-cxmj",
+     "ranges": [
+      [
+       "1.3.2",
+       "1.7.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Server-Side Request Forgery in axios"
+    },
+    {
+     "id": "GHSA-c29m-xwm3-cm6r",
+     "ranges": [
+      [
+       "1.16.1",
+       "1.20.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios: ReDoS in fromDataURI data: URL parser freezes the Node event loop (DoS)"
+    },
+    {
+     "id": "GHSA-cph5-m8f7-6c5x",
+     "ranges": [
+      [
+       "0",
+       "0.21.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "axios Inefficient Regular Expression Complexity vulnerability"
+    },
+    {
+     "id": "GHSA-gcfj-64vw-6mp9",
+     "ranges": [
+      [
+       "0.31.1",
+       "0.33.0"
+      ],
+      [
+       "1.15.2",
+       "1.18.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios Node HTTP adapter can use an inherited proxy after interceptor config cloning"
+    },
+    {
+     "id": "GHSA-hfxv-24rg-xrqf",
+     "ranges": [
+      [
+       "0",
+       "0.32.0"
+      ],
+      [
+       "1.0.0",
+       "1.16.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios: Regular Expression Denial of Service (ReDoS) via Cookie Name Injection"
+    },
+    {
+     "id": "GHSA-j5f8-grm9-p9fc",
+     "ranges": [
+      [
+       "0",
+       "0.32.0"
+      ],
+      [
+       "1.0.0",
+       "1.16.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios: Proxy-Authorization header leaks to redirect target when proxy is re-evaluated to direct connection"
+    },
+    {
+     "id": "GHSA-jr5f-v2jv-69x6",
+     "ranges": [
+      [
+       "0",
+       "0.30.0"
+      ],
+      [
+       "1.0.0",
+       "1.8.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "axios Requests Vulnerable To Possible SSRF and Credential Leakage via Absolute URL"
+    },
+    {
+     "id": "GHSA-m8m8-qj5v-23w3",
+     "ranges": [
+      [
+       "1.15.2",
+       "1.20.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios: Node HTTP adapter prototype-pollution gadget allows request socket hijack via inherited createConnection"
+    },
+    {
+     "id": "GHSA-mghh-pgcx-3jjj",
+     "ranges": [
+      [
+       "1.15.0",
+       "1.20.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios: ReDoS (O(N\u00b2)) in shouldBypassProxy host normalization, reachable via untrusted redirect Location"
+    },
+    {
+     "id": "GHSA-p92q-9vqr-4j8v",
+     "ranges": [
+      [
+       "0",
+       "0.32.0"
+      ],
+      [
+       "1.0.0",
+       "1.16.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios: Proxy-Authorization Credential Leak to Origin Server Across HTTP-to-HTTPS Redirect in Axios Node.js HTTP Adapter"
+    },
+    {
+     "id": "GHSA-pf86-5x62-jrwf",
+     "ranges": [
+      [
+       "0",
+       "0.31.1"
+      ],
+      [
+       "1.0.0",
+       "1.15.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios: Prototype Pollution Gadgets - Response Tampering, Data Exfiltration, and Request Hijacking"
+    },
+    {
+     "id": "GHSA-pjwm-pj3p-43mv",
+     "ranges": [
+      [
+       "0",
+       "0.32.0"
+      ],
+      [
+       "1.15.0",
+       "1.16.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "axios's shouldBypassProxy does not recognize IPv4-mapped IPv6 addresses, allowing NO_PROXY bypass (incomplete fix for CVE-2025-62718)"
+    },
+    {
+     "id": "GHSA-pmwg-cvhr-8vh7",
+     "ranges": [
+      [
+       "0",
+       "0.31.1"
+      ],
+      [
+       "1.0.0",
+       "1.15.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios: Incomplete Fix for CVE-2025-62718 \u2014 NO_PROXY Protection Bypassed via RFC 1122 Loopback Subnet (127.0.0.0/8) in Axios 1.15.0"
+    },
+    {
+     "id": "GHSA-q8qp-cvcw-x6jj",
+     "ranges": [
+      [
+       "1.0.0",
+       "1.15.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios has prototype pollution read-side gadgets in HTTP adapter that allow credential injection and request hijacking"
+    },
+    {
+     "id": "GHSA-r4gj-5m52-g5wh",
+     "ranges": [
+      [
+       "1.17.0",
+       "1.20.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios: maxRedirects: 0 is not enforced by the fetch adapter, allowing redirect-based SSRF"
+    },
+    {
+     "id": "GHSA-x97p-jq2g-jp4f",
+     "ranges": [
+      [
+       "0.28.0",
+       "0.34.0"
+      ],
+      [
+       "1.15.1",
+       "1.20.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Axios: Prototype Pollution Gadget in axios toFormData Options"
+    }
+   ],
+   "better-auth": [
+    {
+     "id": "GHSA-392p-2q2v-4372",
+     "ranges": [
+      [
+       "1.4.8-beta.7",
+       "1.6.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Better Auth: OAuth refresh-token rotation forks the token family on concurrent redemption"
+    },
+    {
+     "id": "GHSA-569q-mpph-wgww",
+     "ranges": [
+      [
+       "0",
+       "1.4.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Better Auth affected by external request basePath modification DoS"
+    },
+    {
+     "id": "GHSA-7w99-5wm4-3g79",
+     "ranges": [
+      [
+       "0",
+       "1.6.11"
+      ]
+     ],
+     "severity": "high",
+     "summary": "@better-auth/oauth-provider's OAuth authorization-code grant allows concurrent redemption when two token requests race the find-then-delete primitive"
+    },
+    {
+     "id": "GHSA-86j7-9j95-vpqj",
+     "ranges": [
+      [
+       "0",
+       "1.6.13"
+      ],
+      [
+       "1.7.0-beta.0",
+       "1.7.0-beta.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Better Auth has stored XSS in the auth-server origin via javascript: redirect_uri in oidc-provider and mcp"
+    },
+    {
+     "id": "GHSA-8jhw-6pjj-8723",
+     "ranges": [
+      [
+       "0",
+       "1.1.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Better Auth has an Open Redirect Vulnerability in Verify Email Endpoint"
+    },
+    {
+     "id": "GHSA-965c-763c-88jm",
+     "ranges": [
+      [
+       "1.4.0-beta.18",
+       "1.7.7"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "better-auth: OAuth state can be used as a Magic Link to sign in as another user"
+    },
+    {
+     "id": "GHSA-99h5-pjcv-gr6v",
+     "ranges": [
+      [
+       "0",
+       "1.3.26"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Better Auth: Unauthenticated API key creation through api-key plugin"
+    },
+    {
+     "id": "GHSA-9h47-pqcx-hjr4",
+     "ranges": [
+      [
+       "0",
+       "1.6.11"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Better Auth has insecure cryptographic defaults in oidcProvider: alg=none advertised and plain PKCE accepted by default"
+    },
+    {
+     "id": "GHSA-cq3f-vc6p-68fh",
+     "ranges": [
+      [
+       "1.6.0",
+       "1.6.11"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Better Auth: Device authorization approve and deny accept any authenticated session while the user code is pending"
+    },
+    {
+     "id": "GHSA-fmh4-wcc4-5jm3",
+     "ranges": [
+      [
+       "0",
+       "1.6.11"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Better Auth vulnerable to unauthorized invitation acceptance via unverified email match in organization plugin"
+    },
+    {
+     "id": "GHSA-g38m-r43w-p2q7",
+     "ranges": [
+      [
+       "0",
+       "1.6.11"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Better Auth has an account takeover issue via OAuth auto-link to unverified pre-registered email"
+    },
+    {
+     "id": "GHSA-p6v2-xcpg-h6xw",
+     "ranges": [
+      [
+       "0",
+       "1.4.17"
+      ],
+      [
+       "1.5.0-beta.1",
+       "1.5.0-beta.9"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Better Auth: Rate limiter keys IPv6 addresses individually and is bypassable via prefix rotation"
+    },
+    {
+     "id": "GHSA-pw9m-5jxm-xr6h",
+     "ranges": [
+      [
+       "0",
+       "1.6.11"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Better Auth: OAuth refresh-token replay via missing client authentication on oidc-provider and mcp plugins"
+    },
+    {
+     "id": "GHSA-q747-mqgr-4gh7",
+     "ranges": [
+      [
+       "0.4.12-beta.7",
+       "1.7.16"
+      ],
+      [
+       "1.8.0-beta.0",
+       "1.8.0-beta.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "better-auth: Phone numbers can be claimed before they are verified"
+    },
+    {
+     "id": "GHSA-q84f-53jg-9ppm",
+     "ranges": [
+      [
+       "1.3.8-beta.3",
+       "1.7.0-rc.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "better-auth: Device login approval does not show the requesting client or permissions"
+    },
+    {
+     "id": "GHSA-qq9h-g4jm-xgf3",
+     "ranges": [
+      [
+       "1.1.3",
+       "1.6.22"
+      ],
+      [
+       "1.7.0-beta.0",
+       "1.7.0-beta.10"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Better Auth: Account takeover via pre-account hijacking on magic-link and email-OTP sign-in"
+    },
+    {
+     "id": "GHSA-r4xp-prcw-77qf",
+     "ranges": [
+      [
+       "1.5.0-beta.12",
+       "1.7.7"
+      ]
+     ],
+     "severity": "high",
+     "summary": "better-auth: OAuth Proxy lets an attacker sign in as another user"
+    },
+    {
+     "id": "GHSA-vp58-j275-797x",
+     "ranges": [
+      [
+       "0",
+       "1.1.21"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Better Auth allows bypassing the trustedOrigins Protection which leads to ATO"
+    },
+    {
+     "id": "GHSA-x732-6j76-qmhm",
+     "ranges": [
+      [
+       "0",
+       "1.4.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Better Auth's rou3 Dependency has Double-Slash Path Normalization which can Bypass disabledPaths Config and Rate Limits"
+    },
+    {
+     "id": "GHSA-xg6x-h9c9-2m83",
+     "ranges": [
+      [
+       "0",
+       "1.4.9"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Better Auth Has Two-Factor Authentication Bypass via Premature Session Caching (session.cookieCache)"
+    }
+   ],
+   "body-parser": [
+    {
+     "id": "GHSA-27r3-jxmh-p828",
+     "ranges": [
+      [
+       "0",
+       "1.20.9"
+      ],
+      [
+       "2.0.0",
+       "2.4.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body"
+    },
+    {
+     "id": "GHSA-qwcr-r2fm-qrc7",
+     "ranges": [
+      [
+       "0",
+       "1.20.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "body-parser vulnerable to denial of service when url encoding is enabled"
+    }
+   ],
+   "cross-spawn": [
+    {
+     "id": "GHSA-3xgq-45jj-v275",
+     "ranges": [
+      [
+       "0",
+       "6.0.6"
+      ],
+      [
+       "7.0.0",
+       "7.0.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Regular Expression Denial of Service (ReDoS) in cross-spawn"
+    },
+    {
+     "id": "GHSA-ghv9-86vm-4v8m",
+     "ranges": [
+      [
+       "0",
+       "6.0.7"
+      ],
+      [
+       "7.0.0",
+       "7.1.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "cross-spawn: Command injection on Windows when spawning batch files"
+    },
+    {
+     "id": "GHSA-m6qr-m48x-3xhh",
+     "ranges": [
+      [
+       "6.0.6",
+       "6.0.7"
+      ],
+      [
+       "7.0.4",
+       "7.1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "cross-spawn: Argument injection on Windows via backslashes before a double quote"
+    },
+    {
+     "id": "GHSA-w3gc-668g-rf8f",
+     "ranges": [
+      [
+       "0",
+       "6.0.8"
+      ],
+      [
+       "7.0.0",
+       "7.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "cross-spawn: Command injection on Windows when the command is not a plain program name or path"
+    }
+   ],
+   "dompurify": [
+    {
+     "id": "GHSA-87xg-pxx2-7hvx",
+     "ranges": [
+      [
+       "3.4.4",
+       "3.4.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "DOMPurify XSS via selectedcontent re-clone"
+    },
+    {
+     "id": "GHSA-gx9m-whjm-85jf",
+     "ranges": [
+      [
+       "0",
+       "2.5.0"
+      ],
+      [
+       "3.0.0",
+       "3.1.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "DOMpurify has a nesting-based mXSS"
+    },
+    {
+     "id": "GHSA-hrxw-jjj6-2g2j",
+     "ranges": [
+      [
+       "0",
+       "3.5.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed"
+    },
+    {
+     "id": "GHSA-mjjq-c88q-qhr6",
+     "ranges": [
+      [
+       "0",
+       "2.0.7"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Cross-Site Scripting in dompurify"
+    },
+    {
+     "id": "GHSA-mmhx-hmjr-r674",
+     "ranges": [
+      [
+       "0",
+       "2.5.4"
+      ],
+      [
+       "3.0.0",
+       "3.1.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "DOMPurify allows tampering by prototype pollution"
+    },
+    {
+     "id": "GHSA-p3vf-v8qc-cwcr",
+     "ranges": [
+      [
+       "0",
+       "2.4.2"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "DOMPurify vulnerable to tampering by prototype polution"
+    }
+   ],
+   "ejs": [
+    {
+     "id": "GHSA-3w5v-p54c-f74x",
+     "ranges": [
+      [
+       "0",
+       "2.5.5"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "ejs is vulnerable to remote code execution due to weak input validation"
+    },
+    {
+     "id": "GHSA-6x77-rpqf-j6mw",
+     "ranges": [
+      [
+       "0",
+       "2.5.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "ejs vulnerable to DoS due to weak input validation"
+    },
+    {
+     "id": "GHSA-phwq-j96m-2c2q",
+     "ranges": [
+      [
+       "0",
+       "3.1.7"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "ejs template injection vulnerability"
+    }
+   ],
+   "express": [],
+   "fastify": [
+    {
+     "id": "GHSA-247c-9743-5963",
+     "ranges": [
+      [
+       "5.3.2",
+       "5.8.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Fastify has a Body Schema Validation Bypass via Leading Space in Content-Type Header"
+    },
+    {
+     "id": "GHSA-455w-c45v-86rg",
+     "ranges": [
+      [
+       "4.0.0",
+       "4.8.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "fastify vulnerable to denial of service via malicious Content-Type"
+    },
+    {
+     "id": "GHSA-667r-xxjv-c9mm",
+     "ranges": [
+      [
+       "0",
+       "5.12.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "fastify vulnerable to request body replacement via an async validation result collision"
+    },
+    {
+     "id": "GHSA-9q9j-q6p8-xq58",
+     "ranges": [
+      [
+       "0",
+       "5.12.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "fastify vulnerable to header validation bypass via incomplete schema case normalization"
+    },
+    {
+     "id": "GHSA-hwr6-493r-vm6h",
+     "ranges": [
+      [
+       "0",
+       "5.12.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "fastify vulnerable to request validation bypass via skipped boolean false schemas"
+    },
+    {
+     "id": "GHSA-jx2c-rxcm-jvmq",
+     "ranges": [
+      [
+       "0",
+       "5.7.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Fastify's Content-Type header tab character allows body validation bypass"
+    },
+    {
+     "id": "GHSA-mg2h-6x62-wpwc",
+     "ranges": [
+      [
+       "4.29.0",
+       "4.29.1"
+      ],
+      [
+       "5.0.0",
+       "5.3.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Fastify vulnerable to invalid content-type parsing, which could lead to validation bypass"
+    },
+    {
+     "id": "GHSA-mq6c-fh97-4gwv",
+     "ranges": [
+      [
+       "0",
+       "0.38.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Denial of Service vulnerability with large JSON payloads in fastify"
+    },
+    {
+     "id": "GHSA-p68q-wchp-6fh7",
+     "ranges": [
+      [
+       "4.0.0",
+       "5.12.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "fastify vulnerable to authentication bypass via malformed URLs reaching encapsulated not-found handlers"
+    }
+   ],
+   "form-data": [
+    {
+     "id": "GHSA-fjxv-7rqg-78g4",
+     "ranges": [
+      [
+       "0",
+       "2.5.4"
+      ],
+      [
+       "3.0.0",
+       "3.0.4"
+      ],
+      [
+       "4.0.0",
+       "4.0.4"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "form-data uses unsafe random function in form-data for choosing boundary"
+    },
+    {
+     "id": "GHSA-hmw2-7cc7-3qxx",
+     "ranges": [
+      [
+       "0",
+       "2.5.6"
+      ],
+      [
+       "3.0.0",
+       "3.0.5"
+      ],
+      [
+       "4.0.0",
+       "4.0.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "form-data: CRLF injection in form-data via unescaped multipart field names and filenames"
+    }
+   ],
+   "handlebars": [
+    {
+     "id": "GHSA-2cf5-4w76-r9qv",
+     "ranges": [
+      [
+       "0",
+       "3.0.8"
+      ],
+      [
+       "4.0.0",
+       "4.5.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Arbitrary Code Execution in handlebars"
+    },
+    {
+     "id": "GHSA-2w6w-674q-4c4q",
+     "ranges": [
+      [
+       "3.0.0",
+       "4.7.9"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Handlebars.js has JavaScript Injection via AST Type Confusion"
+    },
+    {
+     "id": "GHSA-3cqr-58rm-57f8",
+     "ranges": [
+      [
+       "0",
+       "3.0.8"
+      ],
+      [
+       "4.0.0",
+       "4.5.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Arbitrary Code Execution in Handlebars"
+    },
+    {
+     "id": "GHSA-3mfm-83xf-c92r",
+     "ranges": [
+      [
+       "4.0.0",
+       "4.7.9"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Handlebars.js has JavaScript Injection via AST Type Confusion by tampering @partial-block"
+    },
+    {
+     "id": "GHSA-62gr-4qp9-h98f",
+     "ranges": [
+      [
+       "4.0.0",
+       "4.4.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Regular Expression Denial of Service in Handlebars"
+    },
+    {
+     "id": "GHSA-765h-qjxv-5f44",
+     "ranges": [
+      [
+       "0",
+       "4.7.7"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Prototype Pollution in handlebars"
+    },
+    {
+     "id": "GHSA-8r5x-fm3f-whwj",
+     "ranges": [
+      [
+       "4.0.0",
+       "4.7.10"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Handlebars: JavaScript Injection via AST Type Confusion in compile (bypass of CVE-2026-33937)"
+    },
+    {
+     "id": "GHSA-9cx6-37pm-9jff",
+     "ranges": [
+      [
+       "4.0.0",
+       "4.7.9"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Handlebars.js has Denial of Service via Malformed Decorator Syntax in Template Compilation"
+    },
+    {
+     "id": "GHSA-f2jv-r9rf-7988",
+     "ranges": [
+      [
+       "0",
+       "4.7.7"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Remote code execution in handlebars when compiling templates"
+    },
+    {
+     "id": "GHSA-g9r4-xpmj-mj65",
+     "ranges": [
+      [
+       "0",
+       "3.0.8"
+      ],
+      [
+       "4.0.0",
+       "4.5.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Prototype Pollution in handlebars"
+    },
+    {
+     "id": "GHSA-p8wg-vrv2-v86f",
+     "ranges": [
+      [
+       "3.0.0",
+       "4.7.10"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Handlebars: JavaScript Injection via Own Property Check Bypass"
+    },
+    {
+     "id": "GHSA-q2c6-c6pm-g3gh",
+     "ranges": [
+      [
+       "0",
+       "3.0.8"
+      ],
+      [
+       "4.0.0",
+       "4.5.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Arbitrary Code Execution in handlebars"
+    },
+    {
+     "id": "GHSA-q42p-pg8m-cqh6",
+     "ranges": [
+      [
+       "0",
+       "3.0.7"
+      ],
+      [
+       "4.0.0",
+       "4.0.14"
+      ],
+      [
+       "4.1.0",
+       "4.1.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Prototype Pollution in handlebars"
+    },
+    {
+     "id": "GHSA-w457-6q6x-cgp9",
+     "ranges": [
+      [
+       "0",
+       "3.0.8"
+      ],
+      [
+       "4.0.0",
+       "4.3.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Prototype Pollution in handlebars"
+    },
+    {
+     "id": "GHSA-xhpv-hc6g-r9c6",
+     "ranges": [
+      [
+       "3.0.0",
+       "4.7.9"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Handlebars.js has JavaScript Injection via AST Type Confusion when passing an object as dynamic partial"
+    },
+    {
+     "id": "GHSA-xjpj-3mr7-gcpf",
+     "ranges": [
+      [
+       "0",
+       "4.7.9"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Handlebars.js has JavaScript Injection in CLI Precompiler via Unescaped Names and Options"
+    }
+   ],
+   "hono": [
+    {
+     "id": "GHSA-3vhc-576x-3qv4",
+     "ranges": [
+      [
+       "0",
+       "4.11.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Hono JWK Auth Middleware has JWT algorithm confusion when JWK lacks \"alg\" (untrusted header.alg fallback)"
+    },
+    {
+     "id": "GHSA-88fw-hqm2-52qc",
+     "ranges": [
+      [
+       "0",
+       "4.12.25"
+      ]
+     ],
+     "severity": "high",
+     "summary": "hono: CORS Middleware reflects any Origin with credentials when `origin` defaults to the wildcard"
+    },
+    {
+     "id": "GHSA-9hp6-4448-45g2",
+     "ranges": [
+      [
+       "4.8.0",
+       "4.9.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Hono's flaw in URL path parsing could cause path confusion"
+    },
+    {
+     "id": "GHSA-f67f-6cw9-8mq4",
+     "ranges": [
+      [
+       "0",
+       "4.11.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Hono JWT Middleware's JWT Algorithm Confusion via Unsafe Default (HS256) Allows Token Forgery and Auth Bypass"
+    },
+    {
+     "id": "GHSA-m732-5p4w-x69g",
+     "ranges": [
+      [
+       "1.1.0",
+       "4.10.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Hono Improper Authorization vulnerability"
+    },
+    {
+     "id": "GHSA-q5qw-h33p-qvwr",
+     "ranges": [
+      [
+       "0",
+       "4.12.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Hono vulnerable to arbitrary file access via serveStatic vulnerability "
+    },
+    {
+     "id": "GHSA-xh87-mx6m-69f3",
+     "ranges": [
+      [
+       "4.12.0",
+       "4.12.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Hono is Vulnerable to Authentication Bypass by IP Spoofing in AWS Lambda ALB conninfo"
+    }
+   ],
+   "jsonwebtoken": [
+    {
+     "id": "GHSA-8cf7-32gw-wr33",
+     "ranges": [
+      [
+       "0",
+       "9.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "jsonwebtoken unrestricted key type could lead to legacy keys usage "
+    },
+    {
+     "id": "GHSA-c7hr-j4mj-j2w6",
+     "ranges": [
+      [
+       "0",
+       "4.2.2"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Verification Bypass in jsonwebtoken"
+    }
+   ],
+   "jspdf": [
+    {
+     "id": "GHSA-57f3-gghm-9mhc",
+     "ranges": [
+      [
+       "0",
+       "2.3.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "jspdf vulnerable to Regular Expression Denial of Service (ReDoS)"
+    },
+    {
+     "id": "GHSA-67pg-wm7f-q7fj",
+     "ranges": [
+      [
+       "0",
+       "4.2.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "jsPDF Affected by Client-Side/Server-Side Denial of Service via Malicious GIF Dimensions"
+    },
+    {
+     "id": "GHSA-7x6v-j9x4-qf24",
+     "ranges": [
+      [
+       "0",
+       "4.2.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "jsPDF has a PDF Object Injection via FreeText color"
+    },
+    {
+     "id": "GHSA-8mvj-3j78-4qmw",
+     "ranges": [
+      [
+       "0",
+       "3.0.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "jsPDF Denial of Service (DoS)"
+    },
+    {
+     "id": "GHSA-95fx-jjr5-f39c",
+     "ranges": [
+      [
+       "0",
+       "4.1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "jsPDF Vulnerable to Denial of Service (DoS) via Unvalidated BMP Dimensions in BMPDecoder"
+    },
+    {
+     "id": "GHSA-9vjf-qc39-jprp",
+     "ranges": [
+      [
+       "0",
+       "4.2.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "jsPDF has a PDF Object Injection via Unsanitized Input in addJS Method"
+    },
+    {
+     "id": "GHSA-f8cm-6447-x5h2",
+     "ranges": [
+      [
+       "0",
+       "4.0.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "jsPDF has Local File Inclusion/Path Traversal vulnerability"
+    },
+    {
+     "id": "GHSA-p5xg-68wr-hm3m",
+     "ranges": [
+      [
+       "0",
+       "4.2.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "jsPDF has a PDF Injection in AcroForm module allows Arbitrary JavaScript Execution (RadioButton.createOption and \"AS\" property)"
+    },
+    {
+     "id": "GHSA-pqxr-3g65-p328",
+     "ranges": [
+      [
+       "0",
+       "4.1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "jsPDF has PDF Injection in AcroFormChoiceField that allows Arbitrary JavaScript Execution"
+    },
+    {
+     "id": "GHSA-w532-jxjh-hjhj",
+     "ranges": [
+      [
+       "0",
+       "3.0.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "jsPDF Bypass Regular Expression Denial of Service (ReDoS)"
+    },
+    {
+     "id": "GHSA-wfv2-pwc8-crg5",
+     "ranges": [
+      [
+       "0",
+       "4.2.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "jsPDF has HTML Injection in New Window paths"
+    }
+   ],
+   "koa": [
+    {
+     "id": "GHSA-593f-38f6-jp5m",
+     "ranges": [
+      [
+       "0",
+       "0.21.2"
+      ],
+      [
+       "1.0.0",
+       "1.7.1"
+      ],
+      [
+       "2.0.0",
+       "2.15.4"
+      ],
+      [
+       "3.0.0-alpha.0",
+       "3.0.0-alpha.3"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Inefficient Regular Expression Complexity in koa"
+    },
+    {
+     "id": "GHSA-7gcc-r8m5-44qm",
+     "ranges": [
+      [
+       "0",
+       "2.16.4"
+      ],
+      [
+       "3.0.0",
+       "3.1.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Koa has Host Header Injection via ctx.hostname"
+    }
+   ],
+   "lodash": [
+    {
+     "id": "GHSA-35jh-r3h4-6jhm",
+     "ranges": [
+      [
+       "0",
+       "4.17.21"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Command Injection in lodash"
+    },
+    {
+     "id": "GHSA-4xc9-xhrj-v574",
+     "ranges": [
+      [
+       "0",
+       "4.17.11"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Prototype Pollution in lodash"
+    },
+    {
+     "id": "GHSA-jf85-cpcp-j695",
+     "ranges": [
+      [
+       "0",
+       "4.17.12"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Prototype Pollution in lodash"
+    },
+    {
+     "id": "GHSA-p6mc-m468-83gw",
+     "ranges": [
+      [
+       "3.7.0",
+       "4.17.19"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Prototype Pollution in lodash"
+    },
+    {
+     "id": "GHSA-r5fr-rjxr-66jc",
+     "ranges": [
+      [
+       "4.0.0",
+       "4.18.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "lodash vulnerable to Code Injection via `_.template` imports key names"
+    }
+   ],
+   "marked": [
+    {
+     "id": "GHSA-5v2h-r2cx-5xgj",
+     "ranges": [
+      [
+       "0",
+       "4.0.10"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Inefficient Regular Expression Complexity in marked"
+    },
+    {
+     "id": "GHSA-6v9c-7cg6-27q7",
+     "ranges": [
+      [
+       "18.0.0",
+       "18.0.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Marked Vulnerable to OOM Denial of Service via Infinite Recursion in marked Tokenizer"
+    },
+    {
+     "id": "GHSA-hjcp-j389-59ff",
+     "ranges": [
+      [
+       "0",
+       "0.3.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Regular Expression Denial of Service in marked"
+    },
+    {
+     "id": "GHSA-rrrm-qjm4-v8hf",
+     "ranges": [
+      [
+       "0",
+       "4.0.10"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Inefficient Regular Expression Complexity in marked"
+    },
+    {
+     "id": "GHSA-x5pg-88wf-qq4p",
+     "ranges": [
+      [
+       "0",
+       "0.3.9"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Regular Expression Denial of Service in marked"
+    }
+   ],
+   "mongoose": [
+    {
+     "id": "GHSA-8332-j7wj-wjw4",
+     "ranges": [
+      [
+       "0",
+       "6.13.12"
+      ],
+      [
+       "7.0.0",
+       "7.8.13"
+      ],
+      [
+       "8.0.0",
+       "8.24.7"
+      ],
+      [
+       "9.0.0",
+       "9.11.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Mongoose walks into inherited properties when hydrating, setting, and merging, allowing overwrites of built-in functions (denial of service) and shared schema state"
+    },
+    {
+     "id": "GHSA-8687-vv9j-hgph",
+     "ranges": [
+      [
+       "0",
+       "4.13.21"
+      ],
+      [
+       "5.0.0",
+       "5.7.5"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Improper Input Validation in Automattic Mongoose"
+    },
+    {
+     "id": "GHSA-9m93-w8w6-76hh",
+     "ranges": [
+      [
+       "0",
+       "5.13.20"
+      ],
+      [
+       "6.0.0",
+       "6.11.3"
+      ],
+      [
+       "7.0.0",
+       "7.3.3"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Mongoose Prototype Pollution vulnerability"
+    },
+    {
+     "id": "GHSA-f825-f98c-gj3g",
+     "ranges": [
+      [
+       "0",
+       "5.13.15"
+      ],
+      [
+       "6.0.0",
+       "6.4.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "automattic/mongoose vulnerable to Prototype pollution via Schema.path"
+    },
+    {
+     "id": "GHSA-gg4r-jv3p-qx3c",
+     "ranges": [
+      [
+       "6.0.0",
+       "6.13.12"
+      ],
+      [
+       "7.0.0",
+       "7.8.13"
+      ],
+      [
+       "8.0.0",
+       "8.24.7"
+      ],
+      [
+       "9.0.0",
+       "9.11.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Mongoose: Connection-level sanitizeFilter not applied"
+    },
+    {
+     "id": "GHSA-h8hf-x3f4-xwgp",
+     "ranges": [
+      [
+       "0",
+       "5.13.15"
+      ],
+      [
+       "6.0.0",
+       "6.4.6"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Mongoose Vulnerable to Prototype Pollution in Schema Object"
+    },
+    {
+     "id": "GHSA-m7xq-9374-9rvx",
+     "ranges": [
+      [
+       "3.6.0-rc0",
+       "5.13.23"
+      ],
+      [
+       "6.0.0-rc0",
+       "6.13.5"
+      ],
+      [
+       "7.0.0-rc0",
+       "7.8.3"
+      ],
+      [
+       "8.0.0-rc0",
+       "8.8.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Mongoose search injection vulnerability"
+    },
+    {
+     "id": "GHSA-pcrw-h46h-c93h",
+     "ranges": [
+      [
+       "0",
+       "6.13.11"
+      ],
+      [
+       "7.0.0",
+       "7.8.12"
+      ],
+      [
+       "8.0.0",
+       "8.24.3"
+      ],
+      [
+       "9.0.0",
+       "9.9.2"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Mongoose: sanitizeFilter not applied on countDocuments"
+    },
+    {
+     "id": "GHSA-vg7j-7cwx-8wgw",
+     "ranges": [
+      [
+       "0",
+       "6.13.6"
+      ],
+      [
+       "7.0.0-rc0",
+       "7.8.4"
+      ],
+      [
+       "8.0.0-rc0",
+       "8.9.5"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Mongoose search injection vulnerability"
+    },
+    {
+     "id": "GHSA-wpg9-53fq-2r8h",
+     "ranges": [
+      [
+       "0",
+       "6.13.9"
+      ],
+      [
+       "7.0.0",
+       "7.8.9"
+      ],
+      [
+       "8.0.0",
+       "8.22.1"
+      ],
+      [
+       "9.0.0",
+       "9.1.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Mongoose's Improper Sanitization of $nor in sanitizeFilter May Allow NoSQL Injection"
+    },
+    {
+     "id": "GHSA-xfcm-rmv3-crmq",
+     "ranges": [
+      [
+       "8.5.0",
+       "8.24.10"
+      ],
+      [
+       "9.0.0",
+       "9.12.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`"
+    }
+   ],
+   "multer": [
+    {
+     "id": "GHSA-44fp-w29j-9vj5",
+     "ranges": [
+      [
+       "0",
+       "2.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Multer vulnerable to Denial of Service via memory leaks from unclosed streams"
+    },
+    {
+     "id": "GHSA-4pg4-qvpc-4q3h",
+     "ranges": [
+      [
+       "1.4.4-lts.1",
+       "2.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Multer vulnerable to Denial of Service from maliciously crafted requests"
+    },
+    {
+     "id": "GHSA-535w-7cp7-47q4",
+     "ranges": [
+      [
+       "0",
+       "2.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "multer vulnerable to Denial of Service via oversized array index in field names"
+    },
+    {
+     "id": "GHSA-5528-5vmv-3xc2",
+     "ranges": [
+      [
+       "0",
+       "2.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Multer Vulnerable to Denial of Service via Uncontrolled Recursion"
+    },
+    {
+     "id": "GHSA-72gw-mp4g-v24j",
+     "ranges": [
+      [
+       "1.0.0",
+       "2.2.0"
+      ],
+      [
+       "3.0.0-alpha.1",
+       "3.0.0-alpha.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Multer vulnerable to Denial of Service via deeply nested field names"
+    },
+    {
+     "id": "GHSA-fjgf-rc76-4x9p",
+     "ranges": [
+      [
+       "1.4.4-lts.1",
+       "2.0.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Multer vulnerable to Denial of Service via unhandled exception from malformed request"
+    },
+    {
+     "id": "GHSA-g5hg-p3ph-g8qg",
+     "ranges": [
+      [
+       "1.4.4-lts.1",
+       "2.0.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Multer vulnerable to Denial of Service via unhandled exception"
+    },
+    {
+     "id": "GHSA-q7qp-rjg7-q26m",
+     "ranges": [
+      [
+       "2.0.0",
+       "2.5.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "multer vulnerable to Denial of Service via a pending asynchronous fileFilter after request teardown"
+    },
+    {
+     "id": "GHSA-qfvm-cv95-jqjf",
+     "ranges": [
+      [
+       "2.2.0",
+       "2.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "multer vulnerable to Denial of Service via file descriptor leak on aborted uploads"
+    },
+    {
+     "id": "GHSA-v52c-386h-88mc",
+     "ranges": [
+      [
+       "0",
+       "2.1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Multer vulnerable to Denial of Service via resource exhaustion"
+    },
+    {
+     "id": "GHSA-wc9g-mqfw-jrwm",
+     "ranges": [
+      [
+       "0",
+       "2.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "multer vulnerable to Denial of Service via crafted multipart field names"
+    },
+    {
+     "id": "GHSA-xf7r-hgr6-v32p",
+     "ranges": [
+      [
+       "0",
+       "2.1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Multer vulnerable to Denial of Service via incomplete cleanup"
+    }
+   ],
+   "mysql2": [
+    {
+     "id": "GHSA-3f6p-5ww8-9rcr",
+     "ranges": [
+      [
+       "0",
+       "3.22.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "MySQL2: Auth Plugin Downgrade to mysql_clear_password Leaks Plaintext Credentials"
+    },
+    {
+     "id": "GHSA-4rch-2fh8-94vw",
+     "ranges": [
+      [
+       "0",
+       "3.9.7"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "MySQL2 for Node Arbitrary Code Injection"
+    },
+    {
+     "id": "GHSA-f763-mv98-7rv9",
+     "ranges": [
+      [
+       "0",
+       "3.25.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode"
+    },
+    {
+     "id": "GHSA-fpw7-j2hg-69v5",
+     "ranges": [
+      [
+       "0",
+       "3.9.4"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "mysql2 Remote Code Execution (RCE) via the readCodeFor function"
+    },
+    {
+     "id": "GHSA-pmh2-wpjm-fj45",
+     "ranges": [
+      [
+       "0",
+       "3.9.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "mysql2 vulnerable to Prototype Pollution"
+    }
+   ],
+   "next": [
+    {
+     "id": "GHSA-2464-fhr4-w9xw",
+     "ranges": [
+      [
+       "10.0.0",
+       "15.5.28"
+      ],
+      [
+       "16.0.0",
+       "16.4.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used"
+    },
+    {
+     "id": "GHSA-25mp-g6fv-mqxx",
+     "ranges": [
+      [
+       "0.9.9",
+       "11.1.3"
+      ],
+      [
+       "12.0.0",
+       "12.0.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Unexpected server crash in Next.js."
+    },
+    {
+     "id": "GHSA-267c-6grr-h53f",
+     "ranges": [
+      [
+       "15.2.0",
+       "15.5.16"
+      ],
+      [
+       "16.0.0",
+       "16.2.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes"
+    },
+    {
+     "id": "GHSA-26hh-7cqf-hhc6",
+     "ranges": [
+      [
+       "15.2.0",
+       "15.5.18"
+      ],
+      [
+       "16.0.0",
+       "16.2.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes - Incomplete Fix Follow-Up"
+    },
+    {
+     "id": "GHSA-2xp9-vwfh-vxw4",
+     "ranges": [
+      [
+       "10.0.0",
+       "15.5.24"
+      ],
+      [
+       "16.0.0",
+       "16.3.3"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used"
+    },
+    {
+     "id": "GHSA-36qx-fr4f-26g5",
+     "ranges": [
+      [
+       "12.2.0",
+       "15.5.16"
+      ],
+      [
+       "16.0.0",
+       "16.2.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n"
+    },
+    {
+     "id": "GHSA-3f5c-4qxj-vmpf",
+     "ranges": [
+      [
+       "1.0.0",
+       "2.4.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js Directory Traversal Vulnerability"
+    },
+    {
+     "id": "GHSA-492v-c6pp-mqqv",
+     "ranges": [
+      [
+       "15.4.0",
+       "15.5.16"
+      ],
+      [
+       "16.0.0",
+       "16.2.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js has a Middleware / Proxy bypass through dynamic route parameter injection"
+    },
+    {
+     "id": "GHSA-5j59-xgg2-r9c4",
+     "ranges": [
+      [
+       "13.3.1-canary.0",
+       "14.2.35"
+      ],
+      [
+       "15.0.6",
+       "15.0.7"
+      ],
+      [
+       "15.1.10",
+       "15.1.11"
+      ],
+      [
+       "15.2.7",
+       "15.2.8"
+      ],
+      [
+       "15.3.7",
+       "15.3.8"
+      ],
+      [
+       "15.4.9",
+       "15.4.10"
+      ],
+      [
+       "15.5.8",
+       "15.5.9"
+      ],
+      [
+       "15.6.0-canary.59",
+       "15.6.0-canary.60"
+      ],
+      [
+       "16.0.9",
+       "16.0.10"
+      ],
+      [
+       "16.1.0-canary.17",
+       "16.1.0-canary.19"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next has a Denial of Service with Server Components - Incomplete Fix Follow-Up"
+    },
+    {
+     "id": "GHSA-5vj8-3v2h-h38v",
+     "ranges": [
+      [
+       "0.9.9",
+       "5.1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Remote Code Execution in next"
+    },
+    {
+     "id": "GHSA-673q-mjm6-r5xr",
+     "ranges": [
+      [
+       "16.0.0",
+       "16.4.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Next.js: Unauthenticated Remote Code Execution in `use cache` functions returning typed arrays"
+    },
+    {
+     "id": "GHSA-67rr-84xm-4c7r",
+     "ranges": [
+      [
+       "15.0.4-canary.51",
+       "15.1.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.JS vulnerability can lead to DoS via cache poisoning "
+    },
+    {
+     "id": "GHSA-6gpp-xcg3-4w24",
+     "ranges": [
+      [
+       "16.0.0",
+       "16.2.11"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js: Middleware / Proxy bypass in App Router applications using Turbopack and single locale"
+    },
+    {
+     "id": "GHSA-77r5-gw3j-2mpf",
+     "ranges": [
+      [
+       "13.4.0",
+       "13.5.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js Vulnerable to HTTP Request Smuggling"
+    },
+    {
+     "id": "GHSA-7gfc-8cq8-jh5f",
+     "ranges": [
+      [
+       "9.5.5",
+       "14.2.15"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js authorization bypass vulnerability"
+    },
+    {
+     "id": "GHSA-89xv-2m56-2m9x",
+     "ranges": [
+      [
+       "14.1.1",
+       "15.5.21"
+      ],
+      [
+       "16.0.0",
+       "16.2.11"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js: Server-Side Request Forgery in Server Actions on custom servers"
+    },
+    {
+     "id": "GHSA-8h8q-6873-q5fj",
+     "ranges": [
+      [
+       "13.0.0",
+       "15.5.16"
+      ],
+      [
+       "16.0.0",
+       "16.2.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js Vulnerable to Denial of Service with Server Components"
+    },
+    {
+     "id": "GHSA-9gr3-7897-pp7m",
+     "ranges": [
+      [
+       "10.0.0",
+       "11.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "XSS in Image Optimization API for Next.js"
+    },
+    {
+     "id": "GHSA-9qr9-h5gf-34mp",
+     "ranges": [
+      [
+       "14.3.0-canary.77",
+       "15.0.5"
+      ],
+      [
+       "15.1.0-canary.0",
+       "15.1.9"
+      ],
+      [
+       "15.2.0-canary.0",
+       "15.2.6"
+      ],
+      [
+       "15.3.0-canary.0",
+       "15.3.6"
+      ],
+      [
+       "15.4.0-canary.0",
+       "15.4.8"
+      ],
+      [
+       "15.5.0-canary.0",
+       "15.5.7"
+      ],
+      [
+       "16.0.0-canary.0",
+       "16.0.7"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Next.js is vulnerable to RCE in React flight protocol"
+    },
+    {
+     "id": "GHSA-c4j6-fc7j-m34r",
+     "ranges": [
+      [
+       "13.4.13",
+       "15.5.16"
+      ],
+      [
+       "16.0.0",
+       "16.2.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades"
+    },
+    {
+     "id": "GHSA-cjq9-62q9-8jv4",
+     "ranges": [
+      [
+       "16.0.0",
+       "16.3.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js has Server-Side Request Forgery in Image Optimization"
+    },
+    {
+     "id": "GHSA-f82v-jwr5-mffw",
+     "ranges": [
+      [
+       "12.0.0",
+       "12.3.5"
+      ],
+      [
+       "13.0.0",
+       "13.5.9"
+      ],
+      [
+       "14.0.0",
+       "14.2.25"
+      ],
+      [
+       "15.0.0",
+       "15.2.3"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Authorization Bypass in Next.js Middleware"
+    },
+    {
+     "id": "GHSA-fq54-2j52-jc42",
+     "ranges": [
+      [
+       "13.3.1",
+       "13.5.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js Denial of Service (DoS) condition"
+    },
+    {
+     "id": "GHSA-fr5h-rqp8-mj6g",
+     "ranges": [
+      [
+       "13.4.0",
+       "14.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js Server-Side Request Forgery in Server Actions"
+    },
+    {
+     "id": "GHSA-gp8f-8m3g-qvj9",
+     "ranges": [
+      [
+       "13.5.1",
+       "13.5.7"
+      ],
+      [
+       "14.0.0",
+       "14.2.10"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js Cache Poisoning"
+    },
+    {
+     "id": "GHSA-h25m-26qc-wcjf",
+     "ranges": [
+      [
+       "13.0.0",
+       "15.0.8"
+      ],
+      [
+       "15.1.1-canary.0",
+       "15.1.12"
+      ],
+      [
+       "15.2.0-canary.0",
+       "15.2.9"
+      ],
+      [
+       "15.3.0-canary.0",
+       "15.3.9"
+      ],
+      [
+       "15.4.0-canary.0",
+       "15.4.11"
+      ],
+      [
+       "15.5.1-canary.0",
+       "15.5.10"
+      ],
+      [
+       "15.6.0-canary.0",
+       "15.6.0-canary.61"
+      ],
+      [
+       "16.0.0-beta.0",
+       "16.0.11"
+      ],
+      [
+       "16.1.0-canary.0",
+       "16.1.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components"
+    },
+    {
+     "id": "GHSA-m34x-wgrh-g897",
+     "ranges": [
+      [
+       "1.0.0",
+       "4.2.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Directory traversal vulnerability in Next.js"
+    },
+    {
+     "id": "GHSA-m99w-x7hq-7vfj",
+     "ranges": [
+      [
+       "13.0.0",
+       "15.5.21"
+      ],
+      [
+       "16.0.0",
+       "16.2.11"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js: Denial of Service in App Router using Server Actions"
+    },
+    {
+     "id": "GHSA-mg66-mrh9-m8jx",
+     "ranges": [
+      [
+       "15.0.0",
+       "15.5.16"
+      ],
+      [
+       "16.0.0",
+       "16.2.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js vulnerable to Denial of Service via connection exhaustion in applications using Cache Components"
+    },
+    {
+     "id": "GHSA-mwv6-3258-q52c",
+     "ranges": [
+      [
+       "13.3.0",
+       "14.2.34"
+      ],
+      [
+       "15.0.0-canary.0",
+       "15.0.6"
+      ],
+      [
+       "15.1.1-canary.0",
+       "15.1.10"
+      ],
+      [
+       "15.2.0-canary.0",
+       "15.2.7"
+      ],
+      [
+       "15.3.0-canary.0",
+       "15.3.7"
+      ],
+      [
+       "15.4.0-canary.0",
+       "15.4.9"
+      ],
+      [
+       "15.5.1-canary.0",
+       "15.5.8"
+      ],
+      [
+       "15.6.0-canary.0",
+       "15.6.0-canary.59"
+      ],
+      [
+       "16.0.0-beta.0",
+       "16.0.9"
+      ],
+      [
+       "16.1.0-canary.0",
+       "16.1.0-canary.17"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next Vulnerable to Denial of Service with Server Components"
+    },
+    {
+     "id": "GHSA-p293-qw3h-jr36",
+     "ranges": [
+      [
+       "13.4.0",
+       "15.5.24"
+      ],
+      [
+       "16.0.0",
+       "16.3.3"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers"
+    },
+    {
+     "id": "GHSA-p3m5-59mp-jv5r",
+     "ranges": [
+      [
+       "13.0.0",
+       "15.5.28"
+      ],
+      [
+       "16.0.0",
+       "16.4.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js: Denial of Service in App Router using Server Actions"
+    },
+    {
+     "id": "GHSA-p9j2-gv94-2wf4",
+     "ranges": [
+      [
+       "12.0.0",
+       "15.5.21"
+      ],
+      [
+       "16.0.0",
+       "16.2.11"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname"
+    },
+    {
+     "id": "GHSA-q4gf-8mx6-v5v3",
+     "ranges": [
+      [
+       "13.0.0",
+       "15.5.15"
+      ],
+      [
+       "16.0.0-beta.0",
+       "16.2.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Next.js has a Denial of Service with Server Components"
+    },
+    {
+     "id": "GHSA-vcvr-r3jv-pc5j",
+     "ranges": [
+      [
+       "16.2.0",
+       "16.3.6"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Next.js: Remote Code Execution in next/og ImageResponse"
+    }
+   ],
+   "next-auth": [
+    {
+     "id": "GHSA-7r7x-4c4q-c4qf",
+     "ranges": [
+      [
+       "0",
+       "4.20.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Missing proper state, nonce and PKCE checks for OAuth authentication"
+    },
+    {
+     "id": "GHSA-7rqj-j65f-68wh",
+     "ranges": [
+      [
+       "4.10.3",
+       "4.24.15"
+      ],
+      [
+       "5.0.0-beta.1",
+       "5.0.0-beta.32"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Auth.js: Email normalizer validates the address before Unicode normalization, allowing a homoglyph @ bypass"
+    },
+    {
+     "id": "GHSA-8fpg-xm3f-6cx3",
+     "ranges": [
+      [
+       "5.0.0-beta.0",
+       "5.0.0-beta.32"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Auth.js: Configuration errors can cause existence-based auth checks to fail open (auth object populated with an error)"
+    },
+    {
+     "id": "GHSA-g5fm-jp9v-2432",
+     "ranges": [
+      [
+       "0",
+       "3.29.5"
+      ],
+      [
+       "4.0.0",
+       "4.5.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Improper Handling of `callbackUrl` parameter in next-auth"
+    },
+    {
+     "id": "GHSA-pgjx-7f9g-9463",
+     "ranges": [
+      [
+       "0",
+       "3.29.8"
+      ],
+      [
+       "4.0.0",
+       "4.9.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Improper handling of email input"
+    },
+    {
+     "id": "GHSA-xmf8-cvqr-rfgj",
+     "ranges": [
+      [
+       "4.0.6",
+       "4.24.15"
+      ],
+      [
+       "5.0.0-beta.0",
+       "5.0.0-beta.32"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Auth.js: getToken() throws an uncaught exception on malformed Bearer authorization headers"
+    },
+    {
+     "id": "GHSA-xv97-c62v-4587",
+     "ranges": [
+      [
+       "0",
+       "3.29.10"
+      ],
+      [
+       "4.0.0",
+       "4.10.3"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "NextAuth.js before 4.10.3 and 3.29.10 sending verification requests (magic link) to unwanted emails"
+    }
+   ],
+   "node-fetch": [
+    {
+     "id": "GHSA-r683-j2x4-v87g",
+     "ranges": [
+      [
+       "0",
+       "2.6.7"
+      ],
+      [
+       "3.0.0",
+       "3.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-fetch forwards secure headers to untrusted sites"
+    }
+   ],
+   "nodemailer": [
+    {
+     "id": "GHSA-2x7j-588g-ccc2",
+     "ranges": [
+      [
+       "0",
+       "9.1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Nodemailer: Quadratic (O(n\u00b2)) time complexity in addressparser allows remote denial of service via a crafted address list"
+    },
+    {
+     "id": "GHSA-48ww-j4fc-435p",
+     "ranges": [
+      [
+       "0",
+       "6.4.16"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Command injection in nodemailer"
+    },
+    {
+     "id": "GHSA-p6gq-j5cr-w38f",
+     "ranges": [
+      [
+       "0",
+       "9.0.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Nodemailer: Message-level raw option bypasses disableFileAccess/disableUrlAccess, enabling arbitrary file read and full-response SSRF in the delivered message"
+    },
+    {
+     "id": "GHSA-prgh-xp8r-p3m5",
+     "ranges": [
+      [
+       "9.1.0",
+       "10.0.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Nodemailer addressparser: O(n^2) on comment-joined addresses enables a remote DoS (reachable via mailparser)"
+    },
+    {
+     "id": "GHSA-r7g4-qg5f-qqm2",
+     "ranges": [
+      [
+       "0",
+       "8.0.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Nodemailer: Improper TLS Certificate Validation in OAuth2 Token Fetch Enables Credential Interception"
+    },
+    {
+     "id": "GHSA-rcmh-qjqh-p98v",
+     "ranges": [
+      [
+       "3.0.0",
+       "7.0.11"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Nodemailer\u2019s addressparser is vulnerable to DoS caused by recursive calls"
+    },
+    {
+     "id": "GHSA-v53p-9fqp-m79j",
+     "ranges": [
+      [
+       "0",
+       "10.0.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Nodemailer: Quadratic backtracking in the addressparser free-text fallback allows remote denial of service"
+    }
+   ],
+   "nuxt": [
+    {
+     "id": "GHSA-9473-5f9j-94wq",
+     "ranges": [
+      [
+       "3.4.0",
+       "3.21.10"
+      ],
+      [
+       "4.0.0",
+       "4.5.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Nuxt: Server-Side Remote Code Execution via Runtime Template Injection in Nuxt Server Island Props"
+    },
+    {
+     "id": "GHSA-9pgf-384g-p7mv",
+     "ranges": [
+      [
+       "3.1.0",
+       "3.21.10"
+      ],
+      [
+       "4.0.0",
+       "4.5.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Nuxt: Unauthenticated CPU exhaustion parsing and hashing the Nuxt island endpoint body before hash validation"
+    },
+    {
+     "id": "GHSA-gc34-5v43-h7v8",
+     "ranges": [
+      [
+       "3.4.0",
+       "3.4.3"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "nuxt Code Injection vulnerability"
+    },
+    {
+     "id": "GHSA-hxcr-hm88-mpq6",
+     "ranges": [
+      [
+       "3.1.0",
+       "3.21.10"
+      ],
+      [
+       "4.0.0",
+       "4.5.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Nuxt: Unauthenticated out-of-memory crash via unbounded v-for expansion in island rendering"
+    },
+    {
+     "id": "GHSA-hxvh-4h3w-prp9",
+     "ranges": [
+      [
+       "3.21.7",
+       "3.21.10"
+      ],
+      [
+       "4.4.7",
+       "4.5.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Nuxt route rules silently dropped for mixed-case paths, bypassing appMiddleware auth gates (incomplete fix for CVE-2026-53721)"
+    },
+    {
+     "id": "GHSA-jvhm-gjrh-3h93",
+     "ranges": [
+      [
+       "3.0.0",
+       "3.16.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Nuxt allows DOS via cache poisoning with payload rendering response"
+    },
+    {
+     "id": "GHSA-mm7m-92g8-7m47",
+     "ranges": [
+      [
+       "3.11.0",
+       "3.21.7"
+      ],
+      [
+       "4.0.0",
+       "4.4.7"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Nuxt: Route-rule middleware bypass via case-sensitivity mismatch between vue-router and the routeRules matcher"
+    },
+    {
+     "id": "GHSA-v784-fjjh-f8r4",
+     "ranges": [
+      [
+       "3.4.0",
+       "3.12.4"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Nuxt vulnerable to remote code execution via the browser when running the test locally"
+    },
+    {
+     "id": "GHSA-wm8w-6qjm-cv43",
+     "ranges": [
+      [
+       "4.4.0",
+       "4.5.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Nuxt runtime payload cache discloses another user's SSR data across users and to unauthenticated clients"
+    }
+   ],
+   "passport": [],
+   "passport-saml": [
+    {
+     "id": "GHSA-m974-647v-whv7",
+     "ranges": [
+      [
+       "0",
+       "3.2.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Signature bypass via multiple root elements"
+    }
+   ],
+   "path-to-regexp": [
+    {
+     "id": "GHSA-37ch-88jc-xwx2",
+     "ranges": [
+      [
+       "0",
+       "0.1.13"
+      ]
+     ],
+     "severity": "high",
+     "summary": "path-to-regexp vulnerable to Regular Expression Denial of Service via multiple route parameters"
+    },
+    {
+     "id": "GHSA-9wv6-86v2-598j",
+     "ranges": [
+      [
+       "0",
+       "0.1.10"
+      ],
+      [
+       "0.2.0",
+       "1.9.0"
+      ],
+      [
+       "2.0.0",
+       "3.3.0"
+      ],
+      [
+       "4.0.0",
+       "6.3.0"
+      ],
+      [
+       "7.0.0",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "path-to-regexp outputs backtracking regular expressions"
+    },
+    {
+     "id": "GHSA-j3q9-mxjg-w52f",
+     "ranges": [
+      [
+       "8.0.0",
+       "8.4.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "path-to-regexp vulnerable to Denial of Service via sequential optional groups"
+    },
+    {
+     "id": "GHSA-rhx6-c78j-4q9w",
+     "ranges": [
+      [
+       "0",
+       "0.1.12"
+      ]
+     ],
+     "severity": "high",
+     "summary": "path-to-regexp contains a ReDoS"
+    }
+   ],
+   "pug": [],
+   "qs": [
+    {
+     "id": "GHSA-f9cm-p3w6-xvr3",
+     "ranges": [
+      [
+       "0",
+       "1.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Denial-of-Service Extended Event Loop Blocking in qs"
+    },
+    {
+     "id": "GHSA-gqgv-6jq5-jjj9",
+     "ranges": [
+      [
+       "0",
+       "6.0.4"
+      ],
+      [
+       "6.1.0",
+       "6.1.2"
+      ],
+      [
+       "6.2.0",
+       "6.2.3"
+      ],
+      [
+       "6.3.0",
+       "6.3.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Prototype Pollution Protection Bypass in qs"
+    },
+    {
+     "id": "GHSA-hrpp-h998-j3pp",
+     "ranges": [
+      [
+       "0",
+       "6.2.4"
+      ],
+      [
+       "6.10.0",
+       "6.10.3"
+      ],
+      [
+       "6.3.0",
+       "6.3.3"
+      ],
+      [
+       "6.4.0",
+       "6.4.1"
+      ],
+      [
+       "6.5.0",
+       "6.5.3"
+      ],
+      [
+       "6.6.0",
+       "6.6.1"
+      ],
+      [
+       "6.7.0",
+       "6.7.3"
+      ],
+      [
+       "6.8.0",
+       "6.8.3"
+      ],
+      [
+       "6.9.0",
+       "6.9.7"
+      ]
+     ],
+     "severity": "high",
+     "summary": "qs vulnerable to Prototype Pollution"
+    },
+    {
+     "id": "GHSA-jjv7-qpx3-h62q",
+     "ranges": [
+      [
+       "0",
+       "1.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Denial-of-Service Memory Exhaustion in qs"
+    }
+   ],
+   "react-router": [
+    {
+     "id": "GHSA-2rq8-3rm6-2w8f",
+     "ranges": [
+      [
+       "7.0.0",
+       "7.18.5"
+      ],
+      [
+       "8.0.0",
+       "8.5.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering"
+    },
+    {
+     "id": "GHSA-2w69-qvjg-hvjx",
+     "ranges": [
+      [
+       "7.0.0",
+       "7.12.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Router vulnerable to XSS via Open Redirects"
+    },
+    {
+     "id": "GHSA-3cgp-3xvw-98x8",
+     "ranges": [
+      [
+       "7.0.0",
+       "7.9.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Router has XSS Vulnerability"
+    },
+    {
+     "id": "GHSA-49rj-9fvp-4h2h",
+     "ranges": [
+      [
+       "7.0.0",
+       "7.14.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Router's vendored turbo-stream v2 allows arbitrary constructor invocation via TYPE_ERROR deserialization leading to Unauth RCE"
+    },
+    {
+     "id": "GHSA-8646-j5j9-6r62",
+     "ranges": [
+      [
+       "7.7.0",
+       "7.13.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Router vulnerable to XSS in unstable RSC redirect handling via javascript: redirect targets"
+    },
+    {
+     "id": "GHSA-8v8x-cx79-35w7",
+     "ranges": [
+      [
+       "7.0.0",
+       "7.12.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Router SSR XSS in ScrollRestoration"
+    },
+    {
+     "id": "GHSA-8x6r-g9mw-2r78",
+     "ranges": [
+      [
+       "7.0.0",
+       "7.15.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Router vulnerable to DoS via unbounded path expansion in __manifest endpoint"
+    },
+    {
+     "id": "GHSA-chx6-hx7r-mcp5",
+     "ranges": [
+      [
+       "7.0.0",
+       "7.18.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Router: Unauthenticated Denial of Service via Inefficient Route Matching"
+    },
+    {
+     "id": "GHSA-cpj6-fhp6-mr6j",
+     "ranges": [
+      [
+       "7.0.0-pre.0",
+       "7.5.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Router allows pre-render data spoofing on React-Router framework mode"
+    },
+    {
+     "id": "GHSA-f46r-rw29-r322",
+     "ranges": [
+      [
+       "7.2.0",
+       "7.5.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Router allows a DoS via cache poisoning by forcing SPA mode"
+    },
+    {
+     "id": "GHSA-qhgm-jj2j-75wj",
+     "ranges": [
+      [
+       "7.0.0",
+       "7.18.5"
+      ],
+      [
+       "8.0.0",
+       "8.5.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Router: Prototype Pollution via Vendored turbo-stream Deserializer"
+    },
+    {
+     "id": "GHSA-qwww-vcr4-c8h2",
+     "ranges": [
+      [
+       "7.12.0",
+       "7.18.2"
+      ],
+      [
+       "8.0.0",
+       "8.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Router: RSC Mode CSRF Bypass Allows Action Execution Before 400 Response"
+    },
+    {
+     "id": "GHSA-rxv8-25v2-qmq8",
+     "ranges": [
+      [
+       "7.0.0",
+       "7.14.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Router vulnerable to Denial of Service via reflected user input in single-fetch"
+    },
+    {
+     "id": "GHSA-x8j4-g9rr-8j87",
+     "ranges": [
+      [
+       "6.0.0",
+       "7.18.3"
+      ],
+      [
+       "8.0.0",
+       "8.3.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling"
+    }
+   ],
+   "react-server-dom-turbopack": [
+    {
+     "id": "GHSA-2m3v-v2m8-q956",
+     "ranges": [
+      [
+       "19.0.0",
+       "19.0.2"
+      ],
+      [
+       "19.1.0",
+       "19.1.3"
+      ],
+      [
+       "19.2.0",
+       "19.2.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Denial of Service Vulnerability in React Server Components"
+    },
+    {
+     "id": "GHSA-479c-33wc-g2pg",
+     "ranges": [
+      [
+       "19.0.0",
+       "19.0.5"
+      ],
+      [
+       "19.1.0",
+       "19.1.6"
+      ],
+      [
+       "19.2.0",
+       "19.2.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Server Components have a Denial of Service Vulnerability"
+    },
+    {
+     "id": "GHSA-7gmr-mq3h-m5h9",
+     "ranges": [
+      [
+       "19.0.2",
+       "19.0.3"
+      ],
+      [
+       "19.1.3",
+       "19.1.4"
+      ],
+      [
+       "19.2.2",
+       "19.2.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Denial of Service Vulnerability in React Server Components"
+    },
+    {
+     "id": "GHSA-83fc-fqcc-2hmg",
+     "ranges": [
+      [
+       "19.0.0",
+       "19.0.4"
+      ],
+      [
+       "19.1.0-canary-7130d0c6-20241212",
+       "19.1.5"
+      ],
+      [
+       "19.2.0-canary-63779030-20250328",
+       "19.2.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Server Components have multiple Denial of Service Vulnerabilities"
+    },
+    {
+     "id": "GHSA-fv66-9v8q-g76r",
+     "ranges": [
+      [
+       "19.0.0",
+       "19.0.1"
+      ],
+      [
+       "19.1.0",
+       "19.1.2"
+      ],
+      [
+       "19.2.0",
+       "19.2.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "React Server Components are Vulnerable to RCE"
+    },
+    {
+     "id": "GHSA-rv78-f8rc-xrxh",
+     "ranges": [
+      [
+       "19.0.0",
+       "19.0.6"
+      ],
+      [
+       "19.1.0",
+       "19.1.7"
+      ],
+      [
+       "19.2.0",
+       "19.2.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Facebook React has a Denial of Service Vulnerability in React Server Components"
+    },
+    {
+     "id": "GHSA-wx67-qw84-cm4g",
+     "ranges": [
+      [
+       "19.0.0",
+       "19.0.8"
+      ],
+      [
+       "19.1.0",
+       "19.1.9"
+      ],
+      [
+       "19.2.0",
+       "19.2.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "react-server-dom: Denial of Service in Server Functions"
+    },
+    {
+     "id": "GHSA-xqc2-xf4c-x3h3",
+     "ranges": [
+      [
+       "19.0.0",
+       "19.0.9"
+      ],
+      [
+       "19.1.0",
+       "19.1.10"
+      ],
+      [
+       "19.2.0",
+       "19.2.9"
+      ],
+      [
+       "19.3.0",
+       "19.3.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "React: Unauthenticated Remote Code Execution in React Server Components"
+    }
+   ],
+   "react-server-dom-webpack": [
+    {
+     "id": "GHSA-2m3v-v2m8-q956",
+     "ranges": [
+      [
+       "19.0.0",
+       "19.0.2"
+      ],
+      [
+       "19.1.0",
+       "19.1.3"
+      ],
+      [
+       "19.2.0",
+       "19.2.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Denial of Service Vulnerability in React Server Components"
+    },
+    {
+     "id": "GHSA-479c-33wc-g2pg",
+     "ranges": [
+      [
+       "19.0.0",
+       "19.0.5"
+      ],
+      [
+       "19.1.0",
+       "19.1.6"
+      ],
+      [
+       "19.2.0",
+       "19.2.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Server Components have a Denial of Service Vulnerability"
+    },
+    {
+     "id": "GHSA-7gmr-mq3h-m5h9",
+     "ranges": [
+      [
+       "19.0.2",
+       "19.0.3"
+      ],
+      [
+       "19.1.3",
+       "19.1.4"
+      ],
+      [
+       "19.2.2",
+       "19.2.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Denial of Service Vulnerability in React Server Components"
+    },
+    {
+     "id": "GHSA-83fc-fqcc-2hmg",
+     "ranges": [
+      [
+       "19.0.0",
+       "19.0.4"
+      ],
+      [
+       "19.1.0-canary-7130d0c6-20241212",
+       "19.1.5"
+      ],
+      [
+       "19.2.0-canary-63779030-20250328",
+       "19.2.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "React Server Components have multiple Denial of Service Vulnerabilities"
+    },
+    {
+     "id": "GHSA-fv66-9v8q-g76r",
+     "ranges": [
+      [
+       "19.0.0",
+       "19.0.1"
+      ],
+      [
+       "19.1.0",
+       "19.1.2"
+      ],
+      [
+       "19.2.0",
+       "19.2.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "React Server Components are Vulnerable to RCE"
+    },
+    {
+     "id": "GHSA-rv78-f8rc-xrxh",
+     "ranges": [
+      [
+       "19.0.0",
+       "19.0.6"
+      ],
+      [
+       "19.1.0",
+       "19.1.7"
+      ],
+      [
+       "19.2.0",
+       "19.2.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Facebook React has a Denial of Service Vulnerability in React Server Components"
+    },
+    {
+     "id": "GHSA-wx67-qw84-cm4g",
+     "ranges": [
+      [
+       "19.0.0",
+       "19.0.8"
+      ],
+      [
+       "19.1.0",
+       "19.1.9"
+      ],
+      [
+       "19.2.0",
+       "19.2.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "react-server-dom: Denial of Service in Server Functions"
+    },
+    {
+     "id": "GHSA-xqc2-xf4c-x3h3",
+     "ranges": [
+      [
+       "19.0.0",
+       "19.0.9"
+      ],
+      [
+       "19.1.0",
+       "19.1.10"
+      ],
+      [
+       "19.2.0",
+       "19.2.9"
+      ],
+      [
+       "19.3.0",
+       "19.3.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "React: Unauthenticated Remote Code Execution in React Server Components"
+    }
+   ],
+   "sequelize": [
+    {
+     "id": "GHSA-2598-2f59-rmhq",
+     "ranges": [
+      [
+       "0",
+       "3.35.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "SQL Injection in sequelize"
+    },
+    {
+     "id": "GHSA-2777-2vq8-c4v4",
+     "ranges": [
+      [
+       "5.0.0",
+       "5.3.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "SQL Injection in sequelize"
+    },
+    {
+     "id": "GHSA-2v7q-2xqx-f4q5",
+     "ranges": [
+      [
+       "0",
+       "3.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Potential SQL Injection in sequelize"
+    },
+    {
+     "id": "GHSA-5v9h-q3gj-c32x",
+     "ranges": [
+      [
+       "3.4.0",
+       "3.23.6"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "SQL Injection via GeoJSON in sequelize"
+    },
+    {
+     "id": "GHSA-6457-6jrx-69cr",
+     "ranges": [
+      [
+       "6.0.0-beta.1",
+       "6.37.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Sequelize v6 Vulnerable to SQL Injection via JSON Column Cast Type"
+    },
+    {
+     "id": "GHSA-98pq-pmw9-4gpm",
+     "ranges": [
+      [
+       "0",
+       "3.17.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "SQL Injection in sequelize"
+    },
+    {
+     "id": "GHSA-9c2p-jw8p-f84v",
+     "ranges": [
+      [
+       "0",
+       "3.20.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "SQL Injection in sequelize"
+    },
+    {
+     "id": "GHSA-f598-mfpv-gmfx",
+     "ranges": [
+      [
+       "0",
+       "6.29.0"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Sequelize - Default support for \u201craw attributes\u201d when using parentheses"
+    },
+    {
+     "id": "GHSA-j9xp-92vc-559j",
+     "ranges": [
+      [
+       "0",
+       "3.35.1"
+      ],
+      [
+       "4.0.0",
+       "4.44.3"
+      ],
+      [
+       "5.0.0",
+       "5.8.11"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "SQL Injection in sequelize"
+    },
+    {
+     "id": "GHSA-m9jw-237r-gvfv",
+     "ranges": [
+      [
+       "0",
+       "4.44.3"
+      ],
+      [
+       "5.0.0",
+       "5.15.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "SQL Injection in sequelize"
+    },
+    {
+     "id": "GHSA-v8fg-2rw7-q452",
+     "ranges": [
+      [
+       "0",
+       "6.37.4"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Sequelize: SQL Injection (Oracle DB)"
+    },
+    {
+     "id": "GHSA-vqfx-gj96-3w95",
+     "ranges": [
+      [
+       "0",
+       "6.28.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Unsafe fall-through in getWhereConditions"
+    },
+    {
+     "id": "GHSA-wfp9-vr4j-f49j",
+     "ranges": [
+      [
+       "0",
+       "4.12.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "NoSQL Injection in sequelize"
+    },
+    {
+     "id": "GHSA-wrh9-cjv3-2hpw",
+     "ranges": [
+      [
+       "0",
+       "6.19.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Sequelize vulnerable to SQL Injection via replacements"
+    },
+    {
+     "id": "GHSA-xqg8-cv3h-xppv",
+     "ranges": [
+      [
+       "0",
+       "2.0.0-rc8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "SQL Injection in sequelize"
+    }
+   ],
+   "serialize-javascript": [
+    {
+     "id": "GHSA-5c6j-r48x-rmvq",
+     "ranges": [
+      [
+       "0",
+       "7.0.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Serialize JavaScript is Vulnerable to RCE via RegExp.flags and Date.prototype.toISOString()"
+    },
+    {
+     "id": "GHSA-hxcc-f52p-wc94",
+     "ranges": [
+      [
+       "0",
+       "3.1.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Insecure serialization leading to RCE in serialize-javascript"
+    }
+   ],
+   "sharp": [
+    {
+     "id": "GHSA-54xq-cgqr-rpm3",
+     "ranges": [
+      [
+       "0",
+       "0.32.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "sharp vulnerability in libwebp dependency CVE-2023-4863"
+    },
+    {
+     "id": "GHSA-f88m-g3jw-g9cj",
+     "ranges": [
+      [
+       "0",
+       "0.35.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "sharp inherited vulnerabilities in libvips: CVE-2026-33327, CVE-2026-33328, CVE-2026-35590, CVE-2026-35591"
+    },
+    {
+     "id": "GHSA-rgj7-g3m4-5g8c",
+     "ranges": [
+      [
+       "0",
+       "0.35.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "sharp: Vulnerabilities in libheif: GHSA-g89c-p67h-r497 and GHSA-2jg2-4ch7-h545"
+    },
+    {
+     "id": "GHSA-wq5f-xc86-pv6w",
+     "ranges": [
+      [
+       "0",
+       "0.35.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "sharp : Vulnerability in librsvg dependency CVE-2026-96889"
+    }
+   ],
+   "socket.io-parser": [
+    {
+     "id": "GHSA-2m8v-j782-fhvr",
+     "ranges": [
+      [
+       "0",
+       "3.3.6"
+      ],
+      [
+       "3.4.0",
+       "3.4.5"
+      ],
+      [
+       "4.0.0",
+       "4.2.7"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Socket.IO: Zero-attachment Memory Exhaustion"
+    },
+    {
+     "id": "GHSA-677m-j7p3-52f9",
+     "ranges": [
+      [
+       "0",
+       "3.3.5"
+      ],
+      [
+       "3.4.0",
+       "3.4.4"
+      ],
+      [
+       "4.0.0",
+       "4.2.6"
+      ]
+     ],
+     "severity": "high",
+     "summary": "socket.io allows an unbounded number of binary attachments"
+    },
+    {
+     "id": "GHSA-qm95-pgcg-qqfq",
+     "ranges": [
+      [
+       "0",
+       "3.3.3"
+      ],
+      [
+       "3.4.0",
+       "3.4.2"
+      ],
+      [
+       "4.0.0",
+       "4.0.5"
+      ],
+      [
+       "4.1.0",
+       "4.2.1"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Insufficient validation when decoding a Socket.IO packet"
+    },
+    {
+     "id": "GHSA-xfhh-g9f5-x4m4",
+     "ranges": [
+      [
+       "0",
+       "3.3.2"
+      ],
+      [
+       "3.4.0",
+       "3.4.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Resource exhaustion in socket.io-parser"
+    }
+   ],
+   "tar": [
+    {
+     "id": "GHSA-23hp-3jrh-7fpw",
+     "ranges": [
+      [
+       "0",
+       "7.5.19"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "node-tar: Decompression/parse DoS via unlimited input"
+    },
+    {
+     "id": "GHSA-25mm-r35j-6hgm",
+     "ranges": [
+      [
+       "7.5.22",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)"
+    },
+    {
+     "id": "GHSA-343g-5v7x-x325",
+     "ranges": [
+      [
+       "0",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS"
+    },
+    {
+     "id": "GHSA-34x7-hfp2-rc4v",
+     "ranges": [
+      [
+       "0",
+       "7.5.7"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar Vulnerable to Arbitrary File Creation/Overwrite via Hardlink Path Traversal"
+    },
+    {
+     "id": "GHSA-3jfq-g458-7qm9",
+     "ranges": [
+      [
+       "0",
+       "3.2.2"
+      ],
+      [
+       "4.0.0",
+       "4.4.14"
+      ],
+      [
+       "5.0.0",
+       "5.0.6"
+      ],
+      [
+       "6.0.0",
+       "6.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Arbitrary File Creation/Overwrite due to insufficient absolute path sanitization"
+    },
+    {
+     "id": "GHSA-3wwj-8j6r-q339",
+     "ranges": [
+      [
+       "7.5.5",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)"
+    },
+    {
+     "id": "GHSA-4pf9-5fpx-xmr6",
+     "ranges": [
+      [
+       "7.5.5",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain"
+    },
+    {
+     "id": "GHSA-5955-9wpr-37jh",
+     "ranges": [
+      [
+       "0",
+       "4.4.18"
+      ],
+      [
+       "5.0.0",
+       "5.0.10"
+      ],
+      [
+       "6.0.0",
+       "6.1.9"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Arbitrary File Creation/Overwrite on Windows via insufficient relative path sanitization"
+    },
+    {
+     "id": "GHSA-5qxq-cgm8-6j7r",
+     "ranges": [
+      [
+       "0",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS"
+    },
+    {
+     "id": "GHSA-6wwr-g865-f46r",
+     "ranges": [
+      [
+       "7.5.22",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Nested symlink target can escape node-tar extraction root"
+    },
+    {
+     "id": "GHSA-72fp-85cc-g945",
+     "ranges": [
+      [
+       "7.5.22",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd"
+    },
+    {
+     "id": "GHSA-7c32-79xj-j3jp",
+     "ranges": [
+      [
+       "0",
+       "8.0.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping"
+    },
+    {
+     "id": "GHSA-83g3-92jg-28cx",
+     "ranges": [
+      [
+       "0",
+       "7.5.8"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Arbitrary File Read/Write via Hardlink Target Escape Through Symlink Chain in node-tar Extraction"
+    },
+    {
+     "id": "GHSA-8qq5-rm4j-mr97",
+     "ranges": [
+      [
+       "0",
+       "7.5.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar is Vulnerable to Arbitrary File Overwrite and Symlink Poisoning via Insufficient Path Sanitization"
+    },
+    {
+     "id": "GHSA-8x88-c5mf-7j5w",
+     "ranges": [
+      [
+       "0",
+       "7.5.18"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Negative tar entry size causes infinite loop in archive replace"
+    },
+    {
+     "id": "GHSA-9239-v992-p74f",
+     "ranges": [
+      [
+       "0",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio"
+    },
+    {
+     "id": "GHSA-98v3-7xjr-fg83",
+     "ranges": [
+      [
+       "7.5.22",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path"
+    },
+    {
+     "id": "GHSA-9hmx-4f52-v64x",
+     "ranges": [
+      [
+       "0",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound"
+    },
+    {
+     "id": "GHSA-9ppj-qmqm-q256",
+     "ranges": [
+      [
+       "0",
+       "7.5.11"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar Symlink Path Traversal via Drive-Relative Linkpath"
+    },
+    {
+     "id": "GHSA-9r2w-394v-53qc",
+     "ranges": [
+      [
+       "3.0.0",
+       "4.4.16"
+      ],
+      [
+       "5.0.0",
+       "5.0.8"
+      ],
+      [
+       "6.0.0",
+       "6.1.7"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Arbitrary File Creation/Overwrite via insufficient symlink protection due to directory cache poisoning using symbolic links"
+    },
+    {
+     "id": "GHSA-ffhw-4r4q-5cwv",
+     "ranges": [
+      [
+       "0",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation"
+    },
+    {
+     "id": "GHSA-gfjr-3jmm-4g9v",
+     "ranges": [
+      [
+       "0",
+       "2.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Symlink Arbitrary File Overwrite in tar"
+    },
+    {
+     "id": "GHSA-gvrf-jx37-rjv5",
+     "ranges": [
+      [
+       "0",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory"
+    },
+    {
+     "id": "GHSA-hqgx-p3r3-2cfg",
+     "ranges": [
+      [
+       "0",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential"
+    },
+    {
+     "id": "GHSA-j44m-qm6p-hp7m",
+     "ranges": [
+      [
+       "0",
+       "2.2.2"
+      ],
+      [
+       "3.0.0",
+       "4.4.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Arbitrary File Overwrite in tar"
+    },
+    {
+     "id": "GHSA-jmj2-9c5q-vw73",
+     "ranges": [
+      [
+       "7.5.5",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'"
+    },
+    {
+     "id": "GHSA-mhqm-9wj8-w7r4",
+     "ranges": [
+      [
+       "0",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)"
+    },
+    {
+     "id": "GHSA-mpg7-vg3p-wc3m",
+     "ranges": [
+      [
+       "0",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite \u2192 npm postinstall RCE on Windows)"
+    },
+    {
+     "id": "GHSA-ph3c-p786-j4rp",
+     "ranges": [
+      [
+       "7.0.0",
+       "7.5.24"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing"
+    },
+    {
+     "id": "GHSA-qffp-2rhf-9h96",
+     "ranges": [
+      [
+       "0",
+       "7.5.10"
+      ]
+     ],
+     "severity": "high",
+     "summary": "tar has Hardlink Path Traversal via Drive-Relative Linkpath"
+    },
+    {
+     "id": "GHSA-qq89-hq3f-393p",
+     "ranges": [
+      [
+       "3.0.0",
+       "4.4.18"
+      ],
+      [
+       "5.0.0",
+       "5.0.10"
+      ],
+      [
+       "6.0.0",
+       "6.1.9"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Arbitrary File Creation/Overwrite via insufficient symlink protection due to directory cache poisoning using symbolic links"
+    },
+    {
+     "id": "GHSA-qv2w-fc3h-pm27",
+     "ranges": [
+      [
+       "0",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies"
+    },
+    {
+     "id": "GHSA-r292-9mhp-454m",
+     "ranges": [
+      [
+       "0",
+       "7.5.21"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Uncontrolled recursion in mapHas/filesFilter allows uncatchable stack-overflow DoS via crafted long-path tar with member selection"
+    },
+    {
+     "id": "GHSA-r628-mhmh-qjhw",
+     "ranges": [
+      [
+       "3.0.0",
+       "3.2.3"
+      ],
+      [
+       "4.0.0",
+       "4.4.15"
+      ],
+      [
+       "5.0.0",
+       "5.0.7"
+      ],
+      [
+       "6.0.0",
+       "6.1.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Arbitrary File Creation/Overwrite via insufficient symlink protection due to directory cache poisoning"
+    },
+    {
+     "id": "GHSA-r6q2-hw4h-h46w",
+     "ranges": [
+      [
+       "0",
+       "7.5.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Race Condition in node-tar Path Reservations via Unicode Ligature Collisions on macOS APFS"
+    },
+    {
+     "id": "GHSA-rgjp-p5j7-w36x",
+     "ranges": [
+      [
+       "7.5.0",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection"
+    },
+    {
+     "id": "GHSA-wpwg-r92p-fjjh",
+     "ranges": [
+      [
+       "0",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes"
+    },
+    {
+     "id": "GHSA-xm6h-2993-3ch9",
+     "ranges": [
+      [
+       "0",
+       "8.0.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth \u2014 uncatchable OOM process kill"
+    }
+   ],
+   "undici": [
+    {
+     "id": "GHSA-2m5v-pch6-74hx",
+     "ranges": [
+      [
+       "4.0.0",
+       "6.29.1"
+      ],
+      [
+       "7.0.0",
+       "7.30.1"
+      ],
+      [
+       "8.0.0",
+       "8.12.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent"
+    },
+    {
+     "id": "GHSA-38rv-x7px-6hhq",
+     "ranges": [
+      [
+       "8.0.0",
+       "8.5.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "undici WebSocket client vulnerable to denial of service via cumulative fragment bypass"
+    },
+    {
+     "id": "GHSA-4cwx-7wf7-3272",
+     "ranges": [
+      [
+       "7.0.0",
+       "7.29.0"
+      ],
+      [
+       "8.0.0",
+       "8.9.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "undici vulnerable to cross-user information disclosure and parse-time crash via degenerate private cache directives"
+    },
+    {
+     "id": "GHSA-4w7w-5xrc-9h26",
+     "ranges": [
+      [
+       "7.0.0",
+       "7.30.1"
+      ],
+      [
+       "8.0.0",
+       "8.12.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "undici vulnerable to cache poisoning and cross-user disclosure via cross-origin redirects"
+    },
+    {
+     "id": "GHSA-f269-vfmq-vjvj",
+     "ranges": [
+      [
+       "6.0.0",
+       "6.24.0"
+      ],
+      [
+       "7.0.0",
+       "7.24.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Undici: Malicious WebSocket 64-bit length overflows parser and crashes the client"
+    },
+    {
+     "id": "GHSA-hm92-r4w5-c3mj",
+     "ranges": [
+      [
+       "7.23.0",
+       "7.28.0"
+      ],
+      [
+       "8.0.0",
+       "8.2.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "undici vulnerable to cross-origin request routing via SOCKS5 proxy pool reuse"
+    },
+    {
+     "id": "GHSA-pgw7-wx7w-2w33",
+     "ranges": [
+      [
+       "4.8.2",
+       "5.5.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "ProxyAgent vulnerable to MITM"
+    },
+    {
+     "id": "GHSA-qq8j-7v2v-3rwp",
+     "ranges": [
+      [
+       "8.11.0",
+       "8.11.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "undici WebSocket client vulnerable to Denial of Service via failed HTTP/2 handshake"
+    },
+    {
+     "id": "GHSA-qrxm-fqhp-jwvm",
+     "ranges": [
+      [
+       "4.2.1",
+       "6.29.1"
+      ],
+      [
+       "7.0.0",
+       "7.30.1"
+      ],
+      [
+       "8.0.0",
+       "8.12.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation"
+    },
+    {
+     "id": "GHSA-r6ch-mqf9-qc9w",
+     "ranges": [
+      [
+       "0",
+       "5.19.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Regular Expression Denial of Service in Headers"
+    },
+    {
+     "id": "GHSA-rfgv-xxqx-mfg5",
+     "ranges": [
+      [
+       "6.7.0",
+       "6.28.1"
+      ],
+      [
+       "7.0.0",
+       "7.29.1"
+      ],
+      [
+       "8.0.0",
+       "8.10.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "undici vulnerable to Denial of Service via unrequested WebSocket subprotocol"
+    },
+    {
+     "id": "GHSA-v9p9-hfj2-hcw8",
+     "ranges": [
+      [
+       "0",
+       "6.24.0"
+      ],
+      [
+       "7.0.0",
+       "7.24.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Undici has Unhandled Exception in WebSocket Client Due to Invalid server_max_window_bits Validation"
+    },
+    {
+     "id": "GHSA-vmh5-mc38-953g",
+     "ranges": [
+      [
+       "7.23.0",
+       "7.28.0"
+      ],
+      [
+       "8.0.0",
+       "8.5.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "undici vulnerable to TLS certificate validation bypass via dropped requestTls in SOCKS5 ProxyAgent"
+    },
+    {
+     "id": "GHSA-vp8m-p9jh-q5pm",
+     "ranges": [
+      [
+       "8.10.0",
+       "8.10.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "undici vulnerable to cross-origin cache poisoning via missing origin isolation in interceptors"
+    },
+    {
+     "id": "GHSA-vrm6-8vpv-qv8q",
+     "ranges": [
+      [
+       "0",
+       "6.24.0"
+      ],
+      [
+       "7.0.0",
+       "7.24.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Undici has Unbounded Memory Consumption in WebSocket permessage-deflate Decompression"
+    },
+    {
+     "id": "GHSA-vxpw-j846-p89q",
+     "ranges": [
+      [
+       "0",
+       "6.27.0"
+      ],
+      [
+       "7.0.0",
+       "7.28.0"
+      ],
+      [
+       "8.0.0",
+       "8.5.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "undici WebSocket client vulnerable to denial of service via fragment count bypass"
+    },
+    {
+     "id": "GHSA-w293-vg96-wgc3",
+     "ranges": [
+      [
+       "7.24.1",
+       "7.29.1"
+      ],
+      [
+       "8.0.0",
+       "8.10.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "undici vulnerable to TLS certificate validation bypass via dropped connect options in BalancedPool"
+    },
+    {
+     "id": "GHSA-xjj6-f33q-929c",
+     "ranges": [
+      [
+       "6.23.0",
+       "6.29.1"
+      ],
+      [
+       "7.18.0",
+       "7.30.1"
+      ],
+      [
+       "8.0.0",
+       "8.12.2"
+      ]
+     ],
+     "severity": "high",
+     "summary": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings"
+    }
+   ],
+   "vite": [
+    {
+     "id": "GHSA-353f-5xf4-qw67",
+     "ranges": [
+      [
+       "0",
+       "2.9.16"
+      ],
+      [
+       "3.0.2",
+       "3.2.7"
+      ],
+      [
+       "4.0.0",
+       "4.0.5"
+      ],
+      [
+       "4.1.0",
+       "4.1.5"
+      ],
+      [
+       "4.2.0",
+       "4.2.3"
+      ],
+      [
+       "4.3.0",
+       "4.3.9"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Vite Server Options (server.fs.deny) can be bypassed using double forward-slash (//)"
+    },
+    {
+     "id": "GHSA-587h-7wmj-h5pm",
+     "ranges": [
+      [
+       "0",
+       "6.4.4"
+      ],
+      [
+       "7.0.0",
+       "7.3.7"
+      ],
+      [
+       "8.0.0",
+       "8.1.6"
+      ],
+      [
+       "8.2.0",
+       "8.2.4"
+      ],
+      [
+       "8.3.0",
+       "8.3.3"
+      ]
+     ],
+     "severity": "high",
+     "summary": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows"
+    },
+    {
+     "id": "GHSA-c24v-8rfc-w8vw",
+     "ranges": [
+      [
+       "2.7.0",
+       "2.9.17"
+      ],
+      [
+       "3.0.0",
+       "3.2.8"
+      ],
+      [
+       "4.0.0",
+       "4.5.2"
+      ],
+      [
+       "5.0.0",
+       "5.0.12"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Vite dev server option `server.fs.deny` can be bypassed when hosted on case-insensitive filesystem"
+    },
+    {
+     "id": "GHSA-c27g-q93r-2cwf",
+     "ranges": [
+      [
+       "0",
+       "5.4.9"
+      ]
+     ],
+     "severity": "high",
+     "summary": "launch-editor vulnerable to command injection via the crafted request on Windows"
+    },
+    {
+     "id": "GHSA-mv48-hcvh-8jj8",
+     "ranges": [
+      [
+       "0",
+       "2.9.13"
+      ],
+      [
+       "3.0.0-alpha.0",
+       "3.0.0-beta.4"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Vite before v2.9.13 vulnerable to directory traversal via crafted URL to victim's service"
+    },
+    {
+     "id": "GHSA-p4f5-76q4-ffq7",
+     "ranges": [
+      [
+       "4.0.0",
+       "6.4.6"
+      ],
+      [
+       "7.0.0",
+       "7.3.8"
+      ],
+      [
+       "8.0.0",
+       "8.1.7"
+      ],
+      [
+       "8.2.0",
+       "8.2.5"
+      ],
+      [
+       "8.3.0",
+       "8.3.7"
+      ]
+     ],
+     "severity": "critical",
+     "summary": "Vite: Network-exposed development server permits remote code execution"
+    },
+    {
+     "id": "GHSA-p9ff-h696-f583",
+     "ranges": [
+      [
+       "6.0.0",
+       "6.4.2"
+      ],
+      [
+       "7.0.0",
+       "7.3.2"
+      ],
+      [
+       "8.0.0",
+       "8.0.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Vite Vulnerable to Arbitrary File Read via Vite Dev Server WebSocket"
+    },
+    {
+     "id": "GHSA-v2wj-q39q-566r",
+     "ranges": [
+      [
+       "7.1.0",
+       "7.3.2"
+      ],
+      [
+       "8.0.0",
+       "8.0.5"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Vite: `server.fs.deny` bypassed with queries"
+    }
+   ],
+   "ws": [
+    {
+     "id": "GHSA-37g9-w4hg-h9qr",
+     "ranges": [
+      [
+       "0",
+       "5.2.8"
+      ],
+      [
+       "6.0.0",
+       "6.2.7"
+      ],
+      [
+       "7.0.0",
+       "7.5.14"
+      ],
+      [
+       "8.0.0",
+       "8.23.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "ws: Memory exhaustion DoS via unbounded automatic pong responses"
+    },
+    {
+     "id": "GHSA-3h5v-q93c-6h6q",
+     "ranges": [
+      [
+       "2.1.0",
+       "5.2.4"
+      ],
+      [
+       "6.0.0",
+       "6.2.3"
+      ],
+      [
+       "7.0.0",
+       "7.5.10"
+      ],
+      [
+       "8.0.0",
+       "8.17.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "ws affected by a DoS when handling a request with many HTTP headers"
+    },
+    {
+     "id": "GHSA-5v72-xg48-5rpm",
+     "ranges": [
+      [
+       "0.6.0",
+       "1.1.5"
+      ],
+      [
+       "2.0.0",
+       "3.3.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "Denial of Service in ws"
+    },
+    {
+     "id": "GHSA-6663-c963-2gqg",
+     "ranges": [
+      [
+       "0",
+       "1.1.1"
+      ]
+     ],
+     "severity": "high",
+     "summary": "DoS due to excessively large websocket message in ws"
+    },
+    {
+     "id": "GHSA-96hv-2xvq-fx4p",
+     "ranges": [
+      [
+       "1.1.0",
+       "5.2.5"
+      ],
+      [
+       "6.0.0",
+       "6.2.4"
+      ],
+      [
+       "7.0.0",
+       "7.5.11"
+      ],
+      [
+       "8.0.0",
+       "8.21.0"
+      ]
+     ],
+     "severity": "high",
+     "summary": "ws: Memory exhaustion DoS from tiny fragments and data chunks"
+    }
+   ],
+   "xlsx": [
+    {
+     "id": "GHSA-4r6h-8v6p-xvw6",
+     "ranges": [
+      [
+       "0",
+       null
+      ]
+     ],
+     "severity": "high",
+     "summary": "Prototype Pollution in sheetJS"
+    },
+    {
+     "id": "GHSA-5pgg-2g8v-p4x9",
+     "ranges": [
+      [
+       "0",
+       null
+      ]
+     ],
+     "severity": "high",
+     "summary": "SheetJS Regular Expression Denial of Service (ReDoS)"
+    }
+   ]
+  }
+ },
+ "source": "https://osv.dev",
+ "updated": "2026-12-23"
+}

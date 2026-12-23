@@ -45,6 +45,7 @@ summary::after { content: "+"; font-size: 1.4rem; line-height: 1; width: 1rem; t
 details[open] > summary::after { content: "\2212"; }
 summary b { flex: 1 1 16rem; }
 summary span:last-of-type { color: var(--soft); font-size: .9375rem; }
+.look { font-style: normal; font-weight: 600; font-size: .875rem; border: 1.5px solid var(--soft); border-radius: 5px; padding: .05rem .4rem; margin-left: .3rem; white-space: nowrap; }
 details > div { padding: 0 1rem 1.25rem; border-top: 1px solid var(--line); }
 details p { margin: 0; }
 dl { margin: 0; } dt { font-weight: 600; margin-top: .5rem; } dd { margin: 0; }

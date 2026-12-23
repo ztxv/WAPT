@@ -134,3 +134,27 @@ Choices made while building WAPT, with the reason for each. The newest step is a
 - **Self-scan starts the dashboard with an empty results folder**, so saved scans can't change the outcome.
 - **Saved reports are served with a slightly looser style rule than the dashboard**, because their styles are inside
   the page. Scripts are blocked completely there.
+
+## Step 12: source code mode
+
+- **Everything it reports has low confidence and is labeled "Needs a look".** It matches words. It doesn't
+  understand code, so it can be wrong in both directions.
+- **It only reads files.** It never runs the project's code and never uses the network. It skips tests, built
+  files, installed packages and links to other folders.
+- **It only runs from the command line** (`python -m wapt source <folder>`). If the API accepted a folder, a web
+  page might find a way to make it read any file on your computer. Results do show up in the dashboard.
+- **Routes it knows:** Next.js, Express, Fastify, Hono, Flask and FastAPI. Other frameworks get "Doesn't apply",
+  with a note naming the ones it knows.
+- **Routes with public-sounding names** (login, health, webhook and so on) aren't reported, and the report lists them.
+- **If Next.js middleware mentions logins, the login check is skipped with a note**, because WAPT can't tell which
+  routes the middleware covers. It isn't shown as a pass.
+- **Row-level security is only checked in Supabase projects**, where browsers can reach the database directly.
+  A Supabase project with no SQL files gets "Couldn't check".
+- **Outdated packages are compared with a list that ships with WAPT**, so results don't change from one day to the
+  next and your package list isn't sent anywhere. The list has high and critical problems for 69 common
+  packages, from [OSV](https://osv.dev), dated 2026-12-23. It gets old: `python tools/update_advisories.py` downloads
+  a new one. `npm audit` and `pip-audit` cover far more.
+- **It reads** `package-lock.json`, `package.json`, `requirements.txt`, `uv.lock` and `poetry.lock`. Yarn, pnpm
+  and Bun lock files are named in the report as not read.
+- **Testing with deliberately strange files found slow spots**: two search patterns, and the report loading
+  every rule again for each finding. All are fixed, and a timing test guards against them.

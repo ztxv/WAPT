@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { getScans, getScope, startScan } from "../api";
 import { Failed, Loading, Notice, Sign } from "../parts/basics";
 import { useLoad, useTitle } from "../hooks";
-import { count, shortTarget, when, worst } from "../text";
+import { found, shortTarget, when, worst } from "../text";
 import type { Job, PastScan, Site } from "../types";
 
 export function Home() {
@@ -127,7 +127,7 @@ function PastScans({ scans }: { scans: PastScan[] }) {
     <ul className="rows past">
       {scans.map((item) => {
         const severity = worst(item);
-        const { scan, summary } = item;
+        const { scan } = item;
         return (
           <li key={scan.id}>
             <a href={`#/scan/${scan.id}`}>
@@ -141,7 +141,7 @@ function PastScans({ scans }: { scans: PastScan[] }) {
               <span>
                 <strong>{shortTarget(scan.target)}</strong>
                 <small>
-                  {scan.status === "failed" ? "The site couldn't be reached" : count(summary.total, "problem")}
+                  {scan.status === "failed" ? "The site couldn't be reached" : found(item)}
                   {scan.status === "incomplete" && ", and some checks couldn't finish"}
                 </small>
               </span>

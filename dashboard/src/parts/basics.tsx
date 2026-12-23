@@ -1,11 +1,16 @@
 import type { ReactNode } from "react";
 import { useOnline } from "../hooks";
 import { capital } from "../text";
-import type { Severity } from "../types";
+import type { Finding, Severity } from "../types";
 
 /** A severity, always as a word on a colored road sign and never as color alone. */
 export function Sign({ severity, large = false }: { severity: Severity; large?: boolean }) {
   return <span className={`sign ${severity}${large ? " large" : ""}`}>{capital(severity)}</span>;
+}
+
+/** Low confidence means a person has to decide whether it is really a problem. */
+export function Look({ finding }: { finding: Finding }) {
+  return finding.confidence === "low" ? <em className="look">Needs a look</em> : null;
 }
 
 /** Something the person needs to know before going on. */

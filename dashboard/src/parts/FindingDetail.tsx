@@ -1,6 +1,6 @@
 import { capital } from "../text";
 import type { Finding } from "../types";
-import { Sign } from "./basics";
+import { Look, Sign } from "./basics";
 
 const CONFIDENCE = {
   high: "WAPT saw direct proof.",
@@ -40,7 +40,9 @@ function Fix({ text }: { text: string }) {
 export function FindingDetail({ finding }: { finding: Finding }) {
   return (
     <article className="detail" aria-labelledby="finding-title">
-      <Sign severity={finding.severity} large />
+      <div>
+        <Sign severity={finding.severity} large /> <Look finding={finding} />
+      </div>
       <h2 id="finding-title" tabIndex={-1}>
         {finding.title}
       </h2>

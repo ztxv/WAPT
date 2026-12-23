@@ -120,5 +120,7 @@ def test_command_line_exit_codes_and_messages(tmp_path, capsys, monkeypatch):
 def test_every_rule_belongs_to_a_real_check():
     from wapt.rulebook import load_rules
 
-    known = {check.id for check in checks.all_checks()}
-    assert {rule.check for rule in load_rules().rules.values()} <= known
+    from wapt.source import CHECKS
+
+    known = {check.id for check in checks.all_checks()} | {check_id for check_id, _, _ in CHECKS}
+    assert {rule.check for rule in load_rules().rules.values()} == known

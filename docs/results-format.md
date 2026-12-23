@@ -22,7 +22,7 @@ checks real scan results against it.
 | `summary` | Counts, and which findings to fix first |
 | `checks` | One entry per check, including the ones that passed |
 | `findings` | Every problem found, in a fixed order |
-| `coverage` | Which pages and scripts were looked at, and how many requests were sent |
+| `coverage` | Which pages and scripts were looked at, and how many requests were sent. In `source` mode, `pages` lists files and nothing is sent |
 
 ## `scan`
 

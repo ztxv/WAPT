@@ -28,7 +28,7 @@ wapt = "wapt.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-wapt = ["rules/*.toml", "report.css", "web/**/*"]
+wapt = ["rules/*.toml", "rules/*.json", "report.css", "web/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

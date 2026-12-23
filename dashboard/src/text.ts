@@ -13,10 +13,16 @@ export const pathOf = (location: string) => location.replace(/^https?:\/\/[^/]+/
 export const worst = (scan: PastScan): Severity | undefined =>
   SEVERITIES.find((severity) => scan.summary.by_severity[severity] > 0);
 
+export const found = ({ scan, summary }: PastScan) =>
+  scan.mode === "source" ? `${count(summary.total, "thing")} to look at` : count(summary.total, "problem");
+
 /** One sentence that says how the scan went. */
 export function verdict({ scan, summary }: Result): string {
   if (scan.status === "failed") return "This site couldn't be checked, so there are no results. This is not a pass.";
   if (summary.total === 0) return "No problems found in the things WAPT was able to check.";
+  if (scan.mode === "source") {
+    return summary.total === 1 ? "One thing needs a look." : `${summary.total} things need a look.`;
+  }
   const urgent = summary.by_severity.critical;
   if (urgent) return `${count(summary.total, "problem")} found. ${urgent === 1 ? "One needs" : `${urgent} need`} fixing today.`;
   return `${count(summary.total, "problem")} found.`;

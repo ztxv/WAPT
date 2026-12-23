@@ -43,7 +43,7 @@ export function App() {
           </button>
         </div>
       )}
-      <footer>WAPT looks for common mistakes from the outside. A clean result doesn't prove that an app is secure.</footer>
+      <footer>WAPT looks for common mistakes. A clean result doesn't prove that an app is secure.</footer>
     </>
   );
 }

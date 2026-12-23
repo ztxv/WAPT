@@ -123,6 +123,8 @@ def test_a_scan_from_start_to_finish(api):
         scan_id = run(api, site.url)
     progress = api.get(f"/api/scans/{scan_id}/progress").json()
     assert progress["state"] == "finished" and progress["step"] == progress["total"]
+    api.jobs._jobs.clear()  # as if the dashboard had been restarted
+    assert api.get(f"/api/scans/{scan_id}/progress").json()["state"] == "finished"
     result = api.get(f"/api/scans/{scan_id}").json()
     assert result["scan"]["id"] == scan_id and result["findings"]
     assert [item["scan"]["id"] for item in api.get("/api/scans").json()["scans"]] == [scan_id]

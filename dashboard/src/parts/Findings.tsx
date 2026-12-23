@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useMedia } from "../hooks";
 import { capital, pathOf } from "../text";
 import { SEVERITIES, type Result, type Severity } from "../types";
-import { Sign } from "./basics";
+import { Look, Sign } from "./basics";
 import { FindingDetail } from "./FindingDetail";
 
 /** All findings, with the chosen one beside the list. `selectedId` comes from the address. */
@@ -50,7 +50,9 @@ export function Findings({ result, selectedId }: { result: Result; selectedId: s
                 <Sign severity={finding.severity} />
                 <span>
                   <strong>{finding.title}</strong>
-                  <small>{pathOf(finding.location)}</small>
+                  <small>
+                    {pathOf(finding.location)} <Look finding={finding} />
+                  </small>
                 </span>
               </a>
             </li>
