@@ -5,9 +5,11 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+import tempfile
 import threading
 import time
 import webbrowser
+from dataclasses import replace
 from pathlib import Path
 
 from wapt import __version__, ownership, storage
@@ -19,6 +21,7 @@ from wapt.rulebook import load_rules
 from wapt.scope import DEFAULT_SCOPE_FILE, load_scope
 from wapt.urls import is_local_host, normalise_host, parse_url
 
+NEEDS_DASHBOARD = 'The dashboard needs two more packages. Run: python -m pip install -e ".[all]"'
 EXIT_OK, EXIT_REFUSED, EXIT_FAILED = 0, 2, 3
 
 
@@ -91,7 +94,7 @@ def _serve(args: argparse.Namespace) -> int:
     try:
         from wapt.api.app import make_server
     except ImportError:
-        raise WaptError('The dashboard needs two more packages. Run: python -m pip install -e ".[all]"') from None
+        raise WaptError(NEEDS_DASHBOARD) from None
 
     load_scope(args.scope)  # say so now if the scope file is missing or wrong
     server, listener = make_server(_settings(args), args.port)
@@ -103,6 +106,22 @@ def _serve(args: argparse.Namespace) -> int:
         threading.Timer(1, webbrowser.open, [address]).start()
     server.run(sockets=[listener])
     return EXIT_OK
+
+
+def _self_scan(args: argparse.Namespace) -> int:
+    try:
+        from wapt.api.app import run_in_background
+    except ImportError:
+        raise WaptError(NEEDS_DASHBOARD) from None
+
+    settings = _settings(args)
+    # The dashboard gets an empty results folder, so past scans can't change what WAPT sees.
+    with tempfile.TemporaryDirectory(prefix="wapt-self-") as empty, run_in_background(
+        replace(settings, scans_dir=Path(empty)), args.port
+    ) as port:
+        print(f"The dashboard is running at http://localhost:{port}/. WAPT will now scan it.")
+        scan = run_scan(f"http://localhost:{port}/", settings, progress=_show_progress)
+    return print_summary(scan)
 
 
 def _token(args: argparse.Namespace) -> int:
@@ -167,6 +186,10 @@ def build_parser() -> argparse.ArgumentParser:
     serve.add_argument("--port", type=int, default=8787, help="default: 8787")
     serve.add_argument("--open", action="store_true", help="open the dashboard in your browser")
     serve.set_defaults(run=_serve)
+
+    self_scan = commands.add_parser("self-scan", help="start the dashboard and run WAPT against it")
+    self_scan.add_argument("--port", type=int, default=8786, help="default: 8786")
+    self_scan.set_defaults(run=_self_scan)
 
     token = commands.add_parser("token", help="make the token that proves a site is yours")
     token.add_argument("host", help="for example myapp.example.com")

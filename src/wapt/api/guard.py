@@ -15,6 +15,21 @@ import hmac
 import json
 import secrets
 
+# Sent with every answer. WAPT found these missing when it first scanned its own dashboard.
+SECURITY_HEADERS = {
+    "content-security-policy": (
+        "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; "
+        "connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    ),
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+}
+# For /plain and saved reports, which have their styles inside the page and no scripts at all.
+# Each page also carries a stricter policy of its own that names its exact styles.
+PAGE_POLICY = (
+    "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+)
 TOKEN_HEADER = "x-wapt-token"
 SAFE_METHODS = frozenset({"GET", "HEAD"})
 
@@ -51,14 +66,27 @@ class Guard:
             return await self.app(scope, receive, send)
         if scope["type"] != "http":
             return None
+
+        async def send_with_headers(message):
+            if message["type"] == "http.response.start":
+                sent = {name.decode("latin-1").lower() for name, _ in message["headers"]}
+                extra = dict(SECURITY_HEADERS)
+                if scope["path"].startswith("/api/"):
+                    extra["cache-control"] = "no-store"
+                message["headers"] = [
+                    *message["headers"],
+                    *((name.encode(), value.encode()) for name, value in extra.items() if name not in sent),
+                ]
+            await send(message)
+
         headers: dict[str, list[str]] = {}
         for name, value in scope["headers"]:
             headers.setdefault(name.decode("latin-1").lower(), []).append(value.decode("latin-1"))
         reason = self.refusal(scope["method"], scope["path"], headers)
         if reason is None:
-            return await self.app(scope, receive, send)
+            return await self.app(scope, receive, send_with_headers)
         body = json.dumps({"detail": reason}).encode()
-        await send(
+        await send_with_headers(
             {
                 "type": "http.response.start",
                 "status": 403,

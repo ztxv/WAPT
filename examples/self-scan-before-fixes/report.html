@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;sha256-vURmnvVGicPP7eybodhCBAqrX1WXlNt0Men3wEtx9uw=&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>WAPT report: http://localhost:8786/</title>
+<style>/* Shared by the saved HTML reports and the API's /plain page. No outside files, no scripts. */
+:root {
+  /* The same road-sign colors as the dashboard. */
+  --ink: #14211e; --soft: #4b5d58; --line: #c6d0cc; --ground: #e9eeeb; --sheet: #fff;
+  --brand: #07513d;
+  --critical: #b11222; --high: #f07d1a; --medium: #f8c21c; --low: #1a5da6; --info: #56666a;
+  --ok: #0a6b4f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 1.0625rem/1.55 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: var(--brand); text-underline-offset: .15em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--low); outline-offset: 3px; }
+main { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem; }
+header { max-width: 64rem; margin: 0 auto; padding: 1.25rem 1.25rem 0; }
+header > div { background: var(--brand); color: #fff; border-radius: 20px; padding: 2.25rem 2.5rem; outline: 3px solid #fff; outline-offset: -11px; }
+header a { color: #fff; }
+header p { margin: .25rem 0; color: #d3e5de; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.1; margin: .4rem 0 .75rem; letter-spacing: -.02em; }
+h2 { font-size: 1.5rem; line-height: 1.2; margin: 3rem 0 1rem; letter-spacing: -.01em; }
+h3 { font-size: 1rem; margin: 1.5rem 0 .2rem; }
+p { max-width: 44rem; }
+.verdict { font-size: 1.25rem; margin: 2rem 0 0; }
+.notice { background: #fff6d9; border-left: 8px solid var(--medium); padding: .75rem 1rem; max-width: none; }
+
+/* Severity is always a word on a sign-coloured panel, never colour alone. */
+.sign { display: inline-block; min-width: 5.6rem; padding: .3rem .6rem; border-radius: 7px; text-align: center; font-weight: 700; color: #fff; outline: 1.5px solid currentColor; outline-offset: -4.5px; }
+.critical { background: var(--critical); } .low { background: var(--low); } .info { background: var(--info); }
+.high { background: var(--high); color: #1b0f02; } .medium { background: var(--medium); color: #1d1600; }
+
+.first { list-style: none; margin: 0; padding: 0; background: var(--sheet); border-radius: 14px; }
+.first li { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; padding: 1.1rem 1.25rem; }
+.first li + li { border-top: 1px solid var(--line); }
+.first .sign { min-width: 7rem; padding: .7rem .6rem; font-size: 1.1rem; }
+.first strong { font-size: 1.2rem; line-height: 1.25; }
+.first p { margin: .35rem 0 0; }
+
+details { background: var(--sheet); border-radius: 8px; margin: .5rem 0; }
+summary { cursor: pointer; padding: .8rem 1rem; display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.4rem; line-height: 1; width: 1rem; text-align: center; color: var(--brand); }
+details[open] > summary::after { content: "\2212"; }
+summary b { flex: 1 1 16rem; }
+summary span:last-of-type { color: var(--soft); font-size: .9375rem; }
+details > div { padding: 0 1rem 1.25rem; border-top: 1px solid var(--line); }
+details p { margin: 0; }
+dl { margin: 0; } dt { font-weight: 600; margin-top: .5rem; } dd { margin: 0; }
+code, pre { font-family: Consolas, Menlo, monospace; font-size: .9375rem; }
+pre { background: var(--ground); padding: .6rem .8rem; margin: .2rem 0 0; border-radius: 4px; white-space: pre-wrap; }
+.text { white-space: pre-line; }
+
+table { border-collapse: collapse; width: 100%; background: var(--sheet); border-radius: 8px; }
+th, td { text-align: left; vertical-align: top; padding: .7rem 1rem; border-bottom: 1px solid var(--line); }
+tbody tr:last-child > * { border-bottom: 0; }
+td p { margin: .3rem 0 0; color: var(--soft); font-size: .9375rem; }
+.passed { color: var(--ok); font-weight: 700; } .findings { color: var(--critical); font-weight: 700; }
+.could_not_check { color: #7a4b00; font-weight: 700; } .not_applicable { color: var(--soft); font-weight: 700; }
+footer { max-width: 64rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; color: var(--soft); font-size: .9375rem; }
+@media (max-width: 40rem) {
+  header > div { padding: 1.75rem 1.5rem; }
+  .first li { grid-template-columns: 1fr; gap: .6rem; }
+  .first .sign { justify-self: start; }
+  .stack, .stack tbody, .stack tr, .stack td, .stack th { display: block; }
+  .stack thead { display: none; }
+  .stack td, .stack th { border: 0; padding: .15rem 1rem; }
+  .stack tr { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .stack tr:last-child { border-bottom: 0; }
+}
+@media print { body { background: #fff; } header > div { background: none; color: var(--ink); outline-color: var(--ink); } header p { color: inherit; } }
+</style>
+</head>
+<body>
+<header><div><p>WAPT scan report</p><h1>http://localhost:8786/</h1><p>Scanned 23 December 2026, 19:25 UTC</p></div></header>
+<main><p class="verdict">WAPT found 4 problems: 2 medium, 1 low and 1 info.</p><h2>Fix these 3 first</h2><ol class="first"><li><span class="sign medium">Medium</span><div><strong><a href="#HEADERS-001-4698dc2b">No Content Security Policy</a></strong><p>Send a Content-Security-Policy header that only allows scripts from your own site.</p></div></li><li><span class="sign medium">Medium</span><div><strong><a href="#HEADERS-005-50836467">Other sites can show this site inside theirs</a></strong><p>Tell browsers not to show your site inside other sites.</p></div></li><li><span class="sign low">Low</span><div><strong><a href="#HEADERS-006-44e10b1d">Browsers may guess file types</a></strong><p>Send this header on every answer, including files and API calls.</p></div></li></ol><h2>Everything WAPT found</h2><details id="HEADERS-001-4698dc2b">
+<summary><span class="sign medium">Medium</span><b>No Content Security Policy</b><span>HEADERS-001</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">The site doesn&#x27;t tell the browser which scripts are allowed to run on its pages.</p>
+<h3>Where</h3><p><code>http://localhost:8786/</code></p>
+<h3>Evidence</h3><dl><dt>Missing header</dt><dd><pre>The Content-Security-Policy header was not sent.</pre></dd><dt>Pages affected</dt><dd><pre>1 of 2: /</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">If someone manages to slip their own script into a page, for example through a comment box, nothing stops it from running. A Content Security Policy is the safety net that blocks scripts you didn&#x27;t approve.</p>
+<h3>How to fix it</h3><p class="text">Send a Content-Security-Policy header that only allows scripts from your own site.
+A good starting point is:
+Content-Security-Policy: default-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; frame-ancestors &#x27;none&#x27;
+Add other addresses only when something you use needs them. To test safely first, send the same value as Content-Security-Policy-Report-Only and look for messages in the browser&#x27;s console.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/693.html" rel="noreferrer">CWE-693: Protection Mechanism Failure</a></li><li><a href="https://cwe.mitre.org/data/definitions/79.html" rel="noreferrer">CWE-79: Cross-site Scripting</a></li></ul>
+</div>
+</details><details id="HEADERS-005-50836467">
+<summary><span class="sign medium">Medium</span><b>Other sites can show this site inside theirs</b><span>HEADERS-005</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">Nothing stops another website from loading this site in an invisible frame.</p>
+<h3>Where</h3><p><code>http://localhost:8786/</code></p>
+<h3>Evidence</h3><dl><dt>Missing protection</dt><dd><pre>Neither X-Frame-Options nor a frame-ancestors rule was sent.</pre></dd><dt>Pages affected</dt><dd><pre>2 of 2: /, /plain</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">A trick site can place your real page, unseen, under its own buttons. Someone who thinks they are clicking the trick site is really clicking inside your app while logged in. This is called clickjacking.</p>
+<h3>How to fix it</h3><p class="text">Tell browsers not to show your site inside other sites.
+Add frame-ancestors &#x27;none&#x27; to your Content-Security-Policy header, or use &#x27;self&#x27; if your own pages need to frame each other. This rule only works in a header, not in a meta tag. For very old browsers you can also send X-Frame-Options: DENY.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/1021.html" rel="noreferrer">CWE-1021: Improper Restriction of Rendered UI Layers or Frames</a></li></ul>
+</div>
+</details><details id="HEADERS-006-44e10b1d">
+<summary><span class="sign low">Low</span><b>Browsers may guess file types</b><span>HEADERS-006</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">The site doesn&#x27;t tell browsers to trust the file types it sends.</p>
+<h3>Where</h3><p><code>http://localhost:8786/</code></p>
+<h3>Evidence</h3><dl><dt>Missing header</dt><dd><pre>The X-Content-Type-Options header was not sent.</pre></dd><dt>Pages affected</dt><dd><pre>2 of 2: /, /plain</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">Without this, a browser may treat a file as something it isn&#x27;t. If your app lets people upload files, one made to look harmless could be run as a script.</p>
+<h3>How to fix it</h3><p class="text">Send this header on every answer, including files and API calls.
+X-Content-Type-Options: nosniff</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/693.html" rel="noreferrer">CWE-693: Protection Mechanism Failure</a></li></ul>
+</div>
+</details><details id="HEADERS-007-d2d86559">
+<summary><span class="sign info">Info</span><b>No referrer policy is set</b><span>HEADERS-007</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">The site doesn&#x27;t say how much of a page&#x27;s address to share when a visitor follows a link to another site.</p>
+<h3>Where</h3><p><code>http://localhost:8786/</code></p>
+<h3>Evidence</h3><dl><dt>Missing header</dt><dd><pre>The Referrer-Policy header was not sent.</pre></dd><dt>Pages affected</dt><dd><pre>1 of 2: /</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">Current browsers use a safe setting by themselves, so the risk is small. Setting it yourself protects people on older browsers and makes your choice clear.</p>
+<h3>How to fix it</h3><p class="text">Send a Referrer-Policy header so that full addresses stay private.
+Referrer-Policy: strict-origin-when-cross-origin</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/200.html" rel="noreferrer">CWE-200: Exposure of Sensitive Information to an Unauthorized Actor</a></li></ul>
+</div>
+</details><h2 id="checks">What was checked</h2><table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Security headers</th><td><span class="findings">Problems found</span><p>The always-use-HTTPS header (HSTS) wasn&#x27;t checked, because it only works over HTTPS.</p></td></tr><tr><th scope="row">Exposed files</th><td><span class="passed">Passed</span></td></tr><tr><th scope="row">Cookies</th><td><span class="passed">Passed</span><p>No cookies were set on the pages WAPT saw. Cookies set after logging in weren&#x27;t checked.</p></td></tr><tr><th scope="row">HTTP to HTTPS redirect</th><td><span class="not_applicable">Doesn&#x27;t apply</span><p>This is a local address, and apps under development often have no HTTPS. Scan the published site to check this.</p></td></tr><tr><th scope="row">Secrets in front-end code</th><td><span class="passed">Passed</span></td></tr><tr><th scope="row">Access from other websites (CORS)</th><td><span class="passed">Passed</span></td></tr></tbody></table><h2>What WAPT looked at</h2><p>2 pages and 1 script, using 24 requests.</p><ul><li><code>http://localhost:8786/</code></li><li><code>http://localhost:8786/plain</code></li><li><code>http://localhost:8786/assets/index-D0str7IG.js</code></li></ul><p>Scan 20261223-192515-06e515, WAPT 0.1.0, rules version 1.</p></main>
+<footer>WAPT looks for common mistakes from the outside. A clean report doesn't prove that an app is secure.</footer>
+</body>
+</html>

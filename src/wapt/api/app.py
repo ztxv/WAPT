@@ -5,6 +5,10 @@ from __future__ import annotations
 import mimetypes
 import os
 import socket
+import threading
+import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Annotated
 
@@ -15,7 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, StringConstraints
 
 from wapt import __version__, storage
-from wapt.api.guard import Guard
+from wapt.api.guard import PAGE_POLICY, Guard
 from wapt.api.jobs import BusyError, Jobs
 from wapt.api.plain import render_plain
 from wapt.engine import Settings
@@ -43,6 +47,7 @@ def create_app(settings: Settings, port: int = DEFAULT_PORT, web_dir: Path = WEB
     guard = Guard(app, port)
     app.state.jobs = jobs
     index = web_dir / "index.html"
+    page_headers = {"Content-Security-Policy": PAGE_POLICY}
 
     @app.exception_handler(WaptError)
     async def explain(request: Request, error: WaptError) -> JSONResponse:
@@ -98,12 +103,12 @@ def create_app(settings: Settings, port: int = DEFAULT_PORT, web_dir: Path = WEB
             raise HTTPException(404, str(error)) from None
         if not path.is_file():
             raise HTTPException(404, "There is no saved report with that id.")
-        return FileResponse(path, media_type="text/html; charset=utf-8")
+        return FileResponse(path, media_type="text/html; charset=utf-8", headers=page_headers)
 
     @app.get("/plain")
     def plain() -> HTMLResponse:
         folder = str(settings.scans_dir.resolve())
-        return HTMLResponse(render_plain(storage.list_scans(settings.scans_dir), folder, not index.is_file()))
+        return HTMLResponse(render_plain(storage.list_scans(settings.scans_dir), folder, not index.is_file()), headers=page_headers)
 
     @app.get("/")
     def home():
@@ -132,3 +137,21 @@ def make_server(
     app = create_app(settings, listener.getsockname()[1], web_dir)
     config = uvicorn.Config(app, log_level="warning", access_log=False, server_header=False, lifespan="off", ws="none")
     return uvicorn.Server(config), listener
+
+
+@contextmanager
+def run_in_background(settings: Settings, port: int = 0) -> Iterator[int]:
+    """Run the dashboard while the block runs. Gives the port it is using."""
+    server, listener = make_server(settings, port)
+    thread = threading.Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
+    thread.start()
+    try:
+        while not server.started and thread.is_alive():
+            time.sleep(0.02)
+        if not server.started:
+            raise WaptError("The dashboard could not be started.")
+        yield listener.getsockname()[1]
+    finally:
+        server.should_exit = True
+        thread.join(5)
+        listener.close()

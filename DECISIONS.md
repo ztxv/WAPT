@@ -125,3 +125,12 @@ Choices made while building WAPT, with the reason for each. The newest step is a
 
 - **If WAPT stops, results already on screen stay readable** under a message that says how to restart it and which
   folder holds the saved reports. The page recovers by itself once WAPT is back.
+
+## Step 11: WAPT scans itself
+
+- **I left the security headers off the API in step 8 on purpose**, so that this scan would be a real test.
+  WAPT found four problems: no Content Security Policy, no frame protection, no `nosniff`, and
+  no referrer policy. All four are fixed. The before and after reports are in `examples/`.
+- **Self-scan starts the dashboard with an empty results folder**, so saved scans can't change the outcome.
+- **Saved reports are served with a slightly looser style rule than the dashboard**, because their styles are inside
+  the page. Scripts are blocked completely there.

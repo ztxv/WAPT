@@ -1,0 +1,91 @@
+{
+  "format": "wapt-result",
+  "format_version": "1.0",
+  "tool": {
+    "name": "WAPT",
+    "version": "0.1.0",
+    "rules_version": "1"
+  },
+  "scan": {
+    "id": "20261223-192543-8786b9",
+    "mode": "web",
+    "target": "http://localhost:8786/",
+    "status": "complete",
+    "error": null,
+    "started_at": "2026-12-23T19:25:38+00:00",
+    "finished_at": "2026-12-23T19:25:43+00:00"
+  },
+  "summary": {
+    "total": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "top_fixes": []
+  },
+  "checks": [
+    {
+      "id": "headers",
+      "title": "Security headers",
+      "status": "passed",
+      "problems": [],
+      "notes": [
+        "The always-use-HTTPS header (HSTS) wasn't checked, because it only works over HTTPS."
+      ]
+    },
+    {
+      "id": "files",
+      "title": "Exposed files",
+      "status": "passed",
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "status": "passed",
+      "problems": [],
+      "notes": [
+        "No cookies were set on the pages WAPT saw. Cookies set after logging in weren't checked."
+      ]
+    },
+    {
+      "id": "https",
+      "title": "HTTP to HTTPS redirect",
+      "status": "not_applicable",
+      "problems": [],
+      "notes": [
+        "This is a local address, and apps under development often have no HTTPS. Scan the published site to check this."
+      ]
+    },
+    {
+      "id": "secrets",
+      "title": "Secrets in front-end code",
+      "status": "passed",
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": "cors",
+      "title": "Access from other websites (CORS)",
+      "status": "passed",
+      "problems": [],
+      "notes": []
+    }
+  ],
+  "findings": [],
+  "coverage": {
+    "pages": [
+      "http://localhost:8786/",
+      "http://localhost:8786/plain"
+    ],
+    "scripts": [
+      "http://localhost:8786/assets/index-D0str7IG.js"
+    ],
+    "notes": [],
+    "requests_sent": 24
+  }
+}
