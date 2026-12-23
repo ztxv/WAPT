@@ -175,6 +175,9 @@ Choices made while building WAPT, with the reason for each. The newest step is a
 
 No step was skipped. These parts have limits you should know about:
 
+- **Mac hasn't been tested.** GitHub had no free Mac machine on December 23, so that job never started. All 384 tests,
+  the demo and the self-scan passed on Windows and Linux. To try Mac again, open the Actions tab on GitHub, open the
+  latest "Tests" run and choose "Re-run failed jobs".
 - **Scanning a real site online hasn't been tried**, because I was told not to scan any. The ownership token, DNS lookup
   and address checks are tested with stand-ins only. Try your own site carefully the first time.
 - **The dashboard has only been looked at in Chromium.** Firefox and Safari haven't been tried.
