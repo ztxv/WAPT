@@ -61,3 +61,12 @@ Choices made while building WAPT, with the reason for each. The newest step is a
 - **Every pattern that searches text from a scanned site has a length limit.** While testing I found that
   my first masking pattern took over a second on 5,000 characters, so a hostile page could have
   stalled the scanner. It's fixed, and a test covers it.
+
+## Step 5: cookies and HTTPS
+
+- **Cookies are judged by their name.** Names like `session` or `auth_token` get the full set of rules
+  with "medium" confidence. Others get one "info" finding, because a color theme cookie isn't a risk.
+- **Cookie values are never stored**, and neither is the expiry date, which would make two scans differ.
+- **On `http://localhost` the Secure flag isn't judged and the redirect check says "Doesn't apply"**,
+  since that is how apps normally run during development. The published site gets both checks.
+- **A closed HTTP port passes the redirect check. A port that times out is "couldn't check".**

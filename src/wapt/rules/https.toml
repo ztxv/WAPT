@@ -1,0 +1,15 @@
+# Using HTTPS everywhere.
+
+[[rule]]
+id = "HTTPS-001"
+check = "https"
+title = "The site also works without encryption"
+severity = "medium"
+confidence = "high"
+trigger = "The plain http:// address answers with a page (status below 400) and doesn't redirect to an https:// address."
+what = "Someone who opens the http:// version of the address gets the site over an unencrypted connection, and isn't sent to the secure one."
+why = "On a shared network, others can read everything sent over that connection, including passwords, and can change what the visitor sees."
+fix = """
+Redirect every http:// address to its https:// version.
+Most hosting services do this for you or have an "Always use HTTPS" or "Force HTTPS" switch. If you run your own server, answer every plain HTTP request with a 301 or 308 redirect to https://."""
+references = ["OWASP A04:2025", "CWE-319"]
