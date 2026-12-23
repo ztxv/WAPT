@@ -1,0 +1,119 @@
+# Security headers: short instructions a site sends with each page, telling the browser which
+# protections to switch on.
+#
+# In `fix`, the first line is a one-sentence summary. It's shown alone in the "fix first" list.
+
+[[rule]]
+id = "HEADERS-001"
+check = "headers"
+title = "No Content Security Policy"
+severity = "medium"
+confidence = "high"
+trigger = "A page has no Content-Security-Policy header and no matching meta tag. A report-only policy counts as missing, because it blocks nothing."
+what = "The site doesn't tell the browser which scripts are allowed to run on its pages."
+why = "If someone manages to slip their own script into a page, for example through a comment box, nothing stops it from running. A Content Security Policy is the safety net that blocks scripts you didn't approve."
+fix = """
+Send a Content-Security-Policy header that only allows scripts from your own site.
+A good starting point is:
+Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
+Add other addresses only when something you use needs them. To test safely first, send the same value as Content-Security-Policy-Report-Only and look for messages in the browser's console."""
+references = ["OWASP A02:2025", "CWE-693", "CWE-79"]
+
+[[rule]]
+id = "HEADERS-002"
+check = "headers"
+title = "Content Security Policy is too loose"
+severity = "medium"
+confidence = "medium"
+trigger = "Every policy on a page allows inline scripts without a nonce or hash, allows scripts from anywhere (*, http:, https: or data:), allows 'unsafe-eval', or sets no rule for scripts."
+what = "The site has a Content Security Policy, but it leaves a gap that lets unapproved scripts run."
+why = "The policy looks like protection but wouldn't stop a script that someone slipped into the page, which is the main thing it is for."
+fix = """
+Tighten the script rule in your policy so it only allows scripts you chose.
+Remove 'unsafe-inline', 'unsafe-eval', * and https: from script-src. Move inline scripts into files, or give each one a nonce (a random value your server makes for every page). Most frameworks have a guide for this: search for its name plus "CSP nonce"."""
+references = ["OWASP A02:2025", "CWE-693", "CWE-79"]
+
+[[rule]]
+id = "HEADERS-003"
+check = "headers"
+title = "Browsers aren't told to always use HTTPS"
+severity = "medium"
+confidence = "high"
+trigger = "A page is served over HTTPS without a Strict-Transport-Security header, or with one that has no valid max-age, or max-age=0."
+what = "The site works over HTTPS, but it doesn't send the Strict-Transport-Security header (HSTS), which makes browsers refuse plain HTTP from then on."
+why = "On a shared network such as café Wi-Fi, someone could keep a visitor on the unencrypted version of the site and read or change what they send."
+fix = """
+Send the Strict-Transport-Security header on every HTTPS page.
+Strict-Transport-Security: max-age=31536000
+Browsers remember this for a year, so first make sure HTTPS works on the whole site. Add "; includeSubDomains" only if every subdomain uses HTTPS as well."""
+references = ["OWASP A04:2025", "CWE-319"]
+
+[[rule]]
+id = "HEADERS-004"
+check = "headers"
+title = "The always-use-HTTPS setting expires too soon"
+severity = "low"
+confidence = "high"
+trigger = "Strict-Transport-Security has a max-age above 0 but under 180 days (15552000 seconds)."
+what = "The site tells browsers to always use HTTPS, but only for a short time."
+why = "Once the time runs out, a returning visitor can be kept on the unencrypted version of the site again."
+fix = """
+Raise max-age to one year.
+Strict-Transport-Security: max-age=31536000"""
+references = ["OWASP A04:2025", "CWE-319"]
+
+[[rule]]
+id = "HEADERS-005"
+check = "headers"
+title = "Other sites can show this site inside theirs"
+severity = "medium"
+confidence = "high"
+trigger = "A page has neither X-Frame-Options (DENY or SAMEORIGIN) nor a Content-Security-Policy header whose frame-ancestors rule limits who can frame it."
+what = "Nothing stops another website from loading this site in an invisible frame."
+why = "A trick site can place your real page, unseen, under its own buttons. Someone who thinks they are clicking the trick site is really clicking inside your app while logged in. This is called clickjacking."
+fix = """
+Tell browsers not to show your site inside other sites.
+Add frame-ancestors 'none' to your Content-Security-Policy header, or use 'self' if your own pages need to frame each other. This rule only works in a header, not in a meta tag. For very old browsers you can also send X-Frame-Options: DENY."""
+references = ["OWASP A02:2025", "CWE-1021"]
+
+[[rule]]
+id = "HEADERS-006"
+check = "headers"
+title = "Browsers may guess file types"
+severity = "low"
+confidence = "high"
+trigger = "A page has no X-Content-Type-Options header with the value nosniff."
+what = "The site doesn't tell browsers to trust the file types it sends."
+why = "Without this, a browser may treat a file as something it isn't. If your app lets people upload files, one made to look harmless could be run as a script."
+fix = """
+Send this header on every answer, including files and API calls.
+X-Content-Type-Options: nosniff"""
+references = ["OWASP A02:2025", "CWE-693"]
+
+[[rule]]
+id = "HEADERS-007"
+check = "headers"
+title = "No referrer policy is set"
+severity = "info"
+confidence = "high"
+trigger = "A page has no Referrer-Policy header and no referrer meta tag."
+what = "The site doesn't say how much of a page's address to share when a visitor follows a link to another site."
+why = "Current browsers use a safe setting by themselves, so the risk is small. Setting it yourself protects people on older browsers and makes your choice clear."
+fix = """
+Send a Referrer-Policy header so that full addresses stay private.
+Referrer-Policy: strict-origin-when-cross-origin"""
+references = ["OWASP A02:2025", "CWE-200"]
+
+[[rule]]
+id = "HEADERS-008"
+check = "headers"
+title = "Full page addresses are shared with other sites"
+severity = "low"
+confidence = "high"
+trigger = "The Referrer-Policy in use is unsafe-url or no-referrer-when-downgrade."
+what = "When a visitor follows a link to another site, that site receives the full address of the page they were on."
+why = "Page addresses can hold private details, such as user names, search terms or password reset links."
+fix = """
+Change the Referrer-Policy header to a safer value.
+Referrer-Policy: strict-origin-when-cross-origin"""
+references = ["OWASP A02:2025", "CWE-200"]
