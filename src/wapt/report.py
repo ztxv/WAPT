@@ -26,6 +26,9 @@ STATUS_WORDS = {
 }
 
 
+COULDNT = "Couldn't check: "
+
+
 def esc(value: object) -> str:
     return escape(str(value), quote=True)
 
@@ -108,7 +111,9 @@ def _checks(result: dict) -> str:
     rows = "".join(
         f'<tr><th scope="row">{esc(check["title"])}</th>'
         f'<td><span class="{esc(check["status"])}">{esc(STATUS_WORDS[check["status"]])}</span>'
-        + "".join(f"<p>Couldn't check: {esc(text)}</p>" for text in check["problems"])
+        + "".join(
+            f"<p>{COULDNT if check['status'] == 'findings' else ''}{esc(text)}</p>" for text in check["problems"]
+        )
         + "".join(f"<p>{esc(text)}</p>" for text in check["notes"])
         + "</td></tr>"
         for check in result["checks"]

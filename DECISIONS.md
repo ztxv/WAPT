@@ -106,3 +106,22 @@ Choices made while building WAPT, with the reason for each. The newest step is a
   ownership, so it can't get around them.
 - **The API also serves `/plain`** (step 10), since the pages belong together and it's the fallback
   until the dashboard exists.
+
+## Step 9: the dashboard
+
+- **The look comes from road signs**, which already solve this problem: say how serious something is, in a word
+  and a color, to someone in a hurry. The scan summary is laid out like a highway distance sign.
+- **Overpass is the typeface.** It's free, based on US highway lettering, and bundled with the dashboard. Nothing
+  loads from another website.
+- **React and React DOM are the only packages in the finished dashboard.** Pages switch with a few lines of code
+  instead of a router package.
+- **The built dashboard is committed**, in `src/wapt/web`, so starting it needs Python only. A test
+  fails if the built files fall behind the source.
+- **On a local site the dashboard asks for a port**, unless the scope file gives a `url`.
+- **There are no automated browser tests in the repo.** I tested the dashboard by hand in Chromium at
+  desktop and phone sizes, because adding a browser test tool would be a large dependency.
+
+## Step 10: plain view
+
+- **If WAPT stops, results already on screen stay readable** under a message that says how to restart it and which
+  folder holds the saved reports. The page recovers by itself once WAPT is back.

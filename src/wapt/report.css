@@ -1,9 +1,10 @@
 /* Shared by the saved HTML reports and the API's /plain page. No outside files, no scripts. */
 :root {
-  --ink: #13282c; --soft: #4a6065; --line: #c3d0d1; --ground: #e6edec; --sheet: #fff;
-  --brand: #0b3b47;
-  --critical: #a80f1c; --high: #e2650b; --medium: #f5bd1f; --low: #1d5c9e; --info: #58696d;
-  --ok: #17693f;
+  /* The same road-sign colors as the dashboard. */
+  --ink: #14211e; --soft: #4b5d58; --line: #c6d0cc; --ground: #e9eeeb; --sheet: #fff;
+  --brand: #07513d;
+  --critical: #b11222; --high: #f07d1a; --medium: #f8c21c; --low: #1a5da6; --info: #56666a;
+  --ok: #0a6b4f;
 }
 * { box-sizing: border-box; }
 body {
@@ -13,10 +14,11 @@ body {
 }
 a { color: var(--brand); text-underline-offset: .15em; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--low); outline-offset: 3px; }
-main, header > div { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
-header { background: var(--brand); color: #fff; padding: 2rem 0 2.25rem; }
+main { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem; }
+header { max-width: 64rem; margin: 0 auto; padding: 1.25rem 1.25rem 0; }
+header > div { background: var(--brand); color: #fff; border-radius: 20px; padding: 2.25rem 2.5rem; outline: 3px solid #fff; outline-offset: -11px; }
 header a { color: #fff; }
-header p { margin: .25rem 0; color: #cfe0e2; }
+header p { margin: .25rem 0; color: #d3e5de; }
 h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.1; margin: .4rem 0 .75rem; letter-spacing: -.02em; }
 h2 { font-size: 1.5rem; line-height: 1.2; margin: 3rem 0 1rem; letter-spacing: -.01em; }
 h3 { font-size: 1rem; margin: 1.5rem 0 .2rem; }
@@ -25,15 +27,14 @@ p { max-width: 44rem; }
 .notice { background: #fff6d9; border-left: 8px solid var(--medium); padding: .75rem 1rem; max-width: none; }
 
 /* Severity is always a word on a sign-coloured panel, never colour alone. */
-.sign { display: inline-block; min-width: 5.6rem; padding: .2rem .6rem; border-radius: 4px; text-align: center; font-weight: 700; color: #fff; }
+.sign { display: inline-block; min-width: 5.6rem; padding: .3rem .6rem; border-radius: 7px; text-align: center; font-weight: 700; color: #fff; outline: 1.5px solid currentColor; outline-offset: -4.5px; }
 .critical { background: var(--critical); } .low { background: var(--low); } .info { background: var(--info); }
-.high { background: var(--high); color: #1c0d00; } .medium { background: var(--medium); color: #221800; }
+.high { background: var(--high); color: #1b0f02; } .medium { background: var(--medium); color: #1d1600; }
 
-.first { list-style: none; margin: 0; padding: 0; background: var(--sheet); border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
-.first li { display: grid; grid-template-columns: 8rem 1fr; }
-.first li + li { border-top: 2px solid var(--ink); }
-.first .sign { border-radius: 0; display: grid; place-items: center; font-size: 1.1rem; }
-.first div { padding: 1rem 1.25rem; }
+.first { list-style: none; margin: 0; padding: 0; background: var(--sheet); border-radius: 14px; }
+.first li { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; padding: 1.1rem 1.25rem; }
+.first li + li { border-top: 1px solid var(--line); }
+.first .sign { min-width: 7rem; padding: .7rem .6rem; font-size: 1.1rem; }
 .first strong { font-size: 1.2rem; line-height: 1.25; }
 .first p { margin: .35rem 0 0; }
 
@@ -57,14 +58,15 @@ tbody tr:last-child > * { border-bottom: 0; }
 td p { margin: .3rem 0 0; color: var(--soft); font-size: .9375rem; }
 .passed { color: var(--ok); font-weight: 700; } .findings { color: var(--critical); font-weight: 700; }
 .could_not_check { color: #7a4b00; font-weight: 700; } .not_applicable { color: var(--soft); font-weight: 700; }
-footer { max-width: 62rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; color: var(--soft); font-size: .9375rem; }
+footer { max-width: 64rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; color: var(--soft); font-size: .9375rem; }
 @media (max-width: 40rem) {
-  .first li { grid-template-columns: 1fr; }
-  .first .sign { place-items: start; padding: .35rem 1.25rem; }
+  header > div { padding: 1.75rem 1.5rem; }
+  .first li { grid-template-columns: 1fr; gap: .6rem; }
+  .first .sign { justify-self: start; }
   .stack, .stack tbody, .stack tr, .stack td, .stack th { display: block; }
   .stack thead { display: none; }
   .stack td, .stack th { border: 0; padding: .15rem 1rem; }
   .stack tr { padding: .7rem 0; border-bottom: 1px solid var(--line); }
   .stack tr:last-child { border-bottom: 0; }
 }
-@media print { body { background: #fff; } header { background: none; color: var(--ink); } header p { color: inherit; } }
+@media print { body { background: #fff; } header > div { background: none; color: var(--ink); outline-color: var(--ink); } header p { color: inherit; } }
