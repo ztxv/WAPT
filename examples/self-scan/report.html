@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;sha256-vURmnvVGicPP7eybodhCBAqrX1WXlNt0Men3wEtx9uw=&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;sha256-NNSNd/zKVM8DXfReJaq6h8B4yILVYWRh7qWpdJFiQaI=&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>WAPT report: http://localhost:8786/</title>
@@ -53,6 +53,7 @@ summary::after { content: "+"; font-size: 1.4rem; line-height: 1; width: 1rem; t
 details[open] > summary::after { content: "\2212"; }
 summary b { flex: 1 1 16rem; }
 summary span:last-of-type { color: var(--soft); font-size: .9375rem; }
+.look { font-style: normal; font-weight: 600; font-size: .875rem; border: 1.5px solid var(--soft); border-radius: 5px; padding: .05rem .4rem; margin-left: .3rem; white-space: nowrap; }
 details > div { padding: 0 1rem 1.25rem; border-top: 1px solid var(--line); }
 details p { margin: 0; }
 dl { margin: 0; } dt { font-weight: 600; margin-top: .5rem; } dd { margin: 0; }
@@ -81,8 +82,8 @@ footer { max-width: 64rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; colo
 </style>
 </head>
 <body>
-<header><div><p>WAPT scan report</p><h1>http://localhost:8786/</h1><p>Scanned 23 December 2026, 19:25 UTC</p></div></header>
-<main><p class="verdict">WAPT found no problems in the things it was able to check.</p><h2 id="checks">What was checked</h2><table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Security headers</th><td><span class="passed">Passed</span><p>The always-use-HTTPS header (HSTS) wasn&#x27;t checked, because it only works over HTTPS.</p></td></tr><tr><th scope="row">Exposed files</th><td><span class="passed">Passed</span></td></tr><tr><th scope="row">Cookies</th><td><span class="passed">Passed</span><p>No cookies were set on the pages WAPT saw. Cookies set after logging in weren&#x27;t checked.</p></td></tr><tr><th scope="row">HTTP to HTTPS redirect</th><td><span class="not_applicable">Doesn&#x27;t apply</span><p>This is a local address, and apps under development often have no HTTPS. Scan the published site to check this.</p></td></tr><tr><th scope="row">Secrets in front-end code</th><td><span class="passed">Passed</span></td></tr><tr><th scope="row">Access from other websites (CORS)</th><td><span class="passed">Passed</span></td></tr></tbody></table><h2>What WAPT looked at</h2><p>2 pages and 1 script, using 24 requests.</p><ul><li><code>http://localhost:8786/</code></li><li><code>http://localhost:8786/plain</code></li><li><code>http://localhost:8786/assets/index-D0str7IG.js</code></li></ul><p>Scan 20261223-192543-8786b9, WAPT 0.1.0, rules version 1.</p></main>
-<footer>WAPT looks for common mistakes from the outside. A clean report doesn't prove that an app is secure.</footer>
+<header><div><p>WAPT scan report</p><h1>http://localhost:8786/</h1><p>Scanned 23 December 2026, 19:37 UTC</p></div></header>
+<main><p class="verdict">WAPT found no problems in the things it was able to check.</p><h2 id="checks">What was checked</h2><table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Security headers</th><td><span class="passed">Passed</span><p>The always-use-HTTPS header (HSTS) wasn&#x27;t checked, because it only works over HTTPS.</p></td></tr><tr><th scope="row">Exposed files</th><td><span class="passed">Passed</span></td></tr><tr><th scope="row">Cookies</th><td><span class="passed">Passed</span><p>No cookies were set on the pages WAPT saw. Cookies set after logging in weren&#x27;t checked.</p></td></tr><tr><th scope="row">HTTP to HTTPS redirect</th><td><span class="not_applicable">Doesn&#x27;t apply</span><p>This is a local address, and apps under development often have no HTTPS. Scan the published site to check this.</p></td></tr><tr><th scope="row">Secrets in front-end code</th><td><span class="passed">Passed</span></td></tr><tr><th scope="row">Access from other websites (CORS)</th><td><span class="passed">Passed</span></td></tr></tbody></table><h2>What WAPT looked at</h2><p>2 pages and 1 script, using 24 requests.</p><ul><li><code>http://localhost:8786/</code></li><li><code>http://localhost:8786/plain</code></li><li><code>http://localhost:8786/assets/index-CSCpCbBP.js</code></li></ul><p>Scan 20261223-193733-7989d9, WAPT 0.1.0, rules version 1.</p></main>
+<footer>WAPT looks for common mistakes. A clean report doesn't prove that an app is secure.</footer>
 </body>
 </html>

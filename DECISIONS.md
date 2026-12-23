@@ -158,3 +158,23 @@ Choices made while building WAPT, with the reason for each. The newest step is a
   and Bun lock files are named in the report as not read.
 - **Testing with deliberately strange files found slow spots**: two search patterns, and the report loading
   every rule again for each finding. All are fixed, and a timing test guards against them.
+
+## Wrapping up
+
+- **I added a GitHub workflow you didn't ask for**, `.github/workflows/tests.yml`. It runs the tests on Windows, Mac and
+  Linux, because I built this on Linux and had no other way to test the rest. It only runs on pull requests or by
+  hand, since private repos have limited free minutes. Delete the file if you don't want it.
+- **The examples come from the demo apps, WAPT's own dashboard and a made-up project.** No website on the internet
+  was scanned.
+
+## Not finished or not tested
+
+No step was skipped. These parts have limits you should know about:
+
+- **Scanning a real site online hasn't been tried**, because I was told not to scan any. The ownership token, DNS lookup
+  and address checks are tested with stand-ins only. Try your own site carefully the first time.
+- **The dashboard has only been looked at in Chromium.** Firefox and Safari haven't been tried.
+- **Dashboard behavior has no automated browser tests.** I checked it by hand. The API behind it does have tests.
+- **Source code mode was tried on small sample projects and on WAPT itself**, not on a large real app. Expect some
+  false alarms and some misses.
+- **The older version of this tool wasn't used.** Nothing here is based on it.

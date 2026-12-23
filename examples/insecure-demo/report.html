@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;sha256-vURmnvVGicPP7eybodhCBAqrX1WXlNt0Men3wEtx9uw=&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;sha256-NNSNd/zKVM8DXfReJaq6h8B4yILVYWRh7qWpdJFiQaI=&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>WAPT report: https://localhost:8902/</title>
@@ -53,6 +53,7 @@ summary::after { content: "+"; font-size: 1.4rem; line-height: 1; width: 1rem; t
 details[open] > summary::after { content: "\2212"; }
 summary b { flex: 1 1 16rem; }
 summary span:last-of-type { color: var(--soft); font-size: .9375rem; }
+.look { font-style: normal; font-weight: 600; font-size: .875rem; border: 1.5px solid var(--soft); border-radius: 5px; padding: .05rem .4rem; margin-left: .3rem; white-space: nowrap; }
 details > div { padding: 0 1rem 1.25rem; border-top: 1px solid var(--line); }
 details p { margin: 0; }
 dl { margin: 0; } dt { font-weight: 600; margin-top: .5rem; } dd { margin: 0; }
@@ -81,7 +82,7 @@ footer { max-width: 64rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; colo
 </style>
 </head>
 <body>
-<header><div><p>WAPT scan report</p><h1>https://localhost:8902/</h1><p>Scanned 23 December 2026, 19:26 UTC</p></div></header>
+<header><div><p>WAPT scan report</p><h1>https://localhost:8902/</h1><p>Scanned 23 December 2026, 19:37 UTC</p></div></header>
 <main><p class="verdict">WAPT found 22 problems: 5 critical, 2 high, 8 medium, 5 low and 2 info.</p><h2>Fix these 3 first</h2><ol class="first"><li><span class="sign critical">Critical</span><div><strong><a href="#FILES-001-c1aab009">Your .env settings file is public</a></strong><p>Take the file off your site, then replace every password and key that was in it.</p></div></li><li><span class="sign critical">Critical</span><div><strong><a href="#FILES-003-3fc67831">A copy of your database is public</a></strong><p>Delete the file from your site and keep backups somewhere private.</p></div></li><li><span class="sign critical">Critical</span><div><strong><a href="#SECRETS-001-42030424">Secret key in code that anyone can read: Supabase service_role key</a></strong><p>Replace this key now, then move it to your server.</p></div></li></ol><h2>Everything WAPT found</h2><details id="FILES-001-c1aab009" open>
 <summary><span class="sign critical">Critical</span><b>Your .env settings file is public</b><span>FILES-001</span></summary>
 <div>
@@ -269,7 +270,7 @@ Some login libraries, such as Supabase in the browser, need to read their own co
 <h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/1004.html" rel="noreferrer">CWE-1004: Sensitive Cookie Without &#x27;HttpOnly&#x27; Flag</a></li></ul>
 </div>
 </details><details id="SECRETS-004-fc76ee74">
-<summary><span class="sign medium">Medium</span><b>This might be a secret key: adminSecret</b><span>SECRETS-004</span></summary>
+<summary><span class="sign medium">Medium</span><b>This might be a secret key: adminSecret <i class="look">Needs a look</i></b><span>SECRETS-004</span></summary>
 <div>
 <h3>What is wrong</h3><p class="text">Something in the public code is named like a secret and looks random. WAPT can&#x27;t tell which service it belongs to.</p>
 <h3>Where</h3><p><code>https://localhost:8902/assets/app.js</code></p>
@@ -366,7 +367,7 @@ Referrer-Policy: strict-origin-when-cross-origin</p>
 <h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
 <h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/200.html" rel="noreferrer">CWE-200: Exposure of Sensitive Information to an Unauthorized Actor</a></li></ul>
 </div>
-</details><h2 id="checks">What was checked</h2><table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Security headers</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Exposed files</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Cookies</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">HTTP to HTTPS redirect</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Secrets in front-end code</th><td><span class="findings">Problems found</span><p>Stripe or Clerk publishable key found (pk_live_****4Key). It&#x27;s meant to be public, so this is fine.</p><p>Supabase anon key found (eyJ****A9Re). It&#x27;s meant to be public, so this is fine.</p></td></tr><tr><th scope="row">Access from other websites (CORS)</th><td><span class="findings">Problems found</span></td></tr></tbody></table><h2>What WAPT looked at</h2><p>3 pages and 1 script, using 19 requests.</p><ul><li><code>https://localhost:8902/</code></li><li><code>https://localhost:8902/about</code></li><li><code>https://localhost:8902/login</code></li><li><code>https://localhost:8902/assets/app.js</code></li></ul><p>Scan 20261223-192636-baa241, WAPT 0.1.0, rules version 1.</p></main>
-<footer>WAPT looks for common mistakes from the outside. A clean report doesn't prove that an app is secure.</footer>
+</details><h2 id="checks">What was checked</h2><table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Security headers</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Exposed files</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Cookies</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">HTTP to HTTPS redirect</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Secrets in front-end code</th><td><span class="findings">Problems found</span><p>Stripe or Clerk publishable key found (pk_live_****4Key). It&#x27;s meant to be public, so this is fine.</p><p>Supabase anon key found (eyJ****A9Re). It&#x27;s meant to be public, so this is fine.</p></td></tr><tr><th scope="row">Access from other websites (CORS)</th><td><span class="findings">Problems found</span></td></tr></tbody></table><h2>What WAPT looked at</h2><p>3 pages and 1 script, using 19 requests.</p><ul><li><code>https://localhost:8902/</code></li><li><code>https://localhost:8902/about</code></li><li><code>https://localhost:8902/login</code></li><li><code>https://localhost:8902/assets/app.js</code></li></ul><p>Scan 20261223-193732-61dd98, WAPT 0.1.0, rules version 1.</p></main>
+<footer>WAPT looks for common mistakes. A clean report doesn't prove that an app is secure.</footer>
 </body>
 </html>

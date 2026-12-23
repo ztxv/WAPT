@@ -7,13 +7,13 @@
     "rules_version": "1"
   },
   "scan": {
-    "id": "20261223-192543-8786b9",
+    "id": "20261223-193733-7989d9",
     "mode": "web",
     "target": "http://localhost:8786/",
     "status": "complete",
     "error": null,
-    "started_at": "2026-12-23T19:25:38+00:00",
-    "finished_at": "2026-12-23T19:25:43+00:00"
+    "started_at": "2026-12-23T19:37:28+00:00",
+    "finished_at": "2026-12-23T19:37:33+00:00"
   },
   "summary": {
     "total": 0,
@@ -83,7 +83,7 @@
       "http://localhost:8786/plain"
     ],
     "scripts": [
-      "http://localhost:8786/assets/index-D0str7IG.js"
+      "http://localhost:8786/assets/index-CSCpCbBP.js"
     ],
     "notes": [],
     "requests_sent": 24
