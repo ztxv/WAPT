@@ -43,3 +43,21 @@ Choices made while building WAPT, with the reason for each. The newest step is a
   single-page apps. A scanner that trusts status codes would wrongly report `/.env` there.
 - **The fake keys are assembled when the demo runs.** Nothing key-shaped is stored in the repo,
   so GitHub's secret scanning has nothing to block.
+
+## Step 3: security headers
+
+- **A header that's missing on ten pages is one finding, not ten.** The evidence lists every page.
+- **A report-only policy counts as missing**, since it blocks nothing. A policy in a meta tag
+  counts, but it can't stop framing, because browsers ignore that part.
+- **A missing referrer policy is only "info"**, because current browsers use a safe setting anyway.
+- **HSTS is left out on plain-HTTP targets**, with a note saying so, because it only works over HTTPS.
+
+## Step 4: exposed files
+
+- **The list is short: eight fixed addresses, plus source maps.** Each has a test for its content, and
+  only the first 16 KB is read, so WAPT recognises a leaked database without downloading it.
+- **`.env` findings list setting names and never their values.**
+- **"Blocked" (403) counts as not exposed. A server error counts as "couldn't check".**
+- **Every pattern that searches text from a scanned site has a length limit.** While testing I found that
+  my first masking pattern took over a second on 5,000 characters, so a hostile page could have
+  stalled the scanner. It's fixed, and a test covers it.

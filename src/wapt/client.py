@@ -108,6 +108,7 @@ class SafeClient:
         self._txt_lookup, self._clock, self._sleep = txt_lookup, clock, sleep
         self._owned: dict[str, str] = {}
         self._addresses: dict[str, list[str]] = {}
+        self._tls: dict[bool, ssl.SSLContext] = {}
         self._next_slot = clock()
 
     # -- rules ---------------------------------------------------------------------------
@@ -249,16 +250,22 @@ class SafeClient:
             self._addresses[url.host] = [address]  # stay on the address that worked
             if url.scheme == "http":
                 return sock
-            context = ssl.create_default_context(cafile=certifi.where())
-            context.load_default_certs()
-            if self._local_ca_file and url.is_local:
-                context.load_verify_locations(self._local_ca_file)
             try:
-                return context.wrap_socket(sock, server_hostname=url.host)
+                return self._tls_for(url).wrap_socket(sock, server_hostname=url.host)
             except BaseException:
                 sock.close()
                 raise
         raise failure
+
+    def _tls_for(self, url: Url) -> ssl.SSLContext:
+        """Certificates are always verified. An extra one is trusted only on this computer."""
+        if url.is_local not in self._tls:
+            context = ssl.create_default_context(cafile=certifi.where())
+            context.load_default_certs()
+            if self._local_ca_file and url.is_local:
+                context.load_verify_locations(self._local_ca_file)
+            self._tls[url.is_local] = context
+        return self._tls[url.is_local]
 
     def _read(self, raw: http.client.HTTPResponse, max_bytes: int) -> tuple[bytes, bool]:
         """Read up to max_bytes, unpacking gzip, and give up on answers that drip in forever."""

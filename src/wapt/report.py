@@ -30,6 +30,10 @@ def esc(value: object) -> str:
     return escape(str(value), quote=True)
 
 
+def count(number: int, noun: str) -> str:
+    return f"{number} {noun}" if number == 1 else f"{number} {noun}s"
+
+
 def when(timestamp: str) -> str:
     moment = datetime.fromisoformat(timestamp)
     return f"{moment.day} {moment:%B %Y, %H:%M} UTC"
@@ -65,8 +69,7 @@ def verdict(result: dict) -> str:
         return f"WAPT found no problems in the things it was able to check.{ending}"
     counts = [f"{n} {name}" for name in SEVERITIES if (n := summary["by_severity"][name])]
     listed = counts[0] if len(counts) == 1 else f"{', '.join(counts[:-1])} and {counts[-1]}"
-    noun = "problem" if summary["total"] == 1 else "problems"
-    return f"WAPT found {summary['total']} {noun}: {listed}."
+    return f"WAPT found {count(summary['total'], 'problem')}: {listed}."
 
 
 def _sign(severity: str) -> str:
@@ -152,8 +155,8 @@ def render_report(result: dict) -> str:
     notes = "".join(f"<p>{esc(note)}</p>" for note in coverage["notes"])
     body.append(
         "<h2>What WAPT looked at</h2>"
-        f"<p>{len(coverage['pages'])} pages and {len(coverage['scripts'])} scripts, "
-        f"using {coverage['requests_sent']} requests.</p>{notes}<ul>{seen}</ul>"
+        f"<p>{count(len(coverage['pages']), 'page')} and {count(len(coverage['scripts']), 'script')}, "
+        f"using {count(coverage['requests_sent'], 'request')}.</p>{notes}<ul>{seen}</ul>"
     )
     tool = result["tool"]
     body.append(

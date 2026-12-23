@@ -21,7 +21,8 @@ def use_checks(monkeypatch, *runs):
     monkeypatch.setattr("wapt.engine.all_checks", lambda: fake)
 
 
-def test_only_safe_links_on_the_same_site_are_visited(tmp_path):
+def test_only_safe_links_on_the_same_site_are_visited(tmp_path, monkeypatch):
+    use_checks(monkeypatch)
     routes = {
         "/": (200, HTML, PAGE),
         "/about": (200, HTML, "<html>about"),

@@ -12,13 +12,15 @@ import re
 
 from wapt.patterns import find_keys
 
+# Every repeat below has a limit or can only start in one place. The text comes from scanned
+# sites, and an open-ended pattern could be fed something that takes minutes to search.
 _ASSIGNMENT = re.compile(
     r"""(?ix)
-    ( [\w.-]* (?:password|passwd|secret|api[_-]?key|private[_-]?key|access[_-]?key|token|credential) [\w.-]* ["']? \s* [=:] \s* )
+    ( (?:password|passwd|secret|api[_-]?key|private[_-]?key|access[_-]?key|token|credential) [\w.-]{0,40} ["']? \s{0,5} [=:] \s{0,5} )
     ( "[^"\n]*" | '[^'\n]*' | [^\s"',;&]+ )
     """
 )
-_URL_PASSWORD = re.compile(r"(\w+://[^\s:/@]*:)[^\s/@]+@")
+_URL_PASSWORD = re.compile(r"(://[^\s:/@]{0,200}:)[^\s/@]{1,500}@")
 _NONCE = re.compile(r"'nonce-[^']*'")
 # Control characters, plus the invisible ones that can reorder or hide text on screen.
 _CONTROL = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]")

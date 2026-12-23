@@ -83,3 +83,13 @@ def test_logs_are_masked_even_in_tracebacks():
         record = logging.LogRecord("wapt", 40, "f", 1, "saw %s", (key,), (type(error), error, error.__traceback__))
     line = RedactingFormatter("%(message)s").format(record)
     assert key not in line and line.count("sk_live_****") >= 2
+
+
+@pytest.mark.parametrize("piece", ["x", "token", "eyJ", "eyJaaaaaaaaa.", "sk-", "SG.", "://a:", "-----BEGIN PRIVATE KEY-----", "secret=", "' ", "redis://:"])
+def test_no_text_can_make_masking_slow(piece):
+    """Scanned sites choose this text, so it must not be able to stall WAPT."""
+    import time
+
+    started = time.perf_counter()
+    redact(piece * (200_000 // len(piece)))
+    assert time.perf_counter() - started < 3

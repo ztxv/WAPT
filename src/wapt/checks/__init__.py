@@ -32,6 +32,9 @@ class Check:
 
 def all_checks() -> tuple[Check, ...]:
     # Imported here because each check module imports Context from this one.
-    from wapt.checks import headers
+    from wapt.checks import exposed_files, headers
 
-    return (Check("headers", "Security headers", headers.run),)
+    return (
+        Check("headers", "Security headers", headers.run),
+        Check("files", "Exposed files", exposed_files.run),
+    )

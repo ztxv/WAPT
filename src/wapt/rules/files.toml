@@ -1,0 +1,62 @@
+# Files that should never be reachable from the web.
+
+[[rule]]
+id = "FILES-001"
+check = "files"
+title = "Your .env settings file is public"
+severity = "critical"
+confidence = "high"
+trigger = "/.env, /.env.local or /.env.production answers with status 200 and content made of NAME=value lines."
+what = "Anyone can open this file in a browser. It holds the app's private settings, which usually include passwords and API keys."
+why = "Automated tools look for this file on every new site, often within hours. Whoever reads it can use your database and paid services as if they were you."
+fix = """
+Take the file off your site, then replace every password and key that was in it.
+1. Remove the file from the folder that gets published (often public/ or dist/).
+2. Make new keys and passwords with each service and turn the old ones off. Deleting the file isn't enough, because it may already have been copied.
+3. Add .env to your .gitignore file, and enter these values in your hosting provider's environment variable settings instead."""
+references = ["OWASP A02:2025", "CWE-538", "CWE-200"]
+
+[[rule]]
+id = "FILES-002"
+check = "files"
+title = "Your Git folder is public"
+severity = "high"
+confidence = "high"
+trigger = "/.git/HEAD answers with status 200 and content that is a Git reference or commit id."
+what = "The hidden .git folder was published with the site. It holds your code and its full history."
+why = "Someone can use it to rebuild all of your source code, including old versions. A password you deleted months ago is often still in there."
+fix = """
+Stop publishing the .git folder.
+1. Publish only the built files (often dist/ or build/), not the whole project folder.
+2. Block addresses that start with /.git in your server or hosting settings.
+3. If a key or password was ever saved in Git, replace it."""
+references = ["OWASP A02:2025", "CWE-527"]
+
+[[rule]]
+id = "FILES-003"
+check = "files"
+title = "A copy of your database is public"
+severity = "critical"
+confidence = "high"
+trigger = "/backup.sql, /dump.sql, /database.sqlite or /db.sqlite3 answers with status 200 and content that is a SQL dump or a SQLite database."
+what = "A database file or backup can be downloaded by anyone who guesses its name."
+why = "It can hold everything your app knows about its users, all in one download."
+fix = """
+Delete the file from your site and keep backups somewhere private.
+1. Remove it from the folder that gets published.
+2. If it held real people's data, treat that data as leaked. Reset passwords, and check whether you have to tell the people affected."""
+references = ["OWASP A02:2025", "CWE-530", "CWE-200"]
+
+[[rule]]
+id = "FILES-004"
+check = "files"
+title = "Your original source code can be read"
+severity = "low"
+confidence = "high"
+trigger = "A script on the site has a source map that is built in or can be downloaded, and its content is a valid source map."
+what = "The site publishes source maps, which turn its compressed JavaScript back into the code you wrote, comments included."
+why = "Front-end code is never really secret, so this isn't a break-in by itself. It does make it much easier to study how your app works and to find other mistakes."
+fix = """
+Turn off source maps for the public version of your site.
+In Vite, set build.sourcemap to false. In Next.js, leave productionBrowserSourceMaps off. If an error-tracking service needs them, upload them to that service and don't publish them."""
+references = ["OWASP A02:2025", "CWE-540"]
