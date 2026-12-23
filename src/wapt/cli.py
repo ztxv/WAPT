@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+import time
+import webbrowser
 from pathlib import Path
 
 from wapt import __version__, ownership, storage
@@ -59,6 +61,31 @@ def _scan(args: argparse.Namespace) -> int:
     return print_summary(run_scan(address, settings, http_port=args.http_port, progress=_show_progress))
 
 
+def _demo(args: argparse.Namespace) -> int:
+    from wapt.demo.server import run_demo
+
+    version = "fixed" if args.fixed else "insecure"
+    ports = (args.port, args.port + 1) if args.port else None
+    with run_demo(version, ports) as demo:
+        print(f"The {version} demo app is running at {demo.http_url} and {demo.https_url}")
+        if args.serve:
+            print(f"Scan it from another window: python -m wapt scan {demo.http_url}")
+            print("Press Ctrl+C to stop it.", flush=True)
+            while True:
+                time.sleep(1)
+        scan = run_scan(
+            demo.https_url,
+            _settings(args),
+            http_port=demo.http_port,
+            local_ca_file=demo.ca_file,
+            progress=_show_progress,
+        )
+    code = print_summary(scan)
+    if args.open:
+        webbrowser.open(scan.report.resolve().as_uri())
+    return code
+
+
 def _token(args: argparse.Namespace) -> int:
     host = parse_url(args.host).host if "://" in args.host else normalise_host(args.host)
     token = ownership.create_token(host, args.tokens, renew=args.new)
@@ -109,6 +136,13 @@ def build_parser() -> argparse.ArgumentParser:
     scan.add_argument("address", help="for example http://localhost:3000")
     scan.add_argument("--http-port", type=int, help="port that answers plain HTTP, if the site's HTTPS port isn't 443")
     scan.set_defaults(run=_scan)
+
+    demo = commands.add_parser("demo", help="start a demo app, scan it and save the report")
+    demo.add_argument("--fixed", action="store_true", help="use the fixed app instead of the insecure one")
+    demo.add_argument("--open", action="store_true", help="open the report in your browser")
+    demo.add_argument("--serve", action="store_true", help="only run the app, so you can scan it yourself")
+    demo.add_argument("--port", type=int, help="port for HTTP; HTTPS uses the next one up")
+    demo.set_defaults(run=_demo)
 
     token = commands.add_parser("token", help="make the token that proves a site is yours")
     token.add_argument("host", help="for example myapp.example.com")

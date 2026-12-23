@@ -29,3 +29,17 @@ Choices made while building WAPT, with the reason for each. The newest step is a
   can tell which key to replace. Short ones and passwords are hidden completely.
 - **A scan that can't reach the site is still saved**, with the status "failed" and every check
   marked "Couldn't check". A scan that is refused is not saved.
+
+## Step 2: demo apps
+
+- **The demo apps run over HTTPS with a throwaway certificate** made each time they start.
+  Several mistakes, such as a missing HSTS header, can only be shown over HTTPS. The certificate
+  lives in a temporary folder that is deleted afterwards, and nothing is added to your computer's
+  trusted certificates, so a browser will warn you if you open the HTTPS address. This needs the
+  `cryptography` package, which only the demo uses.
+- **WAPT accepts an extra certificate only for this computer.** For every other site, an
+  untrusted certificate means the scan stops with "couldn't check".
+- **The fixed demo app answers every unknown address with its home page and status 200**, like many
+  single-page apps. A scanner that trusts status codes would wrongly report `/.env` there.
+- **The fake keys are assembled when the demo runs.** Nothing key-shaped is stored in the repo,
+  so GitHub's secret scanning has nothing to block.
