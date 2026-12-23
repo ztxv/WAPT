@@ -65,8 +65,9 @@ def _from_package_json(text: str) -> dict[str, str]:
 
 
 def _from_requirements(text: str) -> dict[str, str]:
-    lines = re.findall(r"(?m)^\s*([A-Za-z0-9._-]+)(?:\[[^\]]*\])?\s*==\s*([^\s;#,]+)", text)
-    return dict(lines)
+    """Packages without an exact version get an empty one, so the report can say they weren't compared."""
+    line = r"(?m)^[ \t]*([A-Za-z0-9][\w.-]*)[ \t]*(?:\[[^\]\n]*\])?[ \t]*(?:===?[ \t]*([^\s;#,]+))?"
+    return dict(re.findall(line, text))
 
 
 def _from_python_lock(text: str) -> dict[str, str]:
@@ -106,7 +107,10 @@ def check(project: Project, rules: RuleBook) -> Outcome:
             version = parse_version(text)
             key = re.sub(r"[-_.]+", "-", package).lower() if ecosystem == "PyPI" else package
             advisories = data["packages"][ecosystem].get(key, [])
-            if version is None or not advisories:
+            if not advisories:
+                continue
+            if version is None:
+                outcome.problem(f"{path} doesn't give an exact version of {package}, so it couldn't be compared.")
                 continue
             hits = [a for a in advisories if is_affected(version, a["ranges"])]
             if not hits:

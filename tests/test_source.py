@@ -169,6 +169,14 @@ def test_unreadable_lock_files_are_mentioned_and_package_json_is_used(tmp_path):
     assert "pnpm-lock.yaml" in result["checks"][3]["notes"][0]
 
 
+def test_packages_without_an_exact_version_are_not_a_pass(tmp_path):
+    files = {"requirements.txt": "# notes\n-r more.txt\nDjango>=4\nmy_own_thing\nflask[async] == 99.0 ; python_version > '3'\n"}
+    files["web/package.json"] = '{"dependencies": {"next": "latest"}}'
+    check = look(tmp_path, files)["checks"][3]
+    assert check["status"] == "could_not_check" and len(check["problems"]) == 2
+    assert "exact version of Django" in check["problems"][0] and "exact version of next" in check["problems"][1]
+
+
 def test_keys_in_source_code_are_masked(tmp_path):
     from test_masking import KEYS
 
@@ -186,7 +194,7 @@ def test_the_command_and_a_missing_folder(tmp_path, monkeypatch, capsys):
         run_source_scan(tmp_path / "nowhere")
 
 
-@pytest.mark.parametrize("name", ["a.js", "a.py", "a.sql", "supabase/b.sql"])
+@pytest.mark.parametrize("name", ["a.js", "a.py", "a.sql", "supabase/b.sql", "requirements.txt", "package.json"])
 def test_strange_files_do_not_hang_the_scan(tmp_path, name):
     pieces = ["app", "app.post('/x',", "/*", "@app.get('/x')\n", ".use(", "create table ", "alter table a ", '"', " ", "\n"]
     files = {f"{number}/{name}": piece * (150_000 // len(piece)) for number, piece in enumerate(pieces)}
