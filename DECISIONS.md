@@ -166,6 +166,10 @@ Choices made while building WAPT, with the reason for each. The newest step is a
   hand, since private repos have limited free minutes. Delete the file if you don't want it.
 - **The examples come from the demo apps, WAPT's own dashboard and a made-up project.** No website on the internet
   was scanned.
+- **GitGuardian, which is connected to your GitHub, flagged five "secrets" in the pull request.** All five are invented
+  test values and none has ever worked. They're now put together at run time, like the demo's other fake keys. The old
+  commits still contain them, so the alert stays until you mark it as a false positive in GitGuardian. I didn't
+  rewrite the history or dismiss the alert, because that's your call.
 
 ## Not finished or not tested
 

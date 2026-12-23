@@ -87,17 +87,18 @@ def test_a_script_that_cannot_be_read_is_not_a_pass(tmp_path):
 @pytest.mark.parametrize(
     "code, found",
     [
-        ('apiSecret:"q7Xw2ZpL9vKc4RtY8bNs3HdF"', True),
-        ("const API_KEY = 'q7Xw2ZpL9vKc4RtY8bNs3HdF'", True),
-        ('"client_secret": "0123456789abcdef0123456789abcdef"', True),
+        ('apiSecret:"RANDOM"', True),
+        ("const API_KEY = 'RANDOM'", True),
+        ('"client_secret": "HEX"', True),
         ('passwordLabel:"forgot-password-page-title-2"', False),
-        ('publicApiKey:"q7Xw2ZpL9vKc4RtY8bNs3HdF"', False),
-        ('className:"q7Xw2ZpL9vKc4RtY8bNs3HdF"', False),
+        ('publicApiKey:"RANDOM"', False),
+        ('className:"RANDOM"', False),
         ('tokenUrl:"/Api/v1/auth/Token/refresh/2024"', False),
         ("password: process.env.DATABASE_PASSWORD_2A", False),
     ],
 )
 def test_unknown_keys_are_only_reported_when_name_and_value_both_fit(code, found):
+    code = code.replace("RANDOM", fake_keys.UNKNOWN_SECRET[:24]).replace("HEX", "0123456789abcdef" * 2)
     assert bool(_keys_in(code)) is found
 
 

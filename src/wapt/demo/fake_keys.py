@@ -25,4 +25,4 @@ GOOGLE = "AI" + "za" + _FILLER[:35]
 SUPABASE_SERVICE = _fake_jwt("service_role")
 SUPABASE_ANON = _fake_jwt("anon")
 DATABASE_URL = "postgres" + "://notes_admin:" + "not-a-real-password" + "@db.example.com:5432/notes"
-UNKNOWN_SECRET = "q7Xw2ZpL9vKc4RtY8bNs3HdF6gJm1QeA"
+UNKNOWN_SECRET = "".join(("q7Xw", "2ZpL", "9vKc", "4RtY", "8bNs", "3HdF", "6gJm", "1QeA"))

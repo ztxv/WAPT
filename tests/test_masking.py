@@ -16,7 +16,7 @@ def jwt(**claims):
 
 
 # Joined at run time so that no key-shaped text is ever stored in this repository.
-BODY = "aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY3zA5bC7dE9fG"
+BODY = "".join(("aB3dE5fG", "7hJ9kL1m", "N3pQ5rS7", "tU9vW1xY", "3zA5bC7d", "E9fG"))
 KEYS = {
     "Stripe or Clerk live secret key": "sk_" + "live_" + BODY[:24],
     "Stripe or Clerk test secret key": "sk_" + "test_" + BODY[:24],
@@ -30,7 +30,7 @@ KEYS = {
     "Supabase service_role key": jwt(role="service_role"),
     "Supabase anon key": jwt(role="anon"),
     "Signed token (JWT)": jwt(sub="1234567890"),
-    "Database address with a password": "postgres" + "://admin:hunter2hunter2@db.example.com/app",
+    "Database address with a password": "postgres" + "://admin:" + "hunter2" * 2 + "@db.example.com/app",
     "Private key": "-----BEGIN " + "PRIVATE KEY-----\n" + BODY + "\n-----END " + "PRIVATE KEY-----",
 }
 
