@@ -18,9 +18,9 @@ def jwt(**claims):
 # Joined at run time so that no key-shaped text is ever stored in this repository.
 BODY = "aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY3zA5bC7dE9fG"
 KEYS = {
-    "Stripe live secret key": "sk_" + "live_" + BODY[:24],
-    "Stripe test secret key": "sk_" + "test_" + BODY[:24],
-    "Stripe publishable key": "pk_" + "live_" + BODY[:24],
+    "Stripe or Clerk live secret key": "sk_" + "live_" + BODY[:24],
+    "Stripe or Clerk test secret key": "sk_" + "test_" + BODY[:24],
+    "Stripe or Clerk publishable key": "pk_" + "live_" + BODY[:24],
     "Anthropic API key": "sk-" + "ant-api03-" + BODY,
     "OpenAI API key": "sk-" + "proj-" + BODY,
     "AWS access key ID": "AK" + "IA" + "ABCDEFGHIJKLMNOP",
@@ -71,12 +71,12 @@ def test_hidden_characters_and_nonces_are_removed_and_long_text_is_cut():
 
 
 def test_a_key_split_by_the_length_limit_is_still_masked():
-    key = KEYS["Stripe live secret key"]
+    key = KEYS["Stripe or Clerk live secret key"]
     assert key[:20] not in clean("x " * 290 + key)
 
 
 def test_logs_are_masked_even_in_tracebacks():
-    key = KEYS["Stripe live secret key"]
+    key = KEYS["Stripe or Clerk live secret key"]
     try:
         raise ValueError(f"bad key {key}")
     except ValueError as error:

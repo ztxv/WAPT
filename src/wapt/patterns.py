@@ -33,12 +33,12 @@ def _kind(label: str, exposure: str, pattern: str, prefix: str = "") -> KeyKind:
 
 
 KEY_KINDS: tuple[KeyKind, ...] = (
-    _kind("Stripe live secret key", SECRET, r"sk_live_[A-Za-z0-9]{16,}", "sk_live_"),
+    _kind("Stripe or Clerk live secret key", SECRET, r"sk_live_[A-Za-z0-9]{16,}", "sk_live_"),
     _kind("Stripe live restricted key", SECRET, r"rk_live_[A-Za-z0-9]{16,}", "rk_live_"),
     _kind("Stripe webhook secret", SECRET, r"whsec_[A-Za-z0-9+/=]{24,}", "whsec_"),
-    _kind("Stripe test secret key", TEST_SECRET, r"[sr]k_test_[A-Za-z0-9]{16,}", "sk_test_"),
-    _kind("Stripe publishable key", PUBLIC, r"pk_live_[A-Za-z0-9]{16,}", "pk_live_"),
-    _kind("Stripe test publishable key", PUBLIC, r"pk_test_[A-Za-z0-9]{16,}", "pk_test_"),
+    _kind("Stripe or Clerk test secret key", TEST_SECRET, r"[sr]k_test_[A-Za-z0-9]{16,}", "sk_test_"),
+    _kind("Stripe or Clerk publishable key", PUBLIC, r"pk_live_[A-Za-z0-9]{16,}", "pk_live_"),
+    _kind("Stripe or Clerk test publishable key", PUBLIC, r"pk_test_[A-Za-z0-9]{16,}", "pk_test_"),
     _kind("Anthropic API key", SECRET, r"sk-ant-[A-Za-z0-9_-]{20,}", "sk-ant-"),
     _kind("OpenAI API key", SECRET, r"sk-(?:proj|svcacct|admin)-[A-Za-z0-9_-]{20,}", "sk-"),
     _kind("OpenAI API key", SECRET, r"sk-[A-Za-z0-9]{20}T3BlbkFJ[A-Za-z0-9]{20}", "sk-"),
@@ -55,6 +55,9 @@ KEY_KINDS: tuple[KeyKind, ...] = (
     _kind("npm token", SECRET, r"npm_[A-Za-z0-9]{36}", "npm_"),
     _kind("Google OAuth client secret", SECRET, r"GOCSPX-[A-Za-z0-9_-]{24,}", "GOCSPX-"),
     _kind("Google API key", RESTRICT, r"AIza[A-Za-z0-9_-]{35}", "AIza"),
+    _kind("Mapbox secret token", SECRET, r"sk\.eyJ[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}", "sk."),
+    _kind("Mapbox public token", PUBLIC, r"pk\.eyJ[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}", "pk."),
+    _kind("PostHog project key", PUBLIC, r"phc_[A-Za-z0-9]{30,}", "phc_"),
     _kind("Supabase secret key", SECRET, r"sb_secret_[A-Za-z0-9_-]{16,}", "sb_secret_"),
     _kind("Supabase publishable key", PUBLIC, r"sb_publishable_[A-Za-z0-9_-]{16,}", "sb_publishable_"),
     _kind(

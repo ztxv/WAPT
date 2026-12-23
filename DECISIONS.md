@@ -70,3 +70,15 @@ Choices made while building WAPT, with the reason for each. The newest step is a
 - **On `http://localhost` the Secure flag isn't judged and the redirect check says "Doesn't apply"**,
   since that is how apps normally run during development. The published site gets both checks.
 - **A closed HTTP port passes the redirect check. A port that times out is "couldn't check".**
+
+## Step 6: secrets in front-end code
+
+- **Keys that are meant to be public are a note, not a finding.** That covers Stripe `pk_`, the Supabase anon
+  key and a few others, so a well-built app stays quiet.
+- **Supabase's two key types look the same, so WAPT reads the role inside the key.** `service_role`
+  is a critical finding and `anon` is fine. This happens on your computer and nothing is sent anywhere.
+- **Google keys are "low", with advice to check their limits.** The same format is used for Firebase
+  (fine in public) and for paid services (not fine), and only the owner can see which.
+- **Unknown random values are "medium" severity with "low" confidence**, and only when the name also
+  sounds secret. Guessing from randomness alone would flood the report.
+- **Scripts from other hosts aren't read**, since WAPT stays on your site. A note says so.
