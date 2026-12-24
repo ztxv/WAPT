@@ -205,11 +205,22 @@ class RouteFinder:
                     routers.append((definition.module.path, definition.name))
                 elif definition and any(definition.start <= p < definition.end for p in self._places.get(definition.module.path, ())):
                     plugins.append(definition)
-                else:
+                elif not self._makes_routes(module, start, end):
                     others.append(Region(module, start, end))
             yield _Use(module, match.group(1), match.start(), path, tuple(others), tuple(routers), tuple(plugins))
         for match in _PY_BEFORE.finditer(module.bare) if module.python else ():
             yield _Use(module, match.group(1), -1, "", (Region(module, match.end(), module.block_end(match.end() + 1, 0)),), (), ())
+
+    def _makes_routes(self, module: Module, start: int, end: int) -> bool:
+        """accountRoutes(db), or a variable for it. Login checks in those routes don't protect any others."""
+        definition = None
+        for _ in range(3):
+            name = re.compile(rf"\s*({DOTTED.pattern})").match(module.bare, start, end)
+            definition = self.code.resolve(module, name.group(1), (start, end)) if name else None
+            if definition is None or definition.kind != "value":
+                break
+            module, start, end = definition.module, definition.start, definition.end
+        return bool(definition) and any(definition.start <= place < definition.end for place in self._places.get(definition.module.path, ()))
 
     def _surroundings(self, module: Module, owner: str, position: int, path: str, steps: int = 4) -> tuple[list[Region], str]:
         """Everything that runs before a route, and its whole address."""

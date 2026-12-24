@@ -358,17 +358,46 @@ planted flaws instead of 46, so the first two rows are the same scanner measured
 | --- | --- | --- |
 | Round 3 scanner, old benchmark (3 apps) | 34 of 46 | 1 |
 | Round 3 scanner, new benchmark (5 apps) | 35 of 55 | 9 |
+| With these fixes, new benchmark | 43 of 55 | 1 |
 
 - **Both new apps were really run**, clean and with each flaw. The safe login takes equally long for a known and an unknown email, the
-  unsafe one answers 10 times faster, and the unsafe checks really do let strangers in.
+  unsafe one answers several times faster, and the unsafe checks really do let strangers in.
 - **They have no recordings**, so only the source code rules are measured on them.
+- **The false alarm that's left is the old one**: the FastAPI app lets anyone browse the gear on purpose. Two of the 12 misses
+  are kinds of flaw WAPT has a rule for, both about a database file that it doesn't guess the name of.
+
+## Fixes after round 3: the dashboard
+
+- **Pages are checked again every time you open them.** The dashboard page, `/plain`, the reports and `theme.js` are sent with
+  `Cache-Control: no-cache`, so the browser asks whether they changed. Files with a hash in their name are kept for a year,
+  because a new build gives them a new name.
+- **A browser that still holds the round 3 page may need one more hard refresh.** WAPT can't reach a page that the browser
+  doesn't ask for.
+- **A press ends the running change, and its click is passed on** to what is under the pointer. It keeps its keys, so Ctrl still
+  opens a new tab. A middle click during a change is passed on as a Ctrl click, because browsers ignore middle clicks that
+  come from code.
+- **Clicking away from a screen that is still loading** was lost for a different reason, and works now too.
+- **Light or dark is saved before the animation starts.** When you click quickly, the last choice wins.
+
+## Fixes after round 3: logins and stored checks
+
+- **A password check of your own is recognized by its two parts:** a hash made from the password, and a comparison of that hash
+  with another value. One part alone isn't a login: signing up makes a hash too, and checking a signature compares too.
+- **Fast hashes such as SHA-256 only count when something named like a password goes in.** They get the limit rule but not
+  the timing rule, because skipping a fast hash saves too little time to measure.
+- **"Couldn't tell" instead of "there isn't one".** A route such as `POST /login` without a password check that WAPT can
+  find is now "partly checked", and is named. If a service such as Supabase or Clerk does the login, it still says there is nothing
+  to look at.
+- **A check stored in a variable is followed to what it does**, so `const signedIn = requireUser(db)` counts if `requireUser` can
+  turn people away. A stored check that stops nobody, or that a route doesn't use, is still reported.
+- **The nearest variable with a name counts**, so two functions can both use the name `signedIn` for different things.
+- I raised the rules version to 4, because two rules changed what they look for.
 
 ## Not finished or not tested
 
 No step was skipped. These parts have limits you should know about:
 
-- **Mac hasn't been tested.** GitHub had no free Mac machine in round 1, so that job never started. Check the latest
-  "Tests" run in the Actions tab to see whether it has run since.
+- **Mac has only been tested by GitHub's automatic tests**, not by hand.
 - **Scanning a real site online hasn't been tried**, because I was told not to scan any. The ownership token, DNS lookup
   and address checks are tested with stand-ins only. Try your own site carefully the first time.
 - **The dashboard has only been looked at in Chromium.** Firefox and Safari haven't been tried. A browser without View
@@ -376,7 +405,7 @@ No step was skipped. These parts have limits you should know about:
 - **The install steps for Windows were followed on Linux**, with pipx and Python 3.14, because I have no Windows computer.
   The tests do run on Windows, on GitHub.
 - **GitHub's own page of logo rules couldn't be opened from where I worked.** See "Round 3: the look" for what I did instead.
-- **TabSplit itself wasn't scanned in round 2**, because I don't have its code. I rebuilt the parts you described as tests.
+- **TabSplit itself was scanned after round 3.** The two `/me` false alarms are gone, and both login problems are found.
 - **Source code mode was tried on small sample projects**, not on a large real app. Expect some false alarms and some
   misses.
 - **The older version of this tool wasn't used.** Nothing here is based on it.

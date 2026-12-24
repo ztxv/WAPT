@@ -3,7 +3,7 @@
 #
 # Raise `version` whenever a rule's trigger, severity or confidence changes, because results
 # from different rule versions can't be compared directly.
-version = "3"
+version = "4"
 
 [severity]
 critical = "Someone could get in or take data right now, using only what is already public. Fix it today."

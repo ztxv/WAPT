@@ -1,4 +1,4 @@
-import sqlite3
+from sqlite3 import Connection, Row, connect
 
 
 class Database:
@@ -10,9 +10,9 @@ class Database:
                 CREATE TABLE IF NOT EXISTS books (id INTEGER PRIMARY KEY, title TEXT NOT NULL, added_by INTEGER NOT NULL);
             """)
 
-    def open(self) -> sqlite3.Connection:
-        connection = sqlite3.connect(self.path)
-        connection.row_factory = sqlite3.Row
+    def open(self) -> Connection:
+        connection = connect(self.path)
+        connection.row_factory = Row
         return connection
 
     def one(self, sql: str, *values):

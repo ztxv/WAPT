@@ -10,12 +10,12 @@ from wapt.models import Outcome
 from wapt.rulebook import RuleBook
 from wapt.source.code import DOTTED, NAME, Def, Module
 from wapt.source.follow import Follower
+from wapt.source.hashes import CALL, OwnHashes
 from wapt.source.project import Project
 from wapt.source.route_checks import has_login_check, middleware_files
 from wapt.source.routes import Region, Route
 from wapt.source.settings import Reader, Settings, ifs
 
-_CALL = re.compile(rf"({DOTTED.pattern})\s{{0,9}}\(")
 _COMPARES = frozenset(("comparesync", "check_password_hash", "checkpw", "check_password", "verifypassword", "verify_password", "verify_and_update", "scryptverify"))
 _HASHER = re.compile(r"(?i)argon|bcrypt|scrypt|passw|pwd|hasher|CryptContext|pbkdf")
 _LOGIN_NAME = re.compile(r"(?i)log_?-?in|sign_?-?in|authori[sz]e$|authenticate|session|token")
@@ -26,8 +26,23 @@ _LIMIT = re.compile(
 _APP_LIMIT = re.compile(r"\bdefault_limits\s*=\s*\[?\s*[\"'(\w]|RATELIMIT_DEFAULT")
 # What a visitor typed, as opposed to what's stored about the account.
 _TYPED = re.compile(r"(?i)^(?:password|pass|pw|pwd|plain\w*|typed\w*|body|data|input|form\w*|details|payload|parsed|fields|values|req|request|c|ctx|credentials?|creds|login\w*|await|str|true|false|none|null|undefined)$")
+# A route that is clearly there to log people in, even if WAPT can't see how. The second needs a password in its code.
+_LOGIN_ROUTE = re.compile(r"(?i)^(?:log_?-?in|sign_?-?in|authenticate)$")
+_MAYBE_LOGIN_ROUTE = re.compile(r"(?i)^(?:auth|sessions?|tokens?)$")
+_SERVICE = re.compile(r"(?i)signInWith|supabase|clerk|auth0|firebase|cognito|workos|stytch|\bkinde\b|\bdescope\b")
 _LEAVES = re.compile(r"\b(?:return|throw|raise|abort)\b")
 _NO_LOGIN = "WAPT found no code here that checks a password. If a service such as Supabase or Clerk does that for you, there is nothing to look at."
+
+
+@dataclass(frozen=True)
+class Compare:
+    """One place that compares a password with the stored one."""
+
+    opened: int  # the bracket of the call that does the work
+    helper: Def | None = None  # the project's function that does it
+    slow: bool = True  # does it take long enough to notice when it's skipped?
+    spots: tuple[tuple[int, int], ...] = ()  # more code that names the stored account
+    hashed: frozenset[str] = frozenset()  # variables that hold what was typed, as a hash
 
 
 @dataclass(frozen=True)
@@ -45,7 +60,9 @@ class Login:
 class LoginFinder:
     def __init__(self, project: Project):
         self.code, self.follower = project.code, project.follower
-        self._verifies: dict[tuple, bool] = {}
+        self.hashes = OwnHashes(self.code, self.follower)
+        self._verifies: dict[tuple, bool | None] = {}
+        self.unknown: list[Route] = []  # logins whose password check wasn't found
         self.logins = list(self._find(project.routes))
 
     def _is_compare(self, module: Module, dotted: str) -> bool:
@@ -61,25 +78,37 @@ class LoginFinder:
         definition = self.code.resolve(module, first) if receiver else None
         return bool(_HASHER.search(f"{receiver} {origin.source if origin else ''} {definition.code[:500] if definition else ''}"))
 
-    def compares(self, region: Region, steps: int = 3) -> list[tuple[int, Def | None]]:
-        """Each place that compares a password: where its bracket opens, and the helper that does it."""
-        found = []
-        for match in _CALL.finditer(region.module.bare, region.start, region.end):
-            helper = self.code.resolve(region.module, match.group(1).removeprefix("this."))
+    def compares(self, region: Region, steps: int = 3) -> list[Compare]:
+        """Each place that compares a password."""
+        found = [Compare(own.made.opened, None, own.made.slow, own.spots, own.names) for own in self.hashes.compared(region, steps)]
+        for match in CALL.finditer(region.module.bare, region.start, region.end):
+            helper = self.code.resolve(region.module, match.group(1).removeprefix("this."), (region.start, region.end))
             if helper and helper.kind == "function":
                 if helper.start <= region.start < helper.end and helper.module is region.module:
                     continue
-                if steps and self._helper_compares(helper, steps - 1):
-                    found.append((match.end() - 1, helper))
+                if steps and (slow := self._helper_compares(helper, steps - 1)) is not None:
+                    found.append(Compare(match.end() - 1, helper, slow))
             elif self._is_compare(region.module, match.group(1)):
-                found.append((match.end() - 1, None))
-        return [(opened, helper) for opened, helper in found if opened in region.module.pairs]
+                found.append(Compare(match.end() - 1))
+        return sorted((one for one in found if one.opened in region.module.pairs), key=lambda one: one.opened)
 
-    def _helper_compares(self, helper: Def, steps: int) -> bool:
+    def _helper_compares(self, helper: Def, steps: int) -> bool | None:
+        """Does this function compare a password? True if that is slow, False if it's fast."""
         if helper.key not in self._verifies:
-            self._verifies[helper.key] = False  # in case it calls itself
-            self._verifies[helper.key] = bool(self.compares(Region(helper.module, helper.body, helper.end), steps))
+            self._verifies[helper.key] = None  # in case it calls itself
+            found = self.compares(Region(helper.module, helper.body, helper.end), steps)
+            self._verifies[helper.key] = any(one.slow for one in found) if found else None
         return self._verifies[helper.key]
+
+    def _is_unknown_login(self, route: Route) -> bool:
+        """Is this a login that has its password check somewhere WAPT doesn't see?"""
+        last = next((part for part in reversed(route.path.split("/")) if part and part[0] not in ":{[<"), "")
+        if not {"POST", "ANY"} & set(route.method.split("/")):
+            return False
+        code = "\n".join([route.code.code, *(d.code for d in self.follower.leads_to(route.code))])
+        if _SERVICE.search(code):
+            return False
+        return bool(_LOGIN_ROUTE.match(last) or (_MAYBE_LOGIN_ROUTE.match(last) and re.search(r"(?i)passw|\bpwd\b", code)))
 
     def _find(self, routes: list[Route]) -> Iterator[Login]:
         reached: set[tuple] = set()
@@ -90,6 +119,8 @@ class LoginFinder:
                 named = [Region(d.module, d.start, d.end) for _, _, _, d in self.follower.names(region) if d.kind == "function"]
                 region = next((handler for handler in named if self.compares(handler)), None)
                 if region is None:
+                    if self._is_unknown_login(route):
+                        self.unknown.append(route)
                     continue
             reached |= {route.function.key} if route.function else set()
             reached |= {definition.key for definition in self.follower.leads_to(route.code)}
@@ -99,7 +130,7 @@ class LoginFinder:
         # Logins that aren't routes: Auth.js's authorize(), server actions, GraphQL resolvers.
         for path in self.code.paths:
             module = self.code.module(path)
-            if not re.search(r"(?i)compare|verify|check_?p", module.bare):
+            if not re.search(r"(?i)compare|verify|check_?p|equal|scrypt|pbkdf2|argon2|hash", module.bare):
                 continue
             for function in [*module.definitions.values(), *module._inner.values()]:
                 if function.kind != "function" or function.key in reached or not _LOGIN_NAME.search(function.name):
@@ -115,9 +146,17 @@ def _start(project: Project) -> tuple[LoginFinder, Outcome]:
     for login in finder.logins:
         project.used.add(login.region.module.path)
         outcome.looked(login.place)
-    if not finder.logins:
+    if not finder.logins and not finder.unknown:
         outcome.note(_NO_LOGIN)
     return finder, outcome
+
+
+def _could_not_tell(outcome: Outcome, project: Project, routes: list[Route], advice: str) -> None:
+    if routes:
+        project.used.update(route.file for route in routes)
+        outcome.looked(*(route.place for route in routes))
+        names = ", ".join(sorted({route.name for route in routes}))
+        outcome.gap(f"WAPT couldn't tell where the password is checked for {names}. {advice}", *(route.place for route in routes))
 
 
 def _shows_limit(follower: Follower, region: Region) -> bool:
@@ -131,7 +170,12 @@ def check_limit(project: Project, rules: RuleBook) -> Outcome:
     finder, outcome = _start(project)
     code, follower = project.code, project.follower
     if any(_APP_LIMIT.search(code.module(path).code) for path in code.paths):
+        outcome.looked(*(route.place for route in finder.unknown))
         return outcome  # a limit for the whole app
+    limited = [route for route in finder.unknown if any(_shows_limit(follower, region) for region in (route.code, *route.around))]
+    outcome.looked(*(route.place for route in limited))
+    unknown = [route for route in finder.unknown if route not in limited]
+    _could_not_tell(outcome, project, unknown, "Look there for a limit on attempts yourself.")
     unlimited = [login for login in finder.logins if not any(_shows_limit(follower, region) for region in (login.region, *login.around))]
     limiting = [path for path in middleware_files(project) if _shows_limit(follower, Region(code.module(path), 0, len(code.module(path).code)))]
     if unlimited and limiting:
@@ -146,15 +190,17 @@ def check_limit(project: Project, rules: RuleBook) -> Outcome:
 # -- timing -------------------------------------------------------------------------------
 
 
-def _account_names(finder: LoginFinder, region: Region, opened: int) -> set[str]:
+def _account_names(finder: LoginFinder, region: Region, compare: Compare) -> set[str]:
     """The names in a password comparison that hold the stored account, such as user in user.hash."""
     module = region.module
     names = set()
-    for start, end in module.pieces(opened + 1, module.pairs[opened]):
+    for start, end in [*module.pieces(compare.opened + 1, module.pairs[compare.opened]), *compare.spots]:
         for match in DOTTED.finditer(module.bare, start, end):
             if match.group() in ("if", "else", "or", "and", "not", "in", "is", "new"):
                 continue
             root = re.split(r"\??\.", match.group())[0]
+            if root in compare.hashed or (module.python and re.match(r"\s*=(?!=)", module.bare[match.end() : match.end() + 9])):
+                continue  # what was typed, or the name of an argument
             definition = finder.code.resolve(module, root) if root not in module._inner else None
             if not _TYPED.match(root) and not (definition and definition.kind != "function" and module.at_top(definition.start)):
                 names.add(root)
@@ -184,10 +230,13 @@ def _skip(finder: LoginFinder, region: Region, steps: int = 3) -> tuple[Module, 
     """Where a login gives up before comparing the password, because there's no such account."""
     module, bare = region.module, region.module.bare
     compares = finder.compares(region)
-    hashes = [opened for opened, _ in compares]
+    hashes = [*{*(one.opened for one in compares), *(one.opened for one in finder.hashes.made(region))}]
     hashes += [m.start() for m in re.compile(r"(?i)\b(?:hash|hashSync|hash_password|hashPassword|hashpw|generate_password_hash|dummy_verify)\s*\(").finditer(bare, region.start, region.end)]
-    for opened, helper in compares:
-        for name in sorted(_account_names(finder, region, opened)):
+    for compare in compares:
+        opened, helper = compare.opened, compare.helper
+        if not compare.slow:
+            continue  # skipping a fast one makes no difference that anyone can measure
+        for name in sorted(_account_names(finder, region, compare)):
             absent, present = re.compile(_absent(name)), re.compile(_present(name))
             for start, end, body, last in ifs(module, region.start, region.end):
                 if start > opened:
@@ -215,6 +264,7 @@ def _skip(finder: LoginFinder, region: Region, steps: int = 3) -> tuple[Module, 
 def check_timing(project: Project, rules: RuleBook) -> Outcome:
     """Does the login skip the slow part when nobody has that email?"""
     finder, outcome = _start(project)
+    _could_not_tell(outcome, project, finder.unknown, "Check yourself that it takes just as long when nobody has that email.")
     for login in finder.logins:
         if found := _skip(finder, login.region):
             module, position = found

@@ -6,6 +6,7 @@ import re
 
 from wapt.models import Outcome
 from wapt.rulebook import RuleBook
+from wapt.source.code import Def
 from wapt.source.follow import Follower
 from wapt.source.project import Project
 from wapt.source.routes import Region, Route
@@ -37,6 +38,12 @@ _TURNS_AWAY = re.compile(
 _ONLY_SETS_UP = re.compile(r"passport\.(?:initialize|session)\(\)|\b(?:express)?[sS]ession\(|\bcookie(?:Session|Parser)\(|clerkMiddleware\(\s*\)")
 
 
+def _is_middleware(definition: Def) -> bool:
+    """A function that gets `next`, or that makes one, such as requireUser(db)."""
+    functions = [definition, *(definition.module.functions_in(definition.body, definition.end) if definition.kind == "function" else ())]
+    return any({"next", "call_next"} & set(function.params) for function in functions)
+
+
 def _shows_login(follower: Follower, region: Region, is_around: bool) -> bool:
     module = region.module
     text = follower.own_text(region)
@@ -51,7 +58,7 @@ def _shows_login(follower: Follower, region: Region, is_around: bool) -> bool:
     turned_away_here = bool(_TURNS_AWAY.search(text))
     for definition in follower.leads_to(region):
         # Middleware and dependencies only protect a route if they can stop the request.
-        runs_before = is_around or bool({"next", "call_next"} & set(definition.params)) or definition.module.python
+        runs_before = is_around or definition.module.python or _is_middleware(definition)
         if _KNOWS_VISITOR.search(definition.code) and (not runs_before or turned_away_here or _TURNS_AWAY.search(definition.code)):
             return True
     return False
