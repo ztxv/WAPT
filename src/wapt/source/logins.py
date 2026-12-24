@@ -84,13 +84,18 @@ class LoginFinder:
     def _find(self, routes: list[Route]) -> Iterator[Login]:
         reached: set[tuple] = set()
         for route in routes:
-            if not self.compares(route.code):
-                continue
+            region = route.code
+            if not self.compares(region):
+                # router.post("/login", limiter, controller.login): the handler has a name of its own
+                named = [Region(d.module, d.start, d.end) for _, _, _, d in self.follower.names(region) if d.kind == "function"]
+                region = next((handler for handler in named if self.compares(handler)), None)
+                if region is None:
+                    continue
             reached |= {route.function.key} if route.function else set()
             reached |= {definition.key for definition in self.follower.leads_to(route.code)}
             # Changing a password asks for the old one too, but you have to be logged in already.
             if _LOGIN_NAME.search(route.own_path) or not has_login_check(self.follower, route):
-                yield Login(route.name, route.place, route.code, route.around)
+                yield Login(route.name, route.place, region, (route.code, *route.around))
         # Logins that aren't routes: Auth.js's authorize(), server actions, GraphQL resolvers.
         for path in self.code.paths:
             module = self.code.module(path)

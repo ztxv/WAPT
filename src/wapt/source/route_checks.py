@@ -32,7 +32,7 @@ _KNOWS_VISITOR = re.compile(
     r"compare_digest|constructEvent|\breq(?:uest)?\.(?:user|session|auth)\b|(?<![\w.])session(?:\[|\.get\(\s*[\"'])"
 )
 _TURNS_AWAY = re.compile(
-    r"(?i)\b40[13]\b|unauthori[sz]ed|forbidden|\bredirect|\.protect\(|passport\.authenticate|login_required|withAuth|authMiddleware|\babort\("
+    r"(?i)\b40[13]\b|unauthori[sz]ed|forbidden|\bredirect|\b(?:jwt|bearerAuth|basicAuth)\(|\.protect\(|passport\.authenticate|login_required|withAuth|authMiddleware|\babort\("
 )
 _ONLY_SETS_UP = re.compile(r"passport\.(?:initialize|session)\(\)|\b(?:express)?[sS]ession\(|\bcookie(?:Session|Parser)\(|clerkMiddleware\(\s*\)")
 

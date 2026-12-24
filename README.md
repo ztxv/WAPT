@@ -23,9 +23,10 @@ Sample reports are in [`examples/`](examples). Download a `report.html` and open
 | Source code | Routes with no visible login or input check; logins with no limit on attempts, unsafe cookies or telling answer times; CORS open to every website with logins; Supabase tables without row-level security; outdated packages |
 
 Each finding has a severity, a confidence level, where it was found, the evidence, why it matters, how to fix it, and an
-OWASP or CWE reference. A check only says "Passed" if it looked
-at something and missed nothing. Otherwise it says "Partly checked", "Nothing to check" or "Couldn't check", and why.
-None of those are passes.
+OWASP or CWE reference.
+
+A check only says "Passed" if it looked at something and missed nothing. Otherwise it says "Partly checked", "Nothing to
+check" or "Couldn't check", and why. None of those are passes.
 
 Source code findings are all marked "Needs a look", because rules can't truly understand code.
 
@@ -121,6 +122,7 @@ flowchart LR
 | `src/wapt/` | The engine. `client.py` is the only engine file that opens connections |
 | `src/wapt/checks/` | One file for each area above |
 | `src/wapt/source/` | Source code mode |
+| `src/wapt/benchmark/` | The sample apps with planted flaws, and what WAPT should find in each |
 | `src/wapt/rules/` | The text, severity and references for every rule |
 | `src/wapt/api/` | A small FastAPI layer on top of the engine |
 | `src/wapt/demo/` | The insecure and fixed demo apps |
@@ -216,6 +218,8 @@ It's a first check. It doesn't replace a professional security test.
 python -m pip install -e ".[dev]"
 python -m pytest
 ```
+
+After changing a check, run `python -m wapt benchmark`. If the numbers got better, add `--update` to save them.
 
 To change the dashboard, use Node 22 or newer. Run `npm ci` and then `npm run build` inside `dashboard/`.
 To refresh the list of outdated packages, run `python tools/update_advisories.py`.

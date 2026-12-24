@@ -138,7 +138,7 @@ def check(project: Project, rules: RuleBook) -> Outcome:
             )
     if unlisted:
         names = ", ".join(sorted(unlisted)[:15]) + (f" and {len(unlisted) - 15} more" if len(unlisted) > 15 else "")
-        outcome.gap(f"{len(unlisted)} packages aren't on WAPT's built-in list, so they weren't compared: {names}.")
+        outcome.gap(f"These packages aren't on WAPT's built-in list, so they weren't compared: {names}.")
     if project.others:
         outcome.gap(f"WAPT can't read {', '.join(project.others)}, so it used package.json for JavaScript packages, which is less exact.")
     count = sum(len(names) for names in data["packages"].values())

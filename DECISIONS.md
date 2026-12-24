@@ -266,17 +266,33 @@ Choices made while building WAPT, with the reason for each. The newest step is a
   Without that, adding such a file would have made old findings look fixed.
 - The comparison has its own format, version 1.0, described next to the results format.
 
+## Round 2: how the benchmark numbers changed
+
+| | Caught, out of 46 | False alarms |
+| --- | --- | --- |
+| Round 1 scanner | 22 | 20 |
+| Honest statuses and API addresses | 23 | 20 |
+| Following helper functions | 28 | 1 |
+| Four new source code rules | 34 | 1 |
+
+- **I also tried four small samples in styles the benchmark doesn't have:** controllers and services as classes, Auth.js,
+  Flask blueprints and Hono. They showed four mistakes that the benchmark had hidden. Those are fixed, and each has a
+  test in `tests/test_source_styles.py`. I wrote these samples too, so a real app will still show new ones.
+- **The dashboard refused to open new results until I looked at it in a browser**, because it only knew format 1. A test
+  now fails if the two get out of step.
+
 ## Not finished or not tested
 
 No step was skipped. These parts have limits you should know about:
 
-- **Mac hasn't been tested.** GitHub had no free Mac machine on December 23, so that job never started. All 384 tests,
-  the demo and the self-scan passed on Windows and Linux. To try Mac again, open the Actions tab on GitHub, open the
-  latest "Tests" run and choose "Re-run failed jobs".
+- **Mac hasn't been tested.** GitHub had no free Mac machine in round 1, so that job never started. Check the latest
+  "Tests" run in the Actions tab to see whether it has run since.
 - **Scanning a real site online hasn't been tried**, because I was told not to scan any. The ownership token, DNS lookup
   and address checks are tested with stand-ins only. Try your own site carefully the first time.
 - **The dashboard has only been looked at in Chromium.** Firefox and Safari haven't been tried.
 - **Dashboard behavior has no automated browser tests.** I checked it by hand. The API behind it does have tests.
-- **Source code mode was tried on small sample projects and on WAPT itself**, not on a large real app. Expect some
-  false alarms and some misses.
+- **TabSplit itself wasn't scanned in round 2**, because I don't have its code. I rebuilt the parts you described as tests.
+- **Source code mode was tried on small sample projects**, not on a large real app. Expect some false alarms and some
+  misses.
+- **Comparing scans isn't in the dashboard yet.** That is planned for the next round.
 - **The older version of this tool wasn't used.** Nothing here is based on it.

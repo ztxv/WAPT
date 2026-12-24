@@ -1,19 +1,19 @@
 {
   "format": "wapt-result",
-  "format_version": "1.0",
+  "format_version": "2.0",
   "tool": {
     "name": "WAPT",
     "version": "0.1.0",
-    "rules_version": "1"
+    "rules_version": "2"
   },
   "scan": {
-    "id": "20261223-193733-7989d9",
+    "id": "20261224-061824-f7007b",
     "mode": "web",
     "target": "http://localhost:8786/",
     "status": "complete",
     "error": null,
-    "started_at": "2026-12-23T19:37:28+00:00",
-    "finished_at": "2026-12-23T19:37:33+00:00"
+    "started_at": "2026-12-24T06:18:19+00:00",
+    "finished_at": "2026-12-24T06:18:24+00:00"
   },
   "summary": {
     "total": 0,
@@ -24,56 +24,98 @@
       "low": 0,
       "info": 0
     },
-    "top_fixes": []
+    "top_fixes": [],
+    "clear": false
   },
   "checks": [
     {
       "id": "headers",
       "title": "Security headers",
-      "status": "passed",
+      "status": "partly_checked",
       "problems": [],
-      "notes": [
+      "gaps": [
         "The always-use-HTTPS header (HSTS) wasn't checked, because it only works over HTTPS."
-      ]
+      ],
+      "notes": [],
+      "looked_at": [
+        "/",
+        "/plain"
+      ],
+      "undecided": []
     },
     {
       "id": "files",
       "title": "Exposed files",
       "status": "passed",
       "problems": [],
-      "notes": []
+      "gaps": [],
+      "notes": [
+        "WAPT tried 8 common names. A private file with another name or in another folder wouldn't be noticed."
+      ],
+      "looked_at": [
+        "/.env",
+        "/.env.local",
+        "/.env.production",
+        "/.git/HEAD",
+        "/assets/index-BE40mzh6.js.map",
+        "/backup.sql",
+        "/database.sqlite",
+        "/db.sqlite3",
+        "/dump.sql"
+      ],
+      "undecided": []
     },
     {
       "id": "cookies",
       "title": "Cookies",
-      "status": "passed",
+      "status": "nothing_to_check",
       "problems": [],
+      "gaps": [],
       "notes": [
-        "No cookies were set on the pages WAPT saw. Cookies set after logging in weren't checked."
-      ]
+        "No cookies were set on the pages WAPT saw. WAPT doesn't log in, so a cookie that is set at login wasn't checked."
+      ],
+      "looked_at": [],
+      "undecided": []
     },
     {
       "id": "https",
       "title": "HTTP to HTTPS redirect",
       "status": "not_applicable",
       "problems": [],
+      "gaps": [],
       "notes": [
         "This is a local address, and apps under development often have no HTTPS. Scan the published site to check this."
-      ]
+      ],
+      "looked_at": [],
+      "undecided": []
     },
     {
       "id": "secrets",
       "title": "Secrets in front-end code",
       "status": "passed",
       "problems": [],
-      "notes": []
+      "gaps": [],
+      "notes": [],
+      "looked_at": [
+        "/",
+        "/assets/index-BE40mzh6.js",
+        "/plain"
+      ],
+      "undecided": []
     },
     {
       "id": "cors",
       "title": "Access from other websites (CORS)",
       "status": "passed",
       "problems": [],
-      "notes": []
+      "gaps": [],
+      "notes": [],
+      "looked_at": [
+        "/api/scans",
+        "/api/scope",
+        "/api/session"
+      ],
+      "undecided": []
     }
   ],
   "findings": [],
@@ -83,7 +125,7 @@
       "http://localhost:8786/plain"
     ],
     "scripts": [
-      "http://localhost:8786/assets/index-CSCpCbBP.js"
+      "http://localhost:8786/assets/index-BE40mzh6.js"
     ],
     "notes": [],
     "requests_sent": 24

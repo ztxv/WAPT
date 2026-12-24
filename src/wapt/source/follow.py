@@ -66,7 +66,7 @@ class Read:
 @lru_cache(maxsize=256)
 def _read_pattern(names: tuple[str, ...], python: bool) -> re.Pattern[str]:
     kinds = _PY_KINDS if python else _JS_KINDS
-    return re.compile(rf"(?<![\w$.])(?:{'|'.join(map(re.escape, names))})\??\.({'|'.join(kinds)})(?![\w$])(\s{{0,9}}\()?")
+    return re.compile(rf"(?<![\w$.])(?:{'|'.join(map(re.escape, names))})\??\.({'|'.join(kinds)})(?![\w$])((?:<[^()]{{0,200}}>)?\s{{0,9}}\()?")
 
 
 class Follower:
@@ -246,7 +246,8 @@ class Follower:
 
     def _direct_reads(self, region: Region, extra: tuple[str, ...] = ()) -> list[Read]:
         module, found = region.module, []
-        names = (_PY_REQUESTS if module.python else _JS_REQUESTS) + tuple(n for n in extra if re.fullmatch(NAME, n))
+        # Hono's c.json() sends an answer. What the visitor sent is in c.req.
+        names = (_PY_REQUESTS if module.python else _JS_REQUESTS) + tuple(n for n in extra if re.fullmatch(NAME, n) and n not in ("c", "ctx", "context"))
         kinds = _PY_KINDS if module.python else _JS_KINDS
         for match in _read_pattern(names, module.python).finditer(module.bare, region.start, region.end):
             word, called = match.groups()

@@ -21,6 +21,7 @@ _ASSIGNMENT = re.compile(
     ( "[^"\n]*" | '[^'\n]*' | [^\s"',;&]+ )
     """
 )
+_ON_OR_OFF = re.compile(r"(?i)[\s{(\[]*(?:true|false)[\s})\]]*")
 _URL_PASSWORD = re.compile(r"(://[^\s:/@]{0,200}:)[^\s/@]{1,500}@")
 _NONCE = re.compile(r"'nonce-[^']*'")
 # Control characters, plus the invisible ones that can reorder or hide text on screen.
@@ -39,7 +40,7 @@ def redact(text: str) -> str:
         position = match.end
     text = "".join(pieces) + text[position:]
     text = _URL_PASSWORD.sub(r"\1****@", text)
-    return _ASSIGNMENT.sub(lambda m: m.group(0) if "****" in m.group(2) else m.group(1) + "****", text)
+    return _ASSIGNMENT.sub(lambda m: m.group(0) if "****" in m.group(2) or _ON_OR_OFF.fullmatch(m.group(2)) else m.group(1) + "****", text)
 
 
 def clean(text: str, limit: int = MAX_EVIDENCE) -> str:

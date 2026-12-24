@@ -30,6 +30,11 @@ _FUNCTION = re.compile(rf"(?<![\w$.])function\b\s{{0,9}}\*?\s{{0,9}}({NAME})\s{{
 _VARIABLE = re.compile(rf"(?<![\w$.])(?:const|let|var)\s+({NAME})\s{{0,9}}(?::[^=\n]{{1,200}})?=(?![=>])\s{{0,99}}")
 _MEMBER = re.compile(rf"(?m)^(?:module\.)?exports\.({NAME})\s{{0,9}}=(?![=>])\s{{0,99}}")
 _METHOD = re.compile(rf"(?m)^[ \t]{{1,20}}(?:static\s+)?(?:async\s+)?({NAME})\s{{0,9}}{_GENERIC}\((?=[^\n]{{0,300}}\{{[ \t]*$)")
+# login = async (req, res) => ... in a class, or authorize: async (typed) => ... in an object
+_FIELD = re.compile(rf"(?m)^[ \t]{{1,40}}(?:(?:private|public|protected|static|readonly)\s+){{0,3}}({NAME})\s{{0,9}}[:=](?![=>])\s{{0,9}}(?=async\b|function\b|\(|{NAME}\s{{0,9}}=>)")
+_CLASS = re.compile(rf"(?<![\w$.])class\s+({NAME})[^{{}}()]{{0,300}}\{{")
+# private service = new Service(), or constructor(private service: Service): what kind of object a class holds
+_HOLDS = re.compile(rf"(?<![\w$.])(?:this\.)?({NAME})\s{{0,9}}(?::\s{{0,9}}{NAME}\s{{0,9}})?=\s{{0,9}}new\s+({NAME})\s{{0,9}}\(|\b(?:private|public|protected)\s+(?:readonly\s+)?({NAME})\s{{0,9}}:\s{{0,9}}({NAME})\s{{0,9}}(?=[,)])")
 _STARTS_FUNCTION = re.compile(rf"(?:async\b\s{{0,9}})?(?:function\b\s{{0,9}}\*?\s{{0,9}}(?:{NAME})?\s{{0,9}}\(|{_GENERIC}\(|({NAME})\s{{0,9}}=>)")
 _ARROW = re.compile(r"\s{0,99}(?::[^=;]{0,200}?)?=>\s{0,99}")
 _IMPORT = re.compile(r"""(?m)^[ \t]{0,9}import\s+(?:type\s+)?([^'"`;]{1,2000}?)\s{0,9}from\s{0,9}["']([^"'\n]{1,200})["']""")
@@ -103,6 +108,7 @@ class Module:
         self.exports: dict[str, str] = {}  # exported name -> name in this file
         self.passed_on: list[tuple[str, Imported]] = []  # export ... from "elsewhere"; the name is "*" for everything
         self.definitions: dict[str, Def] = {}
+        self.holds: dict[str, str] = {}  # name -> the class it's an object of
         self._inner: dict[str, Def] = {}  # functions inside other code, used if nothing else has the name
         (self._read_python if self.python else self._read_js)()
 
@@ -266,6 +272,16 @@ class Module:
                 end = self.pairs.get(body, len(self.code)) + 1
                 self._inner.setdefault(match.group(1), Def(self, match.group(1), "function", match.start(1), end, self._parameters(opened), body))
 
+        for match in _FIELD.finditer(self.bare):
+            if function := self.function_at(match.end(), match.group(1)):
+                self._inner.setdefault(match.group(1), function)
+        for match in _CLASS.finditer(self.bare):
+            opened = match.end() - 1
+            if opened in self.pairs:
+                self._define(match.group(1), match.start(), Def(self, match.group(1), "class", match.start(), self.pairs[opened] + 1))
+        for match in _HOLDS.finditer(self.bare):
+            self.holds.setdefault(match.group(1) or match.group(3), match.group(2) or match.group(4))
+
         for match in _IMPORT.finditer(self.code):
             names, source = match.groups()
             braces = re.search(r"\{([^{}]*)\}", names)
@@ -419,6 +435,9 @@ class Code:
             if found := self._exported(target, rest[0], 4):
                 return found
         owner = module.find(first) if first in module.definitions else self._through(module, first) if first in module.imports else None
+        kind = module.holds.get(first) or (owner.module.holds.get(owner.name) if owner else None)
+        if kind and (made := self.resolve(owner.module if owner and first not in module.holds else module, kind)) and made.kind == "class":
+            owner = made
         if owner and owner.kind != "function":  # an object or class with functions in it
             inner = owner.module._inner.get(rest[0])
             return inner if inner and owner.start <= inner.start < owner.end else None
