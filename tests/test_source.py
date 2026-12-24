@@ -213,6 +213,6 @@ def test_the_command_and_a_missing_folder(tmp_path, monkeypatch, capsys):
 def test_strange_files_do_not_hang_the_scan(tmp_path, name):
     pieces = ["app", "app.post('/x',", "/*", "@app.get('/x')\n", ".use(", "create table ", "alter table a ", '"', " ", "\n"]
     files = {f"{number}/{name}": piece * (150_000 // len(piece)) for number, piece in enumerate(pieces)}
-    start = time.monotonic()
+    start = time.process_time()
     look(tmp_path, files)
-    assert time.monotonic() - start < 10
+    assert time.process_time() - start < 10

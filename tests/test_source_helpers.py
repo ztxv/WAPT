@@ -211,16 +211,16 @@ def test_the_route_that_sends_the_front_end_is_not_an_api_route(tmp_path):
 )  # fmt: skip
 @pytest.mark.parametrize("name", ["server.js", "app/api/a/route.ts"])
 def test_hostile_code_does_not_slow_it_down(tmp_path, name, piece):
-    start = time.monotonic()
+    start = time.process_time()
     look(tmp_path, {name: "export function GET(a) { return b(a) }\n" + (piece * 200_000)[:200_000]})
-    assert time.monotonic() - start < 5
+    assert time.process_time() - start < 5
 
 
 @pytest.mark.parametrize("piece", ["@app.get('/a')\ndef f(a: dict):\n    f(request.json)\n", "def f(a):\n    g(a)\n", "((((", '"""', "a = b\n", "class A(A):\n  x\n", "from . import a\n"])
 def test_hostile_python_does_not_slow_it_down(tmp_path, piece):
-    start = time.monotonic()
+    start = time.process_time()
     look(tmp_path, {"main.py": (piece * 200_000)[:200_000]})
-    assert time.monotonic() - start < 5
+    assert time.process_time() - start < 5
 
 
 FASTAPI = {

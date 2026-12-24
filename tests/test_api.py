@@ -219,3 +219,28 @@ def test_it_listens_on_this_computer_only_and_reports_a_busy_port(tmp_path):
 def test_the_serve_command_stops_on_a_missing_scope_file(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     assert main(["serve"]) == 2 and "No scope file" in capsys.readouterr().err
+
+
+# -- comparing -----------------------------------------------------------------------------
+
+
+@pytest.fixture
+def site():
+    with serve({"/": (200, HTML, "<h1>Hi</h1>")}) as web:
+        yield f"http://localhost:{web.port}/"
+
+
+def test_comparing_two_scans(api, site):
+    first, second = (run(api, site) for _ in range(2))
+    comparison = api.get("/api/compare", params={"older": first, "newer": second}).json()
+    assert comparison["summary"]["still_there"] and not comparison["summary"]["fixed"] and not comparison["summary"]["new"]
+    assert api.get("/api/compare").json()["summary"] == comparison["summary"]
+
+
+def test_comparisons_that_make_no_sense_are_refused(api, site):
+    assert api.get("/api/compare").status_code == 404
+    scan_id = run(api, site)
+    assert api.get("/api/compare", params={"older": "../../x", "newer": scan_id}).status_code == 404
+    reply = api.get("/api/compare", params={"older": scan_id, "newer": scan_id})
+    assert reply.status_code == 400 and "same scan" in reply.json()["detail"]
+    assert api.get("/api/compare", headers={"Host": "evil.example"}).status_code == 403

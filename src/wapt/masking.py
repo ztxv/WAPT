@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import re
+from functools import lru_cache
 
 from wapt.patterns import find_keys
 
@@ -28,6 +29,7 @@ _CONTROL = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f\u200b-\u200f\u202a-\u202e\u2
 MAX_EVIDENCE = 600
 
 
+@lru_cache(maxsize=1024)  # the same address is cleaned many times in one scan
 def redact(text: str) -> str:
     """Mask every key, password or token that can be recognised in the text."""
     pieces: list[str] = []

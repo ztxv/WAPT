@@ -58,7 +58,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "title", "status", "problems", "gaps", "notes", "looked_at"],
+        "required": ["id", "title", "status", "problems", "gaps", "notes", "looked_at", "undecided"],
         "properties": {
           "id": { "type": "string" },
           "title": { "type": "string" },
@@ -66,6 +66,7 @@
           "problems": { "type": "array", "items": { "type": "string" } },
           "gaps": { "type": "array", "items": { "type": "string" } },
           "looked_at": { "type": "array", "items": { "type": "string" } },
+          "undecided": { "type": "array", "items": { "type": "string" } },
           "notes": { "type": "array", "items": { "type": "string" } }
         }
       }

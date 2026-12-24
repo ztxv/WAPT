@@ -74,11 +74,18 @@ class Follower:
         self.code = code
         self._helpers: dict[tuple, bool] = {}
         self._busy: set[tuple] = set()
+        self._names: dict[tuple, list[tuple[int, int, str, Def]]] = {}
 
     # -- reading everything a piece of code leads to --------------------------------------
 
     def names(self, region: Region) -> list[tuple[int, int, str, Def]]:
         """Names in some code that the project itself defines, as (start, end, name, definition)."""
+        key = (region.module.path, region.start, region.end)
+        if key not in self._names:
+            self._names[key] = self._find_names(region)
+        return self._names[key]
+
+    def _find_names(self, region: Region) -> list[tuple[int, int, str, Def]]:
         found = []
         for match in DOTTED.finditer(region.module.bare, region.start, region.end):
             words = match.group().replace("?.", ".").split(".")

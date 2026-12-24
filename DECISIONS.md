@@ -250,6 +250,22 @@ Choices made while building WAPT, with the reason for each. The newest step is a
   expect a lower score on real apps.
 - I raised the rules version to 2, because two older rules changed what they look for.
 
+## Round 2: comparing two scans
+
+- **"Fixed" has to be earned, like "Passed".** The newer scan must have looked at the same place again. Otherwise it's "not
+  checked this time", with the reason.
+- **A cookie or API address that didn't show up again isn't called fixed**, because it may just not have been sent. A key,
+  file or route that is gone does count as fixed, if that check read everything it was supposed to.
+- **Two findings are the same if they have the same rule and are about the same thing.** Line numbers don't matter, and
+  neither does the code that build tools put in file names, such as `index-Ab12Cd34.js`.
+- **New findings say so if the older scan never looked there**, because then they may not be new.
+- **Moving from HTTP to HTTPS keeps a site the same site.** On localhost, every port is another app.
+- **Scans saved by round 1 can't be compared.** They didn't record what each check looked at, so WAPT says to scan again.
+- **Without ids, `compare` takes the latest scan and the one before it of the same site**, leaving out scans that failed.
+- **Checks can now list what they couldn't decide** (`undecided`), for example routes that a middleware file may protect.
+  Without that, adding such a file would have made old findings look fixed.
+- The comparison has its own format, version 1.0, described next to the results format.
+
 ## Not finished or not tested
 
 No step was skipped. These parts have limits you should know about:

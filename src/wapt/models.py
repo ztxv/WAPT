@@ -84,6 +84,7 @@ class Outcome:
     gaps: list[str] = field(default_factory=list)  # parts of the check's job that it couldn't cover
     notes: list[str] = field(default_factory=list)  # anything else worth knowing
     looked_at: set[str] = field(default_factory=set)  # the pages, cookies, routes or packages it judged
+    undecided: set[str] = field(default_factory=set)  # the part of looked_at that it couldn't judge; a gap says why
     skipped: str | None = None  # why this check doesn't apply to this target
     _seen: set[Finding] = field(default_factory=set, repr=False)
 
@@ -111,7 +112,8 @@ class Outcome:
     def looked(self, *things: str) -> None:
         self.looked_at.update(clean(thing) for thing in things)
 
-    def gap(self, text: str) -> None:
+    def gap(self, text: str, *undecided: str) -> None:
+        self.undecided.update(clean(thing) for thing in undecided)
         message = clean(text)
         if message not in self.gaps:
             self.gaps.append(message)
@@ -140,6 +142,7 @@ class Outcome:
             "gaps": self.gaps,
             "notes": self.notes + ([self.skipped] if self.skipped else []),
             "looked_at": sorted(self.looked_at),
+            "undecided": sorted(self.undecided),
         }
 
 

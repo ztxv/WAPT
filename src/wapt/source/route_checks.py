@@ -100,7 +100,8 @@ def check_auth(project: Project, rules: RuleBook) -> Outcome:
         project.used.add(path)
         outcome.gap(
             f"{path} mentions logins, so it may protect the routes that have no login check of their own. WAPT can't "
-            f"tell, so check its list of addresses for: {', '.join(sorted({route.name for route in unprotected}))}."
+            f"tell, so check its list of addresses for: {', '.join(sorted({route.name for route in unprotected}))}.",
+            *(route.place for route in unprotected),
         )
         unprotected = []
     for route in unprotected:

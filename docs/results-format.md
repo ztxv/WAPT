@@ -52,6 +52,7 @@ checks real scan results against it.
 - `gaps`: parts of the check's job that it had no way to cover, such as cookies that are set after logging in.
 - `notes`: helpful extra information, such as keys that are meant to be public.
 - `looked_at`: what the check judged: page addresses, cookie names, tables, routes or packages.
+- `undecided`: the part of `looked_at` that it couldn't judge, such as a route that a middleware file may protect.
 
 | Status | Meaning |
 | --- | --- |
@@ -86,3 +87,22 @@ checks real scan results against it.
 4. **Untrusted.** `location`, `evidence`, `target`, `coverage`, `problems`, `gaps`,
    `notes`, `about`, `places` and `looked_at` can hold text
    written by the scanned site. Anything that displays them must escape them.
+
+## Comparing two scans
+
+`python -m wapt compare --json` and `GET /api/compare` give a comparison in its own format. The machine-readable
+version is [`comparison.schema.json`](comparison.schema.json). **Current version: 1.0**
+
+| Field | Meaning |
+| --- | --- |
+| `format`, `format_version` | `"wapt-comparison"` and the version of this format |
+| `older`, `newer` | The `scan` part of each result |
+| `summary` | How many findings are in each group below |
+| `notes` | Anything that makes the comparison less exact, such as different rules |
+| `fixed` | It's gone, and the newer scan looked at the same place again |
+| `still_there` | Both scans have it. The text comes from the newer scan |
+| `new` | Only the newer scan has it. `reason` is filled in if the older scan didn't look there |
+| `not_checked` | It's missing from the newer scan, but that scan didn't look there again. `reason` says why. **This is not a fix** |
+
+Each group is a list of findings as described above, plus `reason`, which is text or `null`. Two findings are the same
+if they have the same `id`, or the same `rule_id` and `about`.

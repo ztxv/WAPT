@@ -68,7 +68,7 @@ _REAL_STATUS = (
 def _upgrade(result: dict) -> dict:
     """Read a result saved in format 1, which said "passed" even when a check saw nothing."""
     for check in result["checks"]:
-        check.update(gaps=[], looked_at=[])
+        check.update(gaps=[], looked_at=[], undecided=[])
         for text, status in _REAL_STATUS:
             if check["status"] != "findings" and any(text in note for note in check["notes"]):
                 check["status"] = status

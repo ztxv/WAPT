@@ -68,6 +68,8 @@ Other commands, all starting with `python -m wapt`:
 |---|---|
 | `scan http://localhost:3000` | Scan your own app while it runs on your computer |
 | `source path/to/project` | Look through a project's source code |
+| `compare` | Show what changed since the scan before: fixed, still there, new, and not checked this time |
+| `benchmark` | Measure what WAPT catches and misses in its own sample apps |
 | `self-scan` | Scan WAPT's own dashboard |
 | `rules` | List every rule |
 

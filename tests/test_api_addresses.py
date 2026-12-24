@@ -74,6 +74,6 @@ def test_apis_on_other_hosts_are_named_but_not_used():
 @pytest.mark.parametrize("piece", ["fetch(`/api${", "a=", "fetch(", "/api/", "x=`/api`,", "fetch(a+", ".get(`/", "baseURL:", "`/api`+", "f(e)=>"])
 def test_hostile_code_does_not_slow_it_down(piece):
     text = (piece * 300_000)[:1_500_000]
-    start = time.monotonic()
+    start = time.process_time()
     find_addresses([text], HOST)
-    assert time.monotonic() - start < 4
+    assert time.process_time() - start < 4

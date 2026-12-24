@@ -131,7 +131,7 @@ def check_limit(project: Project, rules: RuleBook) -> Outcome:
     limiting = [path for path in middleware_files(project) if _shows_limit(follower, Region(code.module(path), 0, len(code.module(path).code)))]
     if unlimited and limiting:
         project.used.update(limiting)
-        outcome.gap(f"{limiting[0]} limits how often people can call some addresses. WAPT can't tell whether that includes {', '.join(sorted(x.name for x in unlimited))}.")
+        outcome.gap(f"{limiting[0]} limits how often people can call some addresses. WAPT can't tell whether that includes {', '.join(sorted(x.name for x in unlimited))}.", *(x.place for x in unlimited))
         return outcome
     for login in unlimited:
         outcome.add(rules["SOURCE-005"], login.location, ("Login", login.name), subject=login.name, about=login.place, places=[login.place])

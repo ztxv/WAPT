@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import sys
 import tempfile
@@ -13,6 +14,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from wapt import __version__, ownership, storage
+from wapt.compare import compare_saved
 from wapt.engine import FinishedScan, Settings, run_scan
 from wapt.errors import WaptError
 from wapt.masking import RedactingFormatter, clean
@@ -166,6 +168,32 @@ def _history(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+_GROUPS = {"fixed": "Fixed", "still_there": "Still there", "new": "New", "not_checked": "Not checked this time"}
+
+
+def _compare(args: argparse.Namespace) -> int:
+    comparison = compare_saved(args.scans, args.older, args.newer)
+    if args.json:
+        print(json.dumps(comparison, indent=2))
+        return EXIT_OK
+    older, newer, summary = comparison["older"], comparison["newer"], comparison["summary"]
+    print(newer["target"])
+    print(f"Older scan: {older['id']}")
+    print(f"Newer scan: {newer['id']}\n")
+    print(", ".join(f"{summary[name]} {title.lower()}" for name, title in _GROUPS.items()))
+    for note in comparison["notes"]:
+        print(note)
+    for name, title in _GROUPS.items():
+        if comparison[name]:
+            print(f"\n{title}")
+        for finding in comparison[name]:
+            print(f"  {finding['severity'].upper():<9} {finding['rule_id']:<12} {finding['title']}")
+            print(f"  {'':<22} {finding['location']}")
+            if finding["reason"]:
+                print(f"  {'':<22} {finding['reason']}")
+    return EXIT_OK
+
+
 def _benchmark(args: argparse.Namespace) -> int:
     from wapt.benchmark import runner, tables
 
@@ -224,6 +252,12 @@ def build_parser() -> argparse.ArgumentParser:
     source = commands.add_parser("source", help="look through a project folder for things that need a look")
     source.add_argument("folder", type=Path, help="for example ../my-app")
     source.set_defaults(run=_source)
+
+    comparison = commands.add_parser("compare", help="show what changed between two scans of the same site")
+    comparison.add_argument("older", nargs="?", help="a scan id from the history command. One id is compared with the scan before it")
+    comparison.add_argument("newer", nargs="?", help="another scan id. Without any ids, it compares the latest two scans")
+    comparison.add_argument("--json", action="store_true", help="print the comparison as JSON")
+    comparison.set_defaults(run=_compare)
 
     benchmark = commands.add_parser("benchmark", help="measure what WAPT catches and misses in its own sample apps")
     benchmark.add_argument("--update", action="store_true", help="save the numbers and put them in README.md")
