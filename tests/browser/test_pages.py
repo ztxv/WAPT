@@ -188,6 +188,113 @@ def test_clicks_never_wait_for_a_change_to_finish(full_site, open_page):
     expect(page.get_by_role("heading", name="Past scans")).to_be_visible()
 
 
+SCREENS = ("Past scans", "Settings", "New scan")
+
+
+def middle_of(page, name):
+    box = page.get_by_role("navigation").get_by_role("link", name=name).bounding_box()
+    return box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+
+
+@pytest.mark.parametrize("wait", [0, 30, 60, 120, 200, 300, 450])
+def test_every_click_counts_however_quick(full_site, open_page, wait):
+    address, _, _ = full_site
+    page = open_page(f"{address}/#/")
+    ready(page)
+    spots = {name: middle_of(page, name) for name in SCREENS}
+    for name in ("Past scans", "Settings", "New scan", "Past scans", "New scan", "Settings"):
+        page.mouse.click(*spots[name])
+        page.wait_for_timeout(wait)
+        assert page.evaluate("location.hash") == {"Past scans": "#/past", "Settings": "#/settings", "New scan": "#/"}[name]
+    expect(page.get_by_role("heading", name="Settings", level=1)).to_be_visible()
+
+
+def test_a_press_that_starts_before_a_change_and_ends_in_it_counts(full_site, open_page):
+    address, _, _ = full_site
+    page = open_page(f"{address}/#/")
+    ready(page)
+    page.mouse.move(*middle_of(page, "Settings"))
+    page.mouse.down()
+    page.evaluate("location.hash = '#/past'")
+    wait_until(page, "document.documentElement.dataset.changing === 'page'")
+    page.mouse.up()
+    expect(page.get_by_role("heading", name="Settings", level=1)).to_be_visible()
+
+
+def test_letting_go_over_a_link_is_not_a_click_on_it(full_site, open_page):
+    address, _, _ = full_site
+    page = open_page(f"{address}/#/settings", 1440, 3000)
+    ready(page)
+    page.mouse.move(700, 2990)
+    page.mouse.down()
+    page.mouse.move(*middle_of(page, "Past scans"))
+    page.mouse.up()
+    page.wait_for_timeout(100)
+    assert page.evaluate("location.hash") == "#/settings"
+
+
+@pytest.mark.parametrize("changing", [False, True], ids=["still", "changing"])
+@pytest.mark.parametrize("how", ["ctrl", "middle"])
+def test_a_link_can_be_opened_in_a_new_tab(full_site, open_page, how, changing):
+    address, _, _ = full_site
+    page = open_page(f"{address}/#/")
+    ready(page)
+    past, settings = middle_of(page, "Past scans"), middle_of(page, "Settings")
+    if changing:
+        page.mouse.click(*past)
+        wait_until(page, "document.documentElement.dataset.changing === 'page'")
+        page.wait_for_timeout(50)
+        assert page.evaluate("document.documentElement.dataset.changing") == "page"
+    with page.context.expect_page() as opened:
+        if how == "ctrl":
+            page.keyboard.down("ControlOrMeta")
+            page.mouse.click(*settings)
+            page.keyboard.up("ControlOrMeta")
+        else:
+            page.mouse.click(*settings, button="middle")
+    expect(opened.value.get_by_role("heading", name="Settings", level=1)).to_be_visible()
+    page.wait_for_timeout(100)
+    assert page.evaluate("location.hash") == ("#/past" if changing else "#/")  # this tab stays where it was
+    assert len(page.context.pages) == 2
+
+
+def test_a_box_can_be_typed_in_during_a_change(full_site, open_page):
+    address, _, _ = full_site
+    page = open_page(f"{address}/#/")
+    ready(page)
+    box = page.get_by_label("Address of a site you own").bounding_box()
+    page.mouse.click(*middle_of(page, "Settings"))
+    expect(page.get_by_role("heading", name="Settings", level=1)).to_be_visible()
+    ready(page)
+    page.mouse.click(*middle_of(page, "New scan"))
+    wait_until(page, "document.documentElement.dataset.changing === 'page' && !!document.getElementById('address')")
+    page.mouse.click(box["x"] + 30, box["y"] + box["height"] / 2)
+    page.keyboard.type("localhost:3000")
+    expect(page.get_by_label("Address of a site you own")).to_have_value("localhost:3000")
+
+
+def test_a_color_choice_survives_an_immediate_refresh(full_site, open_page):
+    address, _, _ = full_site
+    page = open_page(f"{address}/#/settings", color_scheme="dark")
+    ready(page)
+    page.get_by_text("Light", exact=True).first.click()
+    assert page.evaluate("localStorage.getItem('wapt-look')") == "light"
+    page.reload()
+    assert page.evaluate("document.documentElement.dataset.theme") == "light"
+
+
+def test_the_last_color_choice_wins(full_site, open_page):
+    """Two choices in one go. The first change is still waiting to start when the second one is made."""
+    address, _, _ = full_site
+    page = open_page(f"{address}/#/settings", color_scheme="dark")
+    ready(page)
+    page.evaluate("for (const name of ['light', 'dark']) document.querySelector(`input[value=${name}]`).click()")
+    ready(page)
+    page.wait_for_timeout(100)
+    now = "[localStorage.getItem('wapt-look'), document.documentElement.dataset.theme, document.querySelector('input[value=dark]').checked]"
+    assert page.evaluate(now) == ["dark", "dark", True]
+
+
 def test_it_works_with_a_keyboard(full_site, open_page):
     address, ids, _ = full_site
     page = open_page(f"{address}/#/scan/{ids['first']}")

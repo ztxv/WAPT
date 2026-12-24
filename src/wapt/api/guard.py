@@ -72,8 +72,8 @@ class Guard:
             if message["type"] == "http.response.start":
                 sent = {name.decode("latin-1").lower() for name, _ in message["headers"]}
                 extra = dict(SECURITY_HEADERS)
-                if scope["path"].startswith("/api/"):
-                    extra["cache-control"] = "no-store"
+                # Without this, browsers guess how long a page stays good, and show the old dashboard after an update.
+                extra["cache-control"] = "no-store" if scope["path"].startswith("/api/") else "no-cache"
                 message["headers"] = [
                     *message["headers"],
                     *((name.encode(), value.encode()) for name, value in extra.items() if name not in sent),

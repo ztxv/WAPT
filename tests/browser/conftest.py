@@ -34,11 +34,11 @@ def browser():
 
 
 @contextmanager
-def dashboard(folder):
+def dashboard(folder, port=0, **options):
     from wapt.api.app import make_server
 
     settings = settings_for(folder, extra="[limits]\nrequests_per_second = 10\n")
-    server, listener = make_server(settings, 0)
+    server, listener = make_server(settings, port, **options)
     port = listener.getsockname()[1]
     thread = threading.Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
     thread.start()
@@ -50,6 +50,11 @@ def dashboard(folder):
         server.should_exit = True
         thread.join(5)
         listener.close()
+
+
+@pytest.fixture
+def start_dashboard():
+    return dashboard
 
 
 @pytest.fixture

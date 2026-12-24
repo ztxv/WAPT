@@ -136,7 +136,8 @@ class Router {
 
   /** Open a screen. `page` is for when its data is already here. */
   go(route: Route, page?: Page) {
-    if (!page && samePlace(route, this.shown.route) && hrefOf(route) === hrefOf(this.shown.route)) {
+    // The address, not what is shown: another screen may still be on its way, and this click is about leaving that.
+    if (!page && hrefOf(route) === hrefOf(parse(location.hash))) {
       return scrollTo({ top: 0, behavior: "smooth" });
     }
     this.push(route);

@@ -29,4 +29,4 @@ def test_every_answer_has_the_security_headers_even_errors(tmp_path, path, host)
     headers = api.get(path, headers={"Host": host}, follow_redirects=False).headers
     assert "frame-ancestors 'none'" in headers["content-security-policy"]
     assert headers["x-content-type-options"] == "nosniff" and headers["referrer-policy"] == "same-origin"
-    assert headers.get("cache-control") == ("no-store" if path.startswith("/api/") else None)
+    assert headers.get("cache-control") == ("no-store" if path.startswith("/api/") else "no-cache")

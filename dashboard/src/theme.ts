@@ -26,29 +26,37 @@ export function onThemeChange(listener: () => void) {
 export const useLook = () => useSyncExternalStore(onThemeChange, read);
 export const useDark = () => useSyncExternalStore(onThemeChange, isDark);
 
-function apply(look: Look) {
-  if (look === "system") delete root.dataset.theme;
-  else root.dataset.theme = look;
+/** The last choice, which the page may not show yet. */
+let chosen = read();
+
+function save() {
   try {
-    if (look === "system") localStorage.removeItem(KEY);
-    else localStorage.setItem(KEY, look);
+    if (chosen === "system") localStorage.removeItem(KEY);
+    else localStorage.setItem(KEY, chosen);
   } catch {
     // Storage can be turned off. The choice then lasts until the page is closed.
   }
+}
+
+function apply() {
+  if (chosen === "system") delete root.dataset.theme;
+  else root.dataset.theme = chosen;
   changed();
 }
 
 /** Change the colors. They spread out in a circle from the middle of `from`, and nothing else moves. */
 export function setLook(look: Look, from: Element) {
+  chosen = look;
+  save(); // before anything moves, so that refreshing right away can't lose it
   const willBeDark = look === "system" ? darkComputer.matches : look === "dark";
-  if (willBeDark === isDark()) return apply(look);
+  if (willBeDark === isDark()) return apply();
   const box = from.getBoundingClientRect();
   const x = box.left + box.width / 2;
   const y = box.top + box.height / 2;
   root.style.setProperty("--from-x", `${x}px`);
   root.style.setProperty("--from-y", `${y}px`);
   root.style.setProperty("--reach", `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
-  transition("theme", () => apply(look));
+  transition("theme", apply);
 }
 
 // -- reading theme.css from code -------------------------------------------------------------

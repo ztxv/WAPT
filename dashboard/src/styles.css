@@ -222,8 +222,6 @@ input[type="range"]:active::-moz-range-thumb { transform: scale(1.15); }
 @keyframes appear { from { opacity: 0; transform: translateY(var(--s1)); } }
 
 /* -- changing screens ------------------------------------------------------------------------ */
-/* Clicks go straight through to the real page, so nobody has to wait for a change to finish. */
-::view-transition { pointer-events: none; }
 /* The header stays put, the page fades, and the eye and the site's name glide to their new places. */
 [data-changing="page"] .top { view-transition-name: top; }
 [data-changing="page"] main { view-transition-name: page; }
