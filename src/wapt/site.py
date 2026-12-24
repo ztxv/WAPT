@@ -107,8 +107,13 @@ class SiteContent:
     scripts: list[Response] = field(default_factory=list)
     page_problems: list[str] = field(default_factory=list)
     script_problems: list[str] = field(default_factory=list)
-    page_notes: list[str] = field(default_factory=list)
-    script_notes: list[str] = field(default_factory=list)
+    page_gaps: list[str] = field(default_factory=list)
+    script_gaps: list[str] = field(default_factory=list)
+
+    @property
+    def good_pages(self) -> list[Page]:
+        """Pages that aren't error pages, so a check of them says something about the site."""
+        return [page for page in self.pages if page.response.status < 400]
 
     @property
     def base(self) -> Url:
@@ -153,7 +158,7 @@ def _collect_pages(client: SafeClient, site: SiteContent, on_step: Callable[[str
         links = {_same_site(page, link) for link in page.links} - {None}
         for url in sorted(links):
             if len(site.pages) >= client.limits.max_pages:
-                site.page_notes.append(
+                site.page_gaps.append(
                     f"Only the first {client.limits.max_pages} pages were looked at (the max_pages limit)."
                 )
                 break
@@ -182,7 +187,7 @@ def _collect_scripts(client: SafeClient, site: SiteContent, on_step: Callable[[s
         1 for page in site.pages for ref in set(page.scripts) if _same_site(page, ref) is None
     )
     if elsewhere:
-        site.script_notes.append(
+        site.script_gaps.append(
             "Some scripts are loaded from other hosts and were not read, because WAPT stays on your site."
         )
     seen: set[Url] = set()

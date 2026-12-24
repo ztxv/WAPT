@@ -58,6 +58,11 @@ class Route:
     code: str
 
     @property
+    def place(self) -> str:
+        """Names the route without a line number, so it's the same in the next scan."""
+        return f"{self.file}: {self.name}"
+
+    @property
     def has_auth(self) -> bool:
         return bool((_AUTH_PY if self.file.endswith(".py") else _AUTH).search(self.code))
 
@@ -119,24 +124,33 @@ def _start(project: Project) -> tuple[list[Route], Outcome]:
     routes = _routes(project)
     outcome = Outcome(problems=list(project.problems))
     if not routes:
-        outcome.skipped = "No API routes were found. WAPT knows Next.js, Express, Fastify, Hono, Flask and FastAPI."
+        outcome.note("No API routes were found. WAPT knows Next.js, Express, Fastify, Hono, Flask and FastAPI.")
     return routes, outcome
 
 
 def check_auth(project: Project, rules: RuleBook) -> Outcome:
     routes, outcome = _start(project)
+    outcome.looked(*(route.place for route in routes))
+    open_routes = [route for route in routes if not route.has_auth]
     for path, text in project.files.items():
-        if re.search(r"(?:^|/)(?:middleware|proxy)\.(?:js|ts)$", path) and _AUTH.search(without_comments(path, text)):
+        if open_routes and re.search(r"(?:^|/)(?:middleware|proxy)\.(?:js|ts)$", path) and _AUTH.search(without_comments(path, text)):
             project.used.add(path)
-            outcome.skipped = (
-                f"{path} mentions logins, so it may protect every route. WAPT can't tell which ones, "
-                "so check its list of addresses yourself."
+            outcome.gap(
+                f"{path} mentions logins, so it may protect the routes that have no login check of their own. WAPT can't "
+                f"tell, so check its list of addresses for: {', '.join(sorted({route.name for route in open_routes}))}."
             )
             return outcome
-    public = [route for route in routes if not route.has_auth and _PUBLIC_ROUTE.search(route.path)]
-    for route in routes:
-        if not route.has_auth and route not in public:
-            outcome.add(rules["SOURCE-001"], f"{route.file}:{route.line}", ("Route", route.name), subject=route.name)
+    public = [route for route in open_routes if _PUBLIC_ROUTE.search(route.path)]
+    for route in open_routes:
+        if route not in public:
+            outcome.add(
+                rules["SOURCE-001"],
+                f"{route.file}:{route.line}",
+                ("Route", route.name),
+                subject=route.name,
+                about=route.place,
+                places=[route.place],
+            )
     if public:
         outcome.note("Skipped because they look public on purpose: " + ", ".join(sorted({r.name for r in public})))
     return outcome
@@ -146,6 +160,8 @@ def check_input(project: Project, rules: RuleBook) -> Outcome:
     routes, outcome = _start(project)
     for route in routes:
         used = _READS_INPUT.search(route.code)
+        if used:
+            outcome.looked(route.place)
         if used and not _CHECKS_INPUT.search(route.code):
             outcome.add(
                 rules["SOURCE-002"],
@@ -153,5 +169,9 @@ def check_input(project: Project, rules: RuleBook) -> Outcome:
                 ("Route", route.name),
                 ("Reads", used.group()),
                 subject=route.name,
+                about=route.place,
+                places=[route.place],
             )
+    if routes and not outcome.looked_at:
+        outcome.note(f"WAPT saw {len(routes)} API routes, and none of them reads input in a way it recognises.")
     return outcome

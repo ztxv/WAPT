@@ -105,11 +105,11 @@ def test_hsts(value, expected):
 def test_hsts_is_not_claimed_as_checked_over_plain_http(tmp_path):
     with serve({"/": (200, [*HTML, *GOOD.items()], "<html>")}) as site:
         result = check(scan(tmp_path, site.url), "headers")
-    assert result["status"] == "passed" and "HSTS" in result["notes"][0]
+    assert result["status"] == "partly_checked" and "HSTS" in result["gaps"][0]
 
 
 def test_a_page_that_fails_to_load_is_mentioned(tmp_path):
     routes = {"/": (200, [*HTML, *GOOD.items()], '<html><a href="/b">'), "/b": (302, [("Location", "/b")], "")}
     with serve(routes) as site:
         result = check(scan(tmp_path, site.url), "headers")
-    assert result["status"] == "could_not_check" and "redirects too many times" in result["problems"][0]
+    assert result["status"] == "partly_checked" and "redirects too many times" in result["problems"][0]

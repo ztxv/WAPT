@@ -4,9 +4,15 @@ import { count } from "../text";
 const WORDS: Record<Check["status"], string> = {
   passed: "Passed",
   findings: "Problems found",
+  partly_checked: "Partly checked",
+  nothing_to_check: "Nothing to check",
   could_not_check: "Couldn't check",
   not_applicable: "Doesn't apply",
 };
+
+/** Says so if a check that found problems also missed something. */
+const words = (check: Check) =>
+  WORDS[check.status] + (check.status === "findings" && check.gaps.length + check.problems.length > 0 ? ", partly checked" : "");
 
 export function Checks({ result }: { result: Result }) {
   const { coverage } = result;
@@ -18,9 +24,12 @@ export function Checks({ result }: { result: Result }) {
           <div key={check.id}>
             <dt>{check.title}</dt>
             <dd>
-              <strong className={check.status}>{WORDS[check.status]}</strong>
+              <strong className={check.status}>{words(check)}</strong>
               {check.problems.map((text) => (
-                <p key={text}>{check.status === "findings" && "Couldn't check: "}{text}</p>
+                <p key={text}>{check.status !== "could_not_check" && "Couldn't check: "}{text}</p>
+              ))}
+              {check.gaps.map((text) => (
+                <p key={text}>Not covered: {text}</p>
               ))}
               {check.notes.map((text) => (
                 <p key={text}>{text}</p>

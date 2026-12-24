@@ -58,7 +58,7 @@ th, td { text-align: left; vertical-align: top; padding: .7rem 1rem; border-bott
 tbody tr:last-child > * { border-bottom: 0; }
 td p { margin: .3rem 0 0; color: var(--soft); font-size: .9375rem; }
 .passed { color: var(--ok); font-weight: 700; } .findings { color: var(--critical); font-weight: 700; }
-.could_not_check { color: #7a4b00; font-weight: 700; } .not_applicable { color: var(--soft); font-weight: 700; }
+.could_not_check, .partly_checked, .nothing_to_check { color: #7a4b00; font-weight: 700; } .not_applicable { color: var(--soft); font-weight: 700; }
 footer { max-width: 64rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; color: var(--soft); font-size: .9375rem; }
 @media (max-width: 40rem) {
   header > div { padding: 1.75rem 1.5rem; }

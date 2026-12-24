@@ -16,7 +16,7 @@ from wapt import __version__, ownership, storage
 from wapt.engine import FinishedScan, Settings, run_scan
 from wapt.errors import WaptError
 from wapt.masking import RedactingFormatter, clean
-from wapt.report import STATUS_WORDS, needs_a_look, verdict
+from wapt.report import explanations, needs_a_look, status_words, verdict
 from wapt.rulebook import load_rules
 from wapt.scope import DEFAULT_SCOPE_FILE, load_scope
 from wapt.urls import is_local_host, normalise_host, parse_url
@@ -46,9 +46,10 @@ def print_summary(scan: FinishedScan) -> int:
         print(f"  {'':<22} {finding['location']}")
     print()
     for check in result["checks"]:
-        print(f"  {check['title']:<34} {STATUS_WORDS[check['status']]}")
-        for problem in check["problems"]:
-            print(f"      Couldn't check: {problem}")
+        print(f"  {check['title']:<34} {status_words(check)}")
+        if check["status"] != "passed":
+            for text in explanations(check):
+                print(f"      {text}")
     print()
     print(f"Report:  {scan.report.resolve()}")
     print(f"Data:    {(scan.folder / 'result.json').resolve()}")

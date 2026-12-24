@@ -171,6 +171,37 @@ Choices made while building WAPT, with the reason for each. The newest step is a
   commits still contain them, so the alert stays until you mark it as a false positive in GitGuardian. I didn't
   rewrite the history or dismiss the alert, because that's your call.
 
+## Round 2: the benchmark came first
+
+- **I built the benchmark before fixing anything**, so there is an honest "before" number. The round 1 scanner caught 22
+  of the 46 planted flaws and raised 20 false alarms on clean apps.
+- **The sample apps are real apps.** I installed, built and ran all three. `tools/record_benchmark.py` saves what they send,
+  and the benchmark replays that through a small local server. So it needs no Node, works offline, and always gives the
+  same numbers. The scans go through the normal engine with the normal safety rules.
+- **A flaw only counts as caught if the right rule reports something new.** A rule that also complains about the clean app
+  gets no credit for that complaint. A source code rule also has to point at the right file.
+- **I corrected the benchmark twice before saving the first numbers.** The recorder cut off source maps and looked for them
+  under the wrong name, and my clean Express app allowed two package versions with known holes. WAPT was right both times.
+- **The Express app calls its API the way TabSplit does**, with a template string, because that is what fooled WAPT.
+- **Keys in the sample apps are placeholders** such as `{{OPENAI}}`, filled in while the benchmark runs, so no key-shaped
+  text is stored in the repository.
+
+## Round 2: honest statuses
+
+- **"Passed" has to be earned.** Each check now lists what it looked at. With an empty list it can't pass. There are two new
+  statuses: "Nothing to check" and "Partly checked".
+- **A check that found problems can be partial too.** It shows "Problems found, partly checked".
+- **"Clear" is strict.** It needs a finished scan with no findings, where every check passed or doesn't apply. Everything
+  else without findings shows "Partly checked". Most local apps will show that, because WAPT doesn't log in and some
+  settings only work over HTTPS. That is less pleasant to look at, and true.
+- **Every check had the same mistake somewhere.** Security headers passed without checking HSTS, or with pages left out by
+  the page limit. Cookies passed when only a harmless cookie was seen. Secrets passed with scripts on other hosts unread.
+  Source code mode said "Doesn't apply" when it hadn't recognised any routes, and compared only the packages it knows.
+- **"Exposed files" can still pass**, because trying a short list of names is its whole job. It now says how many names it
+  tried and that others wouldn't be noticed.
+- **The results format is now version 2.0.** Scans saved in round 1 still open. WAPT corrects the statuses it recognises in
+  them and never calls them clear.
+
 ## Not finished or not tested
 
 No step was skipped. These parts have limits you should know about:

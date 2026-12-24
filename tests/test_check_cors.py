@@ -61,7 +61,7 @@ def test_the_number_of_addresses_is_limited_and_explained(tmp_path):
     script = " ".join(f'"/api/n{n:02}"' for n in range(15))
     _, result, site = cors(tmp_path, lambda o: [], script)
     assert len({p for p in site.paths if p.startswith("/api/n")}) == 10
-    assert "15 API addresses were found" in result["notes"][0]
+    assert result["status"] == "partly_checked" and "15 API addresses were found" in result["gaps"][0]
 
 
 def test_a_failing_api_is_couldnt_check(tmp_path):
@@ -80,4 +80,5 @@ def test_running_out_of_requests_is_reported_and_not_hidden(tmp_path):
     with serve({"/": (200, HTML, "<html>")}) as site:
         result = run_scan(site.url, settings, client_options=FAST).result
     assert len(site.requests) == 6 and result["scan"]["status"] == "incomplete"
-    assert check(result, "files")["status"] == check(result, "cors")["status"] == "could_not_check"
+    assert check(result, "files")["status"] == "partly_checked"  # some of the files were tried
+    assert check(result, "cors")["status"] == "could_not_check"

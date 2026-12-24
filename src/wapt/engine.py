@@ -102,7 +102,7 @@ def run_scan(
         coverage = {
             "pages": sorted(clean(page.url.display) for page in site.pages),
             "scripts": sorted(clean(script.url.display) for script in site.scripts),
-            "notes": site.page_notes + site.script_notes,
+            "notes": site.page_gaps + site.script_gaps,
         }
         context = Context(client, site, rules, http_port)
         for number, check in enumerate(checks, start=2):

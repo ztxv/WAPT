@@ -43,6 +43,8 @@ def _probe(context: Context, url: Url, is_api: bool, outcome: Outcome) -> tuple[
         if reply.status == 429 or reply.status >= 500:
             outcome.problem(f"{url.path}: the site answered with an error (status {reply.status}).")
             return public
+        if is_api:
+            outcome.looked(url.path)
         allowed = (reply.header("Access-Control-Allow-Origin") or "").strip()
         credentials = (reply.header("Access-Control-Allow-Credentials") or "").strip()
         if allowed not in ("*", origin):
@@ -62,12 +64,12 @@ def _probe(context: Context, url: Url, is_api: bool, outcome: Outcome) -> tuple[
 
 def run(context: Context) -> Outcome:
     site = context.site
-    outcome = Outcome(problems=list(site.script_problems))
+    outcome = Outcome(problems=list(site.script_problems), gaps=site.page_gaps + site.script_gaps)
     paths = api_paths(site)
     if len(paths) > MAX_API_PATHS:
-        outcome.note(f"{len(paths)} API addresses were found in the code. The first {MAX_API_PATHS} were tested.")
+        outcome.gap(f"{len(paths)} API addresses were found in the code. The first {MAX_API_PATHS} were tested.")
     elif not paths:
-        outcome.note("No API addresses were found in the site's code, so only the start page was tested.")
+        outcome.note("No API addresses were found in the site's code, so only the start page was tested. Your API may still be open to other websites.")
 
     hits: dict[str, list[tuple[Url, str]]] = {}
     for url, is_api in [(site.start.url, False), *((path, True) for path in paths[:MAX_API_PATHS])]:
@@ -80,5 +82,6 @@ def run(context: Context) -> Outcome:
             places[0][0].display,
             ("Test", places[0][1]),
             ("Addresses affected", "\n".join(url.display for url, _ in places)),
+            places=(url.path for url, _ in places),
         )
     return outcome

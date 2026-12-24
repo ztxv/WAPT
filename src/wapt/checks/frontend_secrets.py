@@ -64,8 +64,9 @@ def _keys_in(text: str) -> list[tuple[str, KeyKind, str, str, int]]:
 def run(context: Context) -> Outcome:
     site = context.site
     outcome = Outcome(
-        problems=site.page_problems + site.script_problems, notes=site.page_notes + site.script_notes
+        problems=site.page_problems + site.script_problems, gaps=site.page_gaps + site.script_gaps
     )
+    outcome.looked(*(page.url.path for page in site.good_pages), *(script.url.path for script in site.scripts))
     seen: dict[str, _Seen] = {}  # full key values stay in this dictionary and are never stored
     for response in [page.response for page in site.pages] + site.scripts:
         text = response.text
@@ -88,6 +89,7 @@ def run(context: Context) -> Outcome:
             context.rules[RULES[entry.kind.exposure]],
             entry.places[0].rsplit(" (line", 1)[0],
             *evidence,
+            about=f"{entry.name} {entry.masked}".strip(),
             subject={RESTRICT: "", "unknown": entry.name}.get(entry.kind.exposure, entry.kind.label),
         )
     return outcome

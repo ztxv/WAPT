@@ -14,8 +14,10 @@ def _row(item: dict) -> str:
         found = '<span class="could_not_check">Couldn\'t check</span>'
     elif worst:
         found = f'{esc(count(summary["total"], "problem"))}, worst is <span class="sign {esc(worst)}">{esc(worst.capitalize())}</span>'
-    else:
+    elif summary["clear"]:
         found = '<span class="passed">No problems found</span>'
+    else:
+        found = '<span class="partly_checked">Partly checked</span><p>No problems in what WAPT could check.</p>'
     status = _STATUS[scan["status"]]
     note = f"<p>{esc(status)}</p>" if status and scan["status"] != "failed" else ""
     return (

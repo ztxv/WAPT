@@ -46,8 +46,35 @@ def load_scan(scans_dir: Path, scan_id: str) -> dict:
         raise WaptError("That scan's result file is damaged and can't be read.") from None
     if not isinstance(result, dict) or result.get("format") != FORMAT_NAME:
         raise WaptError("That scan's result file isn't a WAPT result.")
-    if str(result.get("format_version")).split(".")[0] != FORMAT_VERSION.split(".")[0]:
+    major = str(result.get("format_version")).split(".")[0]
+    if major == "1":
+        return _upgrade(result)
+    if major != FORMAT_VERSION.split(".")[0]:
         raise WaptError("That scan was saved by a different version of WAPT that uses another format.")
+    return result
+
+
+# Notes that round 1 of WAPT wrote next to "passed" or "not_applicable", and what they really meant.
+_REAL_STATUS = (
+    ("No cookies were set", "nothing_to_check"),
+    ("No API addresses were found", "nothing_to_check"),
+    ("No API routes were found", "nothing_to_check"),
+    ("No package list was found", "nothing_to_check"),
+    ("The SQL files don't create any tables", "nothing_to_check"),
+    ("mentions logins, so it may protect", "partly_checked"),
+)
+
+
+def _upgrade(result: dict) -> dict:
+    """Read a result saved in format 1, which said "passed" even when a check saw nothing."""
+    for check in result["checks"]:
+        check.update(gaps=[], looked_at=[])
+        for text, status in _REAL_STATUS:
+            if check["status"] != "findings" and any(text in note for note in check["notes"]):
+                check["status"] = status
+    for finding in result["findings"]:
+        finding.update(about=None, places=[])  # round 1 didn't save these, so it can't be compared
+    result["summary"]["clear"] = False  # nobody recorded whether every check did its whole job
     return result
 
 

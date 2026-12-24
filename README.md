@@ -23,7 +23,9 @@ Sample reports are in [`examples/`](examples). Download a `report.html` and open
 | Source code | Routes with no visible login or input check, Supabase tables without row-level security, outdated packages |
 
 Each finding has a severity, a confidence level, where it was found, the evidence, why it matters, how to fix it, and an
-OWASP or CWE reference. If a check can't run, the report says "Couldn't check". It never counts as a pass.
+OWASP or CWE reference. A check only says "Passed" if it looked
+at something and missed nothing. Otherwise it says "Partly checked", "Nothing to check" or "Couldn't check", and why.
+None of those are passes.
 
 Source code findings are all marked "Needs a look", because rules can't truly understand code.
 

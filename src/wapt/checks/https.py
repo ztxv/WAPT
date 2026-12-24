@@ -22,6 +22,7 @@ def run(context: Context) -> Outcome:
         )
         return outcome
 
+    start = "Plain HTTP"
     url = target if target.scheme == "http" else Url("http", target.host, context.http_port or 80)
     for _ in range(MAX_STEPS):
         try:
@@ -29,6 +30,7 @@ def run(context: Context) -> Outcome:
         except FetchError as error:
             if error.kind == "refused":
                 outcome.note(f"Nothing answers on plain HTTP at {url.origin}, so there is nothing to redirect.")
+                outcome.looked(start)
             else:
                 outcome.problem(error)
             return outcome
@@ -37,17 +39,21 @@ def run(context: Context) -> Outcome:
             if reply.status == 429 or reply.status >= 500:
                 outcome.problem(f"{url.display} answered with an error (status {reply.status}).")
             elif reply.status >= 400:
+                outcome.looked(start)
                 outcome.note(f"Plain HTTP answers with status {reply.status}, not with the site.")
             else:
+                outcome.looked(start)
                 outcome.add(
                     context.rules["HTTPS-001"],
                     url.display,
                     ("Answer over plain HTTP", f"Status {reply.status}, with no redirect to an https:// address."),
+                    places=[start],
                 )
             return outcome
         try:
             url = url.join(location)
             if url.scheme == "https":
+                outcome.looked(start)
                 return outcome
             context.client.check_allowed(url)
         except ScopeError as error:

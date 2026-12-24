@@ -75,6 +75,8 @@ def _peek(context: Context, url: Url, limit: int, outcome: Outcome) -> str | Non
         return None
     if reply.status == 429 or reply.status >= 500:
         outcome.problem(f"{url.path}: the site answered with an error (status {reply.status}).")
+        return None
+    outcome.looked(url.path)
     return reply.text if reply.status in (200, 206) else None
 
 
@@ -106,10 +108,11 @@ def run(context: Context) -> Outcome:
         text = _peek(context, url, PEEK_BYTES, outcome)
         evidence = evidence_in(text) if text else None
         if evidence:
-            outcome.add(context.rules[rule_id], url.display, ("What was there", evidence))
+            outcome.add(context.rules[rule_id], url.display, ("What was there", evidence), about=path, places=[path])
 
     maps = sorted({place for script in context.site.scripts if (place := _source_map(context, script, outcome))})
     if maps:
         more = f"\nand {len(maps) - 10} more" if len(maps) > 10 else ""
-        outcome.add(context.rules["FILES-004"], maps[0], ("Source maps found", "\n".join(maps[:10]) + more))
+        outcome.add(context.rules["FILES-004"], maps[0], ("Source maps found", "\n".join(maps[:10]) + more), places=maps)
+    outcome.note(f"WAPT tried {len(FILES)} common names. A private file with another name or in another folder wouldn't be noticed.")
     return outcome
