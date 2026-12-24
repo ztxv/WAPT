@@ -74,7 +74,7 @@ def test_a_check_that_fails_says_couldnt_check_and_the_others_still_run(tmp_path
     use_checks(monkeypatch, broken, offline, lambda context: Outcome())
     with serve({"/": (200, HTML, "<html>")}) as site:
         result = scan(tmp_path, site.url)
-    assert [c["status"] for c in result["checks"]] == ["could_not_check", "could_not_check", "passed"]
+    assert [c["status"] for c in result["checks"]] == ["could_not_check", "could_not_check", "nothing_to_check"]
     assert result["scan"]["status"] == "incomplete"
 
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;sha256-NNSNd/zKVM8DXfReJaq6h8B4yILVYWRh7qWpdJFiQaI=&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;sha256-V1qSuJdhejL7if40/FHRJYx/xWudEM25dHh26pSrzcY=&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>WAPT report: https://localhost:8902/</title>
@@ -66,7 +66,7 @@ th, td { text-align: left; vertical-align: top; padding: .7rem 1rem; border-bott
 tbody tr:last-child > * { border-bottom: 0; }
 td p { margin: .3rem 0 0; color: var(--soft); font-size: .9375rem; }
 .passed { color: var(--ok); font-weight: 700; } .findings { color: var(--critical); font-weight: 700; }
-.could_not_check { color: #7a4b00; font-weight: 700; } .not_applicable { color: var(--soft); font-weight: 700; }
+.could_not_check, .partly_checked, .nothing_to_check { color: #7a4b00; font-weight: 700; } .not_applicable { color: var(--soft); font-weight: 700; }
 footer { max-width: 64rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; color: var(--soft); font-size: .9375rem; }
 @media (max-width: 40rem) {
   header > div { padding: 1.75rem 1.5rem; }
@@ -82,7 +82,7 @@ footer { max-width: 64rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; colo
 </style>
 </head>
 <body>
-<header><div><p>WAPT scan report</p><h1>https://localhost:8902/</h1><p>Scanned 23 December 2026, 19:37 UTC</p></div></header>
+<header><div><p>WAPT scan report</p><h1>https://localhost:8902/</h1><p>Scanned 24 December 2026, 06:18 UTC</p></div></header>
 <main><p class="verdict">WAPT found 22 problems: 5 critical, 2 high, 8 medium, 5 low and 2 info.</p><h2>Fix these 3 first</h2><ol class="first"><li><span class="sign critical">Critical</span><div><strong><a href="#FILES-001-c1aab009">Your .env settings file is public</a></strong><p>Take the file off your site, then replace every password and key that was in it.</p></div></li><li><span class="sign critical">Critical</span><div><strong><a href="#FILES-003-3fc67831">A copy of your database is public</a></strong><p>Delete the file from your site and keep backups somewhere private.</p></div></li><li><span class="sign critical">Critical</span><div><strong><a href="#SECRETS-001-42030424">Secret key in code that anyone can read: Supabase service_role key</a></strong><p>Replace this key now, then move it to your server.</p></div></li></ol><h2>Everything WAPT found</h2><details id="FILES-001-c1aab009" open>
 <summary><span class="sign critical">Critical</span><b>Your .env settings file is public</b><span>FILES-001</span></summary>
 <div>
@@ -152,14 +152,14 @@ footer { max-width: 64rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; colo
 <h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
 <h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/798.html" rel="noreferrer">CWE-798: Use of Hard-coded Credentials</a></li><li><a href="https://cwe.mitre.org/data/definitions/200.html" rel="noreferrer">CWE-200: Exposure of Sensitive Information to an Unauthorized Actor</a></li></ul>
 </div>
-</details><details id="CORS-001-1e49b602" open>
+</details><details id="CORS-001-0939b32f" open>
 <summary><span class="sign high">High</span><b>Any website can read your logged-in users&#x27; data</b><span>CORS-001</span></summary>
 <div>
 <h3>What is wrong</h3><p class="text">The app tells browsers that every website may read its answers, and may do so using the visitor&#x27;s login.</p>
 <h3>Where</h3><p><code>https://localhost:8902/api/notes</code></p>
 <h3>Evidence</h3><dl><dt>Test</dt><dd><pre>Sent: Origin: https://wapt-cors-check.example
 Got back: Access-Control-Allow-Origin: https://wapt-cors-check.example
-Got back: Access-Control-Allow-Credentials: ****</pre></dd><dt>Addresses affected</dt><dd><pre>https://localhost:8902/api/notes</pre></dd></dl>
+Got back: Access-Control-Allow-Credentials: true</pre></dd><dt>Addresses affected</dt><dd><pre>https://localhost:8902/api/notes</pre></dd></dl>
 <h3>Why it matters</h3><p class="text">If a logged-in user opens a bad website, that website can quietly load their private data from your app and keep a copy.</p>
 <h3>How to fix it</h3><p class="text">Allow only the exact addresses that need access.
 Keep a short list such as [&quot;https://myapp.com&quot;] on the server, compare the whole Origin value with it, and send Access-Control-Allow-Origin only when it matches. Don&#x27;t copy the Origin header back, and don&#x27;t check just how it starts or ends. If only your own site uses this API, remove the CORS settings completely, because you don&#x27;t need them.</p>
@@ -367,7 +367,7 @@ Referrer-Policy: strict-origin-when-cross-origin</p>
 <h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
 <h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/200.html" rel="noreferrer">CWE-200: Exposure of Sensitive Information to an Unauthorized Actor</a></li></ul>
 </div>
-</details><h2 id="checks">What was checked</h2><table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Security headers</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Exposed files</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Cookies</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">HTTP to HTTPS redirect</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Secrets in front-end code</th><td><span class="findings">Problems found</span><p>Stripe or Clerk publishable key found (pk_live_****4Key). It&#x27;s meant to be public, so this is fine.</p><p>Supabase anon key found (eyJ****A9Re). It&#x27;s meant to be public, so this is fine.</p></td></tr><tr><th scope="row">Access from other websites (CORS)</th><td><span class="findings">Problems found</span></td></tr></tbody></table><h2>What WAPT looked at</h2><p>3 pages and 1 script, using 19 requests.</p><ul><li><code>https://localhost:8902/</code></li><li><code>https://localhost:8902/about</code></li><li><code>https://localhost:8902/login</code></li><li><code>https://localhost:8902/assets/app.js</code></li></ul><p>Scan 20261223-193732-61dd98, WAPT 0.1.0, rules version 1.</p></main>
+</details><h2 id="checks">What was checked</h2><table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Security headers</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Exposed files</th><td><span class="findings">Problems found</span><p>WAPT tried 8 common names. A private file with another name or in another folder wouldn&#x27;t be noticed.</p></td></tr><tr><th scope="row">Cookies</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">HTTP to HTTPS redirect</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Secrets in front-end code</th><td><span class="findings">Problems found</span><p>Stripe or Clerk publishable key found (pk_live_****4Key). It&#x27;s meant to be public, so this is fine.</p><p>Supabase anon key found (eyJ****A9Re). It&#x27;s meant to be public, so this is fine.</p></td></tr><tr><th scope="row">Access from other websites (CORS)</th><td><span class="findings">Problems found</span></td></tr></tbody></table><h2>What WAPT looked at</h2><p>3 pages and 1 script, using 19 requests.</p><ul><li><code>https://localhost:8902/</code></li><li><code>https://localhost:8902/about</code></li><li><code>https://localhost:8902/login</code></li><li><code>https://localhost:8902/assets/app.js</code></li></ul><p>Scan 20261224-061808-e9e63b, WAPT 0.1.0, rules version 2.</p></main>
 <footer>WAPT looks for common mistakes. A clean report doesn't prove that an app is secure.</footer>
 </body>
 </html>

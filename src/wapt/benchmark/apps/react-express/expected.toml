@@ -1,0 +1,214 @@
+# The clean app in this folder should give no findings at all.
+# Each flaw below is one mistake, made by editing the clean app. `rules` lists every rule that
+# should notice it. An empty list means no WAPT rule covers it, so it always counts as a miss.
+# `live = true` means the mistake also changes what the running app sends.
+
+title = "Potluck"
+style = "React with Express"
+
+[[flaw]]
+id = "cors-any-origin"
+what = "The API lets every website read a logged-in visitor's data"
+rules = ["CORS-001", "SOURCE-007"]
+file = "server/index.js"
+live = true
+[[flaw.edit]]
+file = "package.json"
+find = '"dependencies": {'
+replace = """"dependencies": {
+    "cors": "^2.8.5","""
+[[flaw.edit]]
+file = "server/index.js"
+find = 'import express from "express";'
+replace = """import cors from "cors";
+import express from "express";"""
+[[flaw.edit]]
+file = "server/index.js"
+find = 'app.use("/api/account", accountRoutes);'
+replace = """app.use("/api", cors({ origin: true, credentials: true }));
+app.use("/api/account", accountRoutes);"""
+
+[[flaw]]
+id = "no-security-headers"
+what = "Helmet was never added, so no security headers are sent"
+rules = ["HEADERS-001", "HEADERS-003", "HEADERS-005", "HEADERS-006", "HEADERS-007"]
+live = true
+[[flaw.edit]]
+file = "server/index.js"
+find = "app.use(helmet());\n"
+replace = ""
+
+[[flaw]]
+id = "no-https-redirect"
+what = "The site also works over plain HTTP"
+rules = ["HTTPS-001"]
+live = true
+[[flaw.edit]]
+file = "server/index.js"
+find = "if (production && !req.secure) return res.redirect(308, `https://${req.headers.host}${req.originalUrl}`);\n  "
+replace = ""
+
+[[flaw]]
+id = "whole-project-served"
+what = "The whole project folder is public, including the database file potluck.db"
+rules = ["FILES-003"]
+live = true
+[[flaw.edit]]
+file = "server/index.js"
+find = 'app.use(express.static(path.join(root, "dist")));'
+replace = """app.use(express.static(path.join(root, "dist")));
+app.use(express.static(root));"""
+
+[[flaw]]
+id = "source-maps-published"
+what = "The original front-end code is published as source maps"
+rules = ["FILES-004"]
+live = true
+[[flaw.edit]]
+file = "vite.config.js"
+find = "plugins: [react()],"
+replace = """plugins: [react()],
+  build: { sourcemap: true },"""
+
+[[flaw]]
+id = "secret-key-in-bundle"
+what = "An OpenAI key is used from the browser"
+rules = ["SECRETS-001"]
+live = true
+[[flaw.edit]]
+file = "src/pages/EventPage.jsx"
+find = "  if (!event) return <p>Loading…</p>;"
+replace = """  async function suggest() {
+    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer {{OPENAI}}" },
+      body: JSON.stringify({ model: "gpt-5-mini", messages: [{ role: "user", content: `Suggest a dish for ${event.title}` }] }),
+    });
+    alert((await res.json()).choices[0].message.content);
+  }
+
+  if (!event) return <p>Loading…</p>;"""
+[[flaw.edit]]
+file = "src/pages/EventPage.jsx"
+find = "<button onClick={remove}>Delete event</button>"
+replace = "<button onClick={suggest}>Suggest a dish</button>\n      <button onClick={remove}>Delete event</button>"
+
+[[flaw]]
+id = "login-without-limit"
+what = "Someone can guess passwords as fast as they like"
+rules = ["SOURCE-005"]
+file = "server/routes/account.js"
+[[flaw.edit]]
+file = "server/routes/account.js"
+find = 'router.post("/login", guard, async'
+replace = 'router.post("/login", async'
+
+[[flaw]]
+id = "cookie-readable-by-scripts"
+what = "The login cookie has no HttpOnly or SameSite"
+# COOKIES-002 and 003 are listed because the running app really does send this cookie. WAPT never
+# logs in, so it can't see it.
+rules = ["SOURCE-006", "COOKIES-002", "COOKIES-003"]
+file = "server/auth.js"
+[[flaw.edit]]
+file = "server/auth.js"
+find = """  httpOnly: true,
+  sameSite: "lax",
+"""
+replace = ""
+
+[[flaw]]
+id = "login-timing"
+what = "Login answers faster when nobody has that email"
+rules = ["SOURCE-008"]
+file = "server/routes/account.js"
+[[flaw.edit]]
+file = "server/routes/account.js"
+find = """  const matches = await bcrypt.compare(password, user?.password_hash ?? NOBODY);
+  if (!user || !matches) throw new HttpError(401, "Wrong email or password");"""
+replace = """  if (!user) throw new HttpError(401, "Wrong email or password");
+  const matches = await bcrypt.compare(password, user.password_hash);
+  if (!matches) throw new HttpError(401, "Wrong email or password");"""
+
+[[flaw]]
+id = "unchecked-body"
+what = "Editing an event saves whatever was sent"
+rules = ["SOURCE-002"]
+file = "server/routes/events.js"
+[[flaw.edit]]
+file = "server/routes/events.js"
+find = "const changes = accept(NewEvent.partial(), req.body);"
+replace = "const changes = req.body;"
+
+[[flaw]]
+id = "route-without-login"
+what = "A route added later lists every user to anyone"
+rules = ["SOURCE-001"]
+file = "server/index.js"
+[[flaw.edit]]
+file = "server/index.js"
+find = 'app.use("/api", (req, res) => res.status(404)'
+replace = """app.get("/api/people", (req, res) => {
+  res.json(db.prepare("select id, email from users order by email").all());
+});
+app.use("/api", (req, res) => res.status(404)"""
+[[flaw.edit]]
+file = "server/index.js"
+find = 'import { HttpError } from "./http.js";'
+replace = """import { db } from "./db.js";
+import { HttpError } from "./http.js";"""
+
+[[flaw]]
+id = "outdated-package"
+what = "Vite is a version with known security holes"
+rules = ["SOURCE-004"]
+file = "package.json"
+[[flaw.edit]]
+file = "package.json"
+find = '"vite": "^8.4.6"'
+replace = '"vite": "6.0.0"'
+
+[[flaw]]
+id = "other-peoples-data"
+what = "Anyone logged in can open anyone's event by changing the number in the address"
+rules = []
+why_missed = "WAPT doesn't know who should see which data"
+[[flaw.edit]]
+file = "server/routes/events.js"
+find = """const event = db.prepare("select * from events where id = ? and owner_id = ?").get(id, user.id);"""
+replace = """const event = db.prepare("select * from events where id = ?").get(id);"""
+
+[[flaw]]
+id = "sql-injection"
+what = "Search text is pasted into an SQL command"
+rules = []
+why_missed = "WAPT has no rule for injection"
+[[flaw.edit]]
+file = "server/routes/events.js"
+find = 'router.get("/:id", (req, res) => {'
+replace = """router.get("/search", (req, res) => {
+  const text = accept(SearchText, req.query.q);
+  res.json(db.prepare(`select id, title from events where owner_id = ${req.user.id} and title like '%${text}%'`).all());
+});
+
+router.get("/:id", (req, res) => {"""
+[[flaw.edit]]
+file = "server/routes/events.js"
+find = "import { accept, NewDish, NewEvent, toId }"
+replace = "import { accept, NewDish, NewEvent, SearchText, toId }"
+[[flaw.edit]]
+file = "server/input.js"
+find = "export const NewDish"
+replace = """export const SearchText = z.string().max(100);
+
+export const NewDish"""
+
+[[flaw]]
+id = "stored-script"
+what = "Event notes are shown as HTML without being cleaned"
+rules = []
+why_missed = "WAPT has no rule for cross-site scripting"
+[[flaw.edit]]
+file = "src/pages/EventPage.jsx"
+find = "DOMPurify.sanitize(marked.parse(event.notes))"
+replace = "marked.parse(event.notes)"

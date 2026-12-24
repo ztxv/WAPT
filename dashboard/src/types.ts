@@ -21,8 +21,9 @@ export interface Finding {
 export interface Check {
   id: string;
   title: string;
-  status: "passed" | "findings" | "could_not_check" | "not_applicable";
+  status: "passed" | "findings" | "partly_checked" | "nothing_to_check" | "could_not_check" | "not_applicable";
   problems: string[];
+  gaps: string[];
   notes: string[];
 }
 
@@ -40,6 +41,8 @@ export interface Summary {
   total: number;
   by_severity: Record<Severity, number>;
   top_fixes: string[];
+  /** Nothing was found and every check that applies did its whole job. */
+  clear: boolean;
 }
 
 export interface Result {

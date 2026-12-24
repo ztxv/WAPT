@@ -81,7 +81,7 @@ def test_a_key_used_twice_is_one_finding_that_lists_both_places(tmp_path):
 def test_a_script_that_cannot_be_read_is_not_a_pass(tmp_path):
     with serve({"/": PAGE}) as site:
         result = check(scan(tmp_path, site.url), "secrets")
-    assert result["status"] == "could_not_check" and "/a.js is used by a page" in result["problems"][0]
+    assert result["status"] == "partly_checked" and "/a.js is used by a page" in result["problems"][0]
 
 
 @pytest.mark.parametrize(

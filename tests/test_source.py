@@ -29,6 +29,10 @@ INSECURE = {
     "main.py": '@app.route("/api/pay", methods=["POST"])\ndef pay():\n    db.session.add(request.json)\n    return "ok"\n',
     "supabase/migrations/001.sql": "create table public.notes (id int);\n-- alter table notes enable row level security;\n",
 }
+def check(result, check_id):
+    return next(c for c in result["checks"] if c["id"] == check_id)
+
+
 FIXED = {
     "package.json": '{"dependencies": {"next": "99.0.0", "@supabase/supabase-js": "2"}}',
     "package-lock.json": lock(next="99.0.0", react="19.0.0"),
@@ -70,7 +74,17 @@ def test_the_insecure_project_is_caught(tmp_path):
 
 def test_the_fixed_project_is_quiet(tmp_path):
     result = look(tmp_path, FIXED)
-    assert result["findings"] == [] and {c["status"] for c in result["checks"]} == {"passed"}
+    statuses = {c["id"]: c["status"] for c in result["checks"]}
+    assert result["findings"] == [] and statuses == {
+        "source-auth": "passed",
+        "source-input": "passed",
+        "source-login-limit": "nothing_to_check",
+        "source-login-cookie": "nothing_to_check",
+        "source-login-timing": "nothing_to_check",
+        "source-cors": "nothing_to_check",
+        "source-database": "passed",
+        "source-dependencies": "partly_checked",
+    }
     assert "GET /api/health" in result["checks"][0]["notes"][0]
 
 
@@ -82,14 +96,15 @@ def test_two_looks_at_the_same_project_match(tmp_path):
     assert first == second
 
 
-def test_an_ordinary_folder_says_what_does_not_apply(tmp_path):
+def test_an_ordinary_folder_is_not_a_pass(tmp_path):
     result = look(tmp_path, {"readme.md": "hi", "index.js": "console.log(1)"})
-    assert {c["status"] for c in result["checks"]} == {"not_applicable"}
+    assert check(result, "source-database")["status"] == "not_applicable"
+    assert {c["status"] for c in result["checks"] if c["id"] != "source-database"} == {"nothing_to_check"}
 
 
 def test_middleware_that_mentions_logins_is_not_reported_as_a_pass(tmp_path):
-    result = look(tmp_path, {**INSECURE, "middleware.ts": "export default clerkMiddleware()"})
-    assert result["checks"][0]["status"] == "not_applicable" and "middleware.ts mentions logins" in result["checks"][0]["notes"][0]
+    result = look(tmp_path, {**INSECURE, "middleware.ts": "export default clerkMiddleware(async (auth) => { await auth.protect() })"})
+    assert result["checks"][0]["status"] == "partly_checked" and "middleware.ts mentions logins" in result["checks"][0]["gaps"][0]
 
 
 def test_installed_packages_and_built_files_are_left_out(tmp_path):
@@ -133,12 +148,12 @@ def test_row_level_security(tmp_path, sql, found):
 
 def test_databases_that_browsers_cannot_reach_are_left_alone(tmp_path):
     result = look(tmp_path, {"db/schema.sql": "create table a (id int);"})
-    assert result["findings"] == [] and result["checks"][2]["status"] == "not_applicable"
+    assert result["findings"] == [] and check(result, "source-database")["status"] == "not_applicable"
 
 
 def test_a_supabase_project_without_sql_files_could_not_be_checked(tmp_path):
     result = look(tmp_path, {"package.json": '{"dependencies": {"@supabase/ssr": "1"}}'})
-    assert result["checks"][2]["status"] == "could_not_check"
+    assert check(result, "source-database")["status"] == "could_not_check"
 
 
 def test_versions_sort_correctly():
@@ -159,22 +174,22 @@ def test_affected_ranges_and_the_first_safe_version():
 
 def test_a_broken_lock_file_is_couldnt_check(tmp_path):
     result = look(tmp_path, {"package-lock.json": "{"})
-    assert result["checks"][3]["status"] == "could_not_check"
+    assert check(result, "source-dependencies")["status"] == "could_not_check"
 
 
 def test_unreadable_lock_files_are_mentioned_and_package_json_is_used(tmp_path):
     result = look(tmp_path, {"package.json": '{"dependencies": {"next": "^15.0.0"}}', "pnpm-lock.yaml": "x"})
     [finding] = result["findings"]
     assert "lowest version package.json allows" in finding["evidence"][0]["value"]
-    assert "pnpm-lock.yaml" in result["checks"][3]["notes"][0]
+    assert "pnpm-lock.yaml" in check(result, "source-dependencies")["gaps"][0]
 
 
 def test_packages_without_an_exact_version_are_not_a_pass(tmp_path):
     files = {"requirements.txt": "# notes\n-r more.txt\nDjango>=4\nmy_own_thing\nflask[async] == 99.0 ; python_version > '3'\n"}
     files["web/package.json"] = '{"dependencies": {"next": "latest"}}'
-    check = look(tmp_path, files)["checks"][3]
-    assert check["status"] == "could_not_check" and len(check["problems"]) == 2
-    assert "exact version of Django" in check["problems"][0] and "exact version of next" in check["problems"][1]
+    packages = check(look(tmp_path, files), "source-dependencies")
+    assert packages["status"] == "partly_checked" and len(packages["problems"]) == 2
+    assert "exact version of Django" in packages["problems"][0] and "exact version of next" in packages["problems"][1]
 
 
 def test_keys_in_source_code_are_masked(tmp_path):
@@ -198,6 +213,6 @@ def test_the_command_and_a_missing_folder(tmp_path, monkeypatch, capsys):
 def test_strange_files_do_not_hang_the_scan(tmp_path, name):
     pieces = ["app", "app.post('/x',", "/*", "@app.get('/x')\n", ".use(", "create table ", "alter table a ", '"', " ", "\n"]
     files = {f"{number}/{name}": piece * (150_000 // len(piece)) for number, piece in enumerate(pieces)}
-    start = time.monotonic()
+    start = time.process_time()
     look(tmp_path, files)
-    assert time.monotonic() - start < 10
+    assert time.process_time() - start < 10

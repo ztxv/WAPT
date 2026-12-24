@@ -20,10 +20,13 @@ Sample reports are in [`examples/`](examples). Download a `report.html` and open
 | Cookies and HTTPS | Login cookies without `Secure`, `HttpOnly` or `SameSite`; HTTP that doesn't redirect to HTTPS |
 | Front-end secrets | Secret keys in JavaScript, told apart from keys that are meant to be public |
 | CORS | APIs that let any website read a logged-in visitor's data |
-| Source code | Routes with no visible login or input check, Supabase tables without row-level security, outdated packages |
+| Source code | Routes with no visible login or input check; logins with no limit on attempts, unsafe cookies or telling answer times; CORS open to every website with logins; Supabase tables without row-level security; outdated packages |
 
 Each finding has a severity, a confidence level, where it was found, the evidence, why it matters, how to fix it, and an
-OWASP or CWE reference. If a check can't run, the report says "Couldn't check". It never counts as a pass.
+OWASP or CWE reference.
+
+A check only says "Passed" if it looked at something and missed nothing. Otherwise it says "Partly checked", "Nothing to
+check" or "Couldn't check", and why. None of those are passes.
 
 Source code findings are all marked "Needs a look", because rules can't truly understand code.
 
@@ -66,6 +69,8 @@ Other commands, all starting with `python -m wapt`:
 |---|---|
 | `scan http://localhost:3000` | Scan your own app while it runs on your computer |
 | `source path/to/project` | Look through a project's source code |
+| `compare` | Show what changed since the scan before: fixed, still there, new, and not checked this time |
+| `benchmark` | Measure what WAPT catches and misses in its own sample apps |
 | `self-scan` | Scan WAPT's own dashboard |
 | `rules` | List every rule |
 
@@ -117,6 +122,7 @@ flowchart LR
 | `src/wapt/` | The engine. `client.py` is the only engine file that opens connections |
 | `src/wapt/checks/` | One file for each area above |
 | `src/wapt/source/` | Source code mode |
+| `src/wapt/benchmark/` | The sample apps with planted flaws, and what WAPT should find in each |
 | `src/wapt/rules/` | The text, severity and references for every rule |
 | `src/wapt/api/` | A small FastAPI layer on top of the engine |
 | `src/wapt/demo/` | The insecure and fixed demo apps |
@@ -126,6 +132,70 @@ The engine works without the API or dashboard. Results are JSON in a
 [documented format](docs/results-format.md), and [`DECISIONS.md`](DECISIONS.md) explains the main choices.
 
 <img src="docs/images/phone.png" alt="One finding on a phone-sized screen" width="280">
+
+## How accurate is it?
+
+These numbers are measured, not claimed. WAPT's repository holds three small sample apps: React with Express, Next.js with Supabase, and FastAPI. Each has a clean version, plus copies that each have one flaw planted in them. `python -m wapt benchmark` runs WAPT on all of them, offline, and counts what it caught.
+
+**These are WAPT's own sample apps, so results on your app will be different, and probably worse.** WAPT and the apps were written together, and some rules were improved after seeing these results. Some flaws were planted knowing that WAPT can't find them, and they count as misses.
+
+<!-- benchmark numbers: written by python -m wapt benchmark --update -->
+**34 of 46 planted flaws caught, 12 missed (10 of those are kinds of flaw WAPT has no rule for).**
+1 false alarm on the 3 clean apps.
+
+| Rule | What it looks for | Caught | Missed | False alarms |
+| --- | --- | --- | --- | --- |
+| COOKIES-001 | Login cookie can be sent without encryption | 1 | 0 | 0 |
+| COOKIES-002 | Scripts can read the login cookie | 0 | 1 | 0 |
+| COOKIES-003 | Other sites can use the login cookie | 1 | 1 | 0 |
+| COOKIES-004 | Cookie is missing safety flags | not measured | not measured | 0 |
+| CORS-001 | Any website can read your logged-in users' data | 2 | 1 | 0 |
+| CORS-002 | Pages with a hidden origin can read logged-in users' data | not measured | not measured | 0 |
+| CORS-003 | Any website can read this API's public answers | 1 | 0 | 0 |
+| FILES-001 | Your .env settings file is public | 1 | 0 | 0 |
+| FILES-002 | Your Git folder is public | not measured | not measured | 0 |
+| FILES-003 | A copy of your database is public | 1 | 2 | 0 |
+| FILES-004 | Your original source code can be read | 2 | 0 | 0 |
+| HEADERS-001 | No Content Security Policy | 1 | 0 | 0 |
+| HEADERS-002 | Content Security Policy is too loose | 1 | 0 | 0 |
+| HEADERS-003 | Browsers aren't told to always use HTTPS | 1 | 0 | 0 |
+| HEADERS-004 | The always-use-HTTPS setting expires too soon | 1 | 0 | 0 |
+| HEADERS-005 | Other sites can show this site inside theirs | 2 | 0 | 0 |
+| HEADERS-006 | Browsers may guess file types | 2 | 0 | 0 |
+| HEADERS-007 | No referrer policy is set | 1 | 0 | 0 |
+| HEADERS-008 | Full page addresses are shared with other sites | 1 | 0 | 0 |
+| HTTPS-001 | The site also works without encryption | 1 | 0 | 0 |
+| SECRETS-001 | Secret key in code that anyone can read | 2 | 0 | 0 |
+| SECRETS-002 | Test-mode secret key in public code | not measured | not measured | 0 |
+| SECRETS-003 | Google API key may need restrictions | not measured | not measured | 0 |
+| SECRETS-004 | This might be a secret key | not measured | not measured | 0 |
+| SOURCE-001 | API route with no visible login check | 3 | 0 | 1 |
+| SOURCE-002 | Input is used with no visible check | 3 | 0 | 0 |
+| SOURCE-003 | Database table without row-level security | 1 | 0 | 0 |
+| SOURCE-004 | Outdated package with known security holes | 3 | 0 | 0 |
+| SOURCE-005 | Login with no visible limit on attempts | 2 | 0 | 0 |
+| SOURCE-006 | Login cookie made without all its safety settings | 3 | 0 | 0 |
+| SOURCE-007 | Any website is allowed, logins included | 3 | 0 | 0 |
+| SOURCE-008 | Login answers faster when the account doesn't exist | 2 | 0 | 0 |
+| No rule | Flaws WAPT has no rule for | 0 | 10 | 0 |
+
+Flaws it missed completely:
+
+- A database backup was left in the static folder (fastapi, FILES-003)
+- Anyone logged in can see and end anyone's loan (fastapi, no rule for this)
+- Search text is pasted into an SQL command (fastapi, no rule for this)
+- Passwords are stored with a fast hash that is easy to crack (fastapi, no rule for this)
+- The photo address can be changed to download any file on the server (fastapi, no rule for this)
+- Row-level security is on, but the rule lets everyone read every note (nextjs, no rule for this)
+- Any signed-in person can read any note, because the route uses the admin client (nextjs, no rule for this)
+- The sign-in link can send people to any website (nextjs, no rule for this)
+- The whole project folder is public, including the database file potluck.db (react-express, FILES-003)
+- Anyone logged in can open anyone's event by changing the number in the address (react-express, no rule for this)
+- Search text is pasted into an SQL command (react-express, no rule for this)
+- Event notes are shown as HTML without being cleaned (react-express, no rule for this)
+<!-- end of benchmark numbers -->
+
+If a change makes WAPT miss a flaw it used to catch, or raise a new false alarm, the tests on GitHub fail.
 
 ## What it can't detect
 
@@ -148,6 +218,8 @@ It's a first check. It doesn't replace a professional security test.
 python -m pip install -e ".[dev]"
 python -m pytest
 ```
+
+After changing a check, run `python -m wapt benchmark`. If the numbers got better, add `--update` to save them.
 
 To change the dashboard, use Node 22 or newer. Run `npm ci` and then `npm run build` inside `dashboard/`.
 To refresh the list of outdated packages, run `python tools/update_advisories.py`.

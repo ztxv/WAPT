@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;sha256-NNSNd/zKVM8DXfReJaq6h8B4yILVYWRh7qWpdJFiQaI=&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;sha256-V1qSuJdhejL7if40/FHRJYx/xWudEM25dHh26pSrzcY=&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>WAPT report: http://localhost:8786/</title>
@@ -66,7 +66,7 @@ th, td { text-align: left; vertical-align: top; padding: .7rem 1rem; border-bott
 tbody tr:last-child > * { border-bottom: 0; }
 td p { margin: .3rem 0 0; color: var(--soft); font-size: .9375rem; }
 .passed { color: var(--ok); font-weight: 700; } .findings { color: var(--critical); font-weight: 700; }
-.could_not_check { color: #7a4b00; font-weight: 700; } .not_applicable { color: var(--soft); font-weight: 700; }
+.could_not_check, .partly_checked, .nothing_to_check { color: #7a4b00; font-weight: 700; } .not_applicable { color: var(--soft); font-weight: 700; }
 footer { max-width: 64rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; color: var(--soft); font-size: .9375rem; }
 @media (max-width: 40rem) {
   header > div { padding: 1.75rem 1.5rem; }
@@ -82,8 +82,8 @@ footer { max-width: 64rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; colo
 </style>
 </head>
 <body>
-<header><div><p>WAPT scan report</p><h1>http://localhost:8786/</h1><p>Scanned 23 December 2026, 19:37 UTC</p></div></header>
-<main><p class="verdict">WAPT found no problems in the things it was able to check.</p><h2 id="checks">What was checked</h2><table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Security headers</th><td><span class="passed">Passed</span><p>The always-use-HTTPS header (HSTS) wasn&#x27;t checked, because it only works over HTTPS.</p></td></tr><tr><th scope="row">Exposed files</th><td><span class="passed">Passed</span></td></tr><tr><th scope="row">Cookies</th><td><span class="passed">Passed</span><p>No cookies were set on the pages WAPT saw. Cookies set after logging in weren&#x27;t checked.</p></td></tr><tr><th scope="row">HTTP to HTTPS redirect</th><td><span class="not_applicable">Doesn&#x27;t apply</span><p>This is a local address, and apps under development often have no HTTPS. Scan the published site to check this.</p></td></tr><tr><th scope="row">Secrets in front-end code</th><td><span class="passed">Passed</span></td></tr><tr><th scope="row">Access from other websites (CORS)</th><td><span class="passed">Passed</span></td></tr></tbody></table><h2>What WAPT looked at</h2><p>2 pages and 1 script, using 24 requests.</p><ul><li><code>http://localhost:8786/</code></li><li><code>http://localhost:8786/plain</code></li><li><code>http://localhost:8786/assets/index-CSCpCbBP.js</code></li></ul><p>Scan 20261223-193733-7989d9, WAPT 0.1.0, rules version 1.</p></main>
+<header><div><p>WAPT scan report</p><h1>http://localhost:8786/</h1><p>Scanned 24 December 2026, 06:18 UTC</p></div></header>
+<main><p class="verdict">WAPT found no problems in what it could check, but 2 of its 6 checks saw only part of what they look for, or nothing at all.</p><h2 id="checks">What was checked</h2><table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Security headers</th><td><span class="partly_checked">Partly checked</span><p>Not covered: The always-use-HTTPS header (HSTS) wasn&#x27;t checked, because it only works over HTTPS.</p></td></tr><tr><th scope="row">Exposed files</th><td><span class="passed">Passed</span><p>WAPT tried 8 common names. A private file with another name or in another folder wouldn&#x27;t be noticed.</p></td></tr><tr><th scope="row">Cookies</th><td><span class="nothing_to_check">Nothing to check</span><p>No cookies were set on the pages WAPT saw. WAPT doesn&#x27;t log in, so a cookie that is set at login wasn&#x27;t checked.</p></td></tr><tr><th scope="row">HTTP to HTTPS redirect</th><td><span class="not_applicable">Doesn&#x27;t apply</span><p>This is a local address, and apps under development often have no HTTPS. Scan the published site to check this.</p></td></tr><tr><th scope="row">Secrets in front-end code</th><td><span class="passed">Passed</span></td></tr><tr><th scope="row">Access from other websites (CORS)</th><td><span class="passed">Passed</span></td></tr></tbody></table><h2>What WAPT looked at</h2><p>2 pages and 1 script, using 24 requests.</p><ul><li><code>http://localhost:8786/</code></li><li><code>http://localhost:8786/plain</code></li><li><code>http://localhost:8786/assets/index-BE40mzh6.js</code></li></ul><p>Scan 20261224-061824-f7007b, WAPT 0.1.0, rules version 2.</p></main>
 <footer>WAPT looks for common mistakes. A clean report doesn't prove that an app is secure.</footer>
 </body>
 </html>

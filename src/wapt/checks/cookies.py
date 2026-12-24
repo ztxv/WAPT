@@ -51,16 +51,17 @@ def parse_cookie(header: str) -> Cookie | None:
 
 def run(context: Context) -> Outcome:
     site = context.site
-    outcome = Outcome(problems=list(site.page_problems), notes=list(site.page_notes))
+    outcome = Outcome(problems=list(site.page_problems), gaps=list(site.page_gaps))
     local_http = site.start.url.is_local and site.start.url.scheme == "http"
-    seen: set[str] = set()
+    login_seen = False
     for page in site.pages:
         for response in (*page.response.history, page.response):
             for header in response.get_all("Set-Cookie"):
                 cookie = parse_cookie(header)
-                if cookie is None or cookie.is_deletion or cookie.name in seen:
+                if cookie is None or cookie.is_deletion or cookie.name in outcome.looked_at:
                     continue
-                seen.add(cookie.name)
+                outcome.looked(cookie.name)
+                login_seen = login_seen or cookie.is_login
                 missing = {
                     "COOKIES-001": cookie.flag("secure") is None and not local_http,
                     "COOKIES-002": cookie.flag("httponly") is None,
@@ -70,9 +71,19 @@ def run(context: Context) -> Outcome:
                     missing = {"COOKIES-004": missing["COOKIES-001"] or cookie.flag("samesite") is None}
                 for rule_id, broken in missing.items():
                     if broken:
-                        outcome.add(context.rules[rule_id], response.url.display, ("Cookie", cookie.shown), subject=cookie.name)
-    if not seen:
-        outcome.note("No cookies were set on the pages WAPT saw. Cookies set after logging in weren't checked.")
-    elif local_http:
-        outcome.note("The Secure flag wasn't checked, because many apps only turn it on when they run over HTTPS.")
+                        outcome.add(
+                            context.rules[rule_id],
+                            response.url.display,
+                            ("Cookie", cookie.shown),
+                            subject=cookie.name,
+                            about=cookie.name,
+                            places=[cookie.name],
+                        )
+    if not outcome.looked_at:
+        outcome.note("No cookies were set on the pages WAPT saw. WAPT doesn't log in, so a cookie that is set at login wasn't checked.")
+        return outcome
+    if not login_seen:
+        outcome.gap("No login cookie was seen. WAPT doesn't log in, so a cookie that is set at login wasn't checked.")
+    if local_http:
+        outcome.gap("The Secure flag wasn't checked, because many apps only turn it on when they run over HTTPS.")
     return outcome

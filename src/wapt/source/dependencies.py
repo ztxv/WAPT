@@ -88,9 +88,12 @@ def check(project: Project, rules: RuleBook) -> Outcome:
     data = json.loads((RULES_DIR / "advisories.json").read_text(encoding="utf-8"))
     files = [path for path in project.files if path.rsplit("/", 1)[-1] in READERS]
     if not files:
-        outcome.skipped = "No package list was found (package-lock.json, package.json, requirements.txt, uv.lock or poetry.lock)."
+        outcome.note("No package list was found (package-lock.json, package.json, requirements.txt, uv.lock or poetry.lock).")
+        if project.others:
+            outcome.gap(f"WAPT can't read {', '.join(project.others)}.")
         return outcome
 
+    unlisted: set[str] = set()
     for path in files:
         folder, _, name = path.rpartition("/")
         lock = f"{folder}/package-lock.json" if folder else "package-lock.json"
@@ -106,12 +109,15 @@ def check(project: Project, rules: RuleBook) -> Outcome:
         for package, text in sorted(installed.items()):
             version = parse_version(text)
             key = re.sub(r"[-_.]+", "-", package).lower() if ecosystem == "PyPI" else package
-            advisories = data["packages"][ecosystem].get(key, [])
-            if not advisories:
+            advisories = data["packages"][ecosystem].get(key)
+            if advisories is None:
+                unlisted.add(package)
                 continue
             if version is None:
                 outcome.problem(f"{path} doesn't give an exact version of {package}, so it couldn't be compared.")
                 continue
+            place = f"{path}: {key}"
+            outcome.looked(place)
             hits = [a for a in advisories if is_affected(version, a["ranges"])]
             if not hits:
                 continue
@@ -127,9 +133,14 @@ def check(project: Project, rules: RuleBook) -> Outcome:
                 ("Known problems", listed + more),
                 ("First version without them", safe or "None in WAPT's list. Look for a replacement or the maker's advice."),
                 subject=f"{package} {text}",
+                about=place,
+                places=[place],
             )
+    if unlisted:
+        names = ", ".join(sorted(unlisted)[:15]) + (f" and {len(unlisted) - 15} more" if len(unlisted) > 15 else "")
+        outcome.gap(f"These packages aren't on WAPT's built-in list, so they weren't compared: {names}.")
     if project.others:
-        outcome.note(f"WAPT can't read {', '.join(project.others)}, so it used package.json for JavaScript packages, which is less exact.")
+        outcome.gap(f"WAPT can't read {', '.join(project.others)}, so it used package.json for JavaScript packages, which is less exact.")
     count = sum(len(names) for names in data["packages"].values())
     outcome.note(f"WAPT's built-in list covers {count} common packages and is from {data['updated']}. For a full and current check, use npm audit or pip-audit.")
     return outcome

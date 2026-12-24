@@ -17,9 +17,13 @@ export const found = ({ scan, summary }: PastScan) =>
   scan.mode === "source" ? `${count(summary.total, "thing")} to look at` : count(summary.total, "problem");
 
 /** One sentence that says how the scan went. */
-export function verdict({ scan, summary }: Result): string {
+export function verdict({ scan, summary, checks }: Result): string {
   if (scan.status === "failed") return "This site couldn't be checked, so there are no results. This is not a pass.";
-  if (summary.total === 0) return "No problems found in the things WAPT was able to check.";
+  if (summary.clear) return "No problems found, and every check that applies did its whole job.";
+  if (summary.total === 0) {
+    const unsure = checks.filter((check) => check.status !== "passed" && check.status !== "not_applicable").length;
+    return `No problems found in what WAPT could check, but ${unsure} of its ${checks.length} checks saw only part of what they look for, or nothing at all.`;
+  }
   if (scan.mode === "source") {
     return summary.total === 1 ? "One thing needs a look." : `${summary.total} things need a look.`;
   }

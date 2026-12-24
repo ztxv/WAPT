@@ -17,6 +17,7 @@ class Request:
     path: str
     headers: Mapping[str, str]
     secure: bool  # did it arrive over HTTPS?
+    method: str = "GET"
 
 
 @dataclass

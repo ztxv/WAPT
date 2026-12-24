@@ -7,7 +7,7 @@ import os
 import ssl
 import tempfile
 import threading
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -111,7 +111,7 @@ def _handler(app: App, tls: ssl.SSLContext | None) -> type[BaseHTTPRequestHandle
             super().setup()
 
         def _answer(self) -> None:
-            reply = app(Request(self.path.split("?")[0], self.headers, tls is not None))
+            reply = app(Request(self.path.split("?")[0], self.headers, tls is not None, self.command))
             body = reply.body.encode() if isinstance(reply.body, str) else reply.body
             self.send_response(reply.status)
             self.send_header("Content-Type", reply.kind)
@@ -150,9 +150,12 @@ def _listen(port: int, handler: type[BaseHTTPRequestHandler]) -> _Server:
 
 
 @contextmanager
-def run_demo(version: str, ports: tuple[int, int] | None = None) -> Iterator[RunningDemo]:
-    """Start the 'insecure' or 'fixed' app, and stop it when the block ends. Port 0 picks a free one."""
-    http_port, https_port = ports or DEFAULT_PORTS[version]
+def run_app(make_app: Callable[[str], App], ports: tuple[int, int] = (0, 0)) -> Iterator[RunningDemo]:
+    """Run an app over HTTP and HTTPS, and stop it when the block ends. Port 0 picks a free one.
+
+    `make_app` is given the app's own HTTPS address, which it may need for redirects.
+    """
+    http_port, https_port = ports
     with tempfile.TemporaryDirectory(prefix="wapt-demo-") as folder:
         ca_file, site_file = _make_certificates(Path(folder))
         tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
@@ -160,16 +163,12 @@ def run_demo(version: str, ports: tuple[int, int] | None = None) -> Iterator[Run
         servers: list[_Server] = []
         started = False
         try:
-            # The HTTPS server starts first because the fixed app's HTTP side has to know its port.
-            origin: list[str] = [""]
-
-            def app(request: Request):
-                return insecure_app(request) if version == "insecure" else fixed_app(origin[0])(request)
-
-            servers.append(_listen(https_port, _handler(app, tls)))
-            servers.append(_listen(http_port, _handler(app, None)))
+            # The HTTPS server starts first because the app has to know its port.
+            app: list[App] = []
+            servers.append(_listen(https_port, _handler(lambda request: app[0](request), tls)))
+            servers.append(_listen(http_port, _handler(lambda request: app[0](request), None)))
             demo = RunningDemo(servers[1].server_port, servers[0].server_port, ca_file)
-            origin[0] = demo.https_url.rstrip("/")
+            app.append(make_app(demo.https_url.rstrip("/")))
             for server in servers:
                 threading.Thread(target=server.serve_forever, args=(0.05,), daemon=True).start()
             started = True
@@ -179,3 +178,11 @@ def run_demo(version: str, ports: tuple[int, int] | None = None) -> Iterator[Run
                 if started:
                     server.shutdown()
                 server.server_close()
+
+
+@contextmanager
+def run_demo(version: str, ports: tuple[int, int] | None = None) -> Iterator[RunningDemo]:
+    """Start the 'insecure' or 'fixed' app, and stop it when the block ends."""
+    make_app = fixed_app if version == "fixed" else lambda origin: insecure_app
+    with run_app(make_app, ports or DEFAULT_PORTS[version]) as demo:
+        yield demo

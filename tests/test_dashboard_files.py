@@ -4,6 +4,8 @@ import hashlib
 import re
 from pathlib import Path
 
+from wapt.models import FORMAT_VERSION
+
 DASHBOARD = Path(__file__).parent.parent / "dashboard"
 WEB = Path(__file__).parent.parent / "src" / "wapt" / "web"
 
@@ -38,3 +40,9 @@ def test_the_dashboard_loads_nothing_from_other_sites():
         assert address.startswith("/") and not address.startswith("//")
     for path in (WEB / "assets").glob("*.css"):
         assert "http" not in path.read_text("utf-8")
+
+
+def test_the_dashboard_opens_the_format_that_scans_are_saved_in():
+    """Also format 1, which the API brings up to date before it sends it."""
+    known = re.search(r"KNOWN_FORMATS = \[([^\]]*)\]", (DASHBOARD / "src" / "api.ts").read_text("utf-8"))
+    assert known and set(re.findall(r'"(\d+)"', known.group(1))) == {"1", FORMAT_VERSION.split(".")[0]}

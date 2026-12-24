@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;sha256-NNSNd/zKVM8DXfReJaq6h8B4yILVYWRh7qWpdJFiQaI=&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;sha256-V1qSuJdhejL7if40/FHRJYx/xWudEM25dHh26pSrzcY=&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>WAPT report: sample-app (source code)</title>
@@ -66,7 +66,7 @@ th, td { text-align: left; vertical-align: top; padding: .7rem 1rem; border-bott
 tbody tr:last-child > * { border-bottom: 0; }
 td p { margin: .3rem 0 0; color: var(--soft); font-size: .9375rem; }
 .passed { color: var(--ok); font-weight: 700; } .findings { color: var(--critical); font-weight: 700; }
-.could_not_check { color: #7a4b00; font-weight: 700; } .not_applicable { color: var(--soft); font-weight: 700; }
+.could_not_check, .partly_checked, .nothing_to_check { color: #7a4b00; font-weight: 700; } .not_applicable { color: var(--soft); font-weight: 700; }
 footer { max-width: 64rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; color: var(--soft); font-size: .9375rem; }
 @media (max-width: 40rem) {
   header > div { padding: 1.75rem 1.5rem; }
@@ -82,8 +82,8 @@ footer { max-width: 64rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; colo
 </style>
 </head>
 <body>
-<header><div><p>WAPT scan report</p><h1>sample-app (source code)</h1><p>Scanned 23 December 2026, 19:36 UTC</p></div></header>
-<main><p class="verdict">WAPT found 9 things that need a look: 3 high and 6 medium.</p><h2>Fix these 3 first</h2><ol class="first"><li><span class="sign high">High</span><div><strong><a href="#SOURCE-003-bee56a8b">Database table without row-level security: notes</a></strong><p>Turn on row-level security, then add rules for who may do what.</p></div></li><li><span class="sign high">High</span><div><strong><a href="#SOURCE-004-a5512b0f">Outdated package with known security holes: next 15.0.0</a></strong><p>Update the package, then test your app.</p></div></li><li><span class="sign medium">Medium</span><div><strong><a href="#SOURCE-001-ce83e35d">API route with no visible login check: POST /api/notes</a></strong><p>Open this route and decide who should be allowed to use it.</p></div></li></ol><h2>Everything WAPT found</h2><details id="SOURCE-003-bee56a8b" open>
+<header><div><p>WAPT scan report</p><h1>sample-app (source code)</h1><p>Scanned 24 December 2026, 06:18 UTC</p></div></header>
+<main><p class="verdict">WAPT found 13 things that need a look: 4 high, 8 medium and 1 low.</p><h2>Fix these 3 first</h2><ol class="first"><li><span class="sign high">High</span><div><strong><a href="#SOURCE-003-bee56a8b">Database table without row-level security: notes</a></strong><p>Turn on row-level security, then add rules for who may do what.</p></div></li><li><span class="sign high">High</span><div><strong><a href="#SOURCE-004-a5512b0f">Outdated package with known security holes: next 15.0.0</a></strong><p>Update the package, then test your app.</p></div></li><li><span class="sign high">High</span><div><strong><a href="#SOURCE-007-29030f95">Any website is allowed, logins included: server/login.js</a></strong><p>List the exact websites that may call your API, such as origin: [&quot;https://your-site.example&quot;].</p></div></li></ol><h2>Everything WAPT found</h2><details id="SOURCE-003-bee56a8b" open>
 <summary><span class="sign high">High</span><b>Database table without row-level security: notes <i class="look">Needs a look</i></b><span>SOURCE-003</span></summary>
 <div>
 <h3>What is wrong</h3><p class="text">Your SQL files create this table, but never turn on row-level security, the setting that decides which rows each person may see.</p>
@@ -129,6 +129,18 @@ For JavaScript, run npm audit to see the current list, then npm install with the
 <h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
 <h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/" rel="noreferrer">OWASP A03:2025: Software Supply Chain Failures</a></li><li><a href="https://cwe.mitre.org/data/definitions/1395.html" rel="noreferrer">CWE-1395: Dependency on Vulnerable Third-Party Component</a></li></ul>
 </div>
+</details><details id="SOURCE-007-29030f95" open>
+<summary><span class="sign high">High</span><b>Any website is allowed, logins included: server/login.js <i class="look">Needs a look</i></b><span>SOURCE-007</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">Your CORS settings accept every website and also allow requests that carry the visitor&#x27;s login.</p>
+<h3>Where</h3><p><code>server/login.js:4</code></p>
+<h3>Evidence</h3><dl><dt>Setting</dt><dd><pre>cors({ origin: true, credentials: true })</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">If someone who is logged in to your app visits a harmful website, that website may be able to read their data from your API.</p>
+<h3>How to fix it</h3><p class="text">List the exact websites that may call your API, such as origin: [&quot;https://your-site.example&quot;].
+If any website really should be able to read it, turn credentials off instead. If your front end and API share one address, you don&#x27;t need CORS at all.</p>
+<h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/942.html" rel="noreferrer">CWE-942: Permissive Cross-domain Security Policy with Untrusted Domains</a></li></ul>
+</div>
 </details><details id="SOURCE-001-ce83e35d">
 <summary><span class="sign medium">Medium</span><b>API route with no visible login check: POST /api/notes <i class="look">Needs a look</i></b><span>SOURCE-001</span></summary>
 <div>
@@ -165,12 +177,12 @@ If it&#x27;s meant for everyone, you can leave it. If not, check at the top of t
 <h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
 <h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/" rel="noreferrer">OWASP A01:2025: Broken Access Control</a></li><li><a href="https://cwe.mitre.org/data/definitions/306.html" rel="noreferrer">CWE-306: Missing Authentication for Critical Function</a></li><li><a href="https://cwe.mitre.org/data/definitions/862.html" rel="noreferrer">CWE-862: Missing Authorization</a></li></ul>
 </div>
-</details><details id="SOURCE-002-b7f3ee59">
+</details><details id="SOURCE-002-e941d631">
 <summary><span class="sign medium">Medium</span><b>Input is used with no visible check: POST /api/notes <i class="look">Needs a look</i></b><span>SOURCE-002</span></summary>
 <div>
 <h3>What is wrong</h3><p class="text">This route uses data sent by the caller, and WAPT didn&#x27;t find any code that checks it first.</p>
 <h3>Where</h3><p><code>app/api/notes/route.ts:2</code></p>
-<h3>Evidence</h3><dl><dt>Route</dt><dd><pre>POST /api/notes</pre></dd><dt>Reads</dt><dd><pre>await req.json(</pre></dd></dl>
+<h3>Evidence</h3><dl><dt>Route</dt><dd><pre>POST /api/notes</pre></dd><dt>Reads</dt><dd><pre>req.json</pre></dd></dl>
 <h3>Why it matters</h3><p class="text">People can send anything, not just what your form allows: huge texts, the wrong type, or extra fields such as isAdmin. Unchecked input is behind many crashes and break-ins.</p>
 <h3>How to fix it</h3><p class="text">Check the input before using it.
 Describe what you expect with a library such as Zod (JavaScript) or Pydantic (Python), and return an error for anything else. Take only the fields you need, instead of saving everything that was sent.</p>
@@ -201,7 +213,46 @@ Describe what you expect with a library such as Zod (JavaScript) or Pydantic (Py
 <h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
 <h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A05_2025-Injection/" rel="noreferrer">OWASP A05:2025: Injection</a></li><li><a href="https://cwe.mitre.org/data/definitions/20.html" rel="noreferrer">CWE-20: Improper Input Validation</a></li></ul>
 </div>
-</details><h2 id="checks">What was checked</h2><table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Login checks on API routes</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Input checks on API routes</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Row-level security</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Outdated packages</th><td><span class="findings">Problems found</span><p>WAPT&#x27;s built-in list covers 69 common packages and is from 2026-12-23. For a full and current check, use npm audit or pip-audit.</p></td></tr></tbody></table><h2>What WAPT looked at</h2><p>6 files.</p><p>7 source files were read. The ones that mattered are listed here.</p><ul><li><code>app/api/notes/route.ts</code></li><li><code>main.py</code></li><li><code>package-lock.json</code></li><li><code>requirements.txt</code></li><li><code>server.js</code></li><li><code>supabase/migrations/001.sql</code></li></ul><p>Scan 20261223-193619-d0c6c3, WAPT 0.1.0, rules version 1.</p></main>
+</details><details id="SOURCE-005-fecc8845">
+<summary><span class="sign medium">Medium</span><b>Login with no visible limit on attempts: POST /api/login <i class="look">Needs a look</i></b><span>SOURCE-005</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">WAPT didn&#x27;t find anything that stops someone from trying passwords on this login as fast as they like.</p>
+<h3>Where</h3><p><code>server/login.js:6</code></p>
+<h3>Evidence</h3><dl><dt>Login</dt><dd><pre>POST /api/login</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">Programs can try thousands of common or leaked passwords. Without a limit, sooner or later one fits someone&#x27;s account.</p>
+<h3>How to fix it</h3><p class="text">Allow only a few tries, then make people wait.
+Use a ready-made limiter: express-rate-limit for Express, slowapi for FastAPI, Flask-Limiter for Flask, or @upstash/ratelimit for Next.js. Something like 5 tries a minute per visitor is a good start.
+If your host or a service such as Cloudflare already limits this address, you can leave the code as it is.</p>
+<h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A07_2025-Authentication_Failures/" rel="noreferrer">OWASP A07:2025: Authentication Failures</a></li><li><a href="https://cwe.mitre.org/data/definitions/307.html" rel="noreferrer">CWE-307: Improper Restriction of Excessive Authentication Attempts</a></li></ul>
+</div>
+</details><details id="SOURCE-006-ec24fde3">
+<summary><span class="sign medium">Medium</span><b>Login cookie made without all its safety settings: sid <i class="look">Needs a look</i></b><span>SOURCE-006</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">The code that makes your login cookie leaves out one or more of the settings that keep it safe.</p>
+<h3>Where</h3><p><code>server/login.js:11</code></p>
+<h3>Evidence</h3><dl><dt>Cookie</dt><dd><pre>sid</pre></dd><dt>Not set</dt><dd><pre>SameSite, Secure</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">This cookie is what keeps someone logged in, so whoever gets it can use their account. HttpOnly hides it from scripts, SameSite stops other websites from using it, and Secure keeps it off unencrypted connections.</p>
+<h3>How to fix it</h3><p class="text">Turn on all three settings where the cookie is made.
+In JavaScript: { httpOnly: true, sameSite: &quot;lax&quot;, secure: process.env.NODE_ENV === &quot;production&quot; }
+In Python: httponly=True, samesite=&quot;lax&quot;, secure=True on the live site
+Only use SameSite=None if your site has to work inside another website.</p>
+<h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/614.html" rel="noreferrer">CWE-614: Sensitive Cookie in HTTPS Session Without &#x27;Secure&#x27; Attribute</a></li><li><a href="https://cwe.mitre.org/data/definitions/1004.html" rel="noreferrer">CWE-1004: Sensitive Cookie Without &#x27;HttpOnly&#x27; Flag</a></li><li><a href="https://cwe.mitre.org/data/definitions/1275.html" rel="noreferrer">CWE-1275: Sensitive Cookie with Improper SameSite Attribute</a></li></ul>
+</div>
+</details><details id="SOURCE-008-96d64992">
+<summary><span class="sign low">Low</span><b>Login answers faster when the account doesn&#x27;t exist: POST /api/login <i class="look">Needs a look</i></b><span>SOURCE-008</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">When nobody has the email that was typed, this login answers right away and skips the slow password check.</p>
+<h3>Where</h3><p><code>server/login.js:9</code></p>
+<h3>Evidence</h3><dl><dt>Login</dt><dd><pre>POST /api/login</pre></dd><dt>Gives up early at</dt><dd><pre>!user) return res.status(401).json({ error: &quot;Wrong email or password&quot; });</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">Someone can time the answers to find out which emails have an account. That tells them whose password to guess, and can be private in itself.</p>
+<h3>How to fix it</h3><p class="text">Do the same amount of work either way.
+Make one stand-in hash when the app starts, and compare with that when there&#x27;s no account: await bcrypt.compare(password, user?.hash ?? STAND_IN). Then give the same error message in both cases.</p>
+<h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A07_2025-Authentication_Failures/" rel="noreferrer">OWASP A07:2025: Authentication Failures</a></li><li><a href="https://cwe.mitre.org/data/definitions/208.html" rel="noreferrer">CWE-208: Observable Timing Discrepancy</a></li></ul>
+</div>
+</details><h2 id="checks">What was checked</h2><table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Login checks on API routes</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Input checks on API routes</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Limits on login attempts</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Login cookie settings</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Login timing</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">CORS settings</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Row-level security</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Outdated packages</th><td><span class="findings">Problems found, partly checked</span><p>Not covered: These packages aren&#x27;t on WAPT&#x27;s built-in list, so they weren&#x27;t compared: react.</p><p>WAPT&#x27;s built-in list covers 69 common packages and is from 2026-12-23. For a full and current check, use npm audit or pip-audit.</p></td></tr></tbody></table><h2>What WAPT looked at</h2><p>7 files.</p><p>8 source files were read. The ones that mattered are listed here.</p><ul><li><code>app/api/notes/route.ts</code></li><li><code>main.py</code></li><li><code>package-lock.json</code></li><li><code>requirements.txt</code></li><li><code>server.js</code></li><li><code>server/login.js</code></li><li><code>supabase/migrations/001.sql</code></li></ul><p>Scan 20261224-061804-8cb96c, WAPT 0.1.0, rules version 2.</p></main>
 <footer>WAPT looks for common mistakes. A clean report doesn't prove that an app is secure.</footer>
 </body>
 </html>

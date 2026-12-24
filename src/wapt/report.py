@@ -22,12 +22,27 @@ CSP = f"default-src 'none'; style-src 'sha256-{_CSS_HASH}'; base-uri 'none'; for
 STATUS_WORDS = {
     "passed": "Passed",
     "findings": "Problems found",
+    "partly_checked": "Partly checked",
+    "nothing_to_check": "Nothing to check",
     "could_not_check": "Couldn't check",
     "not_applicable": "Doesn't apply",
 }
 
 
-COULDNT = "Couldn't check: "
+def status_words(check: dict) -> str:
+    """The status as people see it. It says so if a check that found problems also missed something."""
+    words = STATUS_WORDS[check["status"]]
+    if check["status"] == "findings" and (check["gaps"] or check["problems"]):
+        return f"{words}, partly checked"
+    return words
+
+
+def explanations(check: dict) -> list[str]:
+    """Everything a check has to say about itself, most important first."""
+    problems = check["problems"]
+    if check["status"] != "could_not_check":
+        problems = [f"Couldn't check: {text}" for text in problems]
+    return [*problems, *(f"Not covered: {text}" for text in check["gaps"]), *check["notes"]]
 
 
 def esc(value: object) -> str:
@@ -74,8 +89,11 @@ def verdict(result: dict) -> str:
     if scan["status"] == "failed":
         return "WAPT couldn't check this site, so there are no results. This is not a pass."
     if summary["total"] == 0:
-        ending = " Some checks couldn't be completed." if scan["status"] == "incomplete" else ""
-        return f"WAPT found no problems in the things it was able to check.{ending}"
+        if summary["clear"]:
+            return "WAPT found no problems, and every check that applies did its whole job."
+        unsure = sum(check["status"] not in ("passed", "not_applicable") for check in result["checks"])
+        seen = f"{unsure} of its {len(result['checks'])} checks saw only part of what they look for, or nothing at all."
+        return f"WAPT found no problems in what it could check, but {seen}"
     counts = [f"{n} {name}" for name in SEVERITIES if (n := summary["by_severity"][name])]
     listed = counts[0] if len(counts) == 1 else f"{', '.join(counts[:-1])} and {counts[-1]}"
     if scan["mode"] == "source":
@@ -120,11 +138,8 @@ def _guide() -> dict[str, str]:
 def _checks(result: dict) -> str:
     rows = "".join(
         f'<tr><th scope="row">{esc(check["title"])}</th>'
-        f'<td><span class="{esc(check["status"])}">{esc(STATUS_WORDS[check["status"]])}</span>'
-        + "".join(
-            f"<p>{COULDNT if check['status'] == 'findings' else ''}{esc(text)}</p>" for text in check["problems"]
-        )
-        + "".join(f"<p>{esc(text)}</p>" for text in check["notes"])
+        f'<td><span class="{esc(check["status"])}">{esc(status_words(check))}</span>'
+        + "".join(f"<p>{esc(text)}</p>" for text in explanations(check))
         + "</td></tr>"
         for check in result["checks"]
     )

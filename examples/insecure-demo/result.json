@@ -1,19 +1,19 @@
 {
   "format": "wapt-result",
-  "format_version": "1.0",
+  "format_version": "2.0",
   "tool": {
     "name": "WAPT",
     "version": "0.1.0",
-    "rules_version": "1"
+    "rules_version": "2"
   },
   "scan": {
-    "id": "20261223-193732-61dd98",
+    "id": "20261224-061808-e9e63b",
     "mode": "web",
     "target": "https://localhost:8902/",
     "status": "complete",
     "error": null,
-    "started_at": "2026-12-23T19:37:28+00:00",
-    "finished_at": "2026-12-23T19:37:32+00:00"
+    "started_at": "2026-12-24T06:18:04+00:00",
+    "finished_at": "2026-12-24T06:18:08+00:00"
   },
   "summary": {
     "total": 22,
@@ -28,7 +28,8 @@
       "FILES-001-c1aab009",
       "FILES-003-3fc67831",
       "SECRETS-001-42030424"
-    ]
+    ],
+    "clear": false
   },
   "checks": [
     {
@@ -36,45 +37,92 @@
       "title": "Security headers",
       "status": "findings",
       "problems": [],
-      "notes": []
+      "gaps": [],
+      "notes": [],
+      "looked_at": [
+        "/",
+        "/about",
+        "/login"
+      ],
+      "undecided": []
     },
     {
       "id": "files",
       "title": "Exposed files",
       "status": "findings",
       "problems": [],
-      "notes": []
+      "gaps": [],
+      "notes": [
+        "WAPT tried 8 common names. A private file with another name or in another folder wouldn't be noticed."
+      ],
+      "looked_at": [
+        "/.env",
+        "/.env.local",
+        "/.env.production",
+        "/.git/HEAD",
+        "/assets/app.js.map",
+        "/backup.sql",
+        "/database.sqlite",
+        "/db.sqlite3",
+        "/dump.sql"
+      ],
+      "undecided": []
     },
     {
       "id": "cookies",
       "title": "Cookies",
       "status": "findings",
       "problems": [],
-      "notes": []
+      "gaps": [],
+      "notes": [],
+      "looked_at": [
+        "session_id",
+        "theme"
+      ],
+      "undecided": []
     },
     {
       "id": "https",
       "title": "HTTP to HTTPS redirect",
       "status": "findings",
       "problems": [],
-      "notes": []
+      "gaps": [],
+      "notes": [],
+      "looked_at": [
+        "Plain HTTP"
+      ],
+      "undecided": []
     },
     {
       "id": "secrets",
       "title": "Secrets in front-end code",
       "status": "findings",
       "problems": [],
+      "gaps": [],
       "notes": [
         "Stripe or Clerk publishable key found (pk_live_****4Key). It's meant to be public, so this is fine.",
         "Supabase anon key found (eyJ****A9Re). It's meant to be public, so this is fine."
-      ]
+      ],
+      "looked_at": [
+        "/",
+        "/about",
+        "/assets/app.js",
+        "/login"
+      ],
+      "undecided": []
     },
     {
       "id": "cors",
       "title": "Access from other websites (CORS)",
       "status": "findings",
       "problems": [],
-      "notes": []
+      "gaps": [],
+      "notes": [],
+      "looked_at": [
+        "/api/notes",
+        "/api/status"
+      ],
+      "undecided": []
     }
   ],
   "findings": [
@@ -86,6 +134,10 @@
       "severity": "critical",
       "confidence": "high",
       "location": "https://localhost:8902/.env",
+      "about": "/.env",
+      "places": [
+        "/.env"
+      ],
       "evidence": [
         {
           "label": "What was there",
@@ -121,6 +173,10 @@
       "severity": "critical",
       "confidence": "high",
       "location": "https://localhost:8902/backup.sql",
+      "about": "/backup.sql",
+      "places": [
+        "/backup.sql"
+      ],
       "evidence": [
         {
           "label": "What was there",
@@ -156,6 +212,8 @@
       "severity": "critical",
       "confidence": "high",
       "location": "https://localhost:8902/assets/app.js",
+      "about": "supabaseAdmin eyJ****A9Re",
+      "places": [],
       "evidence": [
         {
           "label": "Kind of key",
@@ -203,6 +261,8 @@
       "severity": "critical",
       "confidence": "high",
       "location": "https://localhost:8902/assets/app.js",
+      "about": "stripeSecret sk_live_****4Key",
+      "places": [],
       "evidence": [
         {
           "label": "Kind of key",
@@ -250,6 +310,8 @@
       "severity": "critical",
       "confidence": "high",
       "location": "https://localhost:8902/assets/app.js",
+      "about": "openai sk-****ot8A",
+      "places": [],
       "evidence": [
         {
           "label": "Kind of key",
@@ -290,17 +352,21 @@
       ]
     },
     {
-      "id": "CORS-001-1e49b602",
+      "id": "CORS-001-0939b32f",
       "rule_id": "CORS-001",
       "check": "cors",
       "title": "Any website can read your logged-in users' data",
       "severity": "high",
       "confidence": "high",
       "location": "https://localhost:8902/api/notes",
+      "about": "",
+      "places": [
+        "/api/notes"
+      ],
       "evidence": [
         {
           "label": "Test",
-          "value": "Sent: Origin: https://wapt-cors-check.example\nGot back: Access-Control-Allow-Origin: https://wapt-cors-check.example\nGot back: Access-Control-Allow-Credentials: ****"
+          "value": "Sent: Origin: https://wapt-cors-check.example\nGot back: Access-Control-Allow-Origin: https://wapt-cors-check.example\nGot back: Access-Control-Allow-Credentials: true"
         },
         {
           "label": "Addresses affected",
@@ -331,6 +397,10 @@
       "severity": "high",
       "confidence": "high",
       "location": "https://localhost:8902/.git/HEAD",
+      "about": "/.git/HEAD",
+      "places": [
+        "/.git/HEAD"
+      ],
       "evidence": [
         {
           "label": "What was there",
@@ -361,6 +431,12 @@
       "severity": "medium",
       "confidence": "high",
       "location": "https://localhost:8902/",
+      "about": "",
+      "places": [
+        "/",
+        "/about",
+        "/login"
+      ],
       "evidence": [
         {
           "label": "Missing header",
@@ -400,6 +476,12 @@
       "severity": "medium",
       "confidence": "high",
       "location": "https://localhost:8902/",
+      "about": "",
+      "places": [
+        "/",
+        "/about",
+        "/login"
+      ],
       "evidence": [
         {
           "label": "Missing header",
@@ -434,6 +516,12 @@
       "severity": "medium",
       "confidence": "high",
       "location": "https://localhost:8902/",
+      "about": "",
+      "places": [
+        "/",
+        "/about",
+        "/login"
+      ],
       "evidence": [
         {
           "label": "Missing protection",
@@ -468,6 +556,10 @@
       "severity": "medium",
       "confidence": "high",
       "location": "http://localhost:8901/",
+      "about": "",
+      "places": [
+        "Plain HTTP"
+      ],
       "evidence": [
         {
           "label": "Answer over plain HTTP",
@@ -498,6 +590,8 @@
       "severity": "medium",
       "confidence": "high",
       "location": "https://localhost:8902/assets/app.js",
+      "about": "stripeTest sk_test_****4Key",
+      "places": [],
       "evidence": [
         {
           "label": "Kind of key",
@@ -540,6 +634,10 @@
       "severity": "medium",
       "confidence": "medium",
       "location": "https://localhost:8902/",
+      "about": "session_id",
+      "places": [
+        "session_id"
+      ],
       "evidence": [
         {
           "label": "Cookie",
@@ -570,6 +668,10 @@
       "severity": "medium",
       "confidence": "medium",
       "location": "https://localhost:8902/",
+      "about": "session_id",
+      "places": [
+        "session_id"
+      ],
       "evidence": [
         {
           "label": "Cookie",
@@ -600,6 +702,8 @@
       "severity": "medium",
       "confidence": "low",
       "location": "https://localhost:8902/assets/app.js",
+      "about": "adminSecret ****1QeA",
+      "places": [],
       "evidence": [
         {
           "label": "Kind of key",
@@ -642,6 +746,10 @@
       "severity": "low",
       "confidence": "high",
       "location": "https://localhost:8902/assets/app.js.map",
+      "about": "",
+      "places": [
+        "https://localhost:8902/assets/app.js.map"
+      ],
       "evidence": [
         {
           "label": "Source maps found",
@@ -672,6 +780,12 @@
       "severity": "low",
       "confidence": "high",
       "location": "https://localhost:8902/",
+      "about": "",
+      "places": [
+        "/",
+        "/about",
+        "/login"
+      ],
       "evidence": [
         {
           "label": "Missing header",
@@ -706,6 +820,10 @@
       "severity": "low",
       "confidence": "medium",
       "location": "https://localhost:8902/",
+      "about": "session_id",
+      "places": [
+        "session_id"
+      ],
       "evidence": [
         {
           "label": "Cookie",
@@ -736,6 +854,10 @@
       "severity": "low",
       "confidence": "medium",
       "location": "https://localhost:8902/api/status",
+      "about": "",
+      "places": [
+        "/api/status"
+      ],
       "evidence": [
         {
           "label": "Test",
@@ -770,6 +892,8 @@
       "severity": "low",
       "confidence": "medium",
       "location": "https://localhost:8902/assets/app.js",
+      "about": "mapsKey AIza****emo7",
+      "places": [],
       "evidence": [
         {
           "label": "Kind of key",
@@ -812,6 +936,10 @@
       "severity": "info",
       "confidence": "high",
       "location": "https://localhost:8902/",
+      "about": "theme",
+      "places": [
+        "theme"
+      ],
       "evidence": [
         {
           "label": "Cookie",
@@ -847,6 +975,12 @@
       "severity": "info",
       "confidence": "high",
       "location": "https://localhost:8902/",
+      "about": "",
+      "places": [
+        "/",
+        "/about",
+        "/login"
+      ],
       "evidence": [
         {
           "label": "Missing header",

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import re
+from functools import lru_cache
 
 from wapt.patterns import find_keys
 
@@ -20,6 +21,7 @@ _ASSIGNMENT = re.compile(
     ( "[^"\n]*" | '[^'\n]*' | [^\s"',;&]+ )
     """
 )
+_ON_OR_OFF = re.compile(r"(?i)[\s{(\[]*(?:true|false)[\s})\]]*")
 _URL_PASSWORD = re.compile(r"(://[^\s:/@]{0,200}:)[^\s/@]{1,500}@")
 _NONCE = re.compile(r"'nonce-[^']*'")
 # Control characters, plus the invisible ones that can reorder or hide text on screen.
@@ -28,6 +30,7 @@ _CONTROL = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f\u200b-\u200f\u202a-\u202e\u2
 MAX_EVIDENCE = 600
 
 
+@lru_cache(maxsize=1024)  # the same address is cleaned many times in one scan
 def redact(text: str) -> str:
     """Mask every key, password or token that can be recognised in the text."""
     pieces: list[str] = []
@@ -37,7 +40,7 @@ def redact(text: str) -> str:
         position = match.end
     text = "".join(pieces) + text[position:]
     text = _URL_PASSWORD.sub(r"\1****@", text)
-    return _ASSIGNMENT.sub(lambda m: m.group(0) if "****" in m.group(2) else m.group(1) + "****", text)
+    return _ASSIGNMENT.sub(lambda m: m.group(0) if "****" in m.group(2) or _ON_OR_OFF.fullmatch(m.group(2)) else m.group(1) + "****", text)
 
 
 def clean(text: str, limit: int = MAX_EVIDENCE) -> str:

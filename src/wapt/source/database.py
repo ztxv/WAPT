@@ -63,8 +63,9 @@ def check(project: Project, rules: RuleBook) -> Outcome:
                 created.pop(table, None)
                 protected.pop(table, None)
     for table, place in created.items():
+        outcome.looked(table)
         if not protected.get(table):
-            outcome.add(rules["SOURCE-003"], place, ("Table", table), subject=table)
+            outcome.add(rules["SOURCE-003"], place, ("Table", table), subject=table, about=table, places=[table])
     if not created:
         outcome.note("The SQL files don't create any tables in the public schema.")
     return outcome

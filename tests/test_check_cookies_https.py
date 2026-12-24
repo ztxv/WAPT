@@ -59,7 +59,7 @@ def test_cookie_values_and_expiry_dates_are_left_out():
 def test_the_secure_flag_is_not_judged_on_a_local_http_app(tmp_path):
     with serve({"/": (200, [*HTML, ("Set-Cookie", "sid=1; HttpOnly; SameSite=Lax")], "<html>")}) as site:
         result = check(scan(tmp_path, site.url), "cookies")
-    assert result["status"] == "passed" and "Secure flag wasn't checked" in result["notes"][-1]
+    assert result["status"] == "partly_checked" and "Secure flag wasn't checked" in result["gaps"][-1]
 
 
 def test_cookies_set_during_a_redirect_are_seen(tmp_path):

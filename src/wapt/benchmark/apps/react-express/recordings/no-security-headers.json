@@ -1,0 +1,663 @@
+{
+ "answers": {
+  "page /": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Cache-Control",
+     "public, max-age=0"
+    ],
+    [
+     "Content-Type",
+     "text/html; charset=utf-8"
+    ]
+   ],
+   "status": 200
+  },
+  "page /*": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Cache-Control",
+     "public, max-age=0"
+    ],
+    [
+     "Content-Type",
+     "text/html; charset=utf-8"
+    ]
+   ],
+   "status": 200
+  },
+  "page /.env": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Cache-Control",
+     "public, max-age=0"
+    ],
+    [
+     "Content-Type",
+     "text/html; charset=utf-8"
+    ]
+   ],
+   "status": 200
+  },
+  "page /.env.local": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Cache-Control",
+     "public, max-age=0"
+    ],
+    [
+     "Content-Type",
+     "text/html; charset=utf-8"
+    ]
+   ],
+   "status": 200
+  },
+  "page /.env.production": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Cache-Control",
+     "public, max-age=0"
+    ],
+    [
+     "Content-Type",
+     "text/html; charset=utf-8"
+    ]
+   ],
+   "status": 200
+  },
+  "page /.git/HEAD": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Cache-Control",
+     "public, max-age=0"
+    ],
+    [
+     "Content-Type",
+     "text/html; charset=utf-8"
+    ]
+   ],
+   "status": 200
+  },
+  "page /api": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 404
+  },
+  "page /api/*": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 404
+  },
+  "page /api/account/login": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 404
+  },
+  "page /api/account/me": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 401
+  },
+  "page /api/account/register": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 404
+  },
+  "page /api/events": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 401
+  },
+  "page /api/events/1": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 401
+  },
+  "page /assets/index-BsO0HN3N.css": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Cache-Control",
+     "public, max-age=0"
+    ],
+    [
+     "Content-Type",
+     "text/css; charset=utf-8"
+    ]
+   ],
+   "status": 200
+  },
+  "page /assets/index-CSs6t4ob.js": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Cache-Control",
+     "public, max-age=0"
+    ],
+    [
+     "Content-Type",
+     "text/javascript; charset=utf-8"
+    ]
+   ],
+   "status": 200
+  },
+  "page /assets/index-CSs6t4ob.js.map": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Cache-Control",
+     "public, max-age=0"
+    ],
+    [
+     "Content-Type",
+     "text/html; charset=utf-8"
+    ]
+   ],
+   "status": 200
+  },
+  "page /backup.sql": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Cache-Control",
+     "public, max-age=0"
+    ],
+    [
+     "Content-Type",
+     "text/html; charset=utf-8"
+    ]
+   ],
+   "status": 200
+  },
+  "page /database.sqlite": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Cache-Control",
+     "public, max-age=0"
+    ],
+    [
+     "Content-Type",
+     "text/html; charset=utf-8"
+    ]
+   ],
+   "status": 200
+  },
+  "page /db.sqlite3": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Cache-Control",
+     "public, max-age=0"
+    ],
+    [
+     "Content-Type",
+     "text/html; charset=utf-8"
+    ]
+   ],
+   "status": 200
+  },
+  "page /dump.sql": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Cache-Control",
+     "public, max-age=0"
+    ],
+    [
+     "Content-Type",
+     "text/html; charset=utf-8"
+    ]
+   ],
+   "status": 200
+  },
+  "page /potluck.db": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Cache-Control",
+     "public, max-age=0"
+    ],
+    [
+     "Content-Type",
+     "text/html; charset=utf-8"
+    ]
+   ],
+   "status": 200
+  },
+  "preflight /": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Allow",
+     "GET, HEAD"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "status": 200
+  },
+  "preflight /*": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Allow",
+     "GET, HEAD"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "status": 200
+  },
+  "preflight /.env": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Allow",
+     "GET, HEAD"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "status": 200
+  },
+  "preflight /.env.local": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Allow",
+     "GET, HEAD"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "status": 200
+  },
+  "preflight /.env.production": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Allow",
+     "GET, HEAD"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "status": 200
+  },
+  "preflight /.git/HEAD": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Allow",
+     "GET, HEAD"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "status": 200
+  },
+  "preflight /api/account/login": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Allow",
+     "POST"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "status": 200
+  },
+  "preflight /api/account/me": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Allow",
+     "GET, HEAD"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "status": 200
+  },
+  "preflight /api/account/register": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Allow",
+     "POST"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "status": 200
+  },
+  "preflight /backup.sql": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Allow",
+     "GET, HEAD"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "status": 200
+  },
+  "preflight /database.sqlite": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Allow",
+     "GET, HEAD"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "status": 200
+  },
+  "preflight /db.sqlite3": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Allow",
+     "GET, HEAD"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "status": 200
+  },
+  "preflight /dump.sql": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Allow",
+     "GET, HEAD"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "status": 200
+  },
+  "preflight /potluck.db": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "X-Powered-By",
+     "Express"
+    ],
+    [
+     "Allow",
+     "GET, HEAD"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ]
+   ],
+   "status": 200
+  }
+ },
+ "gone": []
+}

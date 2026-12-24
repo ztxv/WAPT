@@ -1,34 +1,35 @@
 {
   "format": "wapt-result",
-  "format_version": "1.0",
+  "format_version": "2.0",
   "tool": {
     "name": "WAPT",
     "version": "0.1.0",
-    "rules_version": "1"
+    "rules_version": "2"
   },
   "scan": {
-    "id": "20261223-193619-d0c6c3",
+    "id": "20261224-061804-8cb96c",
     "mode": "source",
     "target": "sample-app (source code)",
     "status": "complete",
     "error": null,
-    "started_at": "2026-12-23T19:36:19+00:00",
-    "finished_at": "2026-12-23T19:36:19+00:00"
+    "started_at": "2026-12-24T06:18:04+00:00",
+    "finished_at": "2026-12-24T06:18:04+00:00"
   },
   "summary": {
-    "total": 9,
+    "total": 13,
     "by_severity": {
       "critical": 0,
-      "high": 3,
-      "medium": 6,
-      "low": 0,
+      "high": 4,
+      "medium": 8,
+      "low": 1,
       "info": 0
     },
     "top_fixes": [
       "SOURCE-003-bee56a8b",
       "SOURCE-004-a5512b0f",
-      "SOURCE-001-ce83e35d"
-    ]
+      "SOURCE-007-29030f95"
+    ],
+    "clear": false
   },
   "checks": [
     {
@@ -36,30 +37,107 @@
       "title": "Login checks on API routes",
       "status": "findings",
       "problems": [],
-      "notes": []
+      "gaps": [],
+      "notes": [],
+      "looked_at": [
+        "GET /api/orders in server.js",
+        "POST /api/login in server/login.js",
+        "POST /api/notes in app/api/notes/route.ts",
+        "POST /api/pay in main.py"
+      ],
+      "undecided": []
     },
     {
       "id": "source-input",
       "title": "Input checks on API routes",
       "status": "findings",
       "problems": [],
-      "notes": []
+      "gaps": [],
+      "notes": [],
+      "looked_at": [
+        "GET /api/orders in server.js",
+        "POST /api/login in server/login.js",
+        "POST /api/notes in app/api/notes/route.ts",
+        "POST /api/pay in main.py"
+      ],
+      "undecided": []
+    },
+    {
+      "id": "source-login-limit",
+      "title": "Limits on login attempts",
+      "status": "findings",
+      "problems": [],
+      "gaps": [],
+      "notes": [],
+      "looked_at": [
+        "POST /api/login in server/login.js"
+      ],
+      "undecided": []
+    },
+    {
+      "id": "source-login-cookie",
+      "title": "Login cookie settings",
+      "status": "findings",
+      "problems": [],
+      "gaps": [],
+      "notes": [],
+      "looked_at": [
+        "sid in server/login.js"
+      ],
+      "undecided": []
+    },
+    {
+      "id": "source-login-timing",
+      "title": "Login timing",
+      "status": "findings",
+      "problems": [],
+      "gaps": [],
+      "notes": [],
+      "looked_at": [
+        "POST /api/login in server/login.js"
+      ],
+      "undecided": []
+    },
+    {
+      "id": "source-cors",
+      "title": "CORS settings",
+      "status": "findings",
+      "problems": [],
+      "gaps": [],
+      "notes": [],
+      "looked_at": [
+        "CORS settings in server/login.js"
+      ],
+      "undecided": []
     },
     {
       "id": "source-database",
       "title": "Row-level security",
       "status": "findings",
       "problems": [],
-      "notes": []
+      "gaps": [],
+      "notes": [],
+      "looked_at": [
+        "notes"
+      ],
+      "undecided": []
     },
     {
       "id": "source-dependencies",
       "title": "Outdated packages",
       "status": "findings",
       "problems": [],
+      "gaps": [
+        "These packages aren't on WAPT's built-in list, so they weren't compared: react."
+      ],
       "notes": [
         "WAPT's built-in list covers 69 common packages and is from 2026-12-23. For a full and current check, use npm audit or pip-audit."
-      ]
+      ],
+      "looked_at": [
+        "package-lock.json: next",
+        "requirements.txt: django"
+      ],
+      "undecided": []
     }
   ],
   "findings": [
@@ -71,6 +149,10 @@
       "severity": "high",
       "confidence": "low",
       "location": "supabase/migrations/001.sql:1",
+      "about": "notes",
+      "places": [
+        "notes"
+      ],
       "evidence": [
         {
           "label": "Table",
@@ -101,6 +183,10 @@
       "severity": "high",
       "confidence": "low",
       "location": "package-lock.json",
+      "about": "package-lock.json: next",
+      "places": [
+        "package-lock.json: next"
+      ],
       "evidence": [
         {
           "label": "Version",
@@ -139,6 +225,10 @@
       "severity": "high",
       "confidence": "low",
       "location": "requirements.txt",
+      "about": "requirements.txt: django",
+      "places": [
+        "requirements.txt: django"
+      ],
       "evidence": [
         {
           "label": "Version",
@@ -170,6 +260,40 @@
       ]
     },
     {
+      "id": "SOURCE-007-29030f95",
+      "rule_id": "SOURCE-007",
+      "check": "source-cors",
+      "title": "Any website is allowed, logins included: server/login.js",
+      "severity": "high",
+      "confidence": "low",
+      "location": "server/login.js:4",
+      "about": "CORS settings in server/login.js",
+      "places": [
+        "CORS settings in server/login.js"
+      ],
+      "evidence": [
+        {
+          "label": "Setting",
+          "value": "cors({ origin: true, credentials: true })"
+        }
+      ],
+      "what": "Your CORS settings accept every website and also allow requests that carry the visitor's login.",
+      "why": "If someone who is logged in to your app visits a harmful website, that website may be able to read their data from your API.",
+      "fix": "List the exact websites that may call your API, such as origin: [\"https://your-site.example\"].\nIf any website really should be able to read it, turn credentials off instead. If your front end and API share one address, you don't need CORS at all.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-942",
+          "title": "Permissive Cross-domain Security Policy with Untrusted Domains",
+          "url": "https://cwe.mitre.org/data/definitions/942.html"
+        }
+      ]
+    },
+    {
       "id": "SOURCE-001-ce83e35d",
       "rule_id": "SOURCE-001",
       "check": "source-auth",
@@ -177,6 +301,10 @@
       "severity": "medium",
       "confidence": "low",
       "location": "app/api/notes/route.ts:2",
+      "about": "POST /api/notes in app/api/notes/route.ts",
+      "places": [
+        "POST /api/notes in app/api/notes/route.ts"
+      ],
       "evidence": [
         {
           "label": "Route",
@@ -212,6 +340,10 @@
       "severity": "medium",
       "confidence": "low",
       "location": "main.py:1",
+      "about": "POST /api/pay in main.py",
+      "places": [
+        "POST /api/pay in main.py"
+      ],
       "evidence": [
         {
           "label": "Route",
@@ -247,6 +379,10 @@
       "severity": "medium",
       "confidence": "low",
       "location": "server.js:1",
+      "about": "GET /api/orders in server.js",
+      "places": [
+        "GET /api/orders in server.js"
+      ],
       "evidence": [
         {
           "label": "Route",
@@ -275,13 +411,17 @@
       ]
     },
     {
-      "id": "SOURCE-002-b7f3ee59",
+      "id": "SOURCE-002-e941d631",
       "rule_id": "SOURCE-002",
       "check": "source-input",
       "title": "Input is used with no visible check: POST /api/notes",
       "severity": "medium",
       "confidence": "low",
       "location": "app/api/notes/route.ts:2",
+      "about": "POST /api/notes in app/api/notes/route.ts",
+      "places": [
+        "POST /api/notes in app/api/notes/route.ts"
+      ],
       "evidence": [
         {
           "label": "Route",
@@ -289,7 +429,7 @@
         },
         {
           "label": "Reads",
-          "value": "await req.json("
+          "value": "req.json"
         }
       ],
       "what": "This route uses data sent by the caller, and WAPT didn't find any code that checks it first.",
@@ -316,6 +456,10 @@
       "severity": "medium",
       "confidence": "low",
       "location": "main.py:1",
+      "about": "POST /api/pay in main.py",
+      "places": [
+        "POST /api/pay in main.py"
+      ],
       "evidence": [
         {
           "label": "Route",
@@ -350,6 +494,10 @@
       "severity": "medium",
       "confidence": "low",
       "location": "server.js:1",
+      "about": "GET /api/orders in server.js",
+      "places": [
+        "GET /api/orders in server.js"
+      ],
       "evidence": [
         {
           "label": "Route",
@@ -375,6 +523,126 @@
           "url": "https://cwe.mitre.org/data/definitions/20.html"
         }
       ]
+    },
+    {
+      "id": "SOURCE-005-fecc8845",
+      "rule_id": "SOURCE-005",
+      "check": "source-login-limit",
+      "title": "Login with no visible limit on attempts: POST /api/login",
+      "severity": "medium",
+      "confidence": "low",
+      "location": "server/login.js:6",
+      "about": "POST /api/login in server/login.js",
+      "places": [
+        "POST /api/login in server/login.js"
+      ],
+      "evidence": [
+        {
+          "label": "Login",
+          "value": "POST /api/login"
+        }
+      ],
+      "what": "WAPT didn't find anything that stops someone from trying passwords on this login as fast as they like.",
+      "why": "Programs can try thousands of common or leaked passwords. Without a limit, sooner or later one fits someone's account.",
+      "fix": "Allow only a few tries, then make people wait.\nUse a ready-made limiter: express-rate-limit for Express, slowapi for FastAPI, Flask-Limiter for Flask, or @upstash/ratelimit for Next.js. Something like 5 tries a minute per visitor is a good start.\nIf your host or a service such as Cloudflare already limits this address, you can leave the code as it is.",
+      "references": [
+        {
+          "id": "OWASP A07:2025",
+          "title": "Authentication Failures",
+          "url": "https://top10.owasp.org/2025/A07_2025-Authentication_Failures/"
+        },
+        {
+          "id": "CWE-307",
+          "title": "Improper Restriction of Excessive Authentication Attempts",
+          "url": "https://cwe.mitre.org/data/definitions/307.html"
+        }
+      ]
+    },
+    {
+      "id": "SOURCE-006-ec24fde3",
+      "rule_id": "SOURCE-006",
+      "check": "source-login-cookie",
+      "title": "Login cookie made without all its safety settings: sid",
+      "severity": "medium",
+      "confidence": "low",
+      "location": "server/login.js:11",
+      "about": "sid in server/login.js",
+      "places": [
+        "sid in server/login.js"
+      ],
+      "evidence": [
+        {
+          "label": "Cookie",
+          "value": "sid"
+        },
+        {
+          "label": "Not set",
+          "value": "SameSite, Secure"
+        }
+      ],
+      "what": "The code that makes your login cookie leaves out one or more of the settings that keep it safe.",
+      "why": "This cookie is what keeps someone logged in, so whoever gets it can use their account. HttpOnly hides it from scripts, SameSite stops other websites from using it, and Secure keeps it off unencrypted connections.",
+      "fix": "Turn on all three settings where the cookie is made.\nIn JavaScript: { httpOnly: true, sameSite: \"lax\", secure: process.env.NODE_ENV === \"production\" }\nIn Python: httponly=True, samesite=\"lax\", secure=True on the live site\nOnly use SameSite=None if your site has to work inside another website.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-614",
+          "title": "Sensitive Cookie in HTTPS Session Without 'Secure' Attribute",
+          "url": "https://cwe.mitre.org/data/definitions/614.html"
+        },
+        {
+          "id": "CWE-1004",
+          "title": "Sensitive Cookie Without 'HttpOnly' Flag",
+          "url": "https://cwe.mitre.org/data/definitions/1004.html"
+        },
+        {
+          "id": "CWE-1275",
+          "title": "Sensitive Cookie with Improper SameSite Attribute",
+          "url": "https://cwe.mitre.org/data/definitions/1275.html"
+        }
+      ]
+    },
+    {
+      "id": "SOURCE-008-96d64992",
+      "rule_id": "SOURCE-008",
+      "check": "source-login-timing",
+      "title": "Login answers faster when the account doesn't exist: POST /api/login",
+      "severity": "low",
+      "confidence": "low",
+      "location": "server/login.js:9",
+      "about": "POST /api/login in server/login.js",
+      "places": [
+        "POST /api/login in server/login.js"
+      ],
+      "evidence": [
+        {
+          "label": "Login",
+          "value": "POST /api/login"
+        },
+        {
+          "label": "Gives up early at",
+          "value": "!user) return res.status(401).json({ error: \"Wrong email or password\" });"
+        }
+      ],
+      "what": "When nobody has the email that was typed, this login answers right away and skips the slow password check.",
+      "why": "Someone can time the answers to find out which emails have an account. That tells them whose password to guess, and can be private in itself.",
+      "fix": "Do the same amount of work either way.\nMake one stand-in hash when the app starts, and compare with that when there's no account: await bcrypt.compare(password, user?.hash ?? STAND_IN). Then give the same error message in both cases.",
+      "references": [
+        {
+          "id": "OWASP A07:2025",
+          "title": "Authentication Failures",
+          "url": "https://top10.owasp.org/2025/A07_2025-Authentication_Failures/"
+        },
+        {
+          "id": "CWE-208",
+          "title": "Observable Timing Discrepancy",
+          "url": "https://cwe.mitre.org/data/definitions/208.html"
+        }
+      ]
     }
   ],
   "coverage": {
@@ -384,11 +652,12 @@
       "package-lock.json",
       "requirements.txt",
       "server.js",
+      "server/login.js",
       "supabase/migrations/001.sql"
     ],
     "scripts": [],
     "notes": [
-      "7 source files were read. The ones that mattered are listed here."
+      "8 source files were read. The ones that mattered are listed here."
     ],
     "requests_sent": 0
   }

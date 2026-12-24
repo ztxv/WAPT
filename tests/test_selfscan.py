@@ -14,7 +14,11 @@ def test_wapt_finds_nothing_wrong_with_its_own_dashboard(tmp_path, monkeypatch):
     [item] = storage.list_scans(settings.scans_dir)
     result = storage.load_scan(settings.scans_dir, item["scan"]["id"])
     assert result["findings"] == [] and result["scan"]["status"] == "complete"
-    assert {c["status"] for c in result["checks"]} <= {"passed", "not_applicable"}
+    # The dashboard runs over plain HTTP on this computer and sets no cookies, so some checks can't do everything.
+    assert {c["id"]: c["status"] for c in result["checks"]} == {
+        "headers": "partly_checked", "files": "passed", "cookies": "nothing_to_check",
+        "https": "not_applicable", "secrets": "passed", "cors": "passed",
+    }  # fmt: skip
     assert any("/assets/" in script for script in result["coverage"]["scripts"])
 
 

@@ -171,17 +171,128 @@ Choices made while building WAPT, with the reason for each. The newest step is a
   commits still contain them, so the alert stays until you mark it as a false positive in GitGuardian. I didn't
   rewrite the history or dismiss the alert, because that's your call.
 
+## Round 2: the benchmark came first
+
+- **I built the benchmark before fixing anything**, so there is an honest "before" number. The round 1 scanner caught 22
+  of the 46 planted flaws and raised 20 false alarms on clean apps.
+- **The sample apps are real apps.** I installed, built and ran all three. `tools/record_benchmark.py` saves what they send,
+  and the benchmark replays that through a small local server. So it needs no Node, works offline, and always gives the
+  same numbers. The scans go through the normal engine with the normal safety rules.
+- **A flaw only counts as caught if the right rule reports something new.** A rule that also complains about the clean app
+  gets no credit for that complaint. A source code rule also has to point at the right file.
+- **I corrected the benchmark twice before saving the first numbers.** The recorder cut off source maps and looked for them
+  under the wrong name, and my clean Express app allowed two package versions with known holes. WAPT was right both times.
+- **The Express app calls its API the way TabSplit does**, with a template string, because that is what fooled WAPT.
+- **Keys in the sample apps are placeholders** such as `{{OPENAI}}`, filled in while the benchmark runs, so no key-shaped
+  text is stored in the repository.
+
+## Round 2: honest statuses
+
+- **"Passed" has to be earned.** Each check now lists what it looked at. With an empty list it can't pass. There are two new
+  statuses: "Nothing to check" and "Partly checked".
+- **A check that found problems can be partial too.** It shows "Problems found, partly checked".
+- **"Clear" is strict.** It needs a finished scan with no findings, where every check passed or doesn't apply. Everything
+  else without findings shows "Partly checked". Most local apps will show that, because WAPT doesn't log in and some
+  settings only work over HTTPS. That is less pleasant to look at, and true.
+- **Every check had the same mistake somewhere.** Security headers passed without checking HSTS, or with pages left out by
+  the page limit. Cookies passed when only a harmless cookie was seen. Secrets passed with scripts on other hosts unread.
+  Source code mode said "Doesn't apply" when it hadn't recognised any routes, and compared only the packages it knows.
+- **"Exposed files" can still pass**, because trying a short list of names is its whole job. It now says how many names it
+  tried and that others wouldn't be noticed.
+- **The results format is now version 2.0.** Scans saved in round 1 still open. WAPT corrects the statuses it recognises in
+  them and never calls them clear.
+
+## Round 2: finding API addresses
+
+- **WAPT now joins addresses from their pieces**: template strings, a base address plus a path, small helper functions such
+  as TabSplit's, and axios clients with a base address. It reads the code as text and never runs it.
+- **If only the start is known, it tests the start** and says so ("Partly checked"). Error answers count, because servers
+  often add these headers to a 401 or 404 as well. The evidence shows the status.
+- **More words count as actions here than in page links.** `/start` is a harmless page but might be a dangerous address for
+  code to call. WAPT lists the addresses it left out. If they are all it found, it tests where that API starts (`/api`).
+- **An address that answers with a web page proves nothing about an API**, because many hosts send the app's own page, with
+  an open CORS header, for every address.
+- **Addresses on other hosts are named, not tested.** They aren't in the scope of that scan.
+- **Known limits:** if the build tool puts the helper and its callers in different files, WAPT usually only finds the start
+  of the address. Code that is only sent to logged-in visitors isn't seen at all.
+
+## Round 2: following helper functions
+
+- **WAPT now follows the project's own functions**, up to four deep and across files: imports, re-exports, `require`,
+  shortcuts such as `@/lib`, and Python modules.
+- **A function the project wrote is judged by what it does, never by its name.** A helper called `parse` that returns its
+  input unchecked doesn't count, and neither does a `requireUser` that lets everyone through. Only functions from packages
+  are judged by name, because their code isn't read.
+- **The value itself has to reach the check.** Running a schema on some other value doesn't count.
+- **Login checks are found where the router is added**, such as `app.use("/api/groups", requireUser, groups)`, and route
+  names now show the whole address.
+- **Middleware has to be able to turn people away.** Code that only notes who the visitor is doesn't protect a route. That
+  also means `clerkMiddleware()` on its own no longer counts, because Clerk protects nothing until it's told to.
+- **This is still not a real parser.** It reads text, brackets and names. I chose that over adding a parser for each language
+  to keep the number of packages small. I ran it on about 5,000 files of other people's code. Nothing crashed, and
+  that led to two small fixes.
+- **One false alarm stays in the benchmark.** The FastAPI app lets anyone browse the gear on purpose, and WAPT can't know that.
+
+## Round 2: four new source code rules
+
+- **Each rule is a check of its own** (login limits, login cookies, login timing, CORS), so each can say "Nothing to check".
+  A project whose logins are handled by Supabase gets that, and not "Passed".
+- **A login is found by what it does:** it compares a password with a stored hash. Its address or name isn't enough. Changing
+  a password also does that, so routes that already need a login are left out.
+- **A limiter called `rateLimiter` that does nothing doesn't count**, for the same reason as in the part above. A limit
+  outside the code, such as at Cloudflare, can't be seen. The rule text says so.
+- **Settings that a framework turns on by itself count.** Starlette uses `SameSite=Lax` and express-session uses `HttpOnly`
+  unless told otherwise, so WAPT doesn't call those missing.
+- **Cookie settings that come from a package or a function argument are "partly checked"**, not a finding.
+- **The timing rule is low severity.** It reveals who has an account, but doesn't open one. The CORS rule is high, like the
+  same finding from a live scan.
+- **The benchmark flaws for these rules were written before the rules.** They were still written by the same author, so
+  expect a lower score on real apps.
+- I raised the rules version to 2, because two older rules changed what they look for.
+
+## Round 2: comparing two scans
+
+- **"Fixed" has to be earned, like "Passed".** The newer scan must have looked at the same place again. Otherwise it's "not
+  checked this time", with the reason.
+- **A cookie or API address that didn't show up again isn't called fixed**, because it may just not have been sent. A key,
+  file or route that is gone does count as fixed, if that check read everything it was supposed to.
+- **Two findings are the same if they have the same rule and are about the same thing.** Line numbers don't matter, and
+  neither does the code that build tools put in file names, such as `index-Ab12Cd34.js`.
+- **New findings say so if the older scan never looked there**, because then they may not be new.
+- **Moving from HTTP to HTTPS keeps a site the same site.** On localhost, every port is another app.
+- **Scans saved by round 1 can't be compared.** They didn't record what each check looked at, so WAPT says to scan again.
+- **Without ids, `compare` takes the latest scan and the one before it of the same site**, leaving out scans that failed.
+- **Checks can now list what they couldn't decide** (`undecided`), for example routes that a middleware file may protect.
+  Without that, adding such a file would have made old findings look fixed.
+- The comparison has its own format, version 1.0, described next to the results format.
+
+## Round 2: how the benchmark numbers changed
+
+| | Caught, out of 46 | False alarms |
+| --- | --- | --- |
+| Round 1 scanner | 22 | 20 |
+| Honest statuses and API addresses | 23 | 20 |
+| Following helper functions | 28 | 1 |
+| Four new source code rules | 34 | 1 |
+
+- **I also tried four small samples in styles the benchmark doesn't have:** controllers and services as classes, Auth.js,
+  Flask blueprints and Hono. They showed four mistakes that the benchmark had hidden. Those are fixed, and each has a
+  test in `tests/test_source_styles.py`. I wrote these samples too, so a real app will still show new ones.
+- **The dashboard refused to open new results until I looked at it in a browser**, because it only knew format 1. A test
+  now fails if the two get out of step.
+
 ## Not finished or not tested
 
 No step was skipped. These parts have limits you should know about:
 
-- **Mac hasn't been tested.** GitHub had no free Mac machine on December 23, so that job never started. All 384 tests,
-  the demo and the self-scan passed on Windows and Linux. To try Mac again, open the Actions tab on GitHub, open the
-  latest "Tests" run and choose "Re-run failed jobs".
+- **Mac hasn't been tested.** GitHub had no free Mac machine in round 1, so that job never started. Check the latest
+  "Tests" run in the Actions tab to see whether it has run since.
 - **Scanning a real site online hasn't been tried**, because I was told not to scan any. The ownership token, DNS lookup
   and address checks are tested with stand-ins only. Try your own site carefully the first time.
 - **The dashboard has only been looked at in Chromium.** Firefox and Safari haven't been tried.
 - **Dashboard behavior has no automated browser tests.** I checked it by hand. The API behind it does have tests.
-- **Source code mode was tried on small sample projects and on WAPT itself**, not on a large real app. Expect some
-  false alarms and some misses.
+- **TabSplit itself wasn't scanned in round 2**, because I don't have its code. I rebuilt the parts you described as tests.
+- **Source code mode was tried on small sample projects**, not on a large real app. Expect some false alarms and some
+  misses.
+- **Comparing scans isn't in the dashboard yet.** That is planned for the next round.
 - **The older version of this tool wasn't used.** Nothing here is based on it.

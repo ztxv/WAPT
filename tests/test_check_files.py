@@ -33,9 +33,9 @@ def test_files_that_are_blocked_are_not_reported(tmp_path, status):
     assert found == set() and "/.env" not in str(result["problems"])
 
 
-def test_server_errors_are_couldnt_check_and_not_a_pass(tmp_path):
+def test_server_errors_are_not_a_pass(tmp_path):
     found, result, _ = files(tmp_path, {"/a.js": (200, JS, ""), "/.env": (503, HTML, "busy")})
-    assert found == set() and result["status"] == "could_not_check"
+    assert found == set() and result["status"] == "partly_checked" and "/.env" not in result["looked_at"]
     assert result["problems"] == ["/.env: the site answered with an error (status 503)."]
 
 

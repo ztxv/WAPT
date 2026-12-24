@@ -135,8 +135,10 @@ function PastScans({ scans }: { scans: PastScan[] }) {
                 <span className="sign none">Couldn't check</span>
               ) : severity ? (
                 <Sign severity={severity} />
-              ) : (
+              ) : item.summary.clear ? (
                 <span className="sign clear">Clear</span>
+              ) : (
+                <span className="sign none">Partly checked</span>
               )}
               <span>
                 <strong>{shortTarget(scan.target)}</strong>

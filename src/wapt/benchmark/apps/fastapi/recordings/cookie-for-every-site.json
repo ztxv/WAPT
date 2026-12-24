@@ -1,0 +1,85 @@
+{
+ "answers": {
+  "origin /login": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "text/html; charset=utf-8"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin, Cookie"
+    ],
+    [
+     "set-cookie",
+     "session=recorded-value; path=/; Max-Age=1209600; httponly; samesite=none; secure"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 200
+  },
+  "page /login": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "text/html; charset=utf-8"
+    ],
+    [
+     "vary",
+     "Origin, Cookie"
+    ],
+    [
+     "set-cookie",
+     "session=recorded-value; path=/; Max-Age=1209600; httponly; samesite=none; secure"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 200
+  }
+ },
+ "gone": []
+}

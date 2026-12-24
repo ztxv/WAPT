@@ -149,7 +149,7 @@ progress::-moz-progress-bar { background: #fff; }
 .checks dt { font-weight: 600; }
 .checks p { color: var(--soft); font-size: .9375rem; margin-top: .2rem; }
 .checks strong.passed { color: #0a6b4f; } .checks strong.findings { color: var(--red); }
-.checks strong.could_not_check { color: #7d4600; } .checks strong.not_applicable { color: var(--soft); }
+.checks strong.could_not_check, .checks strong.partly_checked, .checks strong.nothing_to_check { color: #7d4600; } .checks strong.not_applicable { color: var(--soft); }
 #checks details { border-top: 1px solid var(--line); padding-top: .85rem; }
 #checks summary { cursor: pointer; font-weight: 600; }
 #checks details > * + * { margin-top: .6rem; }

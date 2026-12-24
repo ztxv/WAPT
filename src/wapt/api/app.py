@@ -22,6 +22,7 @@ from wapt import __version__, storage
 from wapt.api.guard import PAGE_POLICY, Guard
 from wapt.api.jobs import BusyError, Jobs
 from wapt.api.plain import render_plain
+from wapt.compare import compare_saved
 from wapt.engine import Settings
 from wapt.errors import ScopeError, WaptError
 from wapt.scope import load_scope
@@ -95,6 +96,18 @@ def create_app(settings: Settings, port: int = DEFAULT_PORT, web_dir: Path = WEB
             return storage.load_scan(settings.scans_dir, scan_id)
         except WaptError as error:
             raise HTTPException(404, str(error)) from None
+
+    @app.get("/api/compare")
+    def compare(older: str | None = None, newer: str | None = None) -> dict:
+        """What changed between two scans. Without ids: the latest scan and the one before it of the same site."""
+        try:
+            for scan_id in filter(None, (older, newer)):
+                storage.load_scan(settings.scans_dir, scan_id)
+            if not (older and newer) and not storage.list_scans(settings.scans_dir):
+                raise WaptError("No saved scans yet.")
+        except WaptError as error:
+            raise HTTPException(404, str(error)) from None
+        return compare_saved(settings.scans_dir, older, newer)
 
     @app.get("/reports/{scan_id}")
     def report(scan_id: str) -> FileResponse:

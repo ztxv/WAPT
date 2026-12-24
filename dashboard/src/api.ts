@@ -1,5 +1,8 @@
 import type { Job, PastScan, Result, Session, Site } from "./types";
 
+// The first number of the result formats this dashboard can show. The API brings format 1 up to date.
+const KNOWN_FORMATS = ["1", "2"];
+
 /** The API didn't answer at all, so WAPT has probably been stopped. */
 export class OfflineError extends Error {}
 
@@ -58,7 +61,7 @@ export const getProgress = (id: string) => request<Job>(`/api/scans/${encodeURIC
 
 export async function getResult(id: string): Promise<Result> {
   const result = await request<Result>(`/api/scans/${encodeURIComponent(id)}`);
-  if (result.format_version.split(".")[0] !== "1") {
+  if (!KNOWN_FORMATS.includes(result.format_version.split(".", 1).join())) {
     throw new RefusedError("This result was saved in a format this dashboard doesn't know. Open its saved report instead.");
   }
   return result;

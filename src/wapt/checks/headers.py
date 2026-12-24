@@ -117,7 +117,8 @@ def _referrer(page: Page) -> list[Hit]:
 
 def run(context: Context) -> Outcome:
     site = context.site
-    outcome = Outcome(problems=list(site.page_problems), notes=list(site.page_notes))
+    outcome = Outcome(problems=list(site.page_problems), gaps=list(site.page_gaps))
+    outcome.looked(*(page.url.path for page in site.good_pages))
     # The same header is usually missing on every page. Report that once, listing the pages.
     affected: dict[Hit, list[Page]] = {}
     for page in site.pages:
@@ -131,7 +132,8 @@ def run(context: Context) -> Outcome:
             min(pages, key=lambda page: page.url).url.display,
             (label, evidence),
             ("Pages affected", f"{len(pages)} of {len(site.pages)}: {paths}"),
+            places=(page.url.path for page in pages),
         )
     if site.start.url.scheme == "http":
-        outcome.note("The always-use-HTTPS header (HSTS) wasn't checked, because it only works over HTTPS.")
+        outcome.gap("The always-use-HTTPS header (HSTS) wasn't checked, because it only works over HTTPS.")
     return outcome

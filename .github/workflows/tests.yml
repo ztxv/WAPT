@@ -31,3 +31,5 @@ jobs:
       - run: python -m pytest
       - run: python -m wapt demo
       - run: python -m wapt self-scan
+      # Fails if WAPT misses a planted flaw it used to catch, or raises a new false alarm.
+      - run: python -m wapt benchmark

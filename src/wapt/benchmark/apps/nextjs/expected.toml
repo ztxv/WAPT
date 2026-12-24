@@ -1,0 +1,221 @@
+# See react-express/expected.toml for what each field means.
+
+title = "Field Notes"
+style = "Next.js with Supabase"
+hosting_redirects = true  # the host (such as Vercel) sends HTTP visitors to HTTPS, not the app
+
+[[flaw]]
+id = "table-without-rls"
+what = "A new table never turns on row-level security"
+rules = ["SOURCE-003"]
+file = "supabase/migrations/20260520100000_shares.sql"
+[[flaw.edit]]
+file = "supabase/migrations/20260520100000_shares.sql"
+create = """create table public.shares (
+  id uuid primary key default gen_random_uuid(),
+  note_id uuid not null references public.notes (id) on delete cascade,
+  email text not null
+);
+"""
+
+[[flaw]]
+id = "open-rls-policy"
+what = "Row-level security is on, but the rule lets everyone read every note"
+rules = []
+why_missed = "WAPT sees that row-level security is on, but doesn't judge the policies"
+[[flaw.edit]]
+file = "supabase/migrations/20260301090000_notes.sql"
+find = """for select using ((select auth.uid()) = user_id);"""
+replace = """for select using (true);"""
+
+[[flaw]]
+id = "admin-key-in-browser"
+what = "The Supabase service_role key is in the code that visitors download"
+rules = ["SECRETS-001"]
+live = true
+[[flaw.edit]]
+file = "lib/supabase/client.ts"
+find = "process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,"
+replace = '"{{SUPABASE_SERVICE}}",'
+
+[[flaw]]
+id = "route-without-login"
+what = "The export route sends every note to anyone"
+rules = ["SOURCE-001"]
+file = "app/api/export/route.ts"
+[[flaw.edit]]
+file = "app/api/export/route.ts"
+find = """import { visitor } from "@/lib/session";"""
+replace = """import { createAdminClient } from "@/lib/supabase/admin";"""
+[[flaw.edit]]
+file = "app/api/export/route.ts"
+find = """  const who = await visitor();
+  if (who.denied) return who.denied;
+  const { data } = await who.supabase.from("notes").select("title, body, created_at").eq("user_id", who.user.id);"""
+replace = """  const { data } = await createAdminClient().from("notes").select("title, body, created_at");"""
+
+[[flaw]]
+id = "unchecked-body"
+what = "A new note is saved exactly as it was sent, extra fields included"
+rules = ["SOURCE-002"]
+file = "app/api/notes/route.ts"
+[[flaw.edit]]
+file = "app/api/notes/route.ts"
+find = """  const input = await readBody(request, noteShape);
+  if (input.rejected) return input.rejected;
+  const { error } = await who.supabase.from("notes").insert({ ...input.value, user_id: who.user.id });"""
+replace = """  const note = await request.json();
+  const { error } = await who.supabase.from("notes").insert({ user_id: who.user.id, ...note });"""
+[[flaw.edit]]
+file = "app/api/notes/route.ts"
+find = """import { noteShape, readBody } from "@/lib/body";
+"""
+replace = ""
+
+[[flaw]]
+id = "loose-script-policy"
+what = "The Content Security Policy allows any inline script"
+rules = ["HEADERS-002"]
+live = true
+[[flaw.edit]]
+file = "proxy.ts"
+find = "`script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,"
+replace = "\"script-src 'self' 'unsafe-inline'\","
+
+[[flaw]]
+id = "can-be-framed"
+what = "Other sites can show the app inside theirs"
+rules = ["HEADERS-005"]
+live = true
+[[flaw.edit]]
+file = "proxy.ts"
+find = """    "frame-ancestors 'none'",
+"""
+replace = ""
+[[flaw.edit]]
+file = "next.config.ts"
+find = """          { key: "X-Frame-Options", value: "DENY" },
+"""
+replace = ""
+
+[[flaw]]
+id = "full-address-shared"
+what = "Full page addresses are sent to other sites"
+rules = ["HEADERS-008"]
+live = true
+[[flaw.edit]]
+file = "next.config.ts"
+find = 'value: "strict-origin-when-cross-origin"'
+replace = 'value: "unsafe-url"'
+
+[[flaw]]
+id = "backup-in-public"
+what = "A database backup was left in the public folder"
+rules = ["FILES-003"]
+live = true
+[[flaw.edit]]
+file = "public/backup.sql"
+create = """--
+-- PostgreSQL database dump
+--
+
+CREATE TABLE public.notes (id uuid NOT NULL, user_id uuid NOT NULL, title text NOT NULL);
+"""
+
+[[flaw]]
+id = "source-maps-published"
+what = "The original front-end code is published as source maps"
+rules = ["FILES-004"]
+live = true
+[[flaw.edit]]
+file = "next.config.ts"
+find = "poweredByHeader: false,"
+replace = """poweredByHeader: false,
+  productionBrowserSourceMaps: true,"""
+
+[[flaw]]
+id = "api-open-to-every-site"
+what = "Every website may read the API's answers"
+rules = ["CORS-003"]
+live = true
+[[flaw.edit]]
+file = "next.config.ts"
+find = """    return [
+      {"""
+replace = """    return [
+      { source: "/api/:path*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] },
+      {"""
+
+[[flaw]]
+id = "cors-copies-origin"
+what = "A shared widget route answers every website, with the visitor's login"
+# The browser code never mentions this route, so a scan of the running site can't know about it.
+rules = ["SOURCE-007", "CORS-001"]
+file = "app/api/widget/route.ts"
+[[flaw.edit]]
+file = "app/api/widget/route.ts"
+create = """import { NextResponse } from "next/server";
+import { visitor } from "@/lib/session";
+
+/** The latest pinned notes, for the widget people put on their own site. */
+export async function GET(request: Request) {
+  const who = await visitor();
+  if (who.denied) return who.denied;
+  const { data } = await who.supabase.from("notes").select("title, body").eq("pinned", true).limit(5);
+  return NextResponse.json(data, {
+    headers: {
+      "Access-Control-Allow-Origin": request.headers.get("origin") ?? "*",
+      "Access-Control-Allow-Credentials": "true",
+    },
+  });
+}
+"""
+
+[[flaw]]
+id = "outdated-package"
+what = "Next.js is a version with a known remote takeover hole"
+rules = ["SOURCE-004"]
+file = "package.json"
+[[flaw.edit]]
+file = "package.json"
+find = '"next": "16.5.3"'
+replace = '"next": "16.0.0"'
+
+[[flaw]]
+id = "other-peoples-data"
+what = "Any signed-in person can read any note, because the route uses the admin client"
+rules = []
+why_missed = "WAPT doesn't know who should see which data"
+[[flaw.edit]]
+file = "app/api/notes/[id]/route.ts"
+find = "export async function PATCH"
+replace = """export async function GET(_request: Request, { params }: Context) {
+  const who = await visitor();
+  if (who.denied) return who.denied;
+  const { id } = await params;
+  if (!isId(id)) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  const { data } = await createAdminClient().from("notes").select("id, title, body").eq("id", id).single();
+  return NextResponse.json(data);
+}
+
+export async function PATCH"""
+[[flaw.edit]]
+file = "app/api/notes/[id]/route.ts"
+find = """import { visitor } from "@/lib/session";"""
+replace = """import { visitor } from "@/lib/session";
+import { createAdminClient } from "@/lib/supabase/admin";"""
+
+[[flaw]]
+id = "open-redirect"
+what = "The sign-in link can send people to any website"
+rules = []
+why_missed = "WAPT has no rule for redirects chosen by the visitor"
+[[flaw.edit]]
+file = "app/auth/callback/route.ts"
+find = "if (!error) return NextResponse.redirect(`${origin}/notes`);"
+replace = "if (!error) return NextResponse.redirect(z.string().parse(searchParams.get(\"next\") ?? `${origin}/notes`));"
+[[flaw.edit]]
+file = "app/auth/callback/route.ts"
+find = """import { NextResponse } from "next/server";"""
+replace = """import { NextResponse } from "next/server";
+import { z } from "zod";"""

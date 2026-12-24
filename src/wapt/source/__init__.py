@@ -17,14 +17,18 @@ from wapt.masking import clean
 from wapt.models import Outcome, build_result
 from wapt.report import render_report
 from wapt.rulebook import RuleBook, load_rules
-from wapt.source import database, dependencies, routes
+from wapt.source import cors, database, dependencies, logins, route_checks
 from wapt.source.project import Project, read_project
 
 log = logging.getLogger("wapt.source")
 
 CHECKS: tuple[tuple[str, str, Callable[[Project, RuleBook], Outcome]], ...] = (
-    ("source-auth", "Login checks on API routes", routes.check_auth),
-    ("source-input", "Input checks on API routes", routes.check_input),
+    ("source-auth", "Login checks on API routes", route_checks.check_auth),
+    ("source-input", "Input checks on API routes", route_checks.check_input),
+    ("source-login-limit", "Limits on login attempts", logins.check_limit),
+    ("source-login-cookie", "Login cookie settings", logins.check_cookies),
+    ("source-login-timing", "Login timing", logins.check_timing),
+    ("source-cors", "CORS settings", cors.check),
     ("source-database", "Row-level security", database.check),
     ("source-dependencies", "Outdated packages", dependencies.check),
 )
