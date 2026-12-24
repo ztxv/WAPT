@@ -5,9 +5,13 @@ from __future__ import annotations
 import os
 import re
 from dataclasses import dataclass, field
+from functools import cached_property
 from pathlib import Path
 
 from wapt.errors import ConfigError
+from wapt.source.code import Code
+from wapt.source.follow import Follower
+from wapt.source.routes import Route, RouteFinder
 
 SKIP_FOLDERS = frozenset(
     "node_modules .git .next .nuxt .svelte-kit .vercel .netlify .output dist build out coverage vendor venv .venv env "
@@ -29,6 +33,18 @@ class Project:
     others: list[str] = field(default_factory=list)  # lock files WAPT can't read
     problems: list[str] = field(default_factory=list)
     used: set[str] = field(default_factory=set)  # files that a check found something to look at in
+
+    @cached_property
+    def code(self) -> Code:
+        return Code(self.files, CODE)
+
+    @cached_property
+    def routes(self) -> list[Route]:
+        return RouteFinder(self.code).routes
+
+    @cached_property
+    def follower(self) -> Follower:
+        return Follower(self.code)
 
 
 def without_comments(path: str, text: str) -> str:

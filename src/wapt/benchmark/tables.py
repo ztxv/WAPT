@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from wapt.benchmark.runner import save_numbers
+from wapt.report import count
 from wapt.rulebook import load_rules
 
 README = Path(__file__).parents[3] / "README.md"
@@ -17,17 +18,17 @@ def _headline(numbers: dict) -> list[str]:
     return [
         f"{s['caught']} of {s['flaws']} planted flaws caught, {s['missed']} missed "
         f"({s['missed_with_no_rule']} of those are kinds of flaw WAPT has no rule for).",
-        f"{s['false_alarms']} false alarms on the {s['apps']} clean apps.",
+        f"{count(s['false_alarms'], 'false alarm')} on the {s['apps']} clean apps.",
     ]
 
 
 def _rows(numbers: dict) -> list[tuple[str, str, str, str, str]]:
     titles = {rule.id: rule.title for rule in load_rules().rules.values()}
     rows = []
-    for rule, count in numbers["rules"].items():
-        planted = count["caught"] + count["missed"]
-        caught, missed = (str(count["caught"]), str(count["missed"])) if planted else ("not measured", "not measured")
-        rows.append((rule, titles.get(rule, ""), caught, missed, str(count["false_alarms"])))
+    for rule, tally in numbers["rules"].items():
+        planted = tally["caught"] + tally["missed"]
+        caught, missed = (str(tally["caught"]), str(tally["missed"])) if planted else ("not measured", "not measured")
+        rows.append((rule, titles.get(rule, ""), caught, missed, str(tally["false_alarms"])))
     no_rule = numbers["summary"]["missed_with_no_rule"]
     return [*rows, ("No rule", "Flaws WAPT has no rule for", "0", str(no_rule), "0")]
 

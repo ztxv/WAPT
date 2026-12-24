@@ -136,8 +136,8 @@ These numbers are measured, not claimed. WAPT's repository holds three small sam
 **These are WAPT's own sample apps, so results on your app will be different, and probably worse.** WAPT and the apps were written together, and some rules were improved after seeing these results. Some flaws were planted knowing that WAPT can't find them, and they count as misses.
 
 <!-- benchmark numbers: written by python -m wapt benchmark --update -->
-**23 of 46 planted flaws caught, 23 missed (10 of those are kinds of flaw WAPT has no rule for).**
-20 false alarms on the 3 clean apps.
+**28 of 46 planted flaws caught, 18 missed (10 of those are kinds of flaw WAPT has no rule for).**
+1 false alarm on the 3 clean apps.
 
 | Rule | What it looks for | Caught | Missed | False alarms |
 | --- | --- | --- | --- | --- |
@@ -165,8 +165,8 @@ These numbers are measured, not claimed. WAPT's repository holds three small sam
 | SECRETS-002 | Test-mode secret key in public code | not measured | not measured | 0 |
 | SECRETS-003 | Google API key may need restrictions | not measured | not measured | 0 |
 | SECRETS-004 | This might be a secret key | not measured | not measured | 0 |
-| SOURCE-001 | API route with no visible login check | 0 | 3 | 12 |
-| SOURCE-002 | Input is used with no visible check | 1 | 2 | 8 |
+| SOURCE-001 | API route with no visible login check | 3 | 0 | 1 |
+| SOURCE-002 | Input is used with no visible check | 3 | 0 | 0 |
 | SOURCE-003 | Database table without row-level security | 1 | 0 | 0 |
 | SOURCE-004 | Outdated package with known security holes | 3 | 0 | 0 |
 | SOURCE-005 |  | 0 | 2 | 0 |
@@ -180,14 +180,11 @@ Flaws it missed completely:
 - A database backup was left in the static folder (fastapi, FILES-003)
 - Someone can guess passwords as fast as they like (fastapi, SOURCE-005)
 - Login answers faster when nobody has that email (fastapi, SOURCE-008)
-- Anyone can delete any item without logging in (fastapi, SOURCE-001)
-- Editing an item sets any field that was sent, including the owner (fastapi, SOURCE-002)
 - Anyone logged in can see and end anyone's loan (fastapi, no rule for this)
 - Search text is pasted into an SQL command (fastapi, no rule for this)
 - Passwords are stored with a fast hash that is easy to crack (fastapi, no rule for this)
 - The photo address can be changed to download any file on the server (fastapi, no rule for this)
 - Row-level security is on, but the rule lets everyone read every note (nextjs, no rule for this)
-- The export route sends every note to anyone (nextjs, SOURCE-001)
 - A shared widget route answers every website, with the visitor's login (nextjs, SOURCE-007, CORS-001)
 - Any signed-in person can read any note, because the route uses the admin client (nextjs, no rule for this)
 - The sign-in link can send people to any website (nextjs, no rule for this)
@@ -195,8 +192,6 @@ Flaws it missed completely:
 - Someone can guess passwords as fast as they like (react-express, SOURCE-005)
 - The login cookie has no HttpOnly or SameSite (react-express, SOURCE-006, COOKIES-002, COOKIES-003)
 - Login answers faster when nobody has that email (react-express, SOURCE-008)
-- Editing an event saves whatever was sent (react-express, SOURCE-002)
-- A route added later lists every user to anyone (react-express, SOURCE-001)
 - Anyone logged in can open anyone's event by changing the number in the address (react-express, no rule for this)
 - Search text is pasted into an SQL command (react-express, no rule for this)
 - Event notes are shown as HTML without being cleaned (react-express, no rule for this)

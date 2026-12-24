@@ -2,10 +2,10 @@
   "summary": {
     "apps": 3,
     "flaws": 46,
-    "caught": 23,
-    "missed": 23,
+    "caught": 28,
+    "missed": 18,
     "missed_with_no_rule": 10,
-    "false_alarms": 20
+    "false_alarms": 1
   },
   "rules": {
     "COOKIES-001": {
@@ -129,14 +129,14 @@
       "false_alarms": 0
     },
     "SOURCE-001": {
-      "caught": 0,
-      "missed": 3,
-      "false_alarms": 12
+      "caught": 3,
+      "missed": 0,
+      "false_alarms": 1
     },
     "SOURCE-002": {
-      "caught": 1,
-      "missed": 2,
-      "false_alarms": 8
+      "caught": 3,
+      "missed": 0,
+      "false_alarms": 0
     },
     "SOURCE-003": {
       "caught": 1,
@@ -261,19 +261,19 @@
       "app": "fastapi",
       "flaw": "route-without-login",
       "what": "Anyone can delete any item without logging in",
-      "caught_by": [],
-      "missed_by": [
+      "caught_by": [
         "SOURCE-001"
-      ]
+      ],
+      "missed_by": []
     },
     {
       "app": "fastapi",
       "flaw": "unchecked-body",
       "what": "Editing an item sets any field that was sent, including the owner",
-      "caught_by": [],
-      "missed_by": [
+      "caught_by": [
         "SOURCE-002"
-      ]
+      ],
+      "missed_by": []
     },
     {
       "app": "fastapi",
@@ -341,10 +341,10 @@
       "app": "nextjs",
       "flaw": "route-without-login",
       "what": "The export route sends every note to anyone",
-      "caught_by": [],
-      "missed_by": [
+      "caught_by": [
         "SOURCE-001"
-      ]
+      ],
+      "missed_by": []
     },
     {
       "app": "nextjs",
@@ -535,19 +535,19 @@
       "app": "react-express",
       "flaw": "unchecked-body",
       "what": "Editing an event saves whatever was sent",
-      "caught_by": [],
-      "missed_by": [
+      "caught_by": [
         "SOURCE-002"
-      ]
+      ],
+      "missed_by": []
     },
     {
       "app": "react-express",
       "flaw": "route-without-login",
       "what": "A route added later lists every user to anyone",
-      "caught_by": [],
-      "missed_by": [
+      "caught_by": [
         "SOURCE-001"
-      ]
+      ],
+      "missed_by": []
     },
     {
       "app": "react-express",
@@ -584,122 +584,8 @@
     {
       "app": "fastapi",
       "rule": "SOURCE-001",
-      "place": "app/main.py",
-      "title": "API route with no visible login check: GET /"
-    },
-    {
-      "app": "fastapi",
-      "rule": "SOURCE-001",
-      "place": "app/routers/account.py",
-      "title": "API route with no visible login check: GET /me"
-    },
-    {
-      "app": "fastapi",
-      "rule": "SOURCE-001",
       "place": "app/routers/items.py",
-      "title": "API route with no visible login check: DELETE /{item_id}"
-    },
-    {
-      "app": "fastapi",
-      "rule": "SOURCE-001",
-      "place": "app/routers/items.py",
-      "title": "API route with no visible login check: PUT /{item_id}"
-    },
-    {
-      "app": "fastapi",
-      "rule": "SOURCE-001",
-      "place": "app/routers/loans.py",
-      "title": "API route with no visible login check: DELETE /{loan_id}"
-    },
-    {
-      "app": "fastapi",
-      "rule": "SOURCE-001",
-      "place": "app/routers/loans.py",
-      "title": "API route with no visible login check: GET /{loan_id}"
-    },
-    {
-      "app": "nextjs",
-      "rule": "SOURCE-002",
-      "place": "app/auth/callback/route.ts",
-      "title": "Input is used with no visible check: GET /auth/callback"
-    },
-    {
-      "app": "react-express",
-      "rule": "SOURCE-001",
-      "place": "server/routes/events.js",
-      "title": "API route with no visible login check: DELETE /:id"
-    },
-    {
-      "app": "react-express",
-      "rule": "SOURCE-001",
-      "place": "server/routes/events.js",
-      "title": "API route with no visible login check: GET /"
-    },
-    {
-      "app": "react-express",
-      "rule": "SOURCE-001",
-      "place": "server/routes/events.js",
-      "title": "API route with no visible login check: GET /:id"
-    },
-    {
-      "app": "react-express",
-      "rule": "SOURCE-001",
-      "place": "server/routes/events.js",
-      "title": "API route with no visible login check: PATCH /:id"
-    },
-    {
-      "app": "react-express",
-      "rule": "SOURCE-001",
-      "place": "server/routes/events.js",
-      "title": "API route with no visible login check: POST /"
-    },
-    {
-      "app": "react-express",
-      "rule": "SOURCE-001",
-      "place": "server/routes/events.js",
-      "title": "API route with no visible login check: POST /:id/dishes"
-    },
-    {
-      "app": "react-express",
-      "rule": "SOURCE-002",
-      "place": "server/routes/account.js",
-      "title": "Input is used with no visible check: POST /login"
-    },
-    {
-      "app": "react-express",
-      "rule": "SOURCE-002",
-      "place": "server/routes/account.js",
-      "title": "Input is used with no visible check: POST /register"
-    },
-    {
-      "app": "react-express",
-      "rule": "SOURCE-002",
-      "place": "server/routes/events.js",
-      "title": "Input is used with no visible check: DELETE /:id"
-    },
-    {
-      "app": "react-express",
-      "rule": "SOURCE-002",
-      "place": "server/routes/events.js",
-      "title": "Input is used with no visible check: GET /:id"
-    },
-    {
-      "app": "react-express",
-      "rule": "SOURCE-002",
-      "place": "server/routes/events.js",
-      "title": "Input is used with no visible check: PATCH /:id"
-    },
-    {
-      "app": "react-express",
-      "rule": "SOURCE-002",
-      "place": "server/routes/events.js",
-      "title": "Input is used with no visible check: POST /"
-    },
-    {
-      "app": "react-express",
-      "rule": "SOURCE-002",
-      "place": "server/routes/events.js",
-      "title": "Input is used with no visible check: POST /:id/dishes"
+      "title": "API route with no visible login check: GET /api/items"
     }
   ]
 }

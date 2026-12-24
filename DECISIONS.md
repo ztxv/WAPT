@@ -216,6 +216,23 @@ Choices made while building WAPT, with the reason for each. The newest step is a
 - **Known limits:** if the build tool puts the helper and its callers in different files, WAPT usually only finds the start
   of the address. Code that is only sent to logged-in visitors isn't seen at all.
 
+## Round 2: following helper functions
+
+- **WAPT now follows the project's own functions**, up to four deep and across files: imports, re-exports, `require`,
+  shortcuts such as `@/lib`, and Python modules.
+- **A function the project wrote is judged by what it does, never by its name.** A helper called `parse` that returns its
+  input unchecked doesn't count, and neither does a `requireUser` that lets everyone through. Only functions from packages
+  are judged by name, because their code isn't read.
+- **The value itself has to reach the check.** Running a schema on some other value doesn't count.
+- **Login checks are found where the router is added**, such as `app.use("/api/groups", requireUser, groups)`, and route
+  names now show the whole address.
+- **Middleware has to be able to turn people away.** Code that only notes who the visitor is doesn't protect a route. That
+  also means `clerkMiddleware()` on its own no longer counts, because Clerk protects nothing until it's told to.
+- **This is still not a real parser.** It reads text, brackets and names. I chose that over adding a parser for each language
+  to keep the number of packages small. I ran it on about 5,000 files of other people's code. Nothing crashed, and
+  that led to two small fixes.
+- **One false alarm stays in the benchmark.** The FastAPI app lets anyone browse the gear on purpose, and WAPT can't know that.
+
 ## Not finished or not tested
 
 No step was skipped. These parts have limits you should know about:

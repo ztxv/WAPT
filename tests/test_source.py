@@ -88,7 +88,7 @@ def test_an_ordinary_folder_is_not_a_pass(tmp_path):
 
 
 def test_middleware_that_mentions_logins_is_not_reported_as_a_pass(tmp_path):
-    result = look(tmp_path, {**INSECURE, "middleware.ts": "export default clerkMiddleware()"})
+    result = look(tmp_path, {**INSECURE, "middleware.ts": "export default clerkMiddleware(async (auth) => { await auth.protect() })"})
     assert result["checks"][0]["status"] == "partly_checked" and "middleware.ts mentions logins" in result["checks"][0]["gaps"][0]
 
 
