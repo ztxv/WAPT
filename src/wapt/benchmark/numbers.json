@@ -2,8 +2,8 @@
   "summary": {
     "apps": 3,
     "flaws": 46,
-    "caught": 22,
-    "missed": 24,
+    "caught": 23,
+    "missed": 23,
     "missed_with_no_rule": 10,
     "false_alarms": 20
   },
@@ -29,8 +29,8 @@
       "false_alarms": 0
     },
     "CORS-001": {
-      "caught": 1,
-      "missed": 2,
+      "caught": 2,
+      "missed": 1,
       "false_alarms": 0
     },
     "CORS-002": {
@@ -446,9 +446,10 @@
       "app": "react-express",
       "flaw": "cors-any-origin",
       "what": "The API lets every website read a logged-in visitor's data",
-      "caught_by": [],
+      "caught_by": [
+        "CORS-001"
+      ],
       "missed_by": [
-        "CORS-001",
         "SOURCE-007"
       ]
     },

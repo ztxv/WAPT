@@ -21,7 +21,7 @@ _ACTION_WORDS = frozenset(
     "logout signout delete remove destroy unsubscribe cancel reset revoke disable approve confirm "
     "purge clear send pay checkout purchase install restart shutdown update create edit out off".split()
 )
-_NOT_A_PAGE = re.compile(r"(?i)\.(png|jpe?g|gif|svg|webp|ico|css|js|mjs|map|json|xml|txt|pdf|zip|gz|mp4|mp3|woff2?)$")
+NOT_A_PAGE = re.compile(r"(?i)\.(png|jpe?g|gif|svg|webp|ico|css|js|mjs|map|json|xml|txt|pdf|zip|gz|mp4|mp3|woff2?)$")
 # Files a script loads later: import("./x.js"), from"./x.js", and Vite's "assets/x.js" lists.
 _SCRIPT_NAME = re.compile(r"""["'`]((?:\.{0,2}/|assets/)[\w@~./-]{1,200}\.m?js)["'`]""")
 
@@ -162,7 +162,7 @@ def _collect_pages(client: SafeClient, site: SiteContent, on_step: Callable[[str
                     f"Only the first {client.limits.max_pages} pages were looked at (the max_pages limit)."
                 )
                 break
-            if url.path in seen or url.query or looks_like_action(url.path) or _NOT_A_PAGE.search(url.path):
+            if url.path in seen or url.query or looks_like_action(url.path) or NOT_A_PAGE.search(url.path):
                 continue
             seen.add(url.path)
             on_step(f"Reading {url.path}")

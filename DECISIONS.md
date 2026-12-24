@@ -202,6 +202,20 @@ Choices made while building WAPT, with the reason for each. The newest step is a
 - **The results format is now version 2.0.** Scans saved in round 1 still open. WAPT corrects the statuses it recognises in
   them and never calls them clear.
 
+## Round 2: finding API addresses
+
+- **WAPT now joins addresses from their pieces**: template strings, a base address plus a path, small helper functions such
+  as TabSplit's, and axios clients with a base address. It reads the code as text and never runs it.
+- **If only the start is known, it tests the start** and says so ("Partly checked"). Error answers count, because servers
+  often add these headers to a 401 or 404 as well. The evidence shows the status.
+- **More words count as actions here than in page links.** `/start` is a harmless page but might be a dangerous address for
+  code to call. WAPT lists the addresses it left out. If they are all it found, it tests where that API starts (`/api`).
+- **An address that answers with a web page proves nothing about an API**, because many hosts send the app's own page, with
+  an open CORS header, for every address.
+- **Addresses on other hosts are named, not tested.** They aren't in the scope of that scan.
+- **Known limits:** if the build tool puts the helper and its callers in different files, WAPT usually only finds the start
+  of the address. Code that is only sent to logged-in visitors isn't seen at all.
+
 ## Not finished or not tested
 
 No step was skipped. These parts have limits you should know about:

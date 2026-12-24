@@ -136,7 +136,7 @@ These numbers are measured, not claimed. WAPT's repository holds three small sam
 **These are WAPT's own sample apps, so results on your app will be different, and probably worse.** WAPT and the apps were written together, and some rules were improved after seeing these results. Some flaws were planted knowing that WAPT can't find them, and they count as misses.
 
 <!-- benchmark numbers: written by python -m wapt benchmark --update -->
-**22 of 46 planted flaws caught, 24 missed (10 of those are kinds of flaw WAPT has no rule for).**
+**23 of 46 planted flaws caught, 23 missed (10 of those are kinds of flaw WAPT has no rule for).**
 20 false alarms on the 3 clean apps.
 
 | Rule | What it looks for | Caught | Missed | False alarms |
@@ -145,7 +145,7 @@ These numbers are measured, not claimed. WAPT's repository holds three small sam
 | COOKIES-002 | Scripts can read the login cookie | 0 | 1 | 0 |
 | COOKIES-003 | Other sites can use the login cookie | 1 | 1 | 0 |
 | COOKIES-004 | Cookie is missing safety flags | not measured | not measured | 0 |
-| CORS-001 | Any website can read your logged-in users' data | 1 | 2 | 0 |
+| CORS-001 | Any website can read your logged-in users' data | 2 | 1 | 0 |
 | CORS-002 | Pages with a hidden origin can read logged-in users' data | not measured | not measured | 0 |
 | CORS-003 | Any website can read this API's public answers | 1 | 0 | 0 |
 | FILES-001 | Your .env settings file is public | 1 | 0 | 0 |
@@ -191,7 +191,6 @@ Flaws it missed completely:
 - A shared widget route answers every website, with the visitor's login (nextjs, SOURCE-007, CORS-001)
 - Any signed-in person can read any note, because the route uses the admin client (nextjs, no rule for this)
 - The sign-in link can send people to any website (nextjs, no rule for this)
-- The API lets every website read a logged-in visitor's data (react-express, CORS-001, SOURCE-007)
 - The whole project folder is public, including the database file potluck.db (react-express, FILES-003)
 - Someone can guess passwords as fast as they like (react-express, SOURCE-005)
 - The login cookie has no HttpOnly or SameSite (react-express, SOURCE-006, COOKIES-002, COOKIES-003)
