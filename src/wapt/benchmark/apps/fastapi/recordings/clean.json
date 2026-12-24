@@ -1,0 +1,2438 @@
+{
+ "origin /": {
+  "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Gear Library</title>\n    <link rel=\"stylesheet\" href=\"/static/style.css\">\n  </head>\n  <body>\n    <nav><a href=\"/\">Gear</a> <a href=\"/login\">Log in</a></nav>\n    \n<h1>Borrow camping gear from people nearby</h1>\n<form id=\"search\"><input name=\"q\" placeholder=\"Tent, stove, map&hellip;\"> <button>Search</button></form>\n<ul id=\"items\"></ul>\n<h2>What you've borrowed</h2>\n<ul id=\"loans\"></ul>\n\n    <script src=\"/static/app.js\"></script>\n  </body>\n</html>",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 200
+ },
+ "origin /*": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "origin /.env": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "origin /.env.local": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "origin /.env.production": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "origin /.git/HEAD": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "origin /api": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "origin /api/*": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "origin /api/account/login": {
+  "body": "{\"detail\":\"Method Not Allowed\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "allow",
+    "POST"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 405
+ },
+ "origin /api/account/me": {
+  "body": "{\"detail\":\"Please log in\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin, Cookie"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 401
+ },
+ "origin /api/items": {
+  "body": "[]",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 200
+ },
+ "origin /api/loans": {
+  "body": "{\"detail\":\"Please log in\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin, Cookie"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 401
+ },
+ "origin /api/loans/1": {
+  "body": "{\"detail\":\"Please log in\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin, Cookie"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 401
+ },
+ "origin /backup.sql": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "origin /database.sqlite": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "origin /db.sqlite3": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "origin /dump.sql": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "origin /login": {
+  "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Gear Library</title>\n    <link rel=\"stylesheet\" href=\"/static/style.css\">\n  </head>\n  <body>\n    <nav><a href=\"/\">Gear</a> <a href=\"/login\">Log in</a></nav>\n    \n<h1>Log in</h1>\n<form id=\"login\" data-csrf=\"recorded-token\">\n  <label>Email <input name=\"email\" type=\"email\" required></label>\n  <label>Password <input name=\"password\" type=\"password\" minlength=\"10\" required></label>\n  <button>Log in</button>\n  <p role=\"alert\"></p>\n</form>\n\n    <script src=\"/static/app.js\"></script>\n  </body>\n</html>",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin, Cookie"
+   ],
+   [
+    "set-cookie",
+    "session=recorded-value; path=/; Max-Age=1209600; httponly; samesite=lax; secure"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 200
+ },
+ "origin /static/backup.sql": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "page /": {
+  "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Gear Library</title>\n    <link rel=\"stylesheet\" href=\"/static/style.css\">\n  </head>\n  <body>\n    <nav><a href=\"/\">Gear</a> <a href=\"/login\">Log in</a></nav>\n    \n<h1>Borrow camping gear from people nearby</h1>\n<form id=\"search\"><input name=\"q\" placeholder=\"Tent, stove, map&hellip;\"> <button>Search</button></form>\n<ul id=\"items\"></ul>\n<h2>What you've borrowed</h2>\n<ul id=\"loans\"></ul>\n\n    <script src=\"/static/app.js\"></script>\n  </body>\n</html>",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 200
+ },
+ "page /*": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "page /.env": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "page /.env.local": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "page /.env.production": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "page /.git/HEAD": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "page /api": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "page /api/*": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "page /api/account/login": {
+  "body": "{\"detail\":\"Method Not Allowed\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "allow",
+    "POST"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 405
+ },
+ "page /api/account/me": {
+  "body": "{\"detail\":\"Please log in\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin, Cookie"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 401
+ },
+ "page /api/items": {
+  "body": "[]",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 200
+ },
+ "page /api/loans": {
+  "body": "{\"detail\":\"Please log in\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin, Cookie"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 401
+ },
+ "page /api/loans/1": {
+  "body": "{\"detail\":\"Please log in\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin, Cookie"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 401
+ },
+ "page /backup.sql": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "page /database.sqlite": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "page /db.sqlite3": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "page /dump.sql": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "page /login": {
+  "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Gear Library</title>\n    <link rel=\"stylesheet\" href=\"/static/style.css\">\n  </head>\n  <body>\n    <nav><a href=\"/\">Gear</a> <a href=\"/login\">Log in</a></nav>\n    \n<h1>Log in</h1>\n<form id=\"login\" data-csrf=\"recorded-token\">\n  <label>Email <input name=\"email\" type=\"email\" required></label>\n  <label>Password <input name=\"password\" type=\"password\" minlength=\"10\" required></label>\n  <button>Log in</button>\n  <p role=\"alert\"></p>\n</form>\n\n    <script src=\"/static/app.js\"></script>\n  </body>\n</html>",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "text/html; charset=utf-8"
+   ],
+   [
+    "vary",
+    "Origin, Cookie"
+   ],
+   [
+    "set-cookie",
+    "session=recorded-value; path=/; Max-Age=1209600; httponly; samesite=lax; secure"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 200
+ },
+ "page /static/app.js": {
+  "body": "const API = \"/api\";\n\nasync function call(path, options = {}) {\n  const response = await fetch(`${API}${path}`, {\n    headers: { \"Content-Type\": \"application/json\", ...options.headers },\n    ...options,\n  });\n  if (response.status === 204) return null;\n  const data = await response.json();\n  if (!response.ok) throw new Error(typeof data.detail === \"string\" ? data.detail : \"Please check what you typed\");\n  return data;\n}\n\nfunction show(list, rows, describe) {\n  list.replaceChildren(\n    ...rows.map((row) => {\n      const item = document.createElement(\"li\");\n      item.textContent = describe(row);\n      return item;\n    }),\n  );\n}\n\nconst search = document.querySelector(\"#search\");\nif (search) {\n  const items = document.querySelector(\"#items\");\n  const load = async () => {\n    const query = new URLSearchParams({ q: search.q.value });\n    show(items, await call(`/items?${query}`), (item) => item.name);\n  };\n  search.addEventListener(\"submit\", (event) => {\n    event.preventDefault();\n    load();\n  });\n  load();\n  call(\"/loans\").then(\n    (loans) => show(document.querySelector(\"#loans\"), loans, (loan) => `Item ${loan.item_id}, due ${loan.due}`),\n    () => {},\n  );\n}\n\nconst login = document.querySelector(\"#login\");\nlogin?.addEventListener(\"submit\", async (event) => {\n  event.preventDefault();\n  try {\n    await call(\"/account/login\", {\n      method: \"POST\",\n      headers: { \"Content-Type\": \"application/json\", \"X-CSRF-Token\": login.dataset.csrf },\n      body: JSON.stringify({ email: login.email.value, password: login.password.value }),\n    });\n    location.assign(\"/\");\n  } catch (error) {\n    login.querySelector(\"[role=alert]\").textContent = error.message;\n  }\n});\n",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "text/javascript; charset=utf-8"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 200
+ },
+ "page /static/app.js.map": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "page /static/backup.sql": {
+  "body": "{\"detail\":\"Not Found\"}",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "application/json"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 404
+ },
+ "page /static/style.css": {
+  "body": "body { font: 1rem/1.5 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }\nnav a { margin-right: 1rem; }\nform { display: grid; gap: 0.75rem; max-width: 24rem; }\n",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "content-type",
+    "text/css; charset=utf-8"
+   ],
+   [
+    "vary",
+    "Origin"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 200
+ },
+ "preflight /": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /*": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /.env": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /.env.local": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /.env.production": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /.git/HEAD": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /api": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /api/*": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /api/account/login": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /api/account/me": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /api/items": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /api/loans": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /api/loans/1": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /backup.sql": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /database.sqlite": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /db.sqlite3": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /dump.sql": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /login": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ },
+ "preflight /static/backup.sql": {
+  "body": "Disallowed CORS origin",
+  "headers": [
+   [
+    "server",
+    "uvicorn"
+   ],
+   [
+    "vary",
+    "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+   ],
+   [
+    "access-control-allow-methods",
+    "GET, POST, DELETE"
+   ],
+   [
+    "access-control-max-age",
+    "600"
+   ],
+   [
+    "access-control-allow-headers",
+    "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+   ],
+   [
+    "access-control-allow-credentials",
+    "true"
+   ],
+   [
+    "content-type",
+    "text/plain; charset=utf-8"
+   ],
+   [
+    "content-security-policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+   ],
+   [
+    "strict-transport-security",
+    "max-age=31536000"
+   ],
+   [
+    "x-content-type-options",
+    "nosniff"
+   ],
+   [
+    "referrer-policy",
+    "same-origin"
+   ]
+  ],
+  "status": 400
+ }
+}

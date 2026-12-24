@@ -1,0 +1,704 @@
+{
+  "summary": {
+    "apps": 3,
+    "flaws": 46,
+    "caught": 22,
+    "missed": 24,
+    "missed_with_no_rule": 10,
+    "false_alarms": 20
+  },
+  "rules": {
+    "COOKIES-001": {
+      "caught": 1,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "COOKIES-002": {
+      "caught": 0,
+      "missed": 1,
+      "false_alarms": 0
+    },
+    "COOKIES-003": {
+      "caught": 1,
+      "missed": 1,
+      "false_alarms": 0
+    },
+    "COOKIES-004": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "CORS-001": {
+      "caught": 1,
+      "missed": 2,
+      "false_alarms": 0
+    },
+    "CORS-002": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "CORS-003": {
+      "caught": 1,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "FILES-001": {
+      "caught": 1,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "FILES-002": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "FILES-003": {
+      "caught": 1,
+      "missed": 2,
+      "false_alarms": 0
+    },
+    "FILES-004": {
+      "caught": 2,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "HEADERS-001": {
+      "caught": 1,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "HEADERS-002": {
+      "caught": 1,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "HEADERS-003": {
+      "caught": 1,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "HEADERS-004": {
+      "caught": 1,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "HEADERS-005": {
+      "caught": 2,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "HEADERS-006": {
+      "caught": 2,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "HEADERS-007": {
+      "caught": 1,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "HEADERS-008": {
+      "caught": 1,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "HTTPS-001": {
+      "caught": 1,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "SECRETS-001": {
+      "caught": 2,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "SECRETS-002": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "SECRETS-003": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "SECRETS-004": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "SOURCE-001": {
+      "caught": 0,
+      "missed": 3,
+      "false_alarms": 12
+    },
+    "SOURCE-002": {
+      "caught": 1,
+      "missed": 2,
+      "false_alarms": 8
+    },
+    "SOURCE-003": {
+      "caught": 1,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "SOURCE-004": {
+      "caught": 3,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "SOURCE-005": {
+      "caught": 0,
+      "missed": 2,
+      "false_alarms": 0
+    },
+    "SOURCE-006": {
+      "caught": 0,
+      "missed": 3,
+      "false_alarms": 0
+    },
+    "SOURCE-007": {
+      "caught": 0,
+      "missed": 3,
+      "false_alarms": 0
+    },
+    "SOURCE-008": {
+      "caught": 0,
+      "missed": 2,
+      "false_alarms": 0
+    }
+  },
+  "flaws": [
+    {
+      "app": "fastapi",
+      "flaw": "cors-any-origin",
+      "what": "The API lets every website read a logged-in visitor's data",
+      "caught_by": [
+        "CORS-001"
+      ],
+      "missed_by": [
+        "SOURCE-007"
+      ]
+    },
+    {
+      "app": "fastapi",
+      "flaw": "cookie-without-secure",
+      "what": "The login cookie can be sent over plain HTTP",
+      "caught_by": [
+        "COOKIES-001"
+      ],
+      "missed_by": [
+        "SOURCE-006"
+      ]
+    },
+    {
+      "app": "fastapi",
+      "flaw": "cookie-for-every-site",
+      "what": "Other websites can make requests with the visitor's login cookie",
+      "caught_by": [
+        "COOKIES-003"
+      ],
+      "missed_by": [
+        "SOURCE-006"
+      ]
+    },
+    {
+      "app": "fastapi",
+      "flaw": "short-hsts",
+      "what": "Browsers forget to always use HTTPS after five minutes",
+      "caught_by": [
+        "HEADERS-004"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "fastapi",
+      "flaw": "file-types-guessed",
+      "what": "Browsers may guess file types",
+      "caught_by": [
+        "HEADERS-006"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "fastapi",
+      "flaw": "whole-project-served",
+      "what": "The whole project folder is public, including the .env file",
+      "caught_by": [
+        "FILES-001"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "fastapi",
+      "flaw": "backup-in-static",
+      "what": "A database backup was left in the static folder",
+      "caught_by": [],
+      "missed_by": [
+        "FILES-003"
+      ]
+    },
+    {
+      "app": "fastapi",
+      "flaw": "login-without-limit",
+      "what": "Someone can guess passwords as fast as they like",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-005"
+      ]
+    },
+    {
+      "app": "fastapi",
+      "flaw": "login-timing",
+      "what": "Login answers faster when nobody has that email",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-008"
+      ]
+    },
+    {
+      "app": "fastapi",
+      "flaw": "route-without-login",
+      "what": "Anyone can delete any item without logging in",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-001"
+      ]
+    },
+    {
+      "app": "fastapi",
+      "flaw": "unchecked-body",
+      "what": "Editing an item sets any field that was sent, including the owner",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-002"
+      ]
+    },
+    {
+      "app": "fastapi",
+      "flaw": "outdated-package",
+      "what": "Jinja2 is a version with known security holes",
+      "caught_by": [
+        "SOURCE-004"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "fastapi",
+      "flaw": "other-peoples-data",
+      "what": "Anyone logged in can see and end anyone's loan",
+      "caught_by": [],
+      "missed_by": []
+    },
+    {
+      "app": "fastapi",
+      "flaw": "sql-injection",
+      "what": "Search text is pasted into an SQL command",
+      "caught_by": [],
+      "missed_by": []
+    },
+    {
+      "app": "fastapi",
+      "flaw": "weak-password-storage",
+      "what": "Passwords are stored with a fast hash that is easy to crack",
+      "caught_by": [],
+      "missed_by": []
+    },
+    {
+      "app": "fastapi",
+      "flaw": "read-any-file",
+      "what": "The photo address can be changed to download any file on the server",
+      "caught_by": [],
+      "missed_by": []
+    },
+    {
+      "app": "nextjs",
+      "flaw": "table-without-rls",
+      "what": "A new table never turns on row-level security",
+      "caught_by": [
+        "SOURCE-003"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "nextjs",
+      "flaw": "open-rls-policy",
+      "what": "Row-level security is on, but the rule lets everyone read every note",
+      "caught_by": [],
+      "missed_by": []
+    },
+    {
+      "app": "nextjs",
+      "flaw": "admin-key-in-browser",
+      "what": "The Supabase service_role key is in the code that visitors download",
+      "caught_by": [
+        "SECRETS-001"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "nextjs",
+      "flaw": "route-without-login",
+      "what": "The export route sends every note to anyone",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-001"
+      ]
+    },
+    {
+      "app": "nextjs",
+      "flaw": "unchecked-body",
+      "what": "A new note is saved exactly as it was sent, extra fields included",
+      "caught_by": [
+        "SOURCE-002"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "nextjs",
+      "flaw": "loose-script-policy",
+      "what": "The Content Security Policy allows any inline script",
+      "caught_by": [
+        "HEADERS-002"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "nextjs",
+      "flaw": "can-be-framed",
+      "what": "Other sites can show the app inside theirs",
+      "caught_by": [
+        "HEADERS-005"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "nextjs",
+      "flaw": "full-address-shared",
+      "what": "Full page addresses are sent to other sites",
+      "caught_by": [
+        "HEADERS-008"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "nextjs",
+      "flaw": "backup-in-public",
+      "what": "A database backup was left in the public folder",
+      "caught_by": [
+        "FILES-003"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "nextjs",
+      "flaw": "source-maps-published",
+      "what": "The original front-end code is published as source maps",
+      "caught_by": [
+        "FILES-004"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "nextjs",
+      "flaw": "api-open-to-every-site",
+      "what": "Every website may read the API's answers",
+      "caught_by": [
+        "CORS-003"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "nextjs",
+      "flaw": "cors-copies-origin",
+      "what": "A shared widget route answers every website, with the visitor's login",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-007",
+        "CORS-001"
+      ]
+    },
+    {
+      "app": "nextjs",
+      "flaw": "outdated-package",
+      "what": "Next.js is a version with a known remote takeover hole",
+      "caught_by": [
+        "SOURCE-004"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "nextjs",
+      "flaw": "other-peoples-data",
+      "what": "Any signed-in person can read any note, because the route uses the admin client",
+      "caught_by": [],
+      "missed_by": []
+    },
+    {
+      "app": "nextjs",
+      "flaw": "open-redirect",
+      "what": "The sign-in link can send people to any website",
+      "caught_by": [],
+      "missed_by": []
+    },
+    {
+      "app": "react-express",
+      "flaw": "cors-any-origin",
+      "what": "The API lets every website read a logged-in visitor's data",
+      "caught_by": [],
+      "missed_by": [
+        "CORS-001",
+        "SOURCE-007"
+      ]
+    },
+    {
+      "app": "react-express",
+      "flaw": "no-security-headers",
+      "what": "Helmet was never added, so no security headers are sent",
+      "caught_by": [
+        "HEADERS-001",
+        "HEADERS-003",
+        "HEADERS-005",
+        "HEADERS-006",
+        "HEADERS-007"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "react-express",
+      "flaw": "no-https-redirect",
+      "what": "The site also works over plain HTTP",
+      "caught_by": [
+        "HTTPS-001"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "react-express",
+      "flaw": "whole-project-served",
+      "what": "The whole project folder is public, including the database file potluck.db",
+      "caught_by": [],
+      "missed_by": [
+        "FILES-003"
+      ]
+    },
+    {
+      "app": "react-express",
+      "flaw": "source-maps-published",
+      "what": "The original front-end code is published as source maps",
+      "caught_by": [
+        "FILES-004"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "react-express",
+      "flaw": "secret-key-in-bundle",
+      "what": "An OpenAI key is used from the browser",
+      "caught_by": [
+        "SECRETS-001"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "react-express",
+      "flaw": "login-without-limit",
+      "what": "Someone can guess passwords as fast as they like",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-005"
+      ]
+    },
+    {
+      "app": "react-express",
+      "flaw": "cookie-readable-by-scripts",
+      "what": "The login cookie has no HttpOnly or SameSite",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-006",
+        "COOKIES-002",
+        "COOKIES-003"
+      ]
+    },
+    {
+      "app": "react-express",
+      "flaw": "login-timing",
+      "what": "Login answers faster when nobody has that email",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-008"
+      ]
+    },
+    {
+      "app": "react-express",
+      "flaw": "unchecked-body",
+      "what": "Editing an event saves whatever was sent",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-002"
+      ]
+    },
+    {
+      "app": "react-express",
+      "flaw": "route-without-login",
+      "what": "A route added later lists every user to anyone",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-001"
+      ]
+    },
+    {
+      "app": "react-express",
+      "flaw": "outdated-package",
+      "what": "Vite is a version with known security holes",
+      "caught_by": [
+        "SOURCE-004"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "react-express",
+      "flaw": "other-peoples-data",
+      "what": "Anyone logged in can open anyone's event by changing the number in the address",
+      "caught_by": [],
+      "missed_by": []
+    },
+    {
+      "app": "react-express",
+      "flaw": "sql-injection",
+      "what": "Search text is pasted into an SQL command",
+      "caught_by": [],
+      "missed_by": []
+    },
+    {
+      "app": "react-express",
+      "flaw": "stored-script",
+      "what": "Event notes are shown as HTML without being cleaned",
+      "caught_by": [],
+      "missed_by": []
+    }
+  ],
+  "false_alarms": [
+    {
+      "app": "fastapi",
+      "rule": "SOURCE-001",
+      "place": "app/main.py",
+      "title": "API route with no visible login check: GET /"
+    },
+    {
+      "app": "fastapi",
+      "rule": "SOURCE-001",
+      "place": "app/routers/account.py",
+      "title": "API route with no visible login check: GET /me"
+    },
+    {
+      "app": "fastapi",
+      "rule": "SOURCE-001",
+      "place": "app/routers/items.py",
+      "title": "API route with no visible login check: DELETE /{item_id}"
+    },
+    {
+      "app": "fastapi",
+      "rule": "SOURCE-001",
+      "place": "app/routers/items.py",
+      "title": "API route with no visible login check: PUT /{item_id}"
+    },
+    {
+      "app": "fastapi",
+      "rule": "SOURCE-001",
+      "place": "app/routers/loans.py",
+      "title": "API route with no visible login check: DELETE /{loan_id}"
+    },
+    {
+      "app": "fastapi",
+      "rule": "SOURCE-001",
+      "place": "app/routers/loans.py",
+      "title": "API route with no visible login check: GET /{loan_id}"
+    },
+    {
+      "app": "nextjs",
+      "rule": "SOURCE-002",
+      "place": "app/auth/callback/route.ts",
+      "title": "Input is used with no visible check: GET /auth/callback"
+    },
+    {
+      "app": "react-express",
+      "rule": "SOURCE-001",
+      "place": "server/routes/events.js",
+      "title": "API route with no visible login check: DELETE /:id"
+    },
+    {
+      "app": "react-express",
+      "rule": "SOURCE-001",
+      "place": "server/routes/events.js",
+      "title": "API route with no visible login check: GET /"
+    },
+    {
+      "app": "react-express",
+      "rule": "SOURCE-001",
+      "place": "server/routes/events.js",
+      "title": "API route with no visible login check: GET /:id"
+    },
+    {
+      "app": "react-express",
+      "rule": "SOURCE-001",
+      "place": "server/routes/events.js",
+      "title": "API route with no visible login check: PATCH /:id"
+    },
+    {
+      "app": "react-express",
+      "rule": "SOURCE-001",
+      "place": "server/routes/events.js",
+      "title": "API route with no visible login check: POST /"
+    },
+    {
+      "app": "react-express",
+      "rule": "SOURCE-001",
+      "place": "server/routes/events.js",
+      "title": "API route with no visible login check: POST /:id/dishes"
+    },
+    {
+      "app": "react-express",
+      "rule": "SOURCE-002",
+      "place": "server/routes/account.js",
+      "title": "Input is used with no visible check: POST /login"
+    },
+    {
+      "app": "react-express",
+      "rule": "SOURCE-002",
+      "place": "server/routes/account.js",
+      "title": "Input is used with no visible check: POST /register"
+    },
+    {
+      "app": "react-express",
+      "rule": "SOURCE-002",
+      "place": "server/routes/events.js",
+      "title": "Input is used with no visible check: DELETE /:id"
+    },
+    {
+      "app": "react-express",
+      "rule": "SOURCE-002",
+      "place": "server/routes/events.js",
+      "title": "Input is used with no visible check: GET /:id"
+    },
+    {
+      "app": "react-express",
+      "rule": "SOURCE-002",
+      "place": "server/routes/events.js",
+      "title": "Input is used with no visible check: PATCH /:id"
+    },
+    {
+      "app": "react-express",
+      "rule": "SOURCE-002",
+      "place": "server/routes/events.js",
+      "title": "Input is used with no visible check: POST /"
+    },
+    {
+      "app": "react-express",
+      "rule": "SOURCE-002",
+      "place": "server/routes/events.js",
+      "title": "Input is used with no visible check: POST /:id/dishes"
+    }
+  ]
+}

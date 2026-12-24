@@ -22,7 +22,7 @@ from wapt.scope import DEFAULT_SCOPE_FILE, load_scope
 from wapt.urls import is_local_host, normalise_host, parse_url
 
 NEEDS_DASHBOARD = 'The dashboard needs two more packages. Run: python -m pip install -e ".[all]"'
-EXIT_OK, EXIT_REFUSED, EXIT_FAILED = 0, 2, 3
+EXIT_OK, EXIT_WORSE, EXIT_REFUSED, EXIT_FAILED = 0, 1, 2, 3
 
 
 def _settings(args: argparse.Namespace) -> Settings:
@@ -165,6 +165,28 @@ def _history(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _benchmark(args: argparse.Namespace) -> int:
+    from wapt.benchmark import runner, tables
+
+    numbers = runner.run_benchmark(lambda text: print(text, flush=True))
+    print()
+    print(tables.as_text(numbers))
+    if args.update:
+        tables.save(numbers)
+        print("\nSaved these numbers, and put them in README.md.")
+        return EXIT_OK
+    worse = runner.worse_than_before(numbers, runner.saved_numbers())
+    if worse:
+        print("\nWorse than the saved numbers:")
+        print("\n".join(f"  {line}" for line in worse))
+        return EXIT_WORSE
+    if numbers != runner.saved_numbers():
+        print("\nDifferent from the saved numbers, but not worse. Run this again with --update to save them.")
+    else:
+        print("\nThe same as the saved numbers.")
+    return EXIT_OK
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m wapt",
@@ -201,6 +223,10 @@ def build_parser() -> argparse.ArgumentParser:
     source = commands.add_parser("source", help="look through a project folder for things that need a look")
     source.add_argument("folder", type=Path, help="for example ../my-app")
     source.set_defaults(run=_source)
+
+    benchmark = commands.add_parser("benchmark", help="measure what WAPT catches and misses in its own sample apps")
+    benchmark.add_argument("--update", action="store_true", help="save the numbers and put them in README.md")
+    benchmark.set_defaults(run=_benchmark)
 
     token = commands.add_parser("token", help="make the token that proves a site is yours")
     token.add_argument("host", help="for example myapp.example.com")

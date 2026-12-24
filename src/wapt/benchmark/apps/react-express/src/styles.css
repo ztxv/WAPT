@@ -1,0 +1,6 @@
+body { font: 1rem/1.5 system-ui, sans-serif; margin: 0; color: #222; background: #fffaf3; }
+main { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+header { display: flex; gap: 1rem; align-items: baseline; }
+form { display: grid; gap: 0.75rem; margin: 1.5rem 0; }
+input, textarea, button { font: inherit; padding: 0.5rem; }
+.link { background: none; border: 0; color: #a3440b; text-decoration: underline; cursor: pointer; padding: 0; }

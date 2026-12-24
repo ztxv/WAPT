@@ -1,0 +1,236 @@
+# See react-express/expected.toml for what each field means.
+
+title = "Gear Library"
+style = "FastAPI with plain JavaScript"
+hosting_redirects = true  # the host sends HTTP visitors to HTTPS, not the app
+
+[[flaw]]
+id = "cors-any-origin"
+what = "The API lets every website read a logged-in visitor's data"
+rules = ["CORS-001", "SOURCE-007"]
+file = "app/main.py"
+live = true
+[[flaw.edit]]
+file = "app/main.py"
+find = "allow_origins=settings.allowed_origins,"
+replace = 'allow_origins=["*"],'
+
+[[flaw]]
+id = "cookie-without-secure"
+what = "The login cookie can be sent over plain HTTP"
+rules = ["COOKIES-001", "SOURCE-006"]
+file = "app/main.py"
+live = true
+[[flaw.edit]]
+file = "app/main.py"
+find = ', same_site="lax", https_only=True)'
+replace = ', same_site="lax")'
+
+[[flaw]]
+id = "cookie-for-every-site"
+what = "Other websites can make requests with the visitor's login cookie"
+rules = ["COOKIES-003", "SOURCE-006"]
+file = "app/main.py"
+live = true
+[[flaw.edit]]
+file = "app/main.py"
+find = 'same_site="lax"'
+replace = 'same_site="none"'
+
+[[flaw]]
+id = "short-hsts"
+what = "Browsers forget to always use HTTPS after five minutes"
+rules = ["HEADERS-004"]
+live = true
+[[flaw.edit]]
+file = "app/main.py"
+find = '"max-age=31536000"'
+replace = '"max-age=300"'
+
+[[flaw]]
+id = "file-types-guessed"
+what = "Browsers may guess file types"
+rules = ["HEADERS-006"]
+live = true
+[[flaw.edit]]
+file = "app/main.py"
+find = """    response.headers["X-Content-Type-Options"] = "nosniff"
+"""
+replace = ""
+
+[[flaw]]
+id = "whole-project-served"
+what = "The whole project folder is public, including the .env file"
+rules = ["FILES-001"]
+live = true
+[[flaw.edit]]
+file = "app/main.py"
+find = """app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
+"""
+replace = ""
+[[flaw.edit]]
+file = "app/main.py"
+find = """    return templates.TemplateResponse(request, "login.html", {"csrf": token})
+"""
+replace = """    return templates.TemplateResponse(request, "login.html", {"csrf": token})
+
+
+app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
+app.mount("/", StaticFiles(directory=HERE.parent), name="files")
+"""
+[[flaw.edit]]
+file = ".env"
+create = """SESSION_SECRET=made-up-for-the-recording
+DATABASE_URL=sqlite:///gear.db
+"""
+
+[[flaw]]
+id = "backup-in-static"
+what = "A database backup was left in the static folder"
+rules = ["FILES-003"]
+live = true
+[[flaw.edit]]
+file = "app/static/backup.sql"
+create = """-- SQLite database dump
+PRAGMA foreign_keys=OFF;
+CREATE TABLE users (id INTEGER PRIMARY KEY, email VARCHAR, password_hash VARCHAR);
+"""
+
+[[flaw]]
+id = "login-without-limit"
+what = "Someone can guess passwords as fast as they like"
+rules = ["SOURCE-005"]
+file = "app/routers/account.py"
+[[flaw.edit]]
+file = "app/routers/account.py"
+find = """@limiter.limit("5/minute")
+"""
+replace = ""
+
+[[flaw]]
+id = "login-timing"
+what = "Login answers faster when nobody has that email"
+rules = ["SOURCE-008"]
+file = "app/routers/account.py"
+[[flaw.edit]]
+file = "app/routers/account.py"
+find = "if not password_matches(details.password, user.password_hash if user else None):"
+replace = "if user is None or not password_matches(details.password, user.password_hash):"
+
+[[flaw]]
+id = "route-without-login"
+what = "Anyone can delete any item without logging in"
+rules = ["SOURCE-001"]
+file = "app/routers/items.py"
+[[flaw.edit]]
+file = "app/routers/items.py"
+find = """def remove_item(item_id: int, member: Member, db: Db):
+    row = db.get(Item, item_id)
+    if row is None or row.owner_id != member.id:"""
+replace = """def remove_item(item_id: int, db: Db):
+    row = db.get(Item, item_id)
+    if row is None:"""
+
+[[flaw]]
+id = "unchecked-body"
+what = "Editing an item sets any field that was sent, including the owner"
+rules = ["SOURCE-002"]
+file = "app/routers/items.py"
+[[flaw.edit]]
+file = "app/routers/items.py"
+find = "def change_item(item_id: int, item: ItemIn, member: Member, db: Db):"
+replace = "def change_item(item_id: int, item: dict, member: Member, db: Db):"
+[[flaw.edit]]
+file = "app/routers/items.py"
+find = "for key, value in item.model_dump().items():"
+replace = "for key, value in item.items():"
+
+[[flaw]]
+id = "outdated-package"
+what = "Jinja2 is a version with known security holes"
+rules = ["SOURCE-004"]
+file = "requirements.txt"
+[[flaw.edit]]
+file = "requirements.txt"
+find = "jinja2==3.1.6"
+replace = "jinja2==2.10"
+
+[[flaw]]
+id = "other-peoples-data"
+what = "Anyone logged in can see and end anyone's loan"
+rules = []
+why_missed = "WAPT doesn't know who should see which data"
+[[flaw.edit]]
+file = "app/routers/loans.py"
+find = """def one_loan(loan_id: int, member: Member, db: Db):
+    loan = db.get(Loan, loan_id)
+    if loan is None or loan.borrower_id != member.id:"""
+replace = """def one_loan(loan_id: int, member: Member, db: Db):
+    loan = db.get(Loan, loan_id)
+    if loan is None:"""
+
+[[flaw]]
+id = "sql-injection"
+what = "Search text is pasted into an SQL command"
+rules = []
+why_missed = "WAPT has no rule for injection"
+[[flaw.edit]]
+file = "app/routers/items.py"
+find = """found = select(Item).where(Item.name.ilike(f"%{q}%")).order_by(Item.name).limit(50).offset(50 * (max(page, 1) - 1))"""
+replace = """found = select(Item).where(text(f"name like '%{q}%'")).order_by(Item.name).limit(50).offset(50 * (max(page, 1) - 1))"""
+[[flaw.edit]]
+file = "app/routers/items.py"
+find = "from sqlalchemy import select"
+replace = "from sqlalchemy import select, text"
+
+[[flaw]]
+id = "weak-password-storage"
+what = "Passwords are stored with a fast hash that is easy to crack"
+rules = []
+why_missed = "WAPT has no rule for how passwords are stored"
+[[flaw.edit]]
+file = "app/security.py"
+find = """def hash_password(password: str) -> str:
+    return hasher.hash(password)"""
+replace = """def hash_password(password: str) -> str:
+    return hashlib.sha256(password.encode()).hexdigest()"""
+[[flaw.edit]]
+file = "app/security.py"
+find = """    try:
+        return hasher.verify(stored or DUMMY_HASH, password) and stored is not None
+    except VerificationError:
+        return False"""
+replace = """    return hmac.compare_digest(hash_password(password), stored or DUMMY_HASH) and stored is not None"""
+[[flaw.edit]]
+file = "app/security.py"
+find = """from argon2 import PasswordHasher
+from argon2.exceptions import VerificationError
+
+hasher = PasswordHasher()"""
+replace = """import hashlib
+import hmac
+"""
+[[flaw.edit]]
+file = "app/security.py"
+find = """DUMMY_HASH = hasher.hash("no account has this password")"""
+replace = """DUMMY_HASH = hashlib.sha256(b"no account has this password").hexdigest()"""
+
+[[flaw]]
+id = "read-any-file"
+what = "The photo address can be changed to download any file on the server"
+rules = []
+why_missed = "WAPT has no rule for file paths chosen by the visitor"
+[[flaw.edit]]
+file = "app/routers/items.py"
+find = """@router.put("/{item_id}", response_model=ItemOut)"""
+replace = """@router.get("/photo")
+def photo(name: str, member: Member):
+    return FileResponse(f"photos/{name}")
+
+
+@router.put("/{item_id}", response_model=ItemOut)"""
+[[flaw.edit]]
+file = "app/routers/items.py"
+find = "from fastapi import APIRouter, HTTPException"
+replace = """from fastapi import APIRouter, HTTPException
+from fastapi.responses import FileResponse"""

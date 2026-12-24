@@ -1,0 +1,1447 @@
+{
+ "answers": {
+  "origin /api": {
+   "body": "{\"error\":\"Not found\"}",
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Access-Control-Allow-Origin",
+     "{origin}"
+    ],
+    [
+     "Vary",
+     "Origin"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 404
+  },
+  "origin /api/*": {
+   "body": "{\"error\":\"Not found\"}",
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Access-Control-Allow-Origin",
+     "{origin}"
+    ],
+    [
+     "Vary",
+     "Origin"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 404
+  },
+  "origin /api/account/login": {
+   "body": "{\"error\":\"Not found\"}",
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Access-Control-Allow-Origin",
+     "{origin}"
+    ],
+    [
+     "Vary",
+     "Origin"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 404
+  },
+  "origin /api/account/me": {
+   "body": "{\"error\":\"Please log in\"}",
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Access-Control-Allow-Origin",
+     "{origin}"
+    ],
+    [
+     "Vary",
+     "Origin"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 401
+  },
+  "origin /api/account/register": {
+   "body": "{\"error\":\"Not found\"}",
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Access-Control-Allow-Origin",
+     "{origin}"
+    ],
+    [
+     "Vary",
+     "Origin"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 404
+  },
+  "origin /api/events": {
+   "body": "{\"error\":\"Please log in\"}",
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Access-Control-Allow-Origin",
+     "{origin}"
+    ],
+    [
+     "Vary",
+     "Origin"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 401
+  },
+  "origin /api/events/1": {
+   "body": "{\"error\":\"Please log in\"}",
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Access-Control-Allow-Origin",
+     "{origin}"
+    ],
+    [
+     "Vary",
+     "Origin"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 401
+  },
+  "page /api": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Vary",
+     "Origin"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 404
+  },
+  "page /api/*": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Vary",
+     "Origin"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 404
+  },
+  "page /api/account/login": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Vary",
+     "Origin"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 404
+  },
+  "page /api/account/me": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Vary",
+     "Origin"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 401
+  },
+  "page /api/account/register": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Vary",
+     "Origin"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 404
+  },
+  "page /api/events": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Vary",
+     "Origin"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 401
+  },
+  "page /api/events/1": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Vary",
+     "Origin"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Content-Type",
+     "application/json; charset=utf-8"
+    ]
+   ],
+   "status": 401
+  },
+  "preflight /api": {
+   "body": "",
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Access-Control-Allow-Origin",
+     "{origin}"
+    ],
+    [
+     "Vary",
+     "Origin, Access-Control-Request-Headers"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Access-Control-Allow-Methods",
+     "GET,HEAD,PUT,PATCH,POST,DELETE"
+    ]
+   ],
+   "status": 204
+  },
+  "preflight /api/*": {
+   "body": "",
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Access-Control-Allow-Origin",
+     "{origin}"
+    ],
+    [
+     "Vary",
+     "Origin, Access-Control-Request-Headers"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Access-Control-Allow-Methods",
+     "GET,HEAD,PUT,PATCH,POST,DELETE"
+    ]
+   ],
+   "status": 204
+  },
+  "preflight /api/account/login": {
+   "body": "",
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Access-Control-Allow-Origin",
+     "{origin}"
+    ],
+    [
+     "Vary",
+     "Origin, Access-Control-Request-Headers"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Access-Control-Allow-Methods",
+     "GET,HEAD,PUT,PATCH,POST,DELETE"
+    ]
+   ],
+   "status": 204
+  },
+  "preflight /api/account/me": {
+   "body": "",
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Access-Control-Allow-Origin",
+     "{origin}"
+    ],
+    [
+     "Vary",
+     "Origin, Access-Control-Request-Headers"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Access-Control-Allow-Methods",
+     "GET,HEAD,PUT,PATCH,POST,DELETE"
+    ]
+   ],
+   "status": 204
+  },
+  "preflight /api/account/register": {
+   "body": "",
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Access-Control-Allow-Origin",
+     "{origin}"
+    ],
+    [
+     "Vary",
+     "Origin, Access-Control-Request-Headers"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Access-Control-Allow-Methods",
+     "GET,HEAD,PUT,PATCH,POST,DELETE"
+    ]
+   ],
+   "status": 204
+  },
+  "preflight /api/events": {
+   "body": "",
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Access-Control-Allow-Origin",
+     "{origin}"
+    ],
+    [
+     "Vary",
+     "Origin, Access-Control-Request-Headers"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Access-Control-Allow-Methods",
+     "GET,HEAD,PUT,PATCH,POST,DELETE"
+    ]
+   ],
+   "status": 204
+  },
+  "preflight /api/events/1": {
+   "body": "",
+   "headers": [
+    [
+     "Content-Security-Policy",
+     "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+    ],
+    [
+     "Cross-Origin-Opener-Policy",
+     "same-origin"
+    ],
+    [
+     "Cross-Origin-Resource-Policy",
+     "same-origin"
+    ],
+    [
+     "Origin-Agent-Cluster",
+     "?1"
+    ],
+    [
+     "Referrer-Policy",
+     "no-referrer"
+    ],
+    [
+     "Strict-Transport-Security",
+     "max-age=31536000; includeSubDomains"
+    ],
+    [
+     "X-Content-Type-Options",
+     "nosniff"
+    ],
+    [
+     "X-DNS-Prefetch-Control",
+     "off"
+    ],
+    [
+     "X-Download-Options",
+     "noopen"
+    ],
+    [
+     "X-Frame-Options",
+     "SAMEORIGIN"
+    ],
+    [
+     "X-Permitted-Cross-Domain-Policies",
+     "none"
+    ],
+    [
+     "X-XSS-Protection",
+     "0"
+    ],
+    [
+     "Access-Control-Allow-Origin",
+     "{origin}"
+    ],
+    [
+     "Vary",
+     "Origin, Access-Control-Request-Headers"
+    ],
+    [
+     "Access-Control-Allow-Credentials",
+     "true"
+    ],
+    [
+     "Access-Control-Allow-Methods",
+     "GET,HEAD,PUT,PATCH,POST,DELETE"
+    ]
+   ],
+   "status": 204
+  }
+ },
+ "gone": []
+}

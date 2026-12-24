@@ -1,0 +1,2201 @@
+{
+ "answers": {
+  "origin /": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "text/html; charset=utf-8"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 200
+  },
+  "origin /*": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "origin /.env": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "origin /.env.local": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "origin /.env.production": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "origin /.git/HEAD": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "origin /api": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "origin /api/*": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "origin /api/account/login": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "allow",
+     "POST"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 405
+  },
+  "origin /api/account/me": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin, Cookie"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 401
+  },
+  "origin /api/items": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 200
+  },
+  "origin /api/loans": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin, Cookie"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 401
+  },
+  "origin /api/loans/1": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin, Cookie"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 401
+  },
+  "origin /backup.sql": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "origin /database.sqlite": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "origin /db.sqlite3": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "origin /dump.sql": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "origin /login": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "text/html; charset=utf-8"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin, Cookie"
+    ],
+    [
+     "set-cookie",
+     "session=recorded-value; path=/; Max-Age=1209600; httponly; samesite=lax; secure"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 200
+  },
+  "origin /static/backup.sql": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "page /": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "text/html; charset=utf-8"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 200
+  },
+  "page /*": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "page /.env": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "page /.env.local": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "page /.env.production": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "page /.git/HEAD": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "page /api": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "page /api/*": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "page /api/account/login": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "allow",
+     "POST"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 405
+  },
+  "page /api/account/me": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin, Cookie"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 401
+  },
+  "page /api/items": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 200
+  },
+  "page /api/loans": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin, Cookie"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 401
+  },
+  "page /api/loans/1": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin, Cookie"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 401
+  },
+  "page /backup.sql": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "page /database.sqlite": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "page /db.sqlite3": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "page /dump.sql": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "page /login": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "text/html; charset=utf-8"
+    ],
+    [
+     "vary",
+     "Origin, Cookie"
+    ],
+    [
+     "set-cookie",
+     "session=recorded-value; path=/; Max-Age=1209600; httponly; samesite=lax; secure"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 200
+  },
+  "page /static/app.js": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "text/javascript; charset=utf-8"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 200
+  },
+  "page /static/app.js.map": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "page /static/backup.sql": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "page /static/style.css": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "text/css; charset=utf-8"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 200
+  },
+  "preflight /": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /*": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /.env": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /.env.local": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /.env.production": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /.git/HEAD": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /api": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /api/*": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /api/account/login": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /api/account/me": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /api/items": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /api/loans": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /api/loans/1": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /backup.sql": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /database.sqlite": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /db.sqlite3": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /dump.sql": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /login": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  },
+  "preflight /static/backup.sql": {
+   "body_as_clean": true,
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "vary",
+     "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network"
+    ],
+    [
+     "access-control-allow-methods",
+     "GET, POST, DELETE"
+    ],
+    [
+     "access-control-max-age",
+     "600"
+    ],
+    [
+     "access-control-allow-headers",
+     "Accept, Accept-Language, Content-Language, Content-Type, X-CSRF-Token"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "content-type",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 400
+  }
+ },
+ "gone": []
+}

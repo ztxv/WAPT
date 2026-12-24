@@ -1,0 +1,149 @@
+{
+ "answers": {
+  "origin /.env": {
+   "body": "SESSION_SECRET=made-up-for-the-recording\nDATABASE_URL=sqlite:///gear.db\n",
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/octet-stream"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 200
+  },
+  "origin /api/account/login": {
+   "body": "{\"detail\":\"Not Found\"}",
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  },
+  "page /.env": {
+   "body": "SESSION_SECRET=made-up-for-the-recording\nDATABASE_URL=sqlite:///gear.db\n",
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/octet-stream"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 200
+  },
+  "page /api/account/login": {
+   "body": "{\"detail\":\"Not Found\"}",
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/json"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 404
+  }
+ },
+ "gone": []
+}

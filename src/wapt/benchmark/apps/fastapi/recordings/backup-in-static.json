@@ -1,0 +1,77 @@
+{
+ "answers": {
+  "origin /static/backup.sql": {
+   "body": "-- SQLite database dump\nPRAGMA foreign_keys=OFF;\nCREATE TABLE users (id INTEGER PRIMARY KEY, email VARCHAR, password_hash VARCHAR);\n",
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/sql"
+    ],
+    [
+     "access-control-allow-credentials",
+     "true"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 200
+  },
+  "page /static/backup.sql": {
+   "body": "-- SQLite database dump\nPRAGMA foreign_keys=OFF;\nCREATE TABLE users (id INTEGER PRIMARY KEY, email VARCHAR, password_hash VARCHAR);\n",
+   "headers": [
+    [
+     "server",
+     "uvicorn"
+    ],
+    [
+     "content-type",
+     "application/sql"
+    ],
+    [
+     "vary",
+     "Origin"
+    ],
+    [
+     "content-security-policy",
+     "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ],
+    [
+     "strict-transport-security",
+     "max-age=31536000"
+    ],
+    [
+     "x-content-type-options",
+     "nosniff"
+    ],
+    [
+     "referrer-policy",
+     "same-origin"
+    ]
+   ],
+   "status": 200
+  }
+ },
+ "gone": []
+}
