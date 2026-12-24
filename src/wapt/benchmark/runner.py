@@ -43,7 +43,7 @@ def _look(sample: Sample, flaw: Flaw | None, folder: Path) -> Found:
     code = folder / "code" / name / sample.name
     sample.copy_to(code, flaw)
     found = _findings(run_source_scan(code, settings).result)
-    if flaw is None or flaw.live:
+    if sample.recorded and (flaw is None or flaw.live):
         recording = sample.recording(flaw)
         with run_app(lambda origin: replay_app(recording, origin, sample.hosting_redirects)) as site:
             scan = run_scan(site.https_url, settings, http_port=site.http_port, local_ca_file=site.ca_file)

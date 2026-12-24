@@ -1,11 +1,11 @@
 {
   "summary": {
-    "apps": 3,
-    "flaws": 46,
-    "caught": 34,
-    "missed": 12,
+    "apps": 5,
+    "flaws": 55,
+    "caught": 35,
+    "missed": 20,
     "missed_with_no_rule": 10,
-    "false_alarms": 1
+    "false_alarms": 9
   },
   "rules": {
     "COOKIES-001": {
@@ -134,9 +134,9 @@
       "false_alarms": 0
     },
     "SOURCE-001": {
-      "caught": 3,
-      "missed": 0,
-      "false_alarms": 1
+      "caught": 4,
+      "missed": 3,
+      "false_alarms": 9
     },
     "SOURCE-002": {
       "caught": 3,
@@ -155,7 +155,7 @@
     },
     "SOURCE-005": {
       "caught": 2,
-      "missed": 0,
+      "missed": 3,
       "false_alarms": 0
     },
     "SOURCE-006": {
@@ -170,11 +170,56 @@
     },
     "SOURCE-008": {
       "caught": 2,
-      "missed": 0,
+      "missed": 2,
       "false_alarms": 0
     }
   },
   "flaws": [
+    {
+      "app": "express-own-login",
+      "flaw": "login-without-limit",
+      "what": "Someone can guess passwords as fast as they like, in a login built on Node's crypto",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-005"
+      ]
+    },
+    {
+      "app": "express-own-login",
+      "flaw": "login-timing",
+      "what": "Login answers faster when nobody has that email, in a login built on Node's crypto",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-008"
+      ]
+    },
+    {
+      "app": "express-own-login",
+      "flaw": "stored-check-lets-everyone-in",
+      "what": "The login check stored in a variable only notes who is asking, and stops nobody",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-001"
+      ]
+    },
+    {
+      "app": "express-own-login",
+      "flaw": "stored-check-not-used",
+      "what": "The login check is stored in a variable, but the list of people doesn't use it",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-001"
+      ]
+    },
+    {
+      "app": "express-own-login",
+      "flaw": "stored-limit-lets-everyone-in",
+      "what": "The login limit stored in a variable never limits anything",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-005"
+      ]
+    },
     {
       "app": "fastapi",
       "flaw": "cors-any-origin",
@@ -312,6 +357,42 @@
       "flaw": "read-any-file",
       "what": "The photo address can be changed to download any file on the server",
       "caught_by": [],
+      "missed_by": []
+    },
+    {
+      "app": "flask-own-login",
+      "flaw": "login-without-limit",
+      "what": "Someone can guess passwords as fast as they like, in a login built on hashlib",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-005"
+      ]
+    },
+    {
+      "app": "flask-own-login",
+      "flaw": "login-timing",
+      "what": "Login answers faster when nobody has that email, in a login built on hashlib",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-008"
+      ]
+    },
+    {
+      "app": "flask-own-login",
+      "flaw": "stored-check-lets-everyone-in",
+      "what": "The login check stored in a variable only notes who is asking, and stops nobody",
+      "caught_by": [],
+      "missed_by": [
+        "SOURCE-001"
+      ]
+    },
+    {
+      "app": "flask-own-login",
+      "flaw": "stored-check-not-used",
+      "what": "The login check is stored in a variable, but one route doesn't use it",
+      "caught_by": [
+        "SOURCE-001"
+      ],
       "missed_by": []
     },
     {
@@ -585,10 +666,58 @@
   ],
   "false_alarms": [
     {
+      "app": "express-own-login",
+      "rule": "SOURCE-001",
+      "place": "server/routes/account.ts",
+      "title": "API route with no visible login check: GET /me"
+    },
+    {
+      "app": "express-own-login",
+      "rule": "SOURCE-001",
+      "place": "server/routes/account.ts",
+      "title": "API route with no visible login check: GET /people"
+    },
+    {
+      "app": "express-own-login",
+      "rule": "SOURCE-001",
+      "place": "server/routes/chores.ts",
+      "title": "API route with no visible login check: DELETE /chores/:id"
+    },
+    {
+      "app": "express-own-login",
+      "rule": "SOURCE-001",
+      "place": "server/routes/chores.ts",
+      "title": "API route with no visible login check: GET /chores"
+    },
+    {
+      "app": "express-own-login",
+      "rule": "SOURCE-001",
+      "place": "server/routes/chores.ts",
+      "title": "API route with no visible login check: POST /chores"
+    },
+    {
       "app": "fastapi",
       "rule": "SOURCE-001",
       "place": "app/routers/items.py",
       "title": "API route with no visible login check: GET /api/items"
+    },
+    {
+      "app": "flask-own-login",
+      "rule": "SOURCE-001",
+      "place": "club/account.py",
+      "title": "API route with no visible login check: GET /me"
+    },
+    {
+      "app": "flask-own-login",
+      "rule": "SOURCE-001",
+      "place": "club/books.py",
+      "title": "API route with no visible login check: GET /books"
+    },
+    {
+      "app": "flask-own-login",
+      "rule": "SOURCE-001",
+      "place": "club/books.py",
+      "title": "API route with no visible login check: POST /books"
     }
   ]
 }

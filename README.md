@@ -177,13 +177,13 @@ The engine works without the API or dashboard. Results are JSON in a
 
 ## How accurate is it?
 
-These numbers are measured, not claimed. WAPT's repository holds three small sample apps: React with Express, Next.js with Supabase, and FastAPI. Each has a clean version, plus copies that each have one flaw planted in them. `wapt benchmark` runs WAPT on all of them, offline, and counts what it caught.
+These numbers are measured, not claimed. WAPT's repository holds five small sample apps: React with Express, Next.js with Supabase, FastAPI, and two that check passwords with their own code, in Express and Flask. Those two are only measured on their source code. Each app has a clean version, plus copies that each have one flaw planted in them. `wapt benchmark` runs WAPT on all of them, offline, and counts what it caught.
 
 **These are WAPT's own sample apps, so results on your app will be different, and probably worse.** WAPT and the apps were written together, and some rules were improved after seeing these results. Some flaws were planted knowing that WAPT can't find them, and they count as misses.
 
 <!-- benchmark numbers: written by wapt benchmark --update -->
-**34 of 46 planted flaws caught, 12 missed (10 of those are kinds of flaw WAPT has no rule for).**
-1 false alarm on the 3 clean apps.
+**35 of 55 planted flaws caught, 20 missed (10 of those are kinds of flaw WAPT has no rule for).**
+9 false alarms on the 5 clean apps.
 
 | Rule | What it looks for | Caught | Missed | False alarms |
 | --- | --- | --- | --- | --- |
@@ -212,23 +212,31 @@ These numbers are measured, not claimed. WAPT's repository holds three small sam
 | SECRETS-002 | Test-mode secret key in public code | not measured | not measured | 0 |
 | SECRETS-003 | Google API key may need restrictions | not measured | not measured | 0 |
 | SECRETS-004 | This might be a secret key | not measured | not measured | 0 |
-| SOURCE-001 | API route with no visible login check | 3 | 0 | 1 |
+| SOURCE-001 | API route with no visible login check | 4 | 3 | 9 |
 | SOURCE-002 | Input is used with no visible check | 3 | 0 | 0 |
 | SOURCE-003 | Database table without row-level security | 1 | 0 | 0 |
 | SOURCE-004 | Outdated package with known security holes | 3 | 0 | 0 |
-| SOURCE-005 | Login with no visible limit on attempts | 2 | 0 | 0 |
+| SOURCE-005 | Login with no visible limit on attempts | 2 | 3 | 0 |
 | SOURCE-006 | Login cookie made without all its safety settings | 3 | 0 | 0 |
 | SOURCE-007 | Any website is allowed, logins included | 3 | 0 | 0 |
-| SOURCE-008 | Login answers faster when the account doesn't exist | 2 | 0 | 0 |
+| SOURCE-008 | Login answers faster when the account doesn't exist | 2 | 2 | 0 |
 | No rule | Flaws WAPT has no rule for | 0 | 10 | 0 |
 
 Flaws it missed completely:
 
+- Someone can guess passwords as fast as they like, in a login built on Node's crypto (express-own-login, SOURCE-005)
+- Login answers faster when nobody has that email, in a login built on Node's crypto (express-own-login, SOURCE-008)
+- The login check stored in a variable only notes who is asking, and stops nobody (express-own-login, SOURCE-001)
+- The login check is stored in a variable, but the list of people doesn't use it (express-own-login, SOURCE-001)
+- The login limit stored in a variable never limits anything (express-own-login, SOURCE-005)
 - A database backup was left in the static folder (fastapi, FILES-003)
 - Anyone logged in can see and end anyone's loan (fastapi, no rule for this)
 - Search text is pasted into an SQL command (fastapi, no rule for this)
 - Passwords are stored with a fast hash that is easy to crack (fastapi, no rule for this)
 - The photo address can be changed to download any file on the server (fastapi, no rule for this)
+- Someone can guess passwords as fast as they like, in a login built on hashlib (flask-own-login, SOURCE-005)
+- Login answers faster when nobody has that email, in a login built on hashlib (flask-own-login, SOURCE-008)
+- The login check stored in a variable only notes who is asking, and stops nobody (flask-own-login, SOURCE-001)
 - Row-level security is on, but the rule lets everyone read every note (nextjs, no rule for this)
 - Any signed-in person can read any note, because the route uses the admin client (nextjs, no rule for this)
 - The sign-in link can send people to any website (nextjs, no rule for this)

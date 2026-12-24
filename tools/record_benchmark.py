@@ -185,7 +185,7 @@ def record(sample: Sample, flaw: Flaw | None, installed: Path, port: int) -> dic
 def main() -> None:
     wanted_app, wanted_flaw = (sys.argv[1:] + [None, None])[:2]
     for number, sample in enumerate(load_samples()):
-        if wanted_app and sample.name != wanted_app:
+        if sample.name not in APPS or (wanted_app and sample.name != wanted_app):
             continue
         plan = APPS[sample.name]
         target = sample.folder / "recordings"

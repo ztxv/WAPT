@@ -38,6 +38,11 @@ class Sample:
     def folder(self) -> Path:
         return APPS_DIR / self.name
 
+    @property
+    def recorded(self) -> bool:
+        """Some apps are only here for their source code, so there's nothing to replay."""
+        return (self.folder / "recordings").is_dir()
+
     def copy_to(self, folder: Path, flaw: Flaw | None = None) -> None:
         shutil.copytree(self.folder, folder, ignore=_NOT_PART_OF_THE_APP, dirs_exist_ok=True)
         for edit in flaw.edits if flaw else ():

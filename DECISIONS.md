@@ -349,6 +349,20 @@ Choices made while building WAPT, with the reason for each. The newest step is a
   computer, and fail if a page asks another website for anything.
 - **The comparison has its own format, now 1.1.** The results format is 2.1, because each result now says which kind it is.
 
+## Fixes after round 3: how the benchmark numbers changed
+
+I added two sample apps with TabSplit's code styles and wrote their expected answers before changing the scanner. That makes 55
+planted flaws instead of 46, so the first two rows are the same scanner measured with the old and the new benchmark.
+
+| | Caught | False alarms |
+| --- | --- | --- |
+| Round 3 scanner, old benchmark (3 apps) | 34 of 46 | 1 |
+| Round 3 scanner, new benchmark (5 apps) | 35 of 55 | 9 |
+
+- **Both new apps were really run**, clean and with each flaw. The safe login takes equally long for a known and an unknown email, the
+  unsafe one answers 10 times faster, and the unsafe checks really do let strangers in.
+- **They have no recordings**, so only the source code rules are measured on them.
+
 ## Not finished or not tested
 
 No step was skipped. These parts have limits you should know about:
