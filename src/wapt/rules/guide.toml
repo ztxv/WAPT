@@ -3,7 +3,7 @@
 #
 # Raise `version` whenever a rule's trigger, severity or confidence changes, because results
 # from different rule versions can't be compared directly.
-version = "1"
+version = "2"
 
 [severity]
 critical = "Someone could get in or take data right now, using only what is already public. Fix it today."
@@ -27,7 +27,9 @@ low = "This looks like a problem, but a person has to check it."
 "CWE-20" = { title = "Improper Input Validation", url = "https://cwe.mitre.org/data/definitions/20.html" }
 "CWE-79" = { title = "Cross-site Scripting", url = "https://cwe.mitre.org/data/definitions/79.html" }
 "CWE-200" = { title = "Exposure of Sensitive Information to an Unauthorized Actor", url = "https://cwe.mitre.org/data/definitions/200.html" }
+"CWE-208" = { title = "Observable Timing Discrepancy", url = "https://cwe.mitre.org/data/definitions/208.html" }
 "CWE-306" = { title = "Missing Authentication for Critical Function", url = "https://cwe.mitre.org/data/definitions/306.html" }
+"CWE-307" = { title = "Improper Restriction of Excessive Authentication Attempts", url = "https://cwe.mitre.org/data/definitions/307.html" }
 "CWE-319" = { title = "Cleartext Transmission of Sensitive Information", url = "https://cwe.mitre.org/data/definitions/319.html" }
 "CWE-527" = { title = "Exposure of Version-Control Repository to an Unauthorized Control Sphere", url = "https://cwe.mitre.org/data/definitions/527.html" }
 "CWE-530" = { title = "Exposure of Backup File to an Unauthorized Control Sphere", url = "https://cwe.mitre.org/data/definitions/530.html" }

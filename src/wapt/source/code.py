@@ -230,6 +230,13 @@ class Module:
         elif definition.kind == "function":
             self._inner.setdefault(name, definition)
 
+    def value_after(self, equals: int) -> int:
+        """Where the value after an equals sign starts. Blanked-out strings look like spaces, so this reads the real code."""
+        start = self.bare.rfind("=", 0, equals) + 1
+        while self.code[start : start + 1].isspace():
+            start += 1
+        return start
+
     def _value(self, name: str, position: int, start: int) -> None:
         function = self.function_at(start, name)
         self._define(name, position, function or Def(self, name, "value", start, self.expression_end(start)))
@@ -248,10 +255,8 @@ class Module:
                 body = self._block(self.pairs[opened] + 1)
                 end = self.pairs.get(body, len(self.code)) + 1
                 self._define(match.group(1), match.start(), Def(self, match.group(1), "function", match.start(), end, self._parameters(opened), body))
-        for match in _VARIABLE.finditer(self.bare):
-            self._value(match.group(1), match.start(), match.end())
-        for match in _MEMBER.finditer(self.bare):
-            self._value(match.group(1), match.start(), match.end())
+        for match in [*_VARIABLE.finditer(self.bare), *_MEMBER.finditer(self.bare)]:
+            self._value(match.group(1), match.start(), self.value_after(match.end()))
         for match in _METHOD.finditer(self.bare):
             opened = match.end() - 1
             if opened in self.pairs and match.group(1) not in ("if", "for", "while", "switch", "catch", "function"):
@@ -311,7 +316,8 @@ class Module:
             self.definitions.setdefault(match.group(1), Def(self, match.group(1), "class", match.start(), self.block_end(match.end(), 0)))
         for match in _PY_VARIABLE.finditer(self.bare):
             if self.at_top(match.start()):
-                self.definitions.setdefault(match.group(1), Def(self, match.group(1), "value", match.end(), self.expression_end(match.end())))
+                start = self.value_after(match.end())
+                self.definitions.setdefault(match.group(1), Def(self, match.group(1), "value", start, self.expression_end(start)))
         for match in _PY_FROM.finditer(self.code):
             for name, local in self._names(match.group(2)):
                 self.imports.setdefault(local, Imported(match.group(1), name))

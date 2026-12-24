@@ -75,11 +75,13 @@ def _start(project: Project) -> tuple[list[Route], Outcome]:
     return project.routes, outcome
 
 
+def middleware_files(project: Project) -> list[str]:
+    return [path for path in project.code.paths if _MIDDLEWARE.search(path)]
+
+
 def _protecting_file(project: Project) -> str | None:
     """A Next.js middleware file that can turn visitors away, which might cover any route."""
-    for path in project.code.paths:
-        if not _MIDDLEWARE.search(path):
-            continue
+    for path in middleware_files(project):
         module = project.code.module(path)
         region = Region(module, 0, len(module.code))
         code = "\n".join([_ONLY_SETS_UP.sub("", module.code), *(d.code for d in project.follower.leads_to(region))])

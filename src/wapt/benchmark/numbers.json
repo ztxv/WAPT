@@ -2,8 +2,8 @@
   "summary": {
     "apps": 3,
     "flaws": 46,
-    "caught": 28,
-    "missed": 18,
+    "caught": 34,
+    "missed": 12,
     "missed_with_no_rule": 10,
     "false_alarms": 1
   },
@@ -149,23 +149,23 @@
       "false_alarms": 0
     },
     "SOURCE-005": {
-      "caught": 0,
-      "missed": 2,
+      "caught": 2,
+      "missed": 0,
       "false_alarms": 0
     },
     "SOURCE-006": {
-      "caught": 0,
-      "missed": 3,
+      "caught": 3,
+      "missed": 0,
       "false_alarms": 0
     },
     "SOURCE-007": {
-      "caught": 0,
-      "missed": 3,
+      "caught": 3,
+      "missed": 0,
       "false_alarms": 0
     },
     "SOURCE-008": {
-      "caught": 0,
-      "missed": 2,
+      "caught": 2,
+      "missed": 0,
       "false_alarms": 0
     }
   },
@@ -175,33 +175,30 @@
       "flaw": "cors-any-origin",
       "what": "The API lets every website read a logged-in visitor's data",
       "caught_by": [
-        "CORS-001"
-      ],
-      "missed_by": [
+        "CORS-001",
         "SOURCE-007"
-      ]
+      ],
+      "missed_by": []
     },
     {
       "app": "fastapi",
       "flaw": "cookie-without-secure",
       "what": "The login cookie can be sent over plain HTTP",
       "caught_by": [
-        "COOKIES-001"
-      ],
-      "missed_by": [
+        "COOKIES-001",
         "SOURCE-006"
-      ]
+      ],
+      "missed_by": []
     },
     {
       "app": "fastapi",
       "flaw": "cookie-for-every-site",
       "what": "Other websites can make requests with the visitor's login cookie",
       "caught_by": [
-        "COOKIES-003"
-      ],
-      "missed_by": [
+        "COOKIES-003",
         "SOURCE-006"
-      ]
+      ],
+      "missed_by": []
     },
     {
       "app": "fastapi",
@@ -243,19 +240,19 @@
       "app": "fastapi",
       "flaw": "login-without-limit",
       "what": "Someone can guess passwords as fast as they like",
-      "caught_by": [],
-      "missed_by": [
+      "caught_by": [
         "SOURCE-005"
-      ]
+      ],
+      "missed_by": []
     },
     {
       "app": "fastapi",
       "flaw": "login-timing",
       "what": "Login answers faster when nobody has that email",
-      "caught_by": [],
-      "missed_by": [
+      "caught_by": [
         "SOURCE-008"
-      ]
+      ],
+      "missed_by": []
     },
     {
       "app": "fastapi",
@@ -413,9 +410,10 @@
       "app": "nextjs",
       "flaw": "cors-copies-origin",
       "what": "A shared widget route answers every website, with the visitor's login",
-      "caught_by": [],
+      "caught_by": [
+        "SOURCE-007"
+      ],
       "missed_by": [
-        "SOURCE-007",
         "CORS-001"
       ]
     },
@@ -447,11 +445,10 @@
       "flaw": "cors-any-origin",
       "what": "The API lets every website read a logged-in visitor's data",
       "caught_by": [
-        "CORS-001"
-      ],
-      "missed_by": [
+        "CORS-001",
         "SOURCE-007"
-      ]
+      ],
+      "missed_by": []
     },
     {
       "app": "react-express",
@@ -506,18 +503,19 @@
       "app": "react-express",
       "flaw": "login-without-limit",
       "what": "Someone can guess passwords as fast as they like",
-      "caught_by": [],
-      "missed_by": [
+      "caught_by": [
         "SOURCE-005"
-      ]
+      ],
+      "missed_by": []
     },
     {
       "app": "react-express",
       "flaw": "cookie-readable-by-scripts",
       "what": "The login cookie has no HttpOnly or SameSite",
-      "caught_by": [],
+      "caught_by": [
+        "SOURCE-006"
+      ],
       "missed_by": [
-        "SOURCE-006",
         "COOKIES-002",
         "COOKIES-003"
       ]
@@ -526,10 +524,10 @@
       "app": "react-express",
       "flaw": "login-timing",
       "what": "Login answers faster when nobody has that email",
-      "caught_by": [],
-      "missed_by": [
+      "caught_by": [
         "SOURCE-008"
-      ]
+      ],
+      "missed_by": []
     },
     {
       "app": "react-express",

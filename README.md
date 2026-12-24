@@ -20,7 +20,7 @@ Sample reports are in [`examples/`](examples). Download a `report.html` and open
 | Cookies and HTTPS | Login cookies without `Secure`, `HttpOnly` or `SameSite`; HTTP that doesn't redirect to HTTPS |
 | Front-end secrets | Secret keys in JavaScript, told apart from keys that are meant to be public |
 | CORS | APIs that let any website read a logged-in visitor's data |
-| Source code | Routes with no visible login or input check, Supabase tables without row-level security, outdated packages |
+| Source code | Routes with no visible login or input check; logins with no limit on attempts, unsafe cookies or telling answer times; CORS open to every website with logins; Supabase tables without row-level security; outdated packages |
 
 Each finding has a severity, a confidence level, where it was found, the evidence, why it matters, how to fix it, and an
 OWASP or CWE reference. A check only says "Passed" if it looked
@@ -136,7 +136,7 @@ These numbers are measured, not claimed. WAPT's repository holds three small sam
 **These are WAPT's own sample apps, so results on your app will be different, and probably worse.** WAPT and the apps were written together, and some rules were improved after seeing these results. Some flaws were planted knowing that WAPT can't find them, and they count as misses.
 
 <!-- benchmark numbers: written by python -m wapt benchmark --update -->
-**28 of 46 planted flaws caught, 18 missed (10 of those are kinds of flaw WAPT has no rule for).**
+**34 of 46 planted flaws caught, 12 missed (10 of those are kinds of flaw WAPT has no rule for).**
 1 false alarm on the 3 clean apps.
 
 | Rule | What it looks for | Caught | Missed | False alarms |
@@ -169,29 +169,23 @@ These numbers are measured, not claimed. WAPT's repository holds three small sam
 | SOURCE-002 | Input is used with no visible check | 3 | 0 | 0 |
 | SOURCE-003 | Database table without row-level security | 1 | 0 | 0 |
 | SOURCE-004 | Outdated package with known security holes | 3 | 0 | 0 |
-| SOURCE-005 |  | 0 | 2 | 0 |
-| SOURCE-006 |  | 0 | 3 | 0 |
-| SOURCE-007 |  | 0 | 3 | 0 |
-| SOURCE-008 |  | 0 | 2 | 0 |
+| SOURCE-005 | Login with no visible limit on attempts | 2 | 0 | 0 |
+| SOURCE-006 | Login cookie made without all its safety settings | 3 | 0 | 0 |
+| SOURCE-007 | Any website is allowed, logins included | 3 | 0 | 0 |
+| SOURCE-008 | Login answers faster when the account doesn't exist | 2 | 0 | 0 |
 | No rule | Flaws WAPT has no rule for | 0 | 10 | 0 |
 
 Flaws it missed completely:
 
 - A database backup was left in the static folder (fastapi, FILES-003)
-- Someone can guess passwords as fast as they like (fastapi, SOURCE-005)
-- Login answers faster when nobody has that email (fastapi, SOURCE-008)
 - Anyone logged in can see and end anyone's loan (fastapi, no rule for this)
 - Search text is pasted into an SQL command (fastapi, no rule for this)
 - Passwords are stored with a fast hash that is easy to crack (fastapi, no rule for this)
 - The photo address can be changed to download any file on the server (fastapi, no rule for this)
 - Row-level security is on, but the rule lets everyone read every note (nextjs, no rule for this)
-- A shared widget route answers every website, with the visitor's login (nextjs, SOURCE-007, CORS-001)
 - Any signed-in person can read any note, because the route uses the admin client (nextjs, no rule for this)
 - The sign-in link can send people to any website (nextjs, no rule for this)
 - The whole project folder is public, including the database file potluck.db (react-express, FILES-003)
-- Someone can guess passwords as fast as they like (react-express, SOURCE-005)
-- The login cookie has no HttpOnly or SameSite (react-express, SOURCE-006, COOKIES-002, COOKIES-003)
-- Login answers faster when nobody has that email (react-express, SOURCE-008)
 - Anyone logged in can open anyone's event by changing the number in the address (react-express, no rule for this)
 - Search text is pasted into an SQL command (react-express, no rule for this)
 - Event notes are shown as HTML without being cleaned (react-express, no rule for this)

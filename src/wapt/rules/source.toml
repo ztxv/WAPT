@@ -7,7 +7,7 @@ check = "source-auth"
 title = "API route with no visible login check"
 severity = "medium"
 confidence = "low"
-trigger = "The code of an API route contains no word that suggests a login or permission check. Skipped for routes whose address suggests they are public, and when middleware that mentions logins exists."
+trigger = "Neither an API route, nor the middleware before it, nor the project's own functions they call show a login or permission check. Skipped for routes whose address suggests they are public, and when a middleware file that can turn visitors away exists."
 what = "WAPT didn't find anything in this route's code that checks who is calling it."
 why = "If the route should be for logged-in users, anyone on the internet may be able to use it by calling its address directly, even if your site hides the button."
 fix = """
@@ -21,7 +21,7 @@ check = "source-input"
 title = "Input is used with no visible check"
 severity = "medium"
 confidence = "low"
-trigger = "The code of an API route reads data from the request and contains no sign of a validation library, a type check or a conversion."
+trigger = "An API route reads data from the request, and that data never reaches a validation library, a type check or a conversion, also not inside the project's own functions."
 what = "This route uses data sent by the caller, and WAPT didn't find any code that checks it first."
 why = "People can send anything, not just what your form allows: huge texts, the wrong type, or extra fields such as isAdmin. Unchecked input is behind many crashes and break-ins."
 fix = """
@@ -58,3 +58,62 @@ fix = """
 Update the package, then test your app.
 For JavaScript, run npm audit to see the current list, then npm install with the package name and @latest. For Python, change the version in requirements.txt and install again. A jump in the first number of the version can change how things work, so read its upgrade notes."""
 references = ["OWASP A03:2025", "CWE-1395"]
+
+[[rule]]
+id = "SOURCE-005"
+check = "source-login-limit"
+title = "Login with no visible limit on attempts"
+severity = "medium"
+confidence = "low"
+trigger = "Code that compares a password with its stored hash shows no sign of a rate limit, a lockout or a count of failed attempts, in the login itself, the middleware before it or the project's own functions they call."
+what = "WAPT didn't find anything that stops someone from trying passwords on this login as fast as they like."
+why = "Programs can try thousands of common or leaked passwords. Without a limit, sooner or later one fits someone's account."
+fix = """
+Allow only a few tries, then make people wait.
+Use a ready-made limiter: express-rate-limit for Express, slowapi for FastAPI, Flask-Limiter for Flask, or @upstash/ratelimit for Next.js. Something like 5 tries a minute per visitor is a good start.
+If your host or a service such as Cloudflare already limits this address, you can leave the code as it is."""
+references = ["OWASP A07:2025", "CWE-307"]
+
+[[rule]]
+id = "SOURCE-006"
+check = "source-login-cookie"
+title = "Login cookie made without all its safety settings"
+severity = "medium"
+confidence = "low"
+trigger = "Code makes a cookie whose name suggests a login, and HttpOnly, SameSite or Secure is missing or turned off. Settings that a framework turns on by itself count as present."
+what = "The code that makes your login cookie leaves out one or more of the settings that keep it safe."
+why = "This cookie is what keeps someone logged in, so whoever gets it can use their account. HttpOnly hides it from scripts, SameSite stops other websites from using it, and Secure keeps it off unencrypted connections."
+fix = """
+Turn on all three settings where the cookie is made.
+In JavaScript: { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" }
+In Python: httponly=True, samesite="lax", secure=True on the live site
+Only use SameSite=None if your site has to work inside another website."""
+references = ["OWASP A02:2025", "CWE-614", "CWE-1004", "CWE-1275"]
+
+[[rule]]
+id = "SOURCE-007"
+check = "source-cors"
+title = "Any website is allowed, logins included"
+severity = "high"
+confidence = "low"
+trigger = "CORS settings accept every origin, or repeat back whichever origin asks, and also allow credentials."
+what = "Your CORS settings accept every website and also allow requests that carry the visitor's login."
+why = "If someone who is logged in to your app visits a harmful website, that website may be able to read their data from your API."
+fix = """
+List the exact websites that may call your API, such as origin: ["https://your-site.example"].
+If any website really should be able to read it, turn credentials off instead. If your front end and API share one address, you don't need CORS at all."""
+references = ["OWASP A02:2025", "CWE-942"]
+
+[[rule]]
+id = "SOURCE-008"
+check = "source-login-timing"
+title = "Login answers faster when the account doesn't exist"
+severity = "low"
+confidence = "low"
+trigger = "A login gives up before it compares the password hash when no account was found, without comparing a stand-in hash first."
+what = "When nobody has the email that was typed, this login answers right away and skips the slow password check."
+why = "Someone can time the answers to find out which emails have an account. That tells them whose password to guess, and can be private in itself."
+fix = """
+Do the same amount of work either way.
+Make one stand-in hash when the app starts, and compare with that when there's no account: await bcrypt.compare(password, user?.hash ?? STAND_IN). Then give the same error message in both cases."""
+references = ["OWASP A07:2025", "CWE-208"]

@@ -233,6 +233,23 @@ Choices made while building WAPT, with the reason for each. The newest step is a
   that led to two small fixes.
 - **One false alarm stays in the benchmark.** The FastAPI app lets anyone browse the gear on purpose, and WAPT can't know that.
 
+## Round 2: four new source code rules
+
+- **Each rule is a check of its own** (login limits, login cookies, login timing, CORS), so each can say "Nothing to check".
+  A project whose logins are handled by Supabase gets that, and not "Passed".
+- **A login is found by what it does:** it compares a password with a stored hash. Its address or name isn't enough. Changing
+  a password also does that, so routes that already need a login are left out.
+- **A limiter called `rateLimiter` that does nothing doesn't count**, for the same reason as in the part above. A limit
+  outside the code, such as at Cloudflare, can't be seen. The rule text says so.
+- **Settings that a framework turns on by itself count.** Starlette uses `SameSite=Lax` and express-session uses `HttpOnly`
+  unless told otherwise, so WAPT doesn't call those missing.
+- **Cookie settings that come from a package or a function argument are "partly checked"**, not a finding.
+- **The timing rule is low severity.** It reveals who has an account, but doesn't open one. The CORS rule is high, like the
+  same finding from a live scan.
+- **The benchmark flaws for these rules were written before the rules.** They were still written by the same author, so
+  expect a lower score on real apps.
+- I raised the rules version to 2, because two older rules changed what they look for.
+
 ## Not finished or not tested
 
 No step was skipped. These parts have limits you should know about:
