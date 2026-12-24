@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;sha256-NNSNd/zKVM8DXfReJaq6h8B4yILVYWRh7qWpdJFiQaI=&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>WAPT report: https://localhost:8902/</title>
+<style>/* Shared by the saved HTML reports and the API's /plain page. No outside files, no scripts. */
+:root {
+  /* The same road-sign colors as the dashboard. */
+  --ink: #14211e; --soft: #4b5d58; --line: #c6d0cc; --ground: #e9eeeb; --sheet: #fff;
+  --brand: #07513d;
+  --critical: #b11222; --high: #f07d1a; --medium: #f8c21c; --low: #1a5da6; --info: #56666a;
+  --ok: #0a6b4f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 1.0625rem/1.55 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: var(--brand); text-underline-offset: .15em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--low); outline-offset: 3px; }
+main { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem; }
+header { max-width: 64rem; margin: 0 auto; padding: 1.25rem 1.25rem 0; }
+header > div { background: var(--brand); color: #fff; border-radius: 20px; padding: 2.25rem 2.5rem; outline: 3px solid #fff; outline-offset: -11px; }
+header a { color: #fff; }
+header p { margin: .25rem 0; color: #d3e5de; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.1; margin: .4rem 0 .75rem; letter-spacing: -.02em; }
+h2 { font-size: 1.5rem; line-height: 1.2; margin: 3rem 0 1rem; letter-spacing: -.01em; }
+h3 { font-size: 1rem; margin: 1.5rem 0 .2rem; }
+p { max-width: 44rem; }
+.verdict { font-size: 1.25rem; margin: 2rem 0 0; }
+.notice { background: #fff6d9; border-left: 8px solid var(--medium); padding: .75rem 1rem; max-width: none; }
+
+/* Severity is always a word on a sign-coloured panel, never colour alone. */
+.sign { display: inline-block; min-width: 5.6rem; padding: .3rem .6rem; border-radius: 7px; text-align: center; font-weight: 700; color: #fff; outline: 1.5px solid currentColor; outline-offset: -4.5px; }
+.critical { background: var(--critical); } .low { background: var(--low); } .info { background: var(--info); }
+.high { background: var(--high); color: #1b0f02; } .medium { background: var(--medium); color: #1d1600; }
+
+.first { list-style: none; margin: 0; padding: 0; background: var(--sheet); border-radius: 14px; }
+.first li { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; padding: 1.1rem 1.25rem; }
+.first li + li { border-top: 1px solid var(--line); }
+.first .sign { min-width: 7rem; padding: .7rem .6rem; font-size: 1.1rem; }
+.first strong { font-size: 1.2rem; line-height: 1.25; }
+.first p { margin: .35rem 0 0; }
+
+details { background: var(--sheet); border-radius: 8px; margin: .5rem 0; }
+summary { cursor: pointer; padding: .8rem 1rem; display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.4rem; line-height: 1; width: 1rem; text-align: center; color: var(--brand); }
+details[open] > summary::after { content: "\2212"; }
+summary b { flex: 1 1 16rem; }
+summary span:last-of-type { color: var(--soft); font-size: .9375rem; }
+.look { font-style: normal; font-weight: 600; font-size: .875rem; border: 1.5px solid var(--soft); border-radius: 5px; padding: .05rem .4rem; margin-left: .3rem; white-space: nowrap; }
+details > div { padding: 0 1rem 1.25rem; border-top: 1px solid var(--line); }
+details p { margin: 0; }
+dl { margin: 0; } dt { font-weight: 600; margin-top: .5rem; } dd { margin: 0; }
+code, pre { font-family: Consolas, Menlo, monospace; font-size: .9375rem; }
+pre { background: var(--ground); padding: .6rem .8rem; margin: .2rem 0 0; border-radius: 4px; white-space: pre-wrap; }
+.text { white-space: pre-line; }
+
+table { border-collapse: collapse; width: 100%; background: var(--sheet); border-radius: 8px; }
+th, td { text-align: left; vertical-align: top; padding: .7rem 1rem; border-bottom: 1px solid var(--line); }
+tbody tr:last-child > * { border-bottom: 0; }
+td p { margin: .3rem 0 0; color: var(--soft); font-size: .9375rem; }
+.passed { color: var(--ok); font-weight: 700; } .findings { color: var(--critical); font-weight: 700; }
+.could_not_check { color: #7a4b00; font-weight: 700; } .not_applicable { color: var(--soft); font-weight: 700; }
+footer { max-width: 64rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; color: var(--soft); font-size: .9375rem; }
+@media (max-width: 40rem) {
+  header > div { padding: 1.75rem 1.5rem; }
+  .first li { grid-template-columns: 1fr; gap: .6rem; }
+  .first .sign { justify-self: start; }
+  .stack, .stack tbody, .stack tr, .stack td, .stack th { display: block; }
+  .stack thead { display: none; }
+  .stack td, .stack th { border: 0; padding: .15rem 1rem; }
+  .stack tr { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .stack tr:last-child { border-bottom: 0; }
+}
+@media print { body { background: #fff; } header > div { background: none; color: var(--ink); outline-color: var(--ink); } header p { color: inherit; } }
+</style>
+</head>
+<body>
+<header><div><p>WAPT scan report</p><h1>https://localhost:8902/</h1><p>Scanned 23 December 2026, 19:37 UTC</p></div></header>
+<main><p class="verdict">WAPT found 22 problems: 5 critical, 2 high, 8 medium, 5 low and 2 info.</p><h2>Fix these 3 first</h2><ol class="first"><li><span class="sign critical">Critical</span><div><strong><a href="#FILES-001-c1aab009">Your .env settings file is public</a></strong><p>Take the file off your site, then replace every password and key that was in it.</p></div></li><li><span class="sign critical">Critical</span><div><strong><a href="#FILES-003-3fc67831">A copy of your database is public</a></strong><p>Delete the file from your site and keep backups somewhere private.</p></div></li><li><span class="sign critical">Critical</span><div><strong><a href="#SECRETS-001-42030424">Secret key in code that anyone can read: Supabase service_role key</a></strong><p>Replace this key now, then move it to your server.</p></div></li></ol><h2>Everything WAPT found</h2><details id="FILES-001-c1aab009" open>
+<summary><span class="sign critical">Critical</span><b>Your .env settings file is public</b><span>FILES-001</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">Anyone can open this file in a browser. It holds the app&#x27;s private settings, which usually include passwords and API keys.</p>
+<h3>Where</h3><p><code>https://localhost:8902/.env</code></p>
+<h3>Evidence</h3><dl><dt>What was there</dt><dd><pre>Settings found (values hidden): DATABASE_URL, STRIPE_SECRET_KEY, NODE_ENV</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">Automated tools look for this file on every new site, often within hours. Whoever reads it can use your database and paid services as if they were you.</p>
+<h3>How to fix it</h3><p class="text">Take the file off your site, then replace every password and key that was in it.
+1. Remove the file from the folder that gets published (often public/ or dist/).
+2. Make new keys and passwords with each service and turn the old ones off. Deleting the file isn&#x27;t enough, because it may already have been copied.
+3. Add .env to your .gitignore file, and enter these values in your hosting provider&#x27;s environment variable settings instead.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/538.html" rel="noreferrer">CWE-538: Insertion of Sensitive Information into Externally-Accessible File or Directory</a></li><li><a href="https://cwe.mitre.org/data/definitions/200.html" rel="noreferrer">CWE-200: Exposure of Sensitive Information to an Unauthorized Actor</a></li></ul>
+</div>
+</details><details id="FILES-003-3fc67831" open>
+<summary><span class="sign critical">Critical</span><b>A copy of your database is public</b><span>FILES-003</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">A database file or backup can be downloaded by anyone who guesses its name.</p>
+<h3>Where</h3><p><code>https://localhost:8902/backup.sql</code></p>
+<h3>Evidence</h3><dl><dt>What was there</dt><dd><pre>The file contains SQL commands from a database backup. Its contents aren&#x27;t shown here.</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">It can hold everything your app knows about its users, all in one download.</p>
+<h3>How to fix it</h3><p class="text">Delete the file from your site and keep backups somewhere private.
+1. Remove it from the folder that gets published.
+2. If it held real people&#x27;s data, treat that data as leaked. Reset passwords, and check whether you have to tell the people affected.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/530.html" rel="noreferrer">CWE-530: Exposure of Backup File to an Unauthorized Control Sphere</a></li><li><a href="https://cwe.mitre.org/data/definitions/200.html" rel="noreferrer">CWE-200: Exposure of Sensitive Information to an Unauthorized Actor</a></li></ul>
+</div>
+</details><details id="SECRETS-001-42030424" open>
+<summary><span class="sign critical">Critical</span><b>Secret key in code that anyone can read: Supabase service_role key</b><span>SECRETS-001</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">A key that only your server should know is inside the code sent to every visitor&#x27;s browser.</p>
+<h3>Where</h3><p><code>https://localhost:8902/assets/app.js</code></p>
+<h3>Evidence</h3><dl><dt>Kind of key</dt><dd><pre>Supabase service_role key</pre></dd><dt>Key (masked)</dt><dd><pre>eyJ****A9Re</pre></dd><dt>Name in the code</dt><dd><pre>supabaseAdmin</pre></dd><dt>Found in</dt><dd><pre>https://localhost:8902/assets/app.js (line 7)</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">Anyone can open the browser&#x27;s developer tools and copy it. Depending on the service, they could spend your money, read your users&#x27; data or delete it.</p>
+<h3>How to fix it</h3><p class="text">Replace this key now, then move it to your server.
+1. Make a new key with the service it belongs to, and turn the old one off. It has to be treated as stolen.
+2. Keep the new key in an environment variable on the server. Avoid names that start with VITE_, NEXT_PUBLIC_ or REACT_APP_, because those are copied into the public code.
+3. Have your front end call your own server, and let the server call the service.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/798.html" rel="noreferrer">CWE-798: Use of Hard-coded Credentials</a></li><li><a href="https://cwe.mitre.org/data/definitions/200.html" rel="noreferrer">CWE-200: Exposure of Sensitive Information to an Unauthorized Actor</a></li></ul>
+</div>
+</details><details id="SECRETS-001-5d4e028d" open>
+<summary><span class="sign critical">Critical</span><b>Secret key in code that anyone can read: Stripe or Clerk live secret key</b><span>SECRETS-001</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">A key that only your server should know is inside the code sent to every visitor&#x27;s browser.</p>
+<h3>Where</h3><p><code>https://localhost:8902/assets/app.js</code></p>
+<h3>Evidence</h3><dl><dt>Kind of key</dt><dd><pre>Stripe or Clerk live secret key</pre></dd><dt>Key (masked)</dt><dd><pre>sk_live_****4Key</pre></dd><dt>Name in the code</dt><dd><pre>stripeSecret</pre></dd><dt>Found in</dt><dd><pre>https://localhost:8902/assets/app.js (line 2)</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">Anyone can open the browser&#x27;s developer tools and copy it. Depending on the service, they could spend your money, read your users&#x27; data or delete it.</p>
+<h3>How to fix it</h3><p class="text">Replace this key now, then move it to your server.
+1. Make a new key with the service it belongs to, and turn the old one off. It has to be treated as stolen.
+2. Keep the new key in an environment variable on the server. Avoid names that start with VITE_, NEXT_PUBLIC_ or REACT_APP_, because those are copied into the public code.
+3. Have your front end call your own server, and let the server call the service.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/798.html" rel="noreferrer">CWE-798: Use of Hard-coded Credentials</a></li><li><a href="https://cwe.mitre.org/data/definitions/200.html" rel="noreferrer">CWE-200: Exposure of Sensitive Information to an Unauthorized Actor</a></li></ul>
+</div>
+</details><details id="SECRETS-001-a73ae6a4" open>
+<summary><span class="sign critical">Critical</span><b>Secret key in code that anyone can read: OpenAI API key</b><span>SECRETS-001</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">A key that only your server should know is inside the code sent to every visitor&#x27;s browser.</p>
+<h3>Where</h3><p><code>https://localhost:8902/assets/app.js</code></p>
+<h3>Evidence</h3><dl><dt>Kind of key</dt><dd><pre>OpenAI API key</pre></dd><dt>Key (masked)</dt><dd><pre>sk-****ot8A</pre></dd><dt>Name in the code</dt><dd><pre>openai</pre></dd><dt>Found in</dt><dd><pre>https://localhost:8902/assets/app.js (line 5)</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">Anyone can open the browser&#x27;s developer tools and copy it. Depending on the service, they could spend your money, read your users&#x27; data or delete it.</p>
+<h3>How to fix it</h3><p class="text">Replace this key now, then move it to your server.
+1. Make a new key with the service it belongs to, and turn the old one off. It has to be treated as stolen.
+2. Keep the new key in an environment variable on the server. Avoid names that start with VITE_, NEXT_PUBLIC_ or REACT_APP_, because those are copied into the public code.
+3. Have your front end call your own server, and let the server call the service.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/798.html" rel="noreferrer">CWE-798: Use of Hard-coded Credentials</a></li><li><a href="https://cwe.mitre.org/data/definitions/200.html" rel="noreferrer">CWE-200: Exposure of Sensitive Information to an Unauthorized Actor</a></li></ul>
+</div>
+</details><details id="CORS-001-1e49b602" open>
+<summary><span class="sign high">High</span><b>Any website can read your logged-in users&#x27; data</b><span>CORS-001</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">The app tells browsers that every website may read its answers, and may do so using the visitor&#x27;s login.</p>
+<h3>Where</h3><p><code>https://localhost:8902/api/notes</code></p>
+<h3>Evidence</h3><dl><dt>Test</dt><dd><pre>Sent: Origin: https://wapt-cors-check.example
+Got back: Access-Control-Allow-Origin: https://wapt-cors-check.example
+Got back: Access-Control-Allow-Credentials: ****</pre></dd><dt>Addresses affected</dt><dd><pre>https://localhost:8902/api/notes</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">If a logged-in user opens a bad website, that website can quietly load their private data from your app and keep a copy.</p>
+<h3>How to fix it</h3><p class="text">Allow only the exact addresses that need access.
+Keep a short list such as [&quot;https://myapp.com&quot;] on the server, compare the whole Origin value with it, and send Access-Control-Allow-Origin only when it matches. Don&#x27;t copy the Origin header back, and don&#x27;t check just how it starts or ends. If only your own site uses this API, remove the CORS settings completely, because you don&#x27;t need them.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/" rel="noreferrer">OWASP A01:2025: Broken Access Control</a></li><li><a href="https://cwe.mitre.org/data/definitions/942.html" rel="noreferrer">CWE-942: Permissive Cross-domain Security Policy with Untrusted Domains</a></li></ul>
+</div>
+</details><details id="FILES-002-1f98a459" open>
+<summary><span class="sign high">High</span><b>Your Git folder is public</b><span>FILES-002</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">The hidden .git folder was published with the site. It holds your code and its full history.</p>
+<h3>Where</h3><p><code>https://localhost:8902/.git/HEAD</code></p>
+<h3>Evidence</h3><dl><dt>What was there</dt><dd><pre>File content: ref: refs/heads/main</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">Someone can use it to rebuild all of your source code, including old versions. A password you deleted months ago is often still in there.</p>
+<h3>How to fix it</h3><p class="text">Stop publishing the .git folder.
+1. Publish only the built files (often dist/ or build/), not the whole project folder.
+2. Block addresses that start with /.git in your server or hosting settings.
+3. If a key or password was ever saved in Git, replace it.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/527.html" rel="noreferrer">CWE-527: Exposure of Version-Control Repository to an Unauthorized Control Sphere</a></li></ul>
+</div>
+</details><details id="HEADERS-001-8615d5a5">
+<summary><span class="sign medium">Medium</span><b>No Content Security Policy</b><span>HEADERS-001</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">The site doesn&#x27;t tell the browser which scripts are allowed to run on its pages.</p>
+<h3>Where</h3><p><code>https://localhost:8902/</code></p>
+<h3>Evidence</h3><dl><dt>Missing header</dt><dd><pre>The Content-Security-Policy header was not sent.</pre></dd><dt>Pages affected</dt><dd><pre>3 of 3: /, /about, /login</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">If someone manages to slip their own script into a page, for example through a comment box, nothing stops it from running. A Content Security Policy is the safety net that blocks scripts you didn&#x27;t approve.</p>
+<h3>How to fix it</h3><p class="text">Send a Content-Security-Policy header that only allows scripts from your own site.
+A good starting point is:
+Content-Security-Policy: default-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; frame-ancestors &#x27;none&#x27;
+Add other addresses only when something you use needs them. To test safely first, send the same value as Content-Security-Policy-Report-Only and look for messages in the browser&#x27;s console.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/693.html" rel="noreferrer">CWE-693: Protection Mechanism Failure</a></li><li><a href="https://cwe.mitre.org/data/definitions/79.html" rel="noreferrer">CWE-79: Cross-site Scripting</a></li></ul>
+</div>
+</details><details id="HEADERS-003-84ff090f">
+<summary><span class="sign medium">Medium</span><b>Browsers aren&#x27;t told to always use HTTPS</b><span>HEADERS-003</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">The site works over HTTPS, but it doesn&#x27;t send the Strict-Transport-Security header (HSTS), which makes browsers refuse plain HTTP from then on.</p>
+<h3>Where</h3><p><code>https://localhost:8902/</code></p>
+<h3>Evidence</h3><dl><dt>Missing header</dt><dd><pre>The Strict-Transport-Security header was not sent.</pre></dd><dt>Pages affected</dt><dd><pre>3 of 3: /, /about, /login</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">On a shared network such as café Wi-Fi, someone could keep a visitor on the unencrypted version of the site and read or change what they send.</p>
+<h3>How to fix it</h3><p class="text">Send the Strict-Transport-Security header on every HTTPS page.
+Strict-Transport-Security: max-age=31536000
+Browsers remember this for a year, so first make sure HTTPS works on the whole site. Add &quot;; includeSubDomains&quot; only if every subdomain uses HTTPS as well.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A04_2025-Cryptographic_Failures/" rel="noreferrer">OWASP A04:2025: Cryptographic Failures</a></li><li><a href="https://cwe.mitre.org/data/definitions/319.html" rel="noreferrer">CWE-319: Cleartext Transmission of Sensitive Information</a></li></ul>
+</div>
+</details><details id="HEADERS-005-5b25b42f">
+<summary><span class="sign medium">Medium</span><b>Other sites can show this site inside theirs</b><span>HEADERS-005</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">Nothing stops another website from loading this site in an invisible frame.</p>
+<h3>Where</h3><p><code>https://localhost:8902/</code></p>
+<h3>Evidence</h3><dl><dt>Missing protection</dt><dd><pre>Neither X-Frame-Options nor a frame-ancestors rule was sent.</pre></dd><dt>Pages affected</dt><dd><pre>3 of 3: /, /about, /login</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">A trick site can place your real page, unseen, under its own buttons. Someone who thinks they are clicking the trick site is really clicking inside your app while logged in. This is called clickjacking.</p>
+<h3>How to fix it</h3><p class="text">Tell browsers not to show your site inside other sites.
+Add frame-ancestors &#x27;none&#x27; to your Content-Security-Policy header, or use &#x27;self&#x27; if your own pages need to frame each other. This rule only works in a header, not in a meta tag. For very old browsers you can also send X-Frame-Options: DENY.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/1021.html" rel="noreferrer">CWE-1021: Improper Restriction of Rendered UI Layers or Frames</a></li></ul>
+</div>
+</details><details id="HTTPS-001-1fde1105">
+<summary><span class="sign medium">Medium</span><b>The site also works without encryption</b><span>HTTPS-001</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">Someone who opens the http:// version of the address gets the site over an unencrypted connection, and isn&#x27;t sent to the secure one.</p>
+<h3>Where</h3><p><code>http://localhost:8901/</code></p>
+<h3>Evidence</h3><dl><dt>Answer over plain HTTP</dt><dd><pre>Status 200, with no redirect to an https:// address.</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">On a shared network, others can read everything sent over that connection, including passwords, and can change what the visitor sees.</p>
+<h3>How to fix it</h3><p class="text">Redirect every http:// address to its https:// version.
+Most hosting services do this for you or have an &quot;Always use HTTPS&quot; or &quot;Force HTTPS&quot; switch. If you run your own server, answer every plain HTTP request with a 301 or 308 redirect to https://.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A04_2025-Cryptographic_Failures/" rel="noreferrer">OWASP A04:2025: Cryptographic Failures</a></li><li><a href="https://cwe.mitre.org/data/definitions/319.html" rel="noreferrer">CWE-319: Cleartext Transmission of Sensitive Information</a></li></ul>
+</div>
+</details><details id="SECRETS-002-679be766">
+<summary><span class="sign medium">Medium</span><b>Test-mode secret key in public code: Stripe or Clerk test secret key</b><span>SECRETS-002</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">A secret key is in the public code. It&#x27;s for the service&#x27;s test mode, so it can&#x27;t touch real money or customers.</p>
+<h3>Where</h3><p><code>https://localhost:8902/assets/app.js</code></p>
+<h3>Evidence</h3><dl><dt>Kind of key</dt><dd><pre>Stripe or Clerk test secret key</pre></dd><dt>Key (masked)</dt><dd><pre>sk_test_****4Key</pre></dd><dt>Name in the code</dt><dd><pre>stripeTest</pre></dd><dt>Found in</dt><dd><pre>https://localhost:8902/assets/app.js (line 3)</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">The key itself does limited harm. The bigger risk is the pattern: when you switch to live keys, the live secret will end up in the same public place.</p>
+<h3>How to fix it</h3><p class="text">Move this key to your server before you go live.
+Keep it in an environment variable on the server, and have your front end ask your server to do the work. Then replace the test key as well.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/798.html" rel="noreferrer">CWE-798: Use of Hard-coded Credentials</a></li></ul>
+</div>
+</details><details id="COOKIES-001-485f4c6e">
+<summary><span class="sign medium">Medium</span><b>Login cookie can be sent without encryption: session_id</b><span>COOKIES-001</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">The cookie that seems to keep people logged in isn&#x27;t marked Secure, so the browser may also send it over plain HTTP.</p>
+<h3>Where</h3><p><code>https://localhost:8902/</code></p>
+<h3>Evidence</h3><dl><dt>Cookie</dt><dd><pre>Set-Cookie: session_id=****; Path=/</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">On a shared network, someone could see the cookie as it goes by and use it to enter that person&#x27;s account without a password.</p>
+<h3>How to fix it</h3><p class="text">Add the Secure flag where your app sets this cookie.
+Set-Cookie: name=value; Path=/; Secure; HttpOnly; SameSite=Lax
+If a login service or framework sets the cookie for you, look for a &quot;secure cookies&quot; setting.</p>
+<h3>How sure WAPT is</h3><p>Medium confidence. The evidence is strong, but part of it relies on names or common patterns.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/614.html" rel="noreferrer">CWE-614: Sensitive Cookie in HTTPS Session Without &#x27;Secure&#x27; Attribute</a></li></ul>
+</div>
+</details><details id="COOKIES-002-6740901f">
+<summary><span class="sign medium">Medium</span><b>Scripts can read the login cookie: session_id</b><span>COOKIES-002</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">The cookie that seems to keep people logged in can be read by any JavaScript on the page.</p>
+<h3>Where</h3><p><code>https://localhost:8902/</code></p>
+<h3>Evidence</h3><dl><dt>Cookie</dt><dd><pre>Set-Cookie: session_id=****; Path=/</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">If a bad script ever runs on your site, even through an add-on you installed, it can copy this cookie and use it to enter people&#x27;s accounts.</p>
+<h3>How to fix it</h3><p class="text">Add the HttpOnly flag where your app sets this cookie.
+Set-Cookie: name=value; Path=/; Secure; HttpOnly; SameSite=Lax
+Some login libraries, such as Supabase in the browser, need to read their own cookie. In that case a strong Content Security Policy matters even more.</p>
+<h3>How sure WAPT is</h3><p>Medium confidence. The evidence is strong, but part of it relies on names or common patterns.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/1004.html" rel="noreferrer">CWE-1004: Sensitive Cookie Without &#x27;HttpOnly&#x27; Flag</a></li></ul>
+</div>
+</details><details id="SECRETS-004-fc76ee74">
+<summary><span class="sign medium">Medium</span><b>This might be a secret key: adminSecret <i class="look">Needs a look</i></b><span>SECRETS-004</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">Something in the public code is named like a secret and looks random. WAPT can&#x27;t tell which service it belongs to.</p>
+<h3>Where</h3><p><code>https://localhost:8902/assets/app.js</code></p>
+<h3>Evidence</h3><dl><dt>Kind of key</dt><dd><pre>Unknown key</pre></dd><dt>Key (masked)</dt><dd><pre>****1QeA</pre></dd><dt>Name in the code</dt><dd><pre>adminSecret</pre></dd><dt>Found in</dt><dd><pre>https://localhost:8902/assets/app.js (line 9)</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">If it is a secret, anyone who visits the site can copy and use it. Some keys are meant to be public, so this needs a person to look at it.</p>
+<h3>How to fix it</h3><p class="text">Find out what this value is for.
+Look it up in the documentation of the service it belongs to. If it&#x27;s described as public, publishable or client-side, you can leave it. If not, replace it and move the new one to your server.</p>
+<h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/798.html" rel="noreferrer">CWE-798: Use of Hard-coded Credentials</a></li></ul>
+</div>
+</details><details id="FILES-004-b6e6390a">
+<summary><span class="sign low">Low</span><b>Your original source code can be read</b><span>FILES-004</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">The site publishes source maps, which turn its compressed JavaScript back into the code you wrote, comments included.</p>
+<h3>Where</h3><p><code>https://localhost:8902/assets/app.js.map</code></p>
+<h3>Evidence</h3><dl><dt>Source maps found</dt><dd><pre>https://localhost:8902/assets/app.js.map</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">Front-end code is never really secret, so this isn&#x27;t a break-in by itself. It does make it much easier to study how your app works and to find other mistakes.</p>
+<h3>How to fix it</h3><p class="text">Turn off source maps for the public version of your site.
+In Vite, set build.sourcemap to false. In Next.js, leave productionBrowserSourceMaps off. If an error-tracking service needs them, upload them to that service and don&#x27;t publish them.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/540.html" rel="noreferrer">CWE-540: Inclusion of Sensitive Information in Source Code</a></li></ul>
+</div>
+</details><details id="HEADERS-006-45510961">
+<summary><span class="sign low">Low</span><b>Browsers may guess file types</b><span>HEADERS-006</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">The site doesn&#x27;t tell browsers to trust the file types it sends.</p>
+<h3>Where</h3><p><code>https://localhost:8902/</code></p>
+<h3>Evidence</h3><dl><dt>Missing header</dt><dd><pre>The X-Content-Type-Options header was not sent.</pre></dd><dt>Pages affected</dt><dd><pre>3 of 3: /, /about, /login</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">Without this, a browser may treat a file as something it isn&#x27;t. If your app lets people upload files, one made to look harmless could be run as a script.</p>
+<h3>How to fix it</h3><p class="text">Send this header on every answer, including files and API calls.
+X-Content-Type-Options: nosniff</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/693.html" rel="noreferrer">CWE-693: Protection Mechanism Failure</a></li></ul>
+</div>
+</details><details id="COOKIES-003-752ead2c">
+<summary><span class="sign low">Low</span><b>Other sites can use the login cookie: session_id</b><span>COOKIES-003</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">The cookie that seems to keep people logged in doesn&#x27;t limit which websites can cause it to be sent.</p>
+<h3>Where</h3><p><code>https://localhost:8902/</code></p>
+<h3>Evidence</h3><dl><dt>Cookie</dt><dd><pre>Set-Cookie: session_id=****; Path=/</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">Another website could make a visitor&#x27;s browser send requests to your app as that logged-in visitor. This is called cross-site request forgery. Some browsers limit this by themselves, but not all of them do.</p>
+<h3>How to fix it</h3><p class="text">Add SameSite=Lax where your app sets this cookie.
+Set-Cookie: name=value; Path=/; Secure; HttpOnly; SameSite=Lax
+Use SameSite=None only if your app really has to work inside other websites.</p>
+<h3>How sure WAPT is</h3><p>Medium confidence. The evidence is strong, but part of it relies on names or common patterns.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/" rel="noreferrer">OWASP A01:2025: Broken Access Control</a></li><li><a href="https://cwe.mitre.org/data/definitions/1275.html" rel="noreferrer">CWE-1275: Sensitive Cookie with Improper SameSite Attribute</a></li></ul>
+</div>
+</details><details id="CORS-003-a60397e5">
+<summary><span class="sign low">Low</span><b>Any website can read this API&#x27;s public answers</b><span>CORS-003</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">Every website may read what this API sends to someone who isn&#x27;t logged in.</p>
+<h3>Where</h3><p><code>https://localhost:8902/api/status</code></p>
+<h3>Evidence</h3><dl><dt>Test</dt><dd><pre>Sent: Origin: https://wapt-cors-check.example
+Got back: Access-Control-Allow-Origin: *</pre></dd><dt>Addresses affected</dt><dd><pre>https://localhost:8902/api/status</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">That&#x27;s fine for data meant for everyone. It&#x27;s a problem if the API returns anything private, or if it relies on only being reachable from a certain network.</p>
+<h3>How to fix it</h3><p class="text">Decide whether this API is meant for other websites.
+If it is, you can leave this as it is. If only your own site uses it, remove the Access-Control-Allow-Origin header.</p>
+<h3>How sure WAPT is</h3><p>Medium confidence. The evidence is strong, but part of it relies on names or common patterns.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/942.html" rel="noreferrer">CWE-942: Permissive Cross-domain Security Policy with Untrusted Domains</a></li></ul>
+</div>
+</details><details id="SECRETS-003-da921340">
+<summary><span class="sign low">Low</span><b>Google API key may need restrictions</b><span>SECRETS-003</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">A Google API key is in the public code. That&#x27;s normal for Firebase and Google Maps, but only if the key is locked down.</p>
+<h3>Where</h3><p><code>https://localhost:8902/assets/app.js</code></p>
+<h3>Evidence</h3><dl><dt>Kind of key</dt><dd><pre>Google API key</pre></dd><dt>Key (masked)</dt><dd><pre>AIza****emo7</pre></dd><dt>Name in the code</dt><dd><pre>mapsKey</pre></dd><dt>Found in</dt><dd><pre>https://localhost:8902/assets/app.js (line 6)</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">Without limits, other people can use your key on their own sites and the bill goes to you. If the same key also works for a paid service such as Gemini, it could be used for that too.</p>
+<h3>How to fix it</h3><p class="text">Check the limits on this key in the Google Cloud console.
+Under &quot;APIs &amp; Services&quot;, then &quot;Credentials&quot;, limit the key to your website&#x27;s address and to only the services this site uses. For Firebase, also check your database security rules. Keys for Gemini belong on your server.</p>
+<h3>How sure WAPT is</h3><p>Medium confidence. The evidence is strong, but part of it relies on names or common patterns.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/200.html" rel="noreferrer">CWE-200: Exposure of Sensitive Information to an Unauthorized Actor</a></li></ul>
+</div>
+</details><details id="COOKIES-004-2522ee34">
+<summary><span class="sign info">Info</span><b>Cookie is missing safety flags: theme</b><span>COOKIES-004</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">This cookie doesn&#x27;t look like a login cookie, but it&#x27;s missing one or more of the usual safety flags.</p>
+<h3>Where</h3><p><code>https://localhost:8902/</code></p>
+<h3>Evidence</h3><dl><dt>Cookie</dt><dd><pre>Set-Cookie: theme=****; Path=/; SameSite=Lax</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">If it only remembers something like a color theme, the risk is close to zero. If it holds anything private, treat this as more serious.</p>
+<h3>How to fix it</h3><p class="text">Add Secure and SameSite=Lax unless you have a reason not to.
+If the cookie holds anything private, add HttpOnly as well.</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/614.html" rel="noreferrer">CWE-614: Sensitive Cookie in HTTPS Session Without &#x27;Secure&#x27; Attribute</a></li><li><a href="https://cwe.mitre.org/data/definitions/1275.html" rel="noreferrer">CWE-1275: Sensitive Cookie with Improper SameSite Attribute</a></li></ul>
+</div>
+</details><details id="HEADERS-007-b3f0509f">
+<summary><span class="sign info">Info</span><b>No referrer policy is set</b><span>HEADERS-007</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">The site doesn&#x27;t say how much of a page&#x27;s address to share when a visitor follows a link to another site.</p>
+<h3>Where</h3><p><code>https://localhost:8902/</code></p>
+<h3>Evidence</h3><dl><dt>Missing header</dt><dd><pre>The Referrer-Policy header was not sent.</pre></dd><dt>Pages affected</dt><dd><pre>3 of 3: /, /about, /login</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">Current browsers use a safe setting by themselves, so the risk is small. Setting it yourself protects people on older browsers and makes your choice clear.</p>
+<h3>How to fix it</h3><p class="text">Send a Referrer-Policy header so that full addresses stay private.
+Referrer-Policy: strict-origin-when-cross-origin</p>
+<h3>How sure WAPT is</h3><p>High confidence. WAPT saw direct proof. There is very little room for error.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/" rel="noreferrer">OWASP A02:2025: Security Misconfiguration</a></li><li><a href="https://cwe.mitre.org/data/definitions/200.html" rel="noreferrer">CWE-200: Exposure of Sensitive Information to an Unauthorized Actor</a></li></ul>
+</div>
+</details><h2 id="checks">What was checked</h2><table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Security headers</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Exposed files</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Cookies</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">HTTP to HTTPS redirect</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Secrets in front-end code</th><td><span class="findings">Problems found</span><p>Stripe or Clerk publishable key found (pk_live_****4Key). It&#x27;s meant to be public, so this is fine.</p><p>Supabase anon key found (eyJ****A9Re). It&#x27;s meant to be public, so this is fine.</p></td></tr><tr><th scope="row">Access from other websites (CORS)</th><td><span class="findings">Problems found</span></td></tr></tbody></table><h2>What WAPT looked at</h2><p>3 pages and 1 script, using 19 requests.</p><ul><li><code>https://localhost:8902/</code></li><li><code>https://localhost:8902/about</code></li><li><code>https://localhost:8902/login</code></li><li><code>https://localhost:8902/assets/app.js</code></li></ul><p>Scan 20261223-193732-61dd98, WAPT 0.1.0, rules version 1.</p></main>
+<footer>WAPT looks for common mistakes. A clean report doesn't prove that an app is secure.</footer>
+</body>
+</html>

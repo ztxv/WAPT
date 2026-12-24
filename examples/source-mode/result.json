@@ -1,0 +1,395 @@
+{
+  "format": "wapt-result",
+  "format_version": "1.0",
+  "tool": {
+    "name": "WAPT",
+    "version": "0.1.0",
+    "rules_version": "1"
+  },
+  "scan": {
+    "id": "20261223-193619-d0c6c3",
+    "mode": "source",
+    "target": "sample-app (source code)",
+    "status": "complete",
+    "error": null,
+    "started_at": "2026-12-23T19:36:19+00:00",
+    "finished_at": "2026-12-23T19:36:19+00:00"
+  },
+  "summary": {
+    "total": 9,
+    "by_severity": {
+      "critical": 0,
+      "high": 3,
+      "medium": 6,
+      "low": 0,
+      "info": 0
+    },
+    "top_fixes": [
+      "SOURCE-003-bee56a8b",
+      "SOURCE-004-a5512b0f",
+      "SOURCE-001-ce83e35d"
+    ]
+  },
+  "checks": [
+    {
+      "id": "source-auth",
+      "title": "Login checks on API routes",
+      "status": "findings",
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": "source-input",
+      "title": "Input checks on API routes",
+      "status": "findings",
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": "source-database",
+      "title": "Row-level security",
+      "status": "findings",
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": "source-dependencies",
+      "title": "Outdated packages",
+      "status": "findings",
+      "problems": [],
+      "notes": [
+        "WAPT's built-in list covers 69 common packages and is from 2026-12-23. For a full and current check, use npm audit or pip-audit."
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "SOURCE-003-bee56a8b",
+      "rule_id": "SOURCE-003",
+      "check": "source-database",
+      "title": "Database table without row-level security: notes",
+      "severity": "high",
+      "confidence": "low",
+      "location": "supabase/migrations/001.sql:1",
+      "evidence": [
+        {
+          "label": "Table",
+          "value": "notes"
+        }
+      ],
+      "what": "Your SQL files create this table, but never turn on row-level security, the setting that decides which rows each person may see.",
+      "why": "Supabase lets browsers talk to your database directly, using a key that is public. Without row-level security, that key may be enough to read or change every row in the table.",
+      "fix": "Turn on row-level security, then add rules for who may do what.\n1. Run: alter table your_table enable row level security;\n2. Add a policy, for example one that only lets people see their own rows: create policy \"own rows\" on your_table for select using (auth.uid() = user_id);\n3. Check the table in the Supabase dashboard too, because it may have been changed there and not in these files.",
+      "references": [
+        {
+          "id": "OWASP A01:2025",
+          "title": "Broken Access Control",
+          "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"
+        },
+        {
+          "id": "CWE-862",
+          "title": "Missing Authorization",
+          "url": "https://cwe.mitre.org/data/definitions/862.html"
+        }
+      ]
+    },
+    {
+      "id": "SOURCE-004-a5512b0f",
+      "rule_id": "SOURCE-004",
+      "check": "source-dependencies",
+      "title": "Outdated package with known security holes: next 15.0.0",
+      "severity": "high",
+      "confidence": "low",
+      "location": "package-lock.json",
+      "evidence": [
+        {
+          "label": "Version",
+          "value": "next 15.0.0 (installed)"
+        },
+        {
+          "label": "Known problems",
+          "value": "GHSA-2464-fhr4-w9xw (critical): Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used\nGHSA-2xp9-vwfh-vxw4 (critical): Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used\nGHSA-9qr9-h5gf-34mp (critical): Next.js is vulnerable to RCE in React flight protocol\nGHSA-f82v-jwr5-mffw (critical): Authorization Bypass in Next.js Middleware\nand 12 more"
+        },
+        {
+          "label": "First version without them",
+          "value": "15.5.28"
+        }
+      ],
+      "what": "Your project uses a version of a package that has publicly known security problems.",
+      "why": "The details are public, so people can look for sites that still run the old version. Whether your app is affected depends on which parts of the package you use.",
+      "fix": "Update the package, then test your app.\nFor JavaScript, run npm audit to see the current list, then npm install with the package name and @latest. For Python, change the version in requirements.txt and install again. A jump in the first number of the version can change how things work, so read its upgrade notes.",
+      "references": [
+        {
+          "id": "OWASP A03:2025",
+          "title": "Software Supply Chain Failures",
+          "url": "https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/"
+        },
+        {
+          "id": "CWE-1395",
+          "title": "Dependency on Vulnerable Third-Party Component",
+          "url": "https://cwe.mitre.org/data/definitions/1395.html"
+        }
+      ]
+    },
+    {
+      "id": "SOURCE-004-b274e8af",
+      "rule_id": "SOURCE-004",
+      "check": "source-dependencies",
+      "title": "Outdated package with known security holes: Django 3.2.0",
+      "severity": "high",
+      "confidence": "low",
+      "location": "requirements.txt",
+      "evidence": [
+        {
+          "label": "Version",
+          "value": "Django 3.2.0 (installed)"
+        },
+        {
+          "label": "Known problems",
+          "value": "GHSA-2gwj-7jmv-h26r (critical): SQL Injection in Django\nGHSA-frmv-pr5f-9mcr (critical): Django vulnerable to SQL injection via _connector keyword argument in QuerySet and Q objects.\nGHSA-p64x-8rxx-wf6q (critical): Django `Trunc()` and `Extract()` database functions vulnerable to SQL Injection\nGHSA-r3xc-prgr-mg9p (critical): Django bypasses validation when using one form field to upload multiple files\nand 18 more"
+        },
+        {
+          "label": "First version without them",
+          "value": "5.2.20"
+        }
+      ],
+      "what": "Your project uses a version of a package that has publicly known security problems.",
+      "why": "The details are public, so people can look for sites that still run the old version. Whether your app is affected depends on which parts of the package you use.",
+      "fix": "Update the package, then test your app.\nFor JavaScript, run npm audit to see the current list, then npm install with the package name and @latest. For Python, change the version in requirements.txt and install again. A jump in the first number of the version can change how things work, so read its upgrade notes.",
+      "references": [
+        {
+          "id": "OWASP A03:2025",
+          "title": "Software Supply Chain Failures",
+          "url": "https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/"
+        },
+        {
+          "id": "CWE-1395",
+          "title": "Dependency on Vulnerable Third-Party Component",
+          "url": "https://cwe.mitre.org/data/definitions/1395.html"
+        }
+      ]
+    },
+    {
+      "id": "SOURCE-001-ce83e35d",
+      "rule_id": "SOURCE-001",
+      "check": "source-auth",
+      "title": "API route with no visible login check: POST /api/notes",
+      "severity": "medium",
+      "confidence": "low",
+      "location": "app/api/notes/route.ts:2",
+      "evidence": [
+        {
+          "label": "Route",
+          "value": "POST /api/notes"
+        }
+      ],
+      "what": "WAPT didn't find anything in this route's code that checks who is calling it.",
+      "why": "If the route should be for logged-in users, anyone on the internet may be able to use it by calling its address directly, even if your site hides the button.",
+      "fix": "Open this route and decide who should be allowed to use it.\nIf it's meant for everyone, you can leave it. If not, check at the top of the route that the caller is logged in and is allowed to touch this particular data, and return an error if they aren't. Hiding a button on the page isn't enough.",
+      "references": [
+        {
+          "id": "OWASP A01:2025",
+          "title": "Broken Access Control",
+          "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"
+        },
+        {
+          "id": "CWE-306",
+          "title": "Missing Authentication for Critical Function",
+          "url": "https://cwe.mitre.org/data/definitions/306.html"
+        },
+        {
+          "id": "CWE-862",
+          "title": "Missing Authorization",
+          "url": "https://cwe.mitre.org/data/definitions/862.html"
+        }
+      ]
+    },
+    {
+      "id": "SOURCE-001-5b196a84",
+      "rule_id": "SOURCE-001",
+      "check": "source-auth",
+      "title": "API route with no visible login check: POST /api/pay",
+      "severity": "medium",
+      "confidence": "low",
+      "location": "main.py:1",
+      "evidence": [
+        {
+          "label": "Route",
+          "value": "POST /api/pay"
+        }
+      ],
+      "what": "WAPT didn't find anything in this route's code that checks who is calling it.",
+      "why": "If the route should be for logged-in users, anyone on the internet may be able to use it by calling its address directly, even if your site hides the button.",
+      "fix": "Open this route and decide who should be allowed to use it.\nIf it's meant for everyone, you can leave it. If not, check at the top of the route that the caller is logged in and is allowed to touch this particular data, and return an error if they aren't. Hiding a button on the page isn't enough.",
+      "references": [
+        {
+          "id": "OWASP A01:2025",
+          "title": "Broken Access Control",
+          "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"
+        },
+        {
+          "id": "CWE-306",
+          "title": "Missing Authentication for Critical Function",
+          "url": "https://cwe.mitre.org/data/definitions/306.html"
+        },
+        {
+          "id": "CWE-862",
+          "title": "Missing Authorization",
+          "url": "https://cwe.mitre.org/data/definitions/862.html"
+        }
+      ]
+    },
+    {
+      "id": "SOURCE-001-03acb8e8",
+      "rule_id": "SOURCE-001",
+      "check": "source-auth",
+      "title": "API route with no visible login check: GET /api/orders",
+      "severity": "medium",
+      "confidence": "low",
+      "location": "server.js:1",
+      "evidence": [
+        {
+          "label": "Route",
+          "value": "GET /api/orders"
+        }
+      ],
+      "what": "WAPT didn't find anything in this route's code that checks who is calling it.",
+      "why": "If the route should be for logged-in users, anyone on the internet may be able to use it by calling its address directly, even if your site hides the button.",
+      "fix": "Open this route and decide who should be allowed to use it.\nIf it's meant for everyone, you can leave it. If not, check at the top of the route that the caller is logged in and is allowed to touch this particular data, and return an error if they aren't. Hiding a button on the page isn't enough.",
+      "references": [
+        {
+          "id": "OWASP A01:2025",
+          "title": "Broken Access Control",
+          "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"
+        },
+        {
+          "id": "CWE-306",
+          "title": "Missing Authentication for Critical Function",
+          "url": "https://cwe.mitre.org/data/definitions/306.html"
+        },
+        {
+          "id": "CWE-862",
+          "title": "Missing Authorization",
+          "url": "https://cwe.mitre.org/data/definitions/862.html"
+        }
+      ]
+    },
+    {
+      "id": "SOURCE-002-b7f3ee59",
+      "rule_id": "SOURCE-002",
+      "check": "source-input",
+      "title": "Input is used with no visible check: POST /api/notes",
+      "severity": "medium",
+      "confidence": "low",
+      "location": "app/api/notes/route.ts:2",
+      "evidence": [
+        {
+          "label": "Route",
+          "value": "POST /api/notes"
+        },
+        {
+          "label": "Reads",
+          "value": "await req.json("
+        }
+      ],
+      "what": "This route uses data sent by the caller, and WAPT didn't find any code that checks it first.",
+      "why": "People can send anything, not just what your form allows: huge texts, the wrong type, or extra fields such as isAdmin. Unchecked input is behind many crashes and break-ins.",
+      "fix": "Check the input before using it.\nDescribe what you expect with a library such as Zod (JavaScript) or Pydantic (Python), and return an error for anything else. Take only the fields you need, instead of saving everything that was sent.",
+      "references": [
+        {
+          "id": "OWASP A05:2025",
+          "title": "Injection",
+          "url": "https://top10.owasp.org/2025/A05_2025-Injection/"
+        },
+        {
+          "id": "CWE-20",
+          "title": "Improper Input Validation",
+          "url": "https://cwe.mitre.org/data/definitions/20.html"
+        }
+      ]
+    },
+    {
+      "id": "SOURCE-002-8b6b1b9d",
+      "rule_id": "SOURCE-002",
+      "check": "source-input",
+      "title": "Input is used with no visible check: POST /api/pay",
+      "severity": "medium",
+      "confidence": "low",
+      "location": "main.py:1",
+      "evidence": [
+        {
+          "label": "Route",
+          "value": "POST /api/pay"
+        },
+        {
+          "label": "Reads",
+          "value": "request.json"
+        }
+      ],
+      "what": "This route uses data sent by the caller, and WAPT didn't find any code that checks it first.",
+      "why": "People can send anything, not just what your form allows: huge texts, the wrong type, or extra fields such as isAdmin. Unchecked input is behind many crashes and break-ins.",
+      "fix": "Check the input before using it.\nDescribe what you expect with a library such as Zod (JavaScript) or Pydantic (Python), and return an error for anything else. Take only the fields you need, instead of saving everything that was sent.",
+      "references": [
+        {
+          "id": "OWASP A05:2025",
+          "title": "Injection",
+          "url": "https://top10.owasp.org/2025/A05_2025-Injection/"
+        },
+        {
+          "id": "CWE-20",
+          "title": "Improper Input Validation",
+          "url": "https://cwe.mitre.org/data/definitions/20.html"
+        }
+      ]
+    },
+    {
+      "id": "SOURCE-002-b74ed8a5",
+      "rule_id": "SOURCE-002",
+      "check": "source-input",
+      "title": "Input is used with no visible check: GET /api/orders",
+      "severity": "medium",
+      "confidence": "low",
+      "location": "server.js:1",
+      "evidence": [
+        {
+          "label": "Route",
+          "value": "GET /api/orders"
+        },
+        {
+          "label": "Reads",
+          "value": "req.query"
+        }
+      ],
+      "what": "This route uses data sent by the caller, and WAPT didn't find any code that checks it first.",
+      "why": "People can send anything, not just what your form allows: huge texts, the wrong type, or extra fields such as isAdmin. Unchecked input is behind many crashes and break-ins.",
+      "fix": "Check the input before using it.\nDescribe what you expect with a library such as Zod (JavaScript) or Pydantic (Python), and return an error for anything else. Take only the fields you need, instead of saving everything that was sent.",
+      "references": [
+        {
+          "id": "OWASP A05:2025",
+          "title": "Injection",
+          "url": "https://top10.owasp.org/2025/A05_2025-Injection/"
+        },
+        {
+          "id": "CWE-20",
+          "title": "Improper Input Validation",
+          "url": "https://cwe.mitre.org/data/definitions/20.html"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "pages": [
+      "app/api/notes/route.ts",
+      "main.py",
+      "package-lock.json",
+      "requirements.txt",
+      "server.js",
+      "supabase/migrations/001.sql"
+    ],
+    "scripts": [],
+    "notes": [
+      "7 source files were read. The ones that mattered are listed here."
+    ],
+    "requests_sent": 0
+  }
+}

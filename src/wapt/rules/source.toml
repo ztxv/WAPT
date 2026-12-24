@@ -1,0 +1,60 @@
+# Source code mode. Rules can't truly understand code, so every one of these has low confidence
+# and shows up as "needs a look".
+
+[[rule]]
+id = "SOURCE-001"
+check = "source-auth"
+title = "API route with no visible login check"
+severity = "medium"
+confidence = "low"
+trigger = "The code of an API route contains no word that suggests a login or permission check. Skipped for routes whose address suggests they are public, and when middleware that mentions logins exists."
+what = "WAPT didn't find anything in this route's code that checks who is calling it."
+why = "If the route should be for logged-in users, anyone on the internet may be able to use it by calling its address directly, even if your site hides the button."
+fix = """
+Open this route and decide who should be allowed to use it.
+If it's meant for everyone, you can leave it. If not, check at the top of the route that the caller is logged in and is allowed to touch this particular data, and return an error if they aren't. Hiding a button on the page isn't enough."""
+references = ["OWASP A01:2025", "CWE-306", "CWE-862"]
+
+[[rule]]
+id = "SOURCE-002"
+check = "source-input"
+title = "Input is used with no visible check"
+severity = "medium"
+confidence = "low"
+trigger = "The code of an API route reads data from the request and contains no sign of a validation library, a type check or a conversion."
+what = "This route uses data sent by the caller, and WAPT didn't find any code that checks it first."
+why = "People can send anything, not just what your form allows: huge texts, the wrong type, or extra fields such as isAdmin. Unchecked input is behind many crashes and break-ins."
+fix = """
+Check the input before using it.
+Describe what you expect with a library such as Zod (JavaScript) or Pydantic (Python), and return an error for anything else. Take only the fields you need, instead of saving everything that was sent."""
+references = ["OWASP A05:2025", "CWE-20"]
+
+[[rule]]
+id = "SOURCE-003"
+check = "source-database"
+title = "Database table without row-level security"
+severity = "high"
+confidence = "low"
+trigger = "In a Supabase project, an SQL file creates a table in the public schema and no SQL file turns on row-level security for it, or the last such command turns it off."
+what = "Your SQL files create this table, but never turn on row-level security, the setting that decides which rows each person may see."
+why = "Supabase lets browsers talk to your database directly, using a key that is public. Without row-level security, that key may be enough to read or change every row in the table."
+fix = """
+Turn on row-level security, then add rules for who may do what.
+1. Run: alter table your_table enable row level security;
+2. Add a policy, for example one that only lets people see their own rows: create policy "own rows" on your_table for select using (auth.uid() = user_id);
+3. Check the table in the Supabase dashboard too, because it may have been changed there and not in these files."""
+references = ["OWASP A01:2025", "CWE-862"]
+
+[[rule]]
+id = "SOURCE-004"
+check = "source-dependencies"
+title = "Outdated package with known security holes"
+severity = "high"
+confidence = "low"
+trigger = "A lock file, requirements.txt or package.json lists a version that WAPT's built-in advisory list marks as having a high or critical security hole. Only common packages are on the list."
+what = "Your project uses a version of a package that has publicly known security problems."
+why = "The details are public, so people can look for sites that still run the old version. Whether your app is affected depends on which parts of the package you use."
+fix = """
+Update the package, then test your app.
+For JavaScript, run npm audit to see the current list, then npm install with the package name and @latest. For Python, change the version in requirements.txt and install again. A jump in the first number of the version can change how things work, so read its upgrade notes."""
+references = ["OWASP A03:2025", "CWE-1395"]

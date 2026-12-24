@@ -1,0 +1,40 @@
+"""Checks on the dashboard that don't need Node or a browser."""
+
+import hashlib
+import re
+from pathlib import Path
+
+DASHBOARD = Path(__file__).parent.parent / "dashboard"
+WEB = Path(__file__).parent.parent / "src" / "wapt" / "web"
+
+
+def source_files():
+    files = [p for p in (DASHBOARD / "src").rglob("*") if p.suffix in (".ts", ".tsx", ".css")]
+    return [*files, DASHBOARD / "index.html"]
+
+
+def test_the_built_dashboard_matches_its_source():
+    """The built files are committed so nobody needs Node. This fails if they fall behind."""
+    digest = hashlib.sha256()
+    for name in sorted(p.relative_to(DASHBOARD).as_posix() for p in source_files()):
+        text = (DASHBOARD / name).read_text("utf-8")  # reading as text turns \r\n into \n
+        digest.update(f"{name}\n{text}\n".encode())
+    built = (WEB / "source-hash.txt").read_text("utf-8").strip()
+    assert built == digest.hexdigest(), "Run: npm run build (in the dashboard folder)"
+
+
+def test_the_dashboard_never_turns_text_into_html():
+    """React escapes text by itself, unless one of these is used."""
+    for path in source_files():
+        text = path.read_text("utf-8")
+        for risky in ("dangerouslySetInnerHTML", "innerHTML", "insertAdjacentHTML", "document.write", "eval("):
+            assert risky not in text, f"{path.name} uses {risky}"
+
+
+def test_the_dashboard_loads_nothing_from_other_sites():
+    html = (WEB / "index.html").read_text("utf-8")
+    assert re.findall(r'(?:src|href)="([^"]+)"', html)
+    for address in re.findall(r'(?:src|href)="([^"]+)"', html):
+        assert address.startswith("/") and not address.startswith("//")
+    for path in (WEB / "assets").glob("*.css"):
+        assert "http" not in path.read_text("utf-8")

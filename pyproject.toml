@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wapt"
+version = "0.1.0"
+description = "A defensive security scanner for web apps you own, with plain-English fixes."
+readme = "README.md"
+requires-python = ">=3.12"
+# dnspython: looks up the ownership token in DNS TXT records (Python has no built-in way).
+# certifi: a known-good list of HTTPS certificate authorities, so scans behave the same
+#          on Windows and Mac.
+dependencies = ["dnspython>=2.6", "certifi"]
+
+[project.optional-dependencies]
+# Only the demo apps need this: it makes a throwaway HTTPS certificate for localhost.
+demo = ["cryptography>=42"]
+# Only the dashboard's API needs these.
+dashboard = ["fastapi>=0.115", "uvicorn>=0.30"]
+all = ["wapt[demo,dashboard]"]
+dev = ["wapt[all]", "pytest>=8", "httpx2>=2", "jsonschema>=4"]
+
+[project.scripts]
+wapt = "wapt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+wapt = ["rules/*.toml", "rules/*.json", "report.css", "web/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q"

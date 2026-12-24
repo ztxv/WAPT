@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+build/
+node_modules/
+.DS_Store
+
+# WAPT's own output: scan results and ownership tokens stay on your computer.
+/scans/
+/.wapt/

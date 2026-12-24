@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;sha256-NNSNd/zKVM8DXfReJaq6h8B4yILVYWRh7qWpdJFiQaI=&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>WAPT report: sample-app (source code)</title>
+<style>/* Shared by the saved HTML reports and the API's /plain page. No outside files, no scripts. */
+:root {
+  /* The same road-sign colors as the dashboard. */
+  --ink: #14211e; --soft: #4b5d58; --line: #c6d0cc; --ground: #e9eeeb; --sheet: #fff;
+  --brand: #07513d;
+  --critical: #b11222; --high: #f07d1a; --medium: #f8c21c; --low: #1a5da6; --info: #56666a;
+  --ok: #0a6b4f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 1.0625rem/1.55 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: var(--brand); text-underline-offset: .15em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--low); outline-offset: 3px; }
+main { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem; }
+header { max-width: 64rem; margin: 0 auto; padding: 1.25rem 1.25rem 0; }
+header > div { background: var(--brand); color: #fff; border-radius: 20px; padding: 2.25rem 2.5rem; outline: 3px solid #fff; outline-offset: -11px; }
+header a { color: #fff; }
+header p { margin: .25rem 0; color: #d3e5de; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.1; margin: .4rem 0 .75rem; letter-spacing: -.02em; }
+h2 { font-size: 1.5rem; line-height: 1.2; margin: 3rem 0 1rem; letter-spacing: -.01em; }
+h3 { font-size: 1rem; margin: 1.5rem 0 .2rem; }
+p { max-width: 44rem; }
+.verdict { font-size: 1.25rem; margin: 2rem 0 0; }
+.notice { background: #fff6d9; border-left: 8px solid var(--medium); padding: .75rem 1rem; max-width: none; }
+
+/* Severity is always a word on a sign-coloured panel, never colour alone. */
+.sign { display: inline-block; min-width: 5.6rem; padding: .3rem .6rem; border-radius: 7px; text-align: center; font-weight: 700; color: #fff; outline: 1.5px solid currentColor; outline-offset: -4.5px; }
+.critical { background: var(--critical); } .low { background: var(--low); } .info { background: var(--info); }
+.high { background: var(--high); color: #1b0f02; } .medium { background: var(--medium); color: #1d1600; }
+
+.first { list-style: none; margin: 0; padding: 0; background: var(--sheet); border-radius: 14px; }
+.first li { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; padding: 1.1rem 1.25rem; }
+.first li + li { border-top: 1px solid var(--line); }
+.first .sign { min-width: 7rem; padding: .7rem .6rem; font-size: 1.1rem; }
+.first strong { font-size: 1.2rem; line-height: 1.25; }
+.first p { margin: .35rem 0 0; }
+
+details { background: var(--sheet); border-radius: 8px; margin: .5rem 0; }
+summary { cursor: pointer; padding: .8rem 1rem; display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.4rem; line-height: 1; width: 1rem; text-align: center; color: var(--brand); }
+details[open] > summary::after { content: "\2212"; }
+summary b { flex: 1 1 16rem; }
+summary span:last-of-type { color: var(--soft); font-size: .9375rem; }
+.look { font-style: normal; font-weight: 600; font-size: .875rem; border: 1.5px solid var(--soft); border-radius: 5px; padding: .05rem .4rem; margin-left: .3rem; white-space: nowrap; }
+details > div { padding: 0 1rem 1.25rem; border-top: 1px solid var(--line); }
+details p { margin: 0; }
+dl { margin: 0; } dt { font-weight: 600; margin-top: .5rem; } dd { margin: 0; }
+code, pre { font-family: Consolas, Menlo, monospace; font-size: .9375rem; }
+pre { background: var(--ground); padding: .6rem .8rem; margin: .2rem 0 0; border-radius: 4px; white-space: pre-wrap; }
+.text { white-space: pre-line; }
+
+table { border-collapse: collapse; width: 100%; background: var(--sheet); border-radius: 8px; }
+th, td { text-align: left; vertical-align: top; padding: .7rem 1rem; border-bottom: 1px solid var(--line); }
+tbody tr:last-child > * { border-bottom: 0; }
+td p { margin: .3rem 0 0; color: var(--soft); font-size: .9375rem; }
+.passed { color: var(--ok); font-weight: 700; } .findings { color: var(--critical); font-weight: 700; }
+.could_not_check { color: #7a4b00; font-weight: 700; } .not_applicable { color: var(--soft); font-weight: 700; }
+footer { max-width: 64rem; margin: 3rem auto 0; padding: 1rem 1.25rem 3rem; color: var(--soft); font-size: .9375rem; }
+@media (max-width: 40rem) {
+  header > div { padding: 1.75rem 1.5rem; }
+  .first li { grid-template-columns: 1fr; gap: .6rem; }
+  .first .sign { justify-self: start; }
+  .stack, .stack tbody, .stack tr, .stack td, .stack th { display: block; }
+  .stack thead { display: none; }
+  .stack td, .stack th { border: 0; padding: .15rem 1rem; }
+  .stack tr { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .stack tr:last-child { border-bottom: 0; }
+}
+@media print { body { background: #fff; } header > div { background: none; color: var(--ink); outline-color: var(--ink); } header p { color: inherit; } }
+</style>
+</head>
+<body>
+<header><div><p>WAPT scan report</p><h1>sample-app (source code)</h1><p>Scanned 23 December 2026, 19:36 UTC</p></div></header>
+<main><p class="verdict">WAPT found 9 things that need a look: 3 high and 6 medium.</p><h2>Fix these 3 first</h2><ol class="first"><li><span class="sign high">High</span><div><strong><a href="#SOURCE-003-bee56a8b">Database table without row-level security: notes</a></strong><p>Turn on row-level security, then add rules for who may do what.</p></div></li><li><span class="sign high">High</span><div><strong><a href="#SOURCE-004-a5512b0f">Outdated package with known security holes: next 15.0.0</a></strong><p>Update the package, then test your app.</p></div></li><li><span class="sign medium">Medium</span><div><strong><a href="#SOURCE-001-ce83e35d">API route with no visible login check: POST /api/notes</a></strong><p>Open this route and decide who should be allowed to use it.</p></div></li></ol><h2>Everything WAPT found</h2><details id="SOURCE-003-bee56a8b" open>
+<summary><span class="sign high">High</span><b>Database table without row-level security: notes <i class="look">Needs a look</i></b><span>SOURCE-003</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">Your SQL files create this table, but never turn on row-level security, the setting that decides which rows each person may see.</p>
+<h3>Where</h3><p><code>supabase/migrations/001.sql:1</code></p>
+<h3>Evidence</h3><dl><dt>Table</dt><dd><pre>notes</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">Supabase lets browsers talk to your database directly, using a key that is public. Without row-level security, that key may be enough to read or change every row in the table.</p>
+<h3>How to fix it</h3><p class="text">Turn on row-level security, then add rules for who may do what.
+1. Run: alter table your_table enable row level security;
+2. Add a policy, for example one that only lets people see their own rows: create policy &quot;own rows&quot; on your_table for select using (auth.uid() = user_id);
+3. Check the table in the Supabase dashboard too, because it may have been changed there and not in these files.</p>
+<h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/" rel="noreferrer">OWASP A01:2025: Broken Access Control</a></li><li><a href="https://cwe.mitre.org/data/definitions/862.html" rel="noreferrer">CWE-862: Missing Authorization</a></li></ul>
+</div>
+</details><details id="SOURCE-004-a5512b0f" open>
+<summary><span class="sign high">High</span><b>Outdated package with known security holes: next 15.0.0 <i class="look">Needs a look</i></b><span>SOURCE-004</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">Your project uses a version of a package that has publicly known security problems.</p>
+<h3>Where</h3><p><code>package-lock.json</code></p>
+<h3>Evidence</h3><dl><dt>Version</dt><dd><pre>next 15.0.0 (installed)</pre></dd><dt>Known problems</dt><dd><pre>GHSA-2464-fhr4-w9xw (critical): Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used
+GHSA-2xp9-vwfh-vxw4 (critical): Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used
+GHSA-9qr9-h5gf-34mp (critical): Next.js is vulnerable to RCE in React flight protocol
+GHSA-f82v-jwr5-mffw (critical): Authorization Bypass in Next.js Middleware
+and 12 more</pre></dd><dt>First version without them</dt><dd><pre>15.5.28</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">The details are public, so people can look for sites that still run the old version. Whether your app is affected depends on which parts of the package you use.</p>
+<h3>How to fix it</h3><p class="text">Update the package, then test your app.
+For JavaScript, run npm audit to see the current list, then npm install with the package name and @latest. For Python, change the version in requirements.txt and install again. A jump in the first number of the version can change how things work, so read its upgrade notes.</p>
+<h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/" rel="noreferrer">OWASP A03:2025: Software Supply Chain Failures</a></li><li><a href="https://cwe.mitre.org/data/definitions/1395.html" rel="noreferrer">CWE-1395: Dependency on Vulnerable Third-Party Component</a></li></ul>
+</div>
+</details><details id="SOURCE-004-b274e8af" open>
+<summary><span class="sign high">High</span><b>Outdated package with known security holes: Django 3.2.0 <i class="look">Needs a look</i></b><span>SOURCE-004</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">Your project uses a version of a package that has publicly known security problems.</p>
+<h3>Where</h3><p><code>requirements.txt</code></p>
+<h3>Evidence</h3><dl><dt>Version</dt><dd><pre>Django 3.2.0 (installed)</pre></dd><dt>Known problems</dt><dd><pre>GHSA-2gwj-7jmv-h26r (critical): SQL Injection in Django
+GHSA-frmv-pr5f-9mcr (critical): Django vulnerable to SQL injection via _connector keyword argument in QuerySet and Q objects.
+GHSA-p64x-8rxx-wf6q (critical): Django `Trunc()` and `Extract()` database functions vulnerable to SQL Injection
+GHSA-r3xc-prgr-mg9p (critical): Django bypasses validation when using one form field to upload multiple files
+and 18 more</pre></dd><dt>First version without them</dt><dd><pre>5.2.20</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">The details are public, so people can look for sites that still run the old version. Whether your app is affected depends on which parts of the package you use.</p>
+<h3>How to fix it</h3><p class="text">Update the package, then test your app.
+For JavaScript, run npm audit to see the current list, then npm install with the package name and @latest. For Python, change the version in requirements.txt and install again. A jump in the first number of the version can change how things work, so read its upgrade notes.</p>
+<h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/" rel="noreferrer">OWASP A03:2025: Software Supply Chain Failures</a></li><li><a href="https://cwe.mitre.org/data/definitions/1395.html" rel="noreferrer">CWE-1395: Dependency on Vulnerable Third-Party Component</a></li></ul>
+</div>
+</details><details id="SOURCE-001-ce83e35d">
+<summary><span class="sign medium">Medium</span><b>API route with no visible login check: POST /api/notes <i class="look">Needs a look</i></b><span>SOURCE-001</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">WAPT didn&#x27;t find anything in this route&#x27;s code that checks who is calling it.</p>
+<h3>Where</h3><p><code>app/api/notes/route.ts:2</code></p>
+<h3>Evidence</h3><dl><dt>Route</dt><dd><pre>POST /api/notes</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">If the route should be for logged-in users, anyone on the internet may be able to use it by calling its address directly, even if your site hides the button.</p>
+<h3>How to fix it</h3><p class="text">Open this route and decide who should be allowed to use it.
+If it&#x27;s meant for everyone, you can leave it. If not, check at the top of the route that the caller is logged in and is allowed to touch this particular data, and return an error if they aren&#x27;t. Hiding a button on the page isn&#x27;t enough.</p>
+<h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/" rel="noreferrer">OWASP A01:2025: Broken Access Control</a></li><li><a href="https://cwe.mitre.org/data/definitions/306.html" rel="noreferrer">CWE-306: Missing Authentication for Critical Function</a></li><li><a href="https://cwe.mitre.org/data/definitions/862.html" rel="noreferrer">CWE-862: Missing Authorization</a></li></ul>
+</div>
+</details><details id="SOURCE-001-5b196a84">
+<summary><span class="sign medium">Medium</span><b>API route with no visible login check: POST /api/pay <i class="look">Needs a look</i></b><span>SOURCE-001</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">WAPT didn&#x27;t find anything in this route&#x27;s code that checks who is calling it.</p>
+<h3>Where</h3><p><code>main.py:1</code></p>
+<h3>Evidence</h3><dl><dt>Route</dt><dd><pre>POST /api/pay</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">If the route should be for logged-in users, anyone on the internet may be able to use it by calling its address directly, even if your site hides the button.</p>
+<h3>How to fix it</h3><p class="text">Open this route and decide who should be allowed to use it.
+If it&#x27;s meant for everyone, you can leave it. If not, check at the top of the route that the caller is logged in and is allowed to touch this particular data, and return an error if they aren&#x27;t. Hiding a button on the page isn&#x27;t enough.</p>
+<h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/" rel="noreferrer">OWASP A01:2025: Broken Access Control</a></li><li><a href="https://cwe.mitre.org/data/definitions/306.html" rel="noreferrer">CWE-306: Missing Authentication for Critical Function</a></li><li><a href="https://cwe.mitre.org/data/definitions/862.html" rel="noreferrer">CWE-862: Missing Authorization</a></li></ul>
+</div>
+</details><details id="SOURCE-001-03acb8e8">
+<summary><span class="sign medium">Medium</span><b>API route with no visible login check: GET /api/orders <i class="look">Needs a look</i></b><span>SOURCE-001</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">WAPT didn&#x27;t find anything in this route&#x27;s code that checks who is calling it.</p>
+<h3>Where</h3><p><code>server.js:1</code></p>
+<h3>Evidence</h3><dl><dt>Route</dt><dd><pre>GET /api/orders</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">If the route should be for logged-in users, anyone on the internet may be able to use it by calling its address directly, even if your site hides the button.</p>
+<h3>How to fix it</h3><p class="text">Open this route and decide who should be allowed to use it.
+If it&#x27;s meant for everyone, you can leave it. If not, check at the top of the route that the caller is logged in and is allowed to touch this particular data, and return an error if they aren&#x27;t. Hiding a button on the page isn&#x27;t enough.</p>
+<h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/" rel="noreferrer">OWASP A01:2025: Broken Access Control</a></li><li><a href="https://cwe.mitre.org/data/definitions/306.html" rel="noreferrer">CWE-306: Missing Authentication for Critical Function</a></li><li><a href="https://cwe.mitre.org/data/definitions/862.html" rel="noreferrer">CWE-862: Missing Authorization</a></li></ul>
+</div>
+</details><details id="SOURCE-002-b7f3ee59">
+<summary><span class="sign medium">Medium</span><b>Input is used with no visible check: POST /api/notes <i class="look">Needs a look</i></b><span>SOURCE-002</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">This route uses data sent by the caller, and WAPT didn&#x27;t find any code that checks it first.</p>
+<h3>Where</h3><p><code>app/api/notes/route.ts:2</code></p>
+<h3>Evidence</h3><dl><dt>Route</dt><dd><pre>POST /api/notes</pre></dd><dt>Reads</dt><dd><pre>await req.json(</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">People can send anything, not just what your form allows: huge texts, the wrong type, or extra fields such as isAdmin. Unchecked input is behind many crashes and break-ins.</p>
+<h3>How to fix it</h3><p class="text">Check the input before using it.
+Describe what you expect with a library such as Zod (JavaScript) or Pydantic (Python), and return an error for anything else. Take only the fields you need, instead of saving everything that was sent.</p>
+<h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A05_2025-Injection/" rel="noreferrer">OWASP A05:2025: Injection</a></li><li><a href="https://cwe.mitre.org/data/definitions/20.html" rel="noreferrer">CWE-20: Improper Input Validation</a></li></ul>
+</div>
+</details><details id="SOURCE-002-8b6b1b9d">
+<summary><span class="sign medium">Medium</span><b>Input is used with no visible check: POST /api/pay <i class="look">Needs a look</i></b><span>SOURCE-002</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">This route uses data sent by the caller, and WAPT didn&#x27;t find any code that checks it first.</p>
+<h3>Where</h3><p><code>main.py:1</code></p>
+<h3>Evidence</h3><dl><dt>Route</dt><dd><pre>POST /api/pay</pre></dd><dt>Reads</dt><dd><pre>request.json</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">People can send anything, not just what your form allows: huge texts, the wrong type, or extra fields such as isAdmin. Unchecked input is behind many crashes and break-ins.</p>
+<h3>How to fix it</h3><p class="text">Check the input before using it.
+Describe what you expect with a library such as Zod (JavaScript) or Pydantic (Python), and return an error for anything else. Take only the fields you need, instead of saving everything that was sent.</p>
+<h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A05_2025-Injection/" rel="noreferrer">OWASP A05:2025: Injection</a></li><li><a href="https://cwe.mitre.org/data/definitions/20.html" rel="noreferrer">CWE-20: Improper Input Validation</a></li></ul>
+</div>
+</details><details id="SOURCE-002-b74ed8a5">
+<summary><span class="sign medium">Medium</span><b>Input is used with no visible check: GET /api/orders <i class="look">Needs a look</i></b><span>SOURCE-002</span></summary>
+<div>
+<h3>What is wrong</h3><p class="text">This route uses data sent by the caller, and WAPT didn&#x27;t find any code that checks it first.</p>
+<h3>Where</h3><p><code>server.js:1</code></p>
+<h3>Evidence</h3><dl><dt>Route</dt><dd><pre>GET /api/orders</pre></dd><dt>Reads</dt><dd><pre>req.query</pre></dd></dl>
+<h3>Why it matters</h3><p class="text">People can send anything, not just what your form allows: huge texts, the wrong type, or extra fields such as isAdmin. Unchecked input is behind many crashes and break-ins.</p>
+<h3>How to fix it</h3><p class="text">Check the input before using it.
+Describe what you expect with a library such as Zod (JavaScript) or Pydantic (Python), and return an error for anything else. Take only the fields you need, instead of saving everything that was sent.</p>
+<h3>How sure WAPT is</h3><p>Low confidence. This looks like a problem, but a person has to check it.</p>
+<h3>Read more</h3><ul><li><a href="https://top10.owasp.org/2025/A05_2025-Injection/" rel="noreferrer">OWASP A05:2025: Injection</a></li><li><a href="https://cwe.mitre.org/data/definitions/20.html" rel="noreferrer">CWE-20: Improper Input Validation</a></li></ul>
+</div>
+</details><h2 id="checks">What was checked</h2><table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Login checks on API routes</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Input checks on API routes</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Row-level security</th><td><span class="findings">Problems found</span></td></tr><tr><th scope="row">Outdated packages</th><td><span class="findings">Problems found</span><p>WAPT&#x27;s built-in list covers 69 common packages and is from 2026-12-23. For a full and current check, use npm audit or pip-audit.</p></td></tr></tbody></table><h2>What WAPT looked at</h2><p>6 files.</p><p>7 source files were read. The ones that mattered are listed here.</p><ul><li><code>app/api/notes/route.ts</code></li><li><code>main.py</code></li><li><code>package-lock.json</code></li><li><code>requirements.txt</code></li><li><code>server.js</code></li><li><code>supabase/migrations/001.sql</code></li></ul><p>Scan 20261223-193619-d0c6c3, WAPT 0.1.0, rules version 1.</p></main>
+<footer>WAPT looks for common mistakes. A clean report doesn't prove that an app is secure.</footer>
+</body>
+</html>

@@ -1,0 +1,889 @@
+{
+  "format": "wapt-result",
+  "format_version": "1.0",
+  "tool": {
+    "name": "WAPT",
+    "version": "0.1.0",
+    "rules_version": "1"
+  },
+  "scan": {
+    "id": "20261223-193732-61dd98",
+    "mode": "web",
+    "target": "https://localhost:8902/",
+    "status": "complete",
+    "error": null,
+    "started_at": "2026-12-23T19:37:28+00:00",
+    "finished_at": "2026-12-23T19:37:32+00:00"
+  },
+  "summary": {
+    "total": 22,
+    "by_severity": {
+      "critical": 5,
+      "high": 2,
+      "medium": 8,
+      "low": 5,
+      "info": 2
+    },
+    "top_fixes": [
+      "FILES-001-c1aab009",
+      "FILES-003-3fc67831",
+      "SECRETS-001-42030424"
+    ]
+  },
+  "checks": [
+    {
+      "id": "headers",
+      "title": "Security headers",
+      "status": "findings",
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": "files",
+      "title": "Exposed files",
+      "status": "findings",
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "status": "findings",
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": "https",
+      "title": "HTTP to HTTPS redirect",
+      "status": "findings",
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": "secrets",
+      "title": "Secrets in front-end code",
+      "status": "findings",
+      "problems": [],
+      "notes": [
+        "Stripe or Clerk publishable key found (pk_live_****4Key). It's meant to be public, so this is fine.",
+        "Supabase anon key found (eyJ****A9Re). It's meant to be public, so this is fine."
+      ]
+    },
+    {
+      "id": "cors",
+      "title": "Access from other websites (CORS)",
+      "status": "findings",
+      "problems": [],
+      "notes": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "FILES-001-c1aab009",
+      "rule_id": "FILES-001",
+      "check": "files",
+      "title": "Your .env settings file is public",
+      "severity": "critical",
+      "confidence": "high",
+      "location": "https://localhost:8902/.env",
+      "evidence": [
+        {
+          "label": "What was there",
+          "value": "Settings found (values hidden): DATABASE_URL, STRIPE_SECRET_KEY, NODE_ENV"
+        }
+      ],
+      "what": "Anyone can open this file in a browser. It holds the app's private settings, which usually include passwords and API keys.",
+      "why": "Automated tools look for this file on every new site, often within hours. Whoever reads it can use your database and paid services as if they were you.",
+      "fix": "Take the file off your site, then replace every password and key that was in it.\n1. Remove the file from the folder that gets published (often public/ or dist/).\n2. Make new keys and passwords with each service and turn the old ones off. Deleting the file isn't enough, because it may already have been copied.\n3. Add .env to your .gitignore file, and enter these values in your hosting provider's environment variable settings instead.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-538",
+          "title": "Insertion of Sensitive Information into Externally-Accessible File or Directory",
+          "url": "https://cwe.mitre.org/data/definitions/538.html"
+        },
+        {
+          "id": "CWE-200",
+          "title": "Exposure of Sensitive Information to an Unauthorized Actor",
+          "url": "https://cwe.mitre.org/data/definitions/200.html"
+        }
+      ]
+    },
+    {
+      "id": "FILES-003-3fc67831",
+      "rule_id": "FILES-003",
+      "check": "files",
+      "title": "A copy of your database is public",
+      "severity": "critical",
+      "confidence": "high",
+      "location": "https://localhost:8902/backup.sql",
+      "evidence": [
+        {
+          "label": "What was there",
+          "value": "The file contains SQL commands from a database backup. Its contents aren't shown here."
+        }
+      ],
+      "what": "A database file or backup can be downloaded by anyone who guesses its name.",
+      "why": "It can hold everything your app knows about its users, all in one download.",
+      "fix": "Delete the file from your site and keep backups somewhere private.\n1. Remove it from the folder that gets published.\n2. If it held real people's data, treat that data as leaked. Reset passwords, and check whether you have to tell the people affected.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-530",
+          "title": "Exposure of Backup File to an Unauthorized Control Sphere",
+          "url": "https://cwe.mitre.org/data/definitions/530.html"
+        },
+        {
+          "id": "CWE-200",
+          "title": "Exposure of Sensitive Information to an Unauthorized Actor",
+          "url": "https://cwe.mitre.org/data/definitions/200.html"
+        }
+      ]
+    },
+    {
+      "id": "SECRETS-001-42030424",
+      "rule_id": "SECRETS-001",
+      "check": "secrets",
+      "title": "Secret key in code that anyone can read: Supabase service_role key",
+      "severity": "critical",
+      "confidence": "high",
+      "location": "https://localhost:8902/assets/app.js",
+      "evidence": [
+        {
+          "label": "Kind of key",
+          "value": "Supabase service_role key"
+        },
+        {
+          "label": "Key (masked)",
+          "value": "eyJ****A9Re"
+        },
+        {
+          "label": "Name in the code",
+          "value": "supabaseAdmin"
+        },
+        {
+          "label": "Found in",
+          "value": "https://localhost:8902/assets/app.js (line 7)"
+        }
+      ],
+      "what": "A key that only your server should know is inside the code sent to every visitor's browser.",
+      "why": "Anyone can open the browser's developer tools and copy it. Depending on the service, they could spend your money, read your users' data or delete it.",
+      "fix": "Replace this key now, then move it to your server.\n1. Make a new key with the service it belongs to, and turn the old one off. It has to be treated as stolen.\n2. Keep the new key in an environment variable on the server. Avoid names that start with VITE_, NEXT_PUBLIC_ or REACT_APP_, because those are copied into the public code.\n3. Have your front end call your own server, and let the server call the service.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-798",
+          "title": "Use of Hard-coded Credentials",
+          "url": "https://cwe.mitre.org/data/definitions/798.html"
+        },
+        {
+          "id": "CWE-200",
+          "title": "Exposure of Sensitive Information to an Unauthorized Actor",
+          "url": "https://cwe.mitre.org/data/definitions/200.html"
+        }
+      ]
+    },
+    {
+      "id": "SECRETS-001-5d4e028d",
+      "rule_id": "SECRETS-001",
+      "check": "secrets",
+      "title": "Secret key in code that anyone can read: Stripe or Clerk live secret key",
+      "severity": "critical",
+      "confidence": "high",
+      "location": "https://localhost:8902/assets/app.js",
+      "evidence": [
+        {
+          "label": "Kind of key",
+          "value": "Stripe or Clerk live secret key"
+        },
+        {
+          "label": "Key (masked)",
+          "value": "sk_live_****4Key"
+        },
+        {
+          "label": "Name in the code",
+          "value": "stripeSecret"
+        },
+        {
+          "label": "Found in",
+          "value": "https://localhost:8902/assets/app.js (line 2)"
+        }
+      ],
+      "what": "A key that only your server should know is inside the code sent to every visitor's browser.",
+      "why": "Anyone can open the browser's developer tools and copy it. Depending on the service, they could spend your money, read your users' data or delete it.",
+      "fix": "Replace this key now, then move it to your server.\n1. Make a new key with the service it belongs to, and turn the old one off. It has to be treated as stolen.\n2. Keep the new key in an environment variable on the server. Avoid names that start with VITE_, NEXT_PUBLIC_ or REACT_APP_, because those are copied into the public code.\n3. Have your front end call your own server, and let the server call the service.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-798",
+          "title": "Use of Hard-coded Credentials",
+          "url": "https://cwe.mitre.org/data/definitions/798.html"
+        },
+        {
+          "id": "CWE-200",
+          "title": "Exposure of Sensitive Information to an Unauthorized Actor",
+          "url": "https://cwe.mitre.org/data/definitions/200.html"
+        }
+      ]
+    },
+    {
+      "id": "SECRETS-001-a73ae6a4",
+      "rule_id": "SECRETS-001",
+      "check": "secrets",
+      "title": "Secret key in code that anyone can read: OpenAI API key",
+      "severity": "critical",
+      "confidence": "high",
+      "location": "https://localhost:8902/assets/app.js",
+      "evidence": [
+        {
+          "label": "Kind of key",
+          "value": "OpenAI API key"
+        },
+        {
+          "label": "Key (masked)",
+          "value": "sk-****ot8A"
+        },
+        {
+          "label": "Name in the code",
+          "value": "openai"
+        },
+        {
+          "label": "Found in",
+          "value": "https://localhost:8902/assets/app.js (line 5)"
+        }
+      ],
+      "what": "A key that only your server should know is inside the code sent to every visitor's browser.",
+      "why": "Anyone can open the browser's developer tools and copy it. Depending on the service, they could spend your money, read your users' data or delete it.",
+      "fix": "Replace this key now, then move it to your server.\n1. Make a new key with the service it belongs to, and turn the old one off. It has to be treated as stolen.\n2. Keep the new key in an environment variable on the server. Avoid names that start with VITE_, NEXT_PUBLIC_ or REACT_APP_, because those are copied into the public code.\n3. Have your front end call your own server, and let the server call the service.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-798",
+          "title": "Use of Hard-coded Credentials",
+          "url": "https://cwe.mitre.org/data/definitions/798.html"
+        },
+        {
+          "id": "CWE-200",
+          "title": "Exposure of Sensitive Information to an Unauthorized Actor",
+          "url": "https://cwe.mitre.org/data/definitions/200.html"
+        }
+      ]
+    },
+    {
+      "id": "CORS-001-1e49b602",
+      "rule_id": "CORS-001",
+      "check": "cors",
+      "title": "Any website can read your logged-in users' data",
+      "severity": "high",
+      "confidence": "high",
+      "location": "https://localhost:8902/api/notes",
+      "evidence": [
+        {
+          "label": "Test",
+          "value": "Sent: Origin: https://wapt-cors-check.example\nGot back: Access-Control-Allow-Origin: https://wapt-cors-check.example\nGot back: Access-Control-Allow-Credentials: ****"
+        },
+        {
+          "label": "Addresses affected",
+          "value": "https://localhost:8902/api/notes"
+        }
+      ],
+      "what": "The app tells browsers that every website may read its answers, and may do so using the visitor's login.",
+      "why": "If a logged-in user opens a bad website, that website can quietly load their private data from your app and keep a copy.",
+      "fix": "Allow only the exact addresses that need access.\nKeep a short list such as [\"https://myapp.com\"] on the server, compare the whole Origin value with it, and send Access-Control-Allow-Origin only when it matches. Don't copy the Origin header back, and don't check just how it starts or ends. If only your own site uses this API, remove the CORS settings completely, because you don't need them.",
+      "references": [
+        {
+          "id": "OWASP A01:2025",
+          "title": "Broken Access Control",
+          "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"
+        },
+        {
+          "id": "CWE-942",
+          "title": "Permissive Cross-domain Security Policy with Untrusted Domains",
+          "url": "https://cwe.mitre.org/data/definitions/942.html"
+        }
+      ]
+    },
+    {
+      "id": "FILES-002-1f98a459",
+      "rule_id": "FILES-002",
+      "check": "files",
+      "title": "Your Git folder is public",
+      "severity": "high",
+      "confidence": "high",
+      "location": "https://localhost:8902/.git/HEAD",
+      "evidence": [
+        {
+          "label": "What was there",
+          "value": "File content: ref: refs/heads/main"
+        }
+      ],
+      "what": "The hidden .git folder was published with the site. It holds your code and its full history.",
+      "why": "Someone can use it to rebuild all of your source code, including old versions. A password you deleted months ago is often still in there.",
+      "fix": "Stop publishing the .git folder.\n1. Publish only the built files (often dist/ or build/), not the whole project folder.\n2. Block addresses that start with /.git in your server or hosting settings.\n3. If a key or password was ever saved in Git, replace it.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-527",
+          "title": "Exposure of Version-Control Repository to an Unauthorized Control Sphere",
+          "url": "https://cwe.mitre.org/data/definitions/527.html"
+        }
+      ]
+    },
+    {
+      "id": "HEADERS-001-8615d5a5",
+      "rule_id": "HEADERS-001",
+      "check": "headers",
+      "title": "No Content Security Policy",
+      "severity": "medium",
+      "confidence": "high",
+      "location": "https://localhost:8902/",
+      "evidence": [
+        {
+          "label": "Missing header",
+          "value": "The Content-Security-Policy header was not sent."
+        },
+        {
+          "label": "Pages affected",
+          "value": "3 of 3: /, /about, /login"
+        }
+      ],
+      "what": "The site doesn't tell the browser which scripts are allowed to run on its pages.",
+      "why": "If someone manages to slip their own script into a page, for example through a comment box, nothing stops it from running. A Content Security Policy is the safety net that blocks scripts you didn't approve.",
+      "fix": "Send a Content-Security-Policy header that only allows scripts from your own site.\nA good starting point is:\nContent-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'\nAdd other addresses only when something you use needs them. To test safely first, send the same value as Content-Security-Policy-Report-Only and look for messages in the browser's console.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-693",
+          "title": "Protection Mechanism Failure",
+          "url": "https://cwe.mitre.org/data/definitions/693.html"
+        },
+        {
+          "id": "CWE-79",
+          "title": "Cross-site Scripting",
+          "url": "https://cwe.mitre.org/data/definitions/79.html"
+        }
+      ]
+    },
+    {
+      "id": "HEADERS-003-84ff090f",
+      "rule_id": "HEADERS-003",
+      "check": "headers",
+      "title": "Browsers aren't told to always use HTTPS",
+      "severity": "medium",
+      "confidence": "high",
+      "location": "https://localhost:8902/",
+      "evidence": [
+        {
+          "label": "Missing header",
+          "value": "The Strict-Transport-Security header was not sent."
+        },
+        {
+          "label": "Pages affected",
+          "value": "3 of 3: /, /about, /login"
+        }
+      ],
+      "what": "The site works over HTTPS, but it doesn't send the Strict-Transport-Security header (HSTS), which makes browsers refuse plain HTTP from then on.",
+      "why": "On a shared network such as café Wi-Fi, someone could keep a visitor on the unencrypted version of the site and read or change what they send.",
+      "fix": "Send the Strict-Transport-Security header on every HTTPS page.\nStrict-Transport-Security: max-age=31536000\nBrowsers remember this for a year, so first make sure HTTPS works on the whole site. Add \"; includeSubDomains\" only if every subdomain uses HTTPS as well.",
+      "references": [
+        {
+          "id": "OWASP A04:2025",
+          "title": "Cryptographic Failures",
+          "url": "https://top10.owasp.org/2025/A04_2025-Cryptographic_Failures/"
+        },
+        {
+          "id": "CWE-319",
+          "title": "Cleartext Transmission of Sensitive Information",
+          "url": "https://cwe.mitre.org/data/definitions/319.html"
+        }
+      ]
+    },
+    {
+      "id": "HEADERS-005-5b25b42f",
+      "rule_id": "HEADERS-005",
+      "check": "headers",
+      "title": "Other sites can show this site inside theirs",
+      "severity": "medium",
+      "confidence": "high",
+      "location": "https://localhost:8902/",
+      "evidence": [
+        {
+          "label": "Missing protection",
+          "value": "Neither X-Frame-Options nor a frame-ancestors rule was sent."
+        },
+        {
+          "label": "Pages affected",
+          "value": "3 of 3: /, /about, /login"
+        }
+      ],
+      "what": "Nothing stops another website from loading this site in an invisible frame.",
+      "why": "A trick site can place your real page, unseen, under its own buttons. Someone who thinks they are clicking the trick site is really clicking inside your app while logged in. This is called clickjacking.",
+      "fix": "Tell browsers not to show your site inside other sites.\nAdd frame-ancestors 'none' to your Content-Security-Policy header, or use 'self' if your own pages need to frame each other. This rule only works in a header, not in a meta tag. For very old browsers you can also send X-Frame-Options: DENY.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-1021",
+          "title": "Improper Restriction of Rendered UI Layers or Frames",
+          "url": "https://cwe.mitre.org/data/definitions/1021.html"
+        }
+      ]
+    },
+    {
+      "id": "HTTPS-001-1fde1105",
+      "rule_id": "HTTPS-001",
+      "check": "https",
+      "title": "The site also works without encryption",
+      "severity": "medium",
+      "confidence": "high",
+      "location": "http://localhost:8901/",
+      "evidence": [
+        {
+          "label": "Answer over plain HTTP",
+          "value": "Status 200, with no redirect to an https:// address."
+        }
+      ],
+      "what": "Someone who opens the http:// version of the address gets the site over an unencrypted connection, and isn't sent to the secure one.",
+      "why": "On a shared network, others can read everything sent over that connection, including passwords, and can change what the visitor sees.",
+      "fix": "Redirect every http:// address to its https:// version.\nMost hosting services do this for you or have an \"Always use HTTPS\" or \"Force HTTPS\" switch. If you run your own server, answer every plain HTTP request with a 301 or 308 redirect to https://.",
+      "references": [
+        {
+          "id": "OWASP A04:2025",
+          "title": "Cryptographic Failures",
+          "url": "https://top10.owasp.org/2025/A04_2025-Cryptographic_Failures/"
+        },
+        {
+          "id": "CWE-319",
+          "title": "Cleartext Transmission of Sensitive Information",
+          "url": "https://cwe.mitre.org/data/definitions/319.html"
+        }
+      ]
+    },
+    {
+      "id": "SECRETS-002-679be766",
+      "rule_id": "SECRETS-002",
+      "check": "secrets",
+      "title": "Test-mode secret key in public code: Stripe or Clerk test secret key",
+      "severity": "medium",
+      "confidence": "high",
+      "location": "https://localhost:8902/assets/app.js",
+      "evidence": [
+        {
+          "label": "Kind of key",
+          "value": "Stripe or Clerk test secret key"
+        },
+        {
+          "label": "Key (masked)",
+          "value": "sk_test_****4Key"
+        },
+        {
+          "label": "Name in the code",
+          "value": "stripeTest"
+        },
+        {
+          "label": "Found in",
+          "value": "https://localhost:8902/assets/app.js (line 3)"
+        }
+      ],
+      "what": "A secret key is in the public code. It's for the service's test mode, so it can't touch real money or customers.",
+      "why": "The key itself does limited harm. The bigger risk is the pattern: when you switch to live keys, the live secret will end up in the same public place.",
+      "fix": "Move this key to your server before you go live.\nKeep it in an environment variable on the server, and have your front end ask your server to do the work. Then replace the test key as well.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-798",
+          "title": "Use of Hard-coded Credentials",
+          "url": "https://cwe.mitre.org/data/definitions/798.html"
+        }
+      ]
+    },
+    {
+      "id": "COOKIES-001-485f4c6e",
+      "rule_id": "COOKIES-001",
+      "check": "cookies",
+      "title": "Login cookie can be sent without encryption: session_id",
+      "severity": "medium",
+      "confidence": "medium",
+      "location": "https://localhost:8902/",
+      "evidence": [
+        {
+          "label": "Cookie",
+          "value": "Set-Cookie: session_id=****; Path=/"
+        }
+      ],
+      "what": "The cookie that seems to keep people logged in isn't marked Secure, so the browser may also send it over plain HTTP.",
+      "why": "On a shared network, someone could see the cookie as it goes by and use it to enter that person's account without a password.",
+      "fix": "Add the Secure flag where your app sets this cookie.\nSet-Cookie: name=value; Path=/; Secure; HttpOnly; SameSite=Lax\nIf a login service or framework sets the cookie for you, look for a \"secure cookies\" setting.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-614",
+          "title": "Sensitive Cookie in HTTPS Session Without 'Secure' Attribute",
+          "url": "https://cwe.mitre.org/data/definitions/614.html"
+        }
+      ]
+    },
+    {
+      "id": "COOKIES-002-6740901f",
+      "rule_id": "COOKIES-002",
+      "check": "cookies",
+      "title": "Scripts can read the login cookie: session_id",
+      "severity": "medium",
+      "confidence": "medium",
+      "location": "https://localhost:8902/",
+      "evidence": [
+        {
+          "label": "Cookie",
+          "value": "Set-Cookie: session_id=****; Path=/"
+        }
+      ],
+      "what": "The cookie that seems to keep people logged in can be read by any JavaScript on the page.",
+      "why": "If a bad script ever runs on your site, even through an add-on you installed, it can copy this cookie and use it to enter people's accounts.",
+      "fix": "Add the HttpOnly flag where your app sets this cookie.\nSet-Cookie: name=value; Path=/; Secure; HttpOnly; SameSite=Lax\nSome login libraries, such as Supabase in the browser, need to read their own cookie. In that case a strong Content Security Policy matters even more.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-1004",
+          "title": "Sensitive Cookie Without 'HttpOnly' Flag",
+          "url": "https://cwe.mitre.org/data/definitions/1004.html"
+        }
+      ]
+    },
+    {
+      "id": "SECRETS-004-fc76ee74",
+      "rule_id": "SECRETS-004",
+      "check": "secrets",
+      "title": "This might be a secret key: adminSecret",
+      "severity": "medium",
+      "confidence": "low",
+      "location": "https://localhost:8902/assets/app.js",
+      "evidence": [
+        {
+          "label": "Kind of key",
+          "value": "Unknown key"
+        },
+        {
+          "label": "Key (masked)",
+          "value": "****1QeA"
+        },
+        {
+          "label": "Name in the code",
+          "value": "adminSecret"
+        },
+        {
+          "label": "Found in",
+          "value": "https://localhost:8902/assets/app.js (line 9)"
+        }
+      ],
+      "what": "Something in the public code is named like a secret and looks random. WAPT can't tell which service it belongs to.",
+      "why": "If it is a secret, anyone who visits the site can copy and use it. Some keys are meant to be public, so this needs a person to look at it.",
+      "fix": "Find out what this value is for.\nLook it up in the documentation of the service it belongs to. If it's described as public, publishable or client-side, you can leave it. If not, replace it and move the new one to your server.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-798",
+          "title": "Use of Hard-coded Credentials",
+          "url": "https://cwe.mitre.org/data/definitions/798.html"
+        }
+      ]
+    },
+    {
+      "id": "FILES-004-b6e6390a",
+      "rule_id": "FILES-004",
+      "check": "files",
+      "title": "Your original source code can be read",
+      "severity": "low",
+      "confidence": "high",
+      "location": "https://localhost:8902/assets/app.js.map",
+      "evidence": [
+        {
+          "label": "Source maps found",
+          "value": "https://localhost:8902/assets/app.js.map"
+        }
+      ],
+      "what": "The site publishes source maps, which turn its compressed JavaScript back into the code you wrote, comments included.",
+      "why": "Front-end code is never really secret, so this isn't a break-in by itself. It does make it much easier to study how your app works and to find other mistakes.",
+      "fix": "Turn off source maps for the public version of your site.\nIn Vite, set build.sourcemap to false. In Next.js, leave productionBrowserSourceMaps off. If an error-tracking service needs them, upload them to that service and don't publish them.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-540",
+          "title": "Inclusion of Sensitive Information in Source Code",
+          "url": "https://cwe.mitre.org/data/definitions/540.html"
+        }
+      ]
+    },
+    {
+      "id": "HEADERS-006-45510961",
+      "rule_id": "HEADERS-006",
+      "check": "headers",
+      "title": "Browsers may guess file types",
+      "severity": "low",
+      "confidence": "high",
+      "location": "https://localhost:8902/",
+      "evidence": [
+        {
+          "label": "Missing header",
+          "value": "The X-Content-Type-Options header was not sent."
+        },
+        {
+          "label": "Pages affected",
+          "value": "3 of 3: /, /about, /login"
+        }
+      ],
+      "what": "The site doesn't tell browsers to trust the file types it sends.",
+      "why": "Without this, a browser may treat a file as something it isn't. If your app lets people upload files, one made to look harmless could be run as a script.",
+      "fix": "Send this header on every answer, including files and API calls.\nX-Content-Type-Options: nosniff",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-693",
+          "title": "Protection Mechanism Failure",
+          "url": "https://cwe.mitre.org/data/definitions/693.html"
+        }
+      ]
+    },
+    {
+      "id": "COOKIES-003-752ead2c",
+      "rule_id": "COOKIES-003",
+      "check": "cookies",
+      "title": "Other sites can use the login cookie: session_id",
+      "severity": "low",
+      "confidence": "medium",
+      "location": "https://localhost:8902/",
+      "evidence": [
+        {
+          "label": "Cookie",
+          "value": "Set-Cookie: session_id=****; Path=/"
+        }
+      ],
+      "what": "The cookie that seems to keep people logged in doesn't limit which websites can cause it to be sent.",
+      "why": "Another website could make a visitor's browser send requests to your app as that logged-in visitor. This is called cross-site request forgery. Some browsers limit this by themselves, but not all of them do.",
+      "fix": "Add SameSite=Lax where your app sets this cookie.\nSet-Cookie: name=value; Path=/; Secure; HttpOnly; SameSite=Lax\nUse SameSite=None only if your app really has to work inside other websites.",
+      "references": [
+        {
+          "id": "OWASP A01:2025",
+          "title": "Broken Access Control",
+          "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"
+        },
+        {
+          "id": "CWE-1275",
+          "title": "Sensitive Cookie with Improper SameSite Attribute",
+          "url": "https://cwe.mitre.org/data/definitions/1275.html"
+        }
+      ]
+    },
+    {
+      "id": "CORS-003-a60397e5",
+      "rule_id": "CORS-003",
+      "check": "cors",
+      "title": "Any website can read this API's public answers",
+      "severity": "low",
+      "confidence": "medium",
+      "location": "https://localhost:8902/api/status",
+      "evidence": [
+        {
+          "label": "Test",
+          "value": "Sent: Origin: https://wapt-cors-check.example\nGot back: Access-Control-Allow-Origin: *"
+        },
+        {
+          "label": "Addresses affected",
+          "value": "https://localhost:8902/api/status"
+        }
+      ],
+      "what": "Every website may read what this API sends to someone who isn't logged in.",
+      "why": "That's fine for data meant for everyone. It's a problem if the API returns anything private, or if it relies on only being reachable from a certain network.",
+      "fix": "Decide whether this API is meant for other websites.\nIf it is, you can leave this as it is. If only your own site uses it, remove the Access-Control-Allow-Origin header.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-942",
+          "title": "Permissive Cross-domain Security Policy with Untrusted Domains",
+          "url": "https://cwe.mitre.org/data/definitions/942.html"
+        }
+      ]
+    },
+    {
+      "id": "SECRETS-003-da921340",
+      "rule_id": "SECRETS-003",
+      "check": "secrets",
+      "title": "Google API key may need restrictions",
+      "severity": "low",
+      "confidence": "medium",
+      "location": "https://localhost:8902/assets/app.js",
+      "evidence": [
+        {
+          "label": "Kind of key",
+          "value": "Google API key"
+        },
+        {
+          "label": "Key (masked)",
+          "value": "AIza****emo7"
+        },
+        {
+          "label": "Name in the code",
+          "value": "mapsKey"
+        },
+        {
+          "label": "Found in",
+          "value": "https://localhost:8902/assets/app.js (line 6)"
+        }
+      ],
+      "what": "A Google API key is in the public code. That's normal for Firebase and Google Maps, but only if the key is locked down.",
+      "why": "Without limits, other people can use your key on their own sites and the bill goes to you. If the same key also works for a paid service such as Gemini, it could be used for that too.",
+      "fix": "Check the limits on this key in the Google Cloud console.\nUnder \"APIs & Services\", then \"Credentials\", limit the key to your website's address and to only the services this site uses. For Firebase, also check your database security rules. Keys for Gemini belong on your server.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-200",
+          "title": "Exposure of Sensitive Information to an Unauthorized Actor",
+          "url": "https://cwe.mitre.org/data/definitions/200.html"
+        }
+      ]
+    },
+    {
+      "id": "COOKIES-004-2522ee34",
+      "rule_id": "COOKIES-004",
+      "check": "cookies",
+      "title": "Cookie is missing safety flags: theme",
+      "severity": "info",
+      "confidence": "high",
+      "location": "https://localhost:8902/",
+      "evidence": [
+        {
+          "label": "Cookie",
+          "value": "Set-Cookie: theme=****; Path=/; SameSite=Lax"
+        }
+      ],
+      "what": "This cookie doesn't look like a login cookie, but it's missing one or more of the usual safety flags.",
+      "why": "If it only remembers something like a color theme, the risk is close to zero. If it holds anything private, treat this as more serious.",
+      "fix": "Add Secure and SameSite=Lax unless you have a reason not to.\nIf the cookie holds anything private, add HttpOnly as well.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-614",
+          "title": "Sensitive Cookie in HTTPS Session Without 'Secure' Attribute",
+          "url": "https://cwe.mitre.org/data/definitions/614.html"
+        },
+        {
+          "id": "CWE-1275",
+          "title": "Sensitive Cookie with Improper SameSite Attribute",
+          "url": "https://cwe.mitre.org/data/definitions/1275.html"
+        }
+      ]
+    },
+    {
+      "id": "HEADERS-007-b3f0509f",
+      "rule_id": "HEADERS-007",
+      "check": "headers",
+      "title": "No referrer policy is set",
+      "severity": "info",
+      "confidence": "high",
+      "location": "https://localhost:8902/",
+      "evidence": [
+        {
+          "label": "Missing header",
+          "value": "The Referrer-Policy header was not sent."
+        },
+        {
+          "label": "Pages affected",
+          "value": "3 of 3: /, /about, /login"
+        }
+      ],
+      "what": "The site doesn't say how much of a page's address to share when a visitor follows a link to another site.",
+      "why": "Current browsers use a safe setting by themselves, so the risk is small. Setting it yourself protects people on older browsers and makes your choice clear.",
+      "fix": "Send a Referrer-Policy header so that full addresses stay private.\nReferrer-Policy: strict-origin-when-cross-origin",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-200",
+          "title": "Exposure of Sensitive Information to an Unauthorized Actor",
+          "url": "https://cwe.mitre.org/data/definitions/200.html"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "pages": [
+      "https://localhost:8902/",
+      "https://localhost:8902/about",
+      "https://localhost:8902/login"
+    ],
+    "scripts": [
+      "https://localhost:8902/assets/app.js"
+    ],
+    "notes": [],
+    "requests_sent": 19
+  }
+}

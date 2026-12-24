@@ -1,0 +1,187 @@
+# Decisions
+
+Choices made while building WAPT, with the reason for each. The newest step is at the bottom.
+
+## Step 1: foundation
+
+- **The engine sends its own HTTP requests with Python's standard library.** An HTTP package
+  would hide redirects, DNS lookups and proxies, and those are the parts the safety rules need
+  to control. All network code is in one file, `client.py`, and a test fails if any other
+  engine file opens a connection.
+- **The engine has two dependencies.** `dnspython` is needed because Python can't read DNS TXT
+  records by itself. `certifi` gives Windows and Mac the same list of trusted certificates.
+- **`localhost` and `127.0.0.1` count as different hosts.** Only `localhost` is in the shipped
+  scope file, so use `http://localhost:3000` and not `http://127.0.0.1:3000`. Exact matching is
+  easier to trust than a list of aliases. Wildcards aren't allowed for the same reason.
+- **The scan stays on the target's port.** Being allowed to scan `localhost` shouldn't mean a link
+  can lead WAPT into a different app on another port. Sites that aren't local may also use 80 and 443.
+- **A site name that points to a private network address is refused**, even with a token. This means
+  WAPT can't scan another machine on your home network.
+- **The ownership token is checked in DNS first**, because that involves no contact with the site.
+  If it isn't there, the token file is the only thing requested until it's proved.
+- **The scope file can lower the limits freely but can't go past fixed maximums**: 10 requests a
+  second, 30 seconds, 500 requests and 25 pages.
+- **WAPT follows links to at most 10 pages.** It skips links that have a query string or an
+  action word such as `delete` or `logout` in the path, since some apps wrongly change data on a
+  plain visit.
+- **No logging in.** Checks see only what a logged-out visitor sees.
+- **Masked keys keep their type prefix and last 4 characters**, such as `sk_live_****a1b2`, so you
+  can tell which key to replace. Short ones and passwords are hidden completely.
+- **A scan that can't reach the site is still saved**, with the status "failed" and every check
+  marked "Couldn't check". A scan that is refused is not saved.
+
+## Step 2: demo apps
+
+- **The demo apps run over HTTPS with a throwaway certificate** made each time they start.
+  Several mistakes, such as a missing HSTS header, can only be shown over HTTPS. The certificate
+  lives in a temporary folder that is deleted afterwards, and nothing is added to your computer's
+  trusted certificates, so a browser will warn you if you open the HTTPS address. This needs the
+  `cryptography` package, which only the demo uses.
+- **WAPT accepts an extra certificate only for this computer.** For every other site, an
+  untrusted certificate means the scan stops with "couldn't check".
+- **The fixed demo app answers every unknown address with its home page and status 200**, like many
+  single-page apps. A scanner that trusts status codes would wrongly report `/.env` there.
+- **The fake keys are assembled when the demo runs.** Nothing key-shaped is stored in the repo,
+  so GitHub's secret scanning has nothing to block.
+
+## Step 3: security headers
+
+- **A header that's missing on ten pages is one finding, not ten.** The evidence lists every page.
+- **A report-only policy counts as missing**, since it blocks nothing. A policy in a meta tag
+  counts, but it can't stop framing, because browsers ignore that part.
+- **A missing referrer policy is only "info"**, because current browsers use a safe setting anyway.
+- **HSTS is left out on plain-HTTP targets**, with a note saying so, because it only works over HTTPS.
+
+## Step 4: exposed files
+
+- **The list is short: eight fixed addresses, plus source maps.** Each has a test for its content, and
+  only the first 16 KB is read, so WAPT recognises a leaked database without downloading it.
+- **`.env` findings list setting names and never their values.**
+- **"Blocked" (403) counts as not exposed. A server error counts as "couldn't check".**
+- **Every pattern that searches text from a scanned site has a length limit.** While testing I found that
+  my first masking pattern took over a second on 5,000 characters, so a hostile page could have
+  stalled the scanner. It's fixed, and a test covers it.
+
+## Step 5: cookies and HTTPS
+
+- **Cookies are judged by their name.** Names like `session` or `auth_token` get the full set of rules
+  with "medium" confidence. Others get one "info" finding, because a color theme cookie isn't a risk.
+- **Cookie values are never stored**, and neither is the expiry date, which would make two scans differ.
+- **On `http://localhost` the Secure flag isn't judged and the redirect check says "Doesn't apply"**,
+  since that is how apps normally run during development. The published site gets both checks.
+- **A closed HTTP port passes the redirect check. A port that times out is "couldn't check".**
+
+## Step 6: secrets in front-end code
+
+- **Keys that are meant to be public are a note, not a finding.** That covers Stripe `pk_`, the Supabase anon
+  key and a few others, so a well-built app stays quiet.
+- **Supabase's two key types look the same, so WAPT reads the role inside the key.** `service_role`
+  is a critical finding and `anon` is fine. This happens on your computer and nothing is sent anywhere.
+- **Google keys are "low", with advice to check their limits.** The same format is used for Firebase
+  (fine in public) and for paid services (not fine), and only the owner can see which.
+- **Unknown random values are "medium" severity with "low" confidence**, and only when the name also
+  sounds secret. Guessing from randomness alone would flood the report.
+- **Scripts from other hosts aren't read**, since WAPT stays on your site. A note says so.
+
+## Step 7: CORS
+
+- **The test is an ordinary GET with an `Origin` header**, exactly what a browser would send. Up to 10 API
+  addresses are tested, taken from the site's own code, and names that sound like actions are skipped.
+- **`Access-Control-Allow-Origin: *` on ordinary pages isn't reported**, because several hosts send it for
+  every static file. On an API it's "low".
+- **`*` together with credentials isn't treated as a leak of logged-in data**, because browsers refuse
+  that combination.
+
+## Step 8: the API
+
+- **There is no option to listen on another address.** It's 127.0.0.1 only, so nobody else on your
+  network can reach it.
+- **Requests from other sites are refused in three ways**: the `Host` header, the `Origin` header, and the
+  browser's own `Sec-Fetch-Site` label. The last one also blocks other apps running on
+  localhost, which browsers treat as the same "site".
+- **Every request that isn't a plain read needs the session token**, not only "start a scan". The token is
+  new each time WAPT starts. The dashboard gets it from `/api/session`, which other websites can't read.
+- **One scan runs at a time**, so two scans can't add up to more traffic than the rate limit allows.
+- **The API only passes an address to the engine.** It has no setting for the scope file, limits or
+  ownership, so it can't get around them.
+- **The API also serves `/plain`** (step 10), since the pages belong together and it's the fallback
+  until the dashboard exists.
+
+## Step 9: the dashboard
+
+- **The look comes from road signs**, which already solve this problem: say how serious something is, in a word
+  and a color, to someone in a hurry. The scan summary is laid out like a highway distance sign.
+- **Overpass is the typeface.** It's free, based on US highway lettering, and bundled with the dashboard. Nothing
+  loads from another website.
+- **React and React DOM are the only packages in the finished dashboard.** Pages switch with a few lines of code
+  instead of a router package.
+- **The built dashboard is committed**, in `src/wapt/web`, so starting it needs Python only. A test
+  fails if the built files fall behind the source.
+- **On a local site the dashboard asks for a port**, unless the scope file gives a `url`.
+- **There are no automated browser tests in the repo.** I tested the dashboard by hand in Chromium at
+  desktop and phone sizes, because adding a browser test tool would be a large dependency.
+
+## Step 10: plain view
+
+- **If WAPT stops, results already on screen stay readable** under a message that says how to restart it and which
+  folder holds the saved reports. The page recovers by itself once WAPT is back.
+
+## Step 11: WAPT scans itself
+
+- **I left the security headers off the API in step 8 on purpose**, so that this scan would be a real test.
+  WAPT found four problems: no Content Security Policy, no frame protection, no `nosniff`, and
+  no referrer policy. All four are fixed. The before and after reports are in `examples/`.
+- **Self-scan starts the dashboard with an empty results folder**, so saved scans can't change the outcome.
+- **Saved reports are served with a slightly looser style rule than the dashboard**, because their styles are inside
+  the page. Scripts are blocked completely there.
+
+## Step 12: source code mode
+
+- **Everything it reports has low confidence and is labeled "Needs a look".** It matches words. It doesn't
+  understand code, so it can be wrong in both directions.
+- **It only reads files.** It never runs the project's code and never uses the network. It skips tests, built
+  files, installed packages and links to other folders.
+- **It only runs from the command line** (`python -m wapt source <folder>`). If the API accepted a folder, a web
+  page might find a way to make it read any file on your computer. Results do show up in the dashboard.
+- **Routes it knows:** Next.js, Express, Fastify, Hono, Flask and FastAPI. Other frameworks get "Doesn't apply",
+  with a note naming the ones it knows.
+- **Routes with public-sounding names** (login, health, webhook and so on) aren't reported, and the report lists them.
+- **If Next.js middleware mentions logins, the login check is skipped with a note**, because WAPT can't tell which
+  routes the middleware covers. It isn't shown as a pass.
+- **Row-level security is only checked in Supabase projects**, where browsers can reach the database directly.
+  A Supabase project with no SQL files gets "Couldn't check".
+- **Outdated packages are compared with a list that ships with WAPT**, so results don't change from one day to the
+  next and your package list isn't sent anywhere. The list has high and critical problems for 69 common
+  packages, from [OSV](https://osv.dev), dated 2026-12-23. It gets old: `python tools/update_advisories.py` downloads
+  a new one. `npm audit` and `pip-audit` cover far more.
+- **It reads** `package-lock.json`, `package.json`, `requirements.txt`, `uv.lock` and `poetry.lock`. Yarn, pnpm
+  and Bun lock files are named in the report as not read.
+- **Testing with deliberately strange files found slow spots**: two search patterns, and the report loading
+  every rule again for each finding. All are fixed, and a timing test guards against them.
+
+## Wrapping up
+
+- **I added a GitHub workflow you didn't ask for**, `.github/workflows/tests.yml`. It runs the tests on Windows, Mac and
+  Linux, because I built this on Linux and had no other way to test the rest. It only runs on pull requests or by
+  hand, since private repos have limited free minutes. Delete the file if you don't want it.
+- **The examples come from the demo apps, WAPT's own dashboard and a made-up project.** No website on the internet
+  was scanned.
+- **GitGuardian, which is connected to your GitHub, flagged five "secrets" in the pull request.** All five are invented
+  test values and none has ever worked. They're now put together at run time, like the demo's other fake keys. The old
+  commits still contain them, so the alert stays until you mark it as a false positive in GitGuardian. I didn't
+  rewrite the history or dismiss the alert, because that's your call.
+
+## Not finished or not tested
+
+No step was skipped. These parts have limits you should know about:
+
+- **Mac hasn't been tested.** GitHub had no free Mac machine on December 23, so that job never started. All 384 tests,
+  the demo and the self-scan passed on Windows and Linux. To try Mac again, open the Actions tab on GitHub, open the
+  latest "Tests" run and choose "Re-run failed jobs".
+- **Scanning a real site online hasn't been tried**, because I was told not to scan any. The ownership token, DNS lookup
+  and address checks are tested with stand-ins only. Try your own site carefully the first time.
+- **The dashboard has only been looked at in Chromium.** Firefox and Safari haven't been tried.
+- **Dashboard behavior has no automated browser tests.** I checked it by hand. The API behind it does have tests.
+- **Source code mode was tried on small sample projects and on WAPT itself**, not on a large real app. Expect some
+  false alarms and some misses.
+- **The older version of this tool wasn't used.** Nothing here is based on it.

@@ -1,0 +1,60 @@
+# Cookies. Rules 001 to 003 are about cookies whose name suggests they keep someone logged in.
+
+[[rule]]
+id = "COOKIES-001"
+check = "cookies"
+title = "Login cookie can be sent without encryption"
+severity = "medium"
+confidence = "medium"
+trigger = "A cookie with a login-like name (such as session, sid, auth, token or jwt) is set without the Secure flag. Not checked for local sites on plain HTTP."
+what = "The cookie that seems to keep people logged in isn't marked Secure, so the browser may also send it over plain HTTP."
+why = "On a shared network, someone could see the cookie as it goes by and use it to enter that person's account without a password."
+fix = """
+Add the Secure flag where your app sets this cookie.
+Set-Cookie: name=value; Path=/; Secure; HttpOnly; SameSite=Lax
+If a login service or framework sets the cookie for you, look for a "secure cookies" setting."""
+references = ["OWASP A02:2025", "CWE-614"]
+
+[[rule]]
+id = "COOKIES-002"
+check = "cookies"
+title = "Scripts can read the login cookie"
+severity = "medium"
+confidence = "medium"
+trigger = "A cookie with a login-like name is set without the HttpOnly flag."
+what = "The cookie that seems to keep people logged in can be read by any JavaScript on the page."
+why = "If a bad script ever runs on your site, even through an add-on you installed, it can copy this cookie and use it to enter people's accounts."
+fix = """
+Add the HttpOnly flag where your app sets this cookie.
+Set-Cookie: name=value; Path=/; Secure; HttpOnly; SameSite=Lax
+Some login libraries, such as Supabase in the browser, need to read their own cookie. In that case a strong Content Security Policy matters even more."""
+references = ["OWASP A02:2025", "CWE-1004"]
+
+[[rule]]
+id = "COOKIES-003"
+check = "cookies"
+title = "Other sites can use the login cookie"
+severity = "low"
+confidence = "medium"
+trigger = "A cookie with a login-like name is set with no SameSite flag, an invalid one, or SameSite=None."
+what = "The cookie that seems to keep people logged in doesn't limit which websites can cause it to be sent."
+why = "Another website could make a visitor's browser send requests to your app as that logged-in visitor. This is called cross-site request forgery. Some browsers limit this by themselves, but not all of them do."
+fix = """
+Add SameSite=Lax where your app sets this cookie.
+Set-Cookie: name=value; Path=/; Secure; HttpOnly; SameSite=Lax
+Use SameSite=None only if your app really has to work inside other websites."""
+references = ["OWASP A01:2025", "CWE-1275"]
+
+[[rule]]
+id = "COOKIES-004"
+check = "cookies"
+title = "Cookie is missing safety flags"
+severity = "info"
+confidence = "high"
+trigger = "A cookie without a login-like name is set without Secure (except on local sites on plain HTTP) or without SameSite."
+what = "This cookie doesn't look like a login cookie, but it's missing one or more of the usual safety flags."
+why = "If it only remembers something like a color theme, the risk is close to zero. If it holds anything private, treat this as more serious."
+fix = """
+Add Secure and SameSite=Lax unless you have a reason not to.
+If the cookie holds anything private, add HttpOnly as well."""
+references = ["OWASP A02:2025", "CWE-614", "CWE-1275"]

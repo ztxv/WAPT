@@ -1,0 +1,237 @@
+{
+  "format": "wapt-result",
+  "format_version": "1.0",
+  "tool": {
+    "name": "WAPT",
+    "version": "0.1.0",
+    "rules_version": "1"
+  },
+  "scan": {
+    "id": "20261223-192515-06e515",
+    "mode": "web",
+    "target": "http://localhost:8786/",
+    "status": "complete",
+    "error": null,
+    "started_at": "2026-12-23T19:25:11+00:00",
+    "finished_at": "2026-12-23T19:25:15+00:00"
+  },
+  "summary": {
+    "total": 4,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 2,
+      "low": 1,
+      "info": 1
+    },
+    "top_fixes": [
+      "HEADERS-001-4698dc2b",
+      "HEADERS-005-50836467",
+      "HEADERS-006-44e10b1d"
+    ]
+  },
+  "checks": [
+    {
+      "id": "headers",
+      "title": "Security headers",
+      "status": "findings",
+      "problems": [],
+      "notes": [
+        "The always-use-HTTPS header (HSTS) wasn't checked, because it only works over HTTPS."
+      ]
+    },
+    {
+      "id": "files",
+      "title": "Exposed files",
+      "status": "passed",
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "status": "passed",
+      "problems": [],
+      "notes": [
+        "No cookies were set on the pages WAPT saw. Cookies set after logging in weren't checked."
+      ]
+    },
+    {
+      "id": "https",
+      "title": "HTTP to HTTPS redirect",
+      "status": "not_applicable",
+      "problems": [],
+      "notes": [
+        "This is a local address, and apps under development often have no HTTPS. Scan the published site to check this."
+      ]
+    },
+    {
+      "id": "secrets",
+      "title": "Secrets in front-end code",
+      "status": "passed",
+      "problems": [],
+      "notes": []
+    },
+    {
+      "id": "cors",
+      "title": "Access from other websites (CORS)",
+      "status": "passed",
+      "problems": [],
+      "notes": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "HEADERS-001-4698dc2b",
+      "rule_id": "HEADERS-001",
+      "check": "headers",
+      "title": "No Content Security Policy",
+      "severity": "medium",
+      "confidence": "high",
+      "location": "http://localhost:8786/",
+      "evidence": [
+        {
+          "label": "Missing header",
+          "value": "The Content-Security-Policy header was not sent."
+        },
+        {
+          "label": "Pages affected",
+          "value": "1 of 2: /"
+        }
+      ],
+      "what": "The site doesn't tell the browser which scripts are allowed to run on its pages.",
+      "why": "If someone manages to slip their own script into a page, for example through a comment box, nothing stops it from running. A Content Security Policy is the safety net that blocks scripts you didn't approve.",
+      "fix": "Send a Content-Security-Policy header that only allows scripts from your own site.\nA good starting point is:\nContent-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'\nAdd other addresses only when something you use needs them. To test safely first, send the same value as Content-Security-Policy-Report-Only and look for messages in the browser's console.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-693",
+          "title": "Protection Mechanism Failure",
+          "url": "https://cwe.mitre.org/data/definitions/693.html"
+        },
+        {
+          "id": "CWE-79",
+          "title": "Cross-site Scripting",
+          "url": "https://cwe.mitre.org/data/definitions/79.html"
+        }
+      ]
+    },
+    {
+      "id": "HEADERS-005-50836467",
+      "rule_id": "HEADERS-005",
+      "check": "headers",
+      "title": "Other sites can show this site inside theirs",
+      "severity": "medium",
+      "confidence": "high",
+      "location": "http://localhost:8786/",
+      "evidence": [
+        {
+          "label": "Missing protection",
+          "value": "Neither X-Frame-Options nor a frame-ancestors rule was sent."
+        },
+        {
+          "label": "Pages affected",
+          "value": "2 of 2: /, /plain"
+        }
+      ],
+      "what": "Nothing stops another website from loading this site in an invisible frame.",
+      "why": "A trick site can place your real page, unseen, under its own buttons. Someone who thinks they are clicking the trick site is really clicking inside your app while logged in. This is called clickjacking.",
+      "fix": "Tell browsers not to show your site inside other sites.\nAdd frame-ancestors 'none' to your Content-Security-Policy header, or use 'self' if your own pages need to frame each other. This rule only works in a header, not in a meta tag. For very old browsers you can also send X-Frame-Options: DENY.",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-1021",
+          "title": "Improper Restriction of Rendered UI Layers or Frames",
+          "url": "https://cwe.mitre.org/data/definitions/1021.html"
+        }
+      ]
+    },
+    {
+      "id": "HEADERS-006-44e10b1d",
+      "rule_id": "HEADERS-006",
+      "check": "headers",
+      "title": "Browsers may guess file types",
+      "severity": "low",
+      "confidence": "high",
+      "location": "http://localhost:8786/",
+      "evidence": [
+        {
+          "label": "Missing header",
+          "value": "The X-Content-Type-Options header was not sent."
+        },
+        {
+          "label": "Pages affected",
+          "value": "2 of 2: /, /plain"
+        }
+      ],
+      "what": "The site doesn't tell browsers to trust the file types it sends.",
+      "why": "Without this, a browser may treat a file as something it isn't. If your app lets people upload files, one made to look harmless could be run as a script.",
+      "fix": "Send this header on every answer, including files and API calls.\nX-Content-Type-Options: nosniff",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-693",
+          "title": "Protection Mechanism Failure",
+          "url": "https://cwe.mitre.org/data/definitions/693.html"
+        }
+      ]
+    },
+    {
+      "id": "HEADERS-007-d2d86559",
+      "rule_id": "HEADERS-007",
+      "check": "headers",
+      "title": "No referrer policy is set",
+      "severity": "info",
+      "confidence": "high",
+      "location": "http://localhost:8786/",
+      "evidence": [
+        {
+          "label": "Missing header",
+          "value": "The Referrer-Policy header was not sent."
+        },
+        {
+          "label": "Pages affected",
+          "value": "1 of 2: /"
+        }
+      ],
+      "what": "The site doesn't say how much of a page's address to share when a visitor follows a link to another site.",
+      "why": "Current browsers use a safe setting by themselves, so the risk is small. Setting it yourself protects people on older browsers and makes your choice clear.",
+      "fix": "Send a Referrer-Policy header so that full addresses stay private.\nReferrer-Policy: strict-origin-when-cross-origin",
+      "references": [
+        {
+          "id": "OWASP A02:2025",
+          "title": "Security Misconfiguration",
+          "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+        },
+        {
+          "id": "CWE-200",
+          "title": "Exposure of Sensitive Information to an Unauthorized Actor",
+          "url": "https://cwe.mitre.org/data/definitions/200.html"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "pages": [
+      "http://localhost:8786/",
+      "http://localhost:8786/plain"
+    ],
+    "scripts": [
+      "http://localhost:8786/assets/index-D0str7IG.js"
+    ],
+    "notes": [],
+    "requests_sent": 24
+  }
+}
