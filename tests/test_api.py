@@ -1,12 +1,16 @@
+import contextlib
 import json
+import time
 
 import pytest
 from fastapi.testclient import TestClient
 from helpers import HTML, serve, settings_for
 
+from wapt import ownership
 from wapt.api.app import ADDRESS, create_app, make_server
 from wapt.api.guard import TOKEN_HEADER
 from wapt.cli import main
+from wapt.engine import run_scan
 from wapt.errors import WaptError
 from wapt.storage import scan_folder
 
@@ -29,6 +33,12 @@ def api(tmp_path, web):
     client.guard = app
     client.jobs = app.app.state.jobs
     return client
+
+
+@pytest.fixture
+def site():
+    with serve({"/": (200, HTML, "<h1>Hi</h1>")}) as web:
+        yield f"http://localhost:{web.port}/"
 
 
 def start(api, address, **headers):
@@ -97,22 +107,147 @@ def test_the_api_cannot_get_around_the_scope_file(api, address):
     assert api.get("/api/scans").json()["scans"] == []
 
 
+def api_for(tmp_path, web, *hosts):
+    app = create_app(settings_for(tmp_path, *hosts, extra="[limits]\nrequests_per_second = 10\n"), 8787, web)
+    client = TestClient(app, base_url=BASE)
+    client.guard, client.jobs = app, app.app.state.jobs
+    return client
+
+
 def test_the_api_cannot_get_around_ownership(tmp_path, web, monkeypatch):
     monkeypatch.setattr("socket.getaddrinfo", lambda *a, **k: pytest.fail("no lookups before the token exists"))
-    app = create_app(settings_for(tmp_path, "myapp.example"), 8787, web)
-    api = TestClient(app, base_url=BASE)
-    api.guard, api.jobs = app, app.app.state.jobs
+    api = api_for(tmp_path, web, "myapp.example")
+    reply = start(api, "https://myapp.example/")
+    assert reply.status_code == 403 and reply.json()["reason"] == "not_proven"
+    # Even if the note that a site was proven is wrong, the engine looks for the token itself.
+    ownership.remember_proof(tmp_path / "tokens.json", "myapp.example", "a file")
     job = api.get(f"/api/scans/{run(api, 'https://myapp.example/')}/progress").json()
-    assert job["state"] == "refused" and "python -m wapt token myapp.example" in job["message"]
+    assert job["state"] == "refused" and job["reason"] == "not_proven" and "wapt token myapp.example" in job["message"]
+    assert api.get("/api/scope").json()["sites"][0]["proven"] is False
 
 
-def test_nothing_in_the_api_can_change_the_scope_file(api, tmp_path):
+# -- adding sites --------------------------------------------------------------------------
+
+
+def send(api, method, path, body=None, token=True):
+    headers = {TOKEN_HEADER: api.guard.token} if token else {}
+    return api.request(method, path, json=body, headers=headers)
+
+
+CHANGES = [
+    ("POST", "/api/sites", {"address": "https://new.example/"}), ("DELETE", "/api/sites/myapp.example", None),
+    ("POST", "/api/sites/myapp.example/check", None), ("PUT", "/api/settings", {"usual_scan": "deep"}),
+    ("DELETE", "/api/scans/20260101-000000-abcdef", None), ("POST", "/api/scans/20260101-000000-abcdef/restore", None),
+    ("POST", "/api/scans", {"address": "http://localhost:1/"}),
+]  # fmt: skip
+
+
+def everything_in(folder):
+    return {str(path): path.read_bytes() for path in folder.rglob("*") if path.is_file()}
+
+
+@pytest.mark.parametrize("method, path, body", CHANGES)
+def test_every_change_needs_the_session_token_and_the_right_origin(tmp_path, web, method, path, body):
+    api = api_for(tmp_path, web, "localhost", "myapp.example")
+    folder = tmp_path / "scans" / "20260101-000000-abcdef"
+    folder.mkdir(parents=True)
+    (folder / "result.json").write_text("{}", "utf-8")
+    before = everything_in(tmp_path)
+    assert send(api, method, path, body, token=False).status_code == 403
+    for name, value in (("Origin", "https://evil.test"), ("Sec-Fetch-Site", "cross-site"), ("Host", "evil.test")):
+        headers = {TOKEN_HEADER: api.guard.token, name: value}
+        assert api.request(method, path, json=body, headers=headers).status_code == 403
+    assert everything_in(tmp_path) == before
+
+
+def test_that_list_of_changes_is_complete(api):
+    routes = {
+        (method, route.path) for route in api.guard.app.routes for method in getattr(route, "methods", None) or () if method not in ("GET", "HEAD")
+    }
+    assert len(routes) == len(CHANGES)
+
+
+def test_a_site_is_added_as_not_proven_and_cannot_be_scanned_yet(api, tmp_path):
     before = (tmp_path / "scope.toml").read_text("utf-8")
-    for method in ("post", "put", "patch", "delete"):
-        reply = getattr(api, method)("/api/scope", headers={TOKEN_HEADER: api.guard.token})
-        assert reply.status_code == 405
+    assert start(api, "my-new-app.example").json()["reason"] == "not_in_scope"
+    reply = send(api, "POST", "/api/sites", {"address": "my-new-app.example"})
+    assert reply.status_code == 201 and reply.json()["proven"] is False
+    token = json.loads((tmp_path / "tokens.json").read_text("utf-8"))["my-new-app.example"]
+    assert token in reply.json()["file"]["text"] and token in reply.json()["dns"]["value"]
+    assert reply.json()["file"]["address"].startswith("https://my-new-app.example/.well-known/")
+    assert (tmp_path / "scope.toml").read_text("utf-8").startswith(before.rstrip())
+    assert start(api, "https://my-new-app.example/").json()["reason"] == "not_proven"
+    assert send(api, "POST", "/api/sites", {"address": "https://my-new-app.example/x"}).json()["file"] == reply.json()["file"]
+    assert api.get("/api/sites/my-new-app.example/proof").json() == reply.json()
+    assert send(api, "DELETE", "/api/sites/my-new-app.example").status_code == 200
+    assert (tmp_path / "scope.toml").read_text("utf-8").rstrip() == before.rstrip()
+
+
+@pytest.mark.parametrize(
+    "address, word",
+    [
+        ("http://192.168.1.10/", "private"), ("10.0.0.5:3000", "private"), ("http://169.254.169.254/", "private"), ("http://[fd00::1]/", "private"),
+        ("http://router/", "private"), ("https://127.0.0.1/", "localhost"), ("http://localhost:3000", "this computer"), ("file:///etc/passwd", "http"),
+        ('https://a.example"\n[[sites]]\nhost="b.example/', ""), ("https://*.example.com/", ""), ("https://user@a.example/", ""), ("", ""),
+    ],
+)  # fmt: skip
+def test_sites_that_cannot_be_added(api, tmp_path, address, word):
+    before = (tmp_path / "scope.toml").read_text("utf-8")
+    reply = send(api, "POST", "/api/sites", {"address": address})
+    assert reply.status_code in (400, 403, 422) and word in reply.text
+    assert (tmp_path / "scope.toml").read_text("utf-8") == before and not (tmp_path / "tokens.json").exists()
+
+
+def test_a_site_added_by_hand_is_never_removed(tmp_path, web):
+    api = api_for(tmp_path, web, "localhost", "myapp.example")
+    before = (tmp_path / "scope.toml").read_text("utf-8")
+    assert "by hand" in send(api, "DELETE", "/api/sites/myapp.example").json()["detail"]
+    assert send(api, "DELETE", "/api/sites/other.example").status_code == 403
     assert (tmp_path / "scope.toml").read_text("utf-8") == before
-    assert api.get("/api/scope").json()["sites"] == [{"host": "localhost", "name": "localhost", "url": None, "local": True}]
+
+
+def test_check_again_remembers_what_it_finds(tmp_path, web, monkeypatch):
+    api = api_for(tmp_path, web, "localhost", "myapp.example")
+
+    def look(host, settings):
+        ownership.remember_proof(settings.token_file, host, "a file on the site")
+        return "a file on the site"
+
+    monkeypatch.setattr("wapt.api.jobs.check_ownership", look)
+    assert send(api, "POST", "/api/sites/myapp.example/check").json()["proven"] is True
+    assert [site["proven"] for site in api.get("/api/scope").json()["sites"]] == [True, True]
+    assert send(api, "POST", "/api/sites/other.example/check").status_code == 404
+
+
+# -- settings ------------------------------------------------------------------------------
+
+
+def test_settings_are_saved_and_the_engine_follows_them(tmp_path, web, monkeypatch):
+    app = create_app(settings_for(tmp_path), 8787, web)
+    api = TestClient(app, base_url=BASE)
+    api.guard = app
+    settings = api.get("/api/settings").json()
+    assert settings["usual_scan"] == "standard" and settings["requests_per_second"] == 5
+    assert [(k["max_pages"], k["max_requests"]) for k in settings["kinds"]] == [(1, 20), (10, 200), (25, 500)]
+    changed = send(api, "PUT", "/api/settings", {"usual_scan": "deep", "requests_per_second": 9}).json()
+    assert changed["usual_scan"] == "deep" and changed["requests_per_second"] == 9
+    seen = []
+    monkeypatch.setattr("wapt.engine.SafeClient", lambda scope, *a, **k: seen.append(scope.limits) or pytest.skip.Exception)
+    with contextlib.suppress(Exception):
+        run_scan("http://localhost:1/", settings_for(tmp_path))
+    assert seen[0].requests_per_second == 9
+    for wrong in ({"requests_per_second": 11}, {"requests_per_second": 0}, {"usual_scan": "attack"}):
+        assert send(api, "PUT", "/api/settings", wrong).status_code == 400
+    assert api.get("/api/settings").json() == changed
+
+
+def test_lower_limits_in_the_scope_file_win(tmp_path, web):
+    app = create_app(settings_for(tmp_path, extra="[limits]\nrequests_per_second = 2\nmax_pages = 5\nmax_requests = 50\n"), 8787, web)
+    api = TestClient(app, base_url=BASE)
+    api.guard = app
+    settings = send(api, "PUT", "/api/settings", {"requests_per_second": 8}).json()
+    assert settings["requests_per_second"] == 8 and settings["scope_speed"] == 2
+    assert [(k["max_pages"], k["max_requests"], k["lowered"]) for k in settings["kinds"]] == [(1, 20, False), (5, 50, True), (5, 50, True)]
 
 
 # -- running scans -------------------------------------------------------------------------
@@ -129,7 +264,78 @@ def test_a_scan_from_start_to_finish(api):
     assert result["scan"]["id"] == scan_id and result["findings"]
     assert [item["scan"]["id"] for item in api.get("/api/scans").json()["scans"]] == [scan_id]
     assert "HEADERS-001" in api.get(f"/reports/{scan_id}").text
-    assert f"/reports/{scan_id}" in api.get("/plain").text
+    assert f"/reports/{scan_id}/report.html" in api.get("/plain").text
+    assert f'href="{scan_id}/report.html"' in api.get("/reports/index.html").text
+    assert result["scan"]["kind"] == "standard"
+
+
+def test_each_check_reports_its_own_progress(api):
+    with serve({"/": (200, HTML, "<html>")}) as site:
+        scan_id = run(api, site.url)
+    job = api.get(f"/api/scans/{scan_id}/progress").json()
+    result = api.get(f"/api/scans/{scan_id}").json()
+    assert {c["id"]: c["result"]["status"] for c in job["checks"]} == {c["id"]: c["status"] for c in result["checks"]}
+    assert all(c["state"] == "done" for c in job["checks"])
+    assert sum(sum(c["result"]["by_severity"].values()) for c in job["checks"]) == result["summary"]["total"]
+
+
+def test_starting_a_light_scan(api):
+    with serve({"/": (200, HTML, '<html><a href="/two">')}) as site:
+        reply = api.post("/api/scans", json={"address": site.url, "kind": "light"}, headers={TOKEN_HEADER: api.guard.token})
+        api.jobs.wait()
+    assert [c["id"] for c in reply.json()["checks"]] == ["headers", "cookies", "https"] and "/two" not in site.paths
+    assert api.get(f"/api/scans/{reply.json()['id']}").json()["scan"]["kind"] == "light"
+    assert api.post("/api/scans", json={"address": site.url, "kind": "attack"}, headers={TOKEN_HEADER: api.guard.token}).status_code == 400
+
+
+# -- deleting ------------------------------------------------------------------------------
+
+
+def test_delete_undo_and_delete_for_good(api, site, tmp_path, monkeypatch):
+    scan_id = run(api, site)
+    scans = tmp_path / "scans"
+    before = everything_in(scans)
+    assert send(api, "DELETE", f"/api/scans/{scan_id}").status_code == 200
+    assert api.get("/api/scans").json()["scans"] == [] and api.get(f"/reports/{scan_id}/report.html").status_code == 404
+    assert scan_id not in api.get("/reports/index.html").text and scan_id not in (scans / "index.html").read_text("utf-8")
+    assert send(api, "POST", f"/api/scans/{scan_id}/restore").status_code == 200
+    assert everything_in(scans) == before
+    monkeypatch.setattr("wapt.api.app.UNDO_SECONDS", 0.05)
+    send(api, "DELETE", f"/api/scans/{scan_id}")
+    for _ in range(100):
+        if not (scans / ".deleted").exists():
+            break
+        time.sleep(0.02)
+    assert not (scans / ".deleted").exists() and not (scans / scan_id).exists()
+    assert send(api, "POST", f"/api/scans/{scan_id}/restore").status_code == 400
+    assert send(api, "DELETE", f"/api/scans/{scan_id}").status_code == 404
+
+
+@pytest.mark.parametrize("scan_id", ["..", "%2e%2e", "..%2fscope.toml", ".", "index.html", "20260101-000000-abcdef", "20260101-000000-abcdef%2f..%2f.."])
+def test_deleting_never_leaves_the_scans_folder(api, site, tmp_path, scan_id):
+    run(api, site)
+    before = everything_in(tmp_path)
+    assert send(api, "DELETE", f"/api/scans/{scan_id}").status_code in (404, 405)
+    assert everything_in(tmp_path) == before
+
+
+# -- what changed --------------------------------------------------------------------------
+
+
+def test_changes_since_the_scan_before(api, site):
+    first = run(api, site)
+    assert api.get(f"/api/scans/{first}/changes").json() == {"comparison": None, "why": None}
+    second = run(api, site)
+    assert api.get(f"/api/scans/{second}/changes").json()["comparison"]["summary"]["still_there"]
+    assert api.get(f"/api/scans/{first}/changes").json()["comparison"] is None  # never compares with a newer one
+
+
+def test_scan_again_is_only_offered_for_sites_in_the_scope_file(api, site, tmp_path):
+    run(api, site)
+    item = api.get("/api/scans").json()["scans"][0]
+    assert item["can_scan_again"] is True and item["site"].startswith("localhost:")
+    settings_for(tmp_path, "other.example")
+    assert api.get("/api/scans").json()["scans"][0]["can_scan_again"] is False
 
 
 def test_only_one_scan_runs_at_a_time(api, monkeypatch):
@@ -218,16 +424,10 @@ def test_it_listens_on_this_computer_only_and_reports_a_busy_port(tmp_path):
 
 def test_the_serve_command_stops_on_a_missing_scope_file(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
-    assert main(["serve"]) == 2 and "No scope file" in capsys.readouterr().err
+    assert main(["--scope", "missing.toml", "serve"]) == 2 and "No scope file" in capsys.readouterr().err
 
 
 # -- comparing -----------------------------------------------------------------------------
-
-
-@pytest.fixture
-def site():
-    with serve({"/": (200, HTML, "<h1>Hi</h1>")}) as web:
-        yield f"http://localhost:{web.port}/"
 
 
 def test_comparing_two_scans(api, site):

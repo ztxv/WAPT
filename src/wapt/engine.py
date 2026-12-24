@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -12,9 +12,10 @@ from wapt import __version__, ownership, storage
 from wapt.checks import Check, Context, all_checks
 from wapt.client import SafeClient
 from wapt.errors import FetchError, RequestLimitError, ScopeError, WaptError
+from wapt.kinds import DEFAULT_KIND, get_kind, limits_for
 from wapt.masking import clean
 from wapt.models import Outcome, build_result
-from wapt.report import render_report
+from wapt.preferences import load_preferences
 from wapt.rulebook import load_rules
 from wapt.scope import DEFAULT_SCOPE_FILE, load_scope
 from wapt.site import collect
@@ -23,6 +24,8 @@ from wapt.urls import parse_url
 log = logging.getLogger("wapt.engine")
 
 Progress = Callable[[int, int, str], None]
+# Called with a check's id when it starts (and None), and again with its outcome when it's done.
+CheckWatcher = Callable[[str, Outcome | None], None]
 
 
 @dataclass(frozen=True)
@@ -32,6 +35,10 @@ class Settings:
     scope_file: Path = DEFAULT_SCOPE_FILE
     scans_dir: Path = storage.DEFAULT_SCANS_DIR
     token_file: Path = ownership.DEFAULT_TOKEN_FILE
+
+    @property
+    def preferences_file(self) -> Path:
+        return self.token_file.with_name("settings.json")
 
 
 @dataclass(frozen=True)
@@ -44,14 +51,22 @@ class FinishedScan:
         return self.folder / "report.html"
 
 
+def checks_for(kind: str) -> tuple[Check, ...]:
+    """The checks that a kind of scan runs, in order."""
+    wanted = get_kind(kind).checks
+    return tuple(check for check in all_checks() if wanted is None or check.id in wanted)
+
+
 def run_scan(
     address: str,
     settings: Settings = Settings(),
     *,
+    kind: str = DEFAULT_KIND,
     scan_id: str | None = None,
     http_port: int | None = None,
     local_ca_file: Path | None = None,
     progress: Progress = lambda step, total, text: None,
+    on_check: CheckWatcher = lambda check_id, outcome: None,
     client_options: dict | None = None,
 ) -> FinishedScan:
     """Scan one site and save the result.
@@ -59,11 +74,15 @@ def run_scan(
     Raises ScopeError or OwnershipError if the target isn't allowed; nothing is saved then.
     A target that is allowed but can't be reached gives a saved result with status "failed".
 
+    kind: light, standard or deep. It decides how much to look at, within the scope file's limits.
     http_port: which port should answer plain HTTP, when the HTTPS port isn't 443.
     local_ca_file: an extra certificate to trust, used only for hosts on this computer.
     """
     target = parse_url(address)
     scope = load_scope(settings.scope_file)
+    depth = get_kind(kind)
+    speed = load_preferences(settings.preferences_file).requests_per_second
+    scope = replace(scope, limits=limits_for(depth, scope, speed))
     rules = load_rules()
     client = SafeClient(
         scope,
@@ -75,7 +94,7 @@ def run_scan(
     )
     client.check_allowed(target)
 
-    checks = all_checks()
+    checks = checks_for(kind)
     total = len(checks) + 2
     started = datetime.now(UTC)
     outcomes: list[tuple[str, str, Outcome]] = []
@@ -86,7 +105,7 @@ def run_scan(
     try:
         client.prove_ownership(target)
         progress(1, total, "Reading the site's pages and scripts")
-        site = collect(client, lambda text: progress(1, total, text))
+        site = collect(client, lambda text: progress(1, total, text), scripts=depth.reads_scripts)
     except (FetchError, RequestLimitError) as error:
         failure = clean(str(error))
     except ScopeError as error:
@@ -104,16 +123,20 @@ def run_scan(
             "scripts": sorted(clean(script.url.display) for script in site.scripts),
             "notes": site.page_gaps + site.script_gaps,
         }
-        context = Context(client, site, rules, http_port)
+        context = Context(client, site, rules, http_port, depth.more_files)
         for number, check in enumerate(checks, start=2):
             progress(number, total, f"Checking: {check.title}")
-            outcomes.append((check.id, check.title, _run_check(check, context)))
+            on_check(check.id, None)
+            outcome = _run_check(check, context)
+            outcomes.append((check.id, check.title, outcome))
+            on_check(check.id, outcome)
 
     incomplete = any(outcome.problems for _, _, outcome in outcomes)
     result = build_result(
         scan={
             "id": scan_id or storage.new_scan_id(),
             "mode": "web",
+            "kind": depth.id,
             "target": target.display,
             "status": "failed" if failure else "incomplete" if incomplete else "complete",
             "error": failure,
@@ -125,9 +148,20 @@ def run_scan(
         tool_version=__version__,
         coverage={**coverage, "requests_sent": client.requests_sent},
     )
-    folder = storage.save_scan(settings.scans_dir, result, render_report(result))
+    folder = storage.save_scan(settings.scans_dir, result)
     progress(total, total, "Done")
     return FinishedScan(result, folder)
+
+
+def check_ownership(host: str, settings: Settings, *, client_options: dict | None = None) -> str:
+    """Look for a listed site's token right now. Returns how it was found, or raises and says what to do."""
+    scope = load_scope(settings.scope_file)
+    site = next((site for site in scope.sites if site.host == host), None)
+    target = parse_url(site.url if site and site.url else f"https://{f'[{host}]' if ':' in host else host}/")
+    client = SafeClient(scope, target, token_file=settings.token_file, **(client_options or {}))
+    client.check_allowed(target)
+    client.prove_ownership(target)
+    return ownership.load_proofs(settings.token_file).get(host, {}).get("how", "file")
 
 
 def _run_check(check: Check, context: Context) -> Outcome:

@@ -114,3 +114,14 @@ def parse_url(text: str) -> Url:
         path=quote(parts.path, safe=safe) or "/",
         query=quote(parts.query, safe=safe),
     )
+
+
+def guess_url(text: str) -> Url:
+    """Read an address the way people type it: "localhost:3000" and "myapp.example.com" work too."""
+    text = text.strip()
+    if re.match(r"(?i)[a-z][a-z0-9+.-]*://", text):
+        return parse_url(text)
+    url = parse_url(f"http://{text}")
+    if url.is_local:
+        return url
+    return parse_url(f"https://{text}")

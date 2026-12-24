@@ -10,7 +10,7 @@ from wapt.report import count
 from wapt.rulebook import load_rules
 
 README = Path(__file__).parents[3] / "README.md"
-_START, _END = "<!-- benchmark numbers: written by python -m wapt benchmark --update -->", "<!-- end of benchmark numbers -->"
+_START, _END = "<!-- benchmark numbers: written by wapt benchmark --update -->", "<!-- end of benchmark numbers -->"
 
 
 def _headline(numbers: dict) -> list[str]:

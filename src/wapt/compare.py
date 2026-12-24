@@ -10,11 +10,11 @@ import re
 from pathlib import Path
 
 from wapt import storage
-from wapt.errors import WaptError
+from wapt.errors import NothingToCompareError, WaptError
 from wapt.models import COULD_NOT_CHECK, FOUND, NOT_APPLICABLE, NOTHING_TO_CHECK, PARTLY_CHECKED, PASSED
-from wapt.urls import is_local_host, parse_url
+from wapt.report import site_of
 
-FORMAT_NAME, FORMAT_VERSION = "wapt-comparison", "1.0"
+FORMAT_NAME, FORMAT_VERSION = "wapt-comparison", "1.1"
 GROUPS = ("fixed", "still_there", "new", "not_checked")
 
 # These checks read everything there is, so if one did its whole job, a key or route that is gone is really gone.
@@ -22,15 +22,6 @@ GROUPS = ("fixed", "still_there", "new", "not_checked")
 _READS_EVERYTHING = re.compile(r"secrets|files|https|source-.+")
 # Build tools put a code in file names that changes with every build: index-Ab12Cd34.js
 _BUILD_CODE = re.compile(r"[-.](?=[\w-]*[A-Z0-9])[\w-]{8,}(?=\.(?:m?js|css)\b)")
-
-
-def _site(scan: dict) -> tuple[str, ...]:
-    if scan["mode"] != "web":
-        return scan["mode"], scan["target"]
-    url = parse_url(scan["target"])
-    # Moving a site from HTTP to HTTPS keeps it the same site. On your own computer, every port is another app.
-    usual = url.port in (80, 443) and not is_local_host(url.host)
-    return "web", url.host if usual else f"{url.host}:{url.port}"
 
 
 def _key(finding: dict) -> tuple[str, str]:
@@ -69,6 +60,8 @@ def _why_not_checked(finding: dict, checks: dict[str, dict]) -> str | None:
     undecided = sorted(set(finding["places"]) & set(check["undecided"]))
     if undecided:
         return f"The newer scan looked at {', '.join(undecided[:3])} but couldn't decide. {said}".strip()
+    if finding["check"] == "files" and finding["about"] and finding["about"] not in check["looked_at"]:
+        return f"The newer scan didn't look for {finding['about']}."  # only deep scans try the longer list of names
     if _READS_EVERYTHING.fullmatch(finding["check"]) and not said and check["status"] in (PASSED, FOUND, PARTLY_CHECKED):
         return None
     missed = sorted(set(finding["places"]) - set(check["looked_at"]))
@@ -83,7 +76,7 @@ def compare(older: dict, newer: dict) -> dict:
     older, newer = sorted((older, newer), key=lambda result: result["scan"]["started_at"])
     if older["scan"]["id"] == newer["scan"]["id"]:
         raise WaptError("That is the same scan twice. Pick two different scans.")
-    if _site(older["scan"]) != _site(newer["scan"]):
+    if site_of(older["scan"]) != site_of(newer["scan"]):
         raise WaptError(
             f"Only two scans of the same site can be compared. These are {older['scan']['target']} and {newer['scan']['target']}."
         )
@@ -113,7 +106,7 @@ def compare(older: dict, newer: dict) -> dict:
         findings.sort(key=lambda finding: order[finding["id"]])
     notes = []
     if older["tool"]["rules_version"] != newer["tool"]["rules_version"]:
-        notes.append("WAPT's rules changed between these scans, so some differences may come from the rules and not from your app.")
+        notes.append("WAPT itself changed since the older scan. A problem that shows as new may have been there all along.")
     return {
         "format": FORMAT_NAME,
         "format_version": FORMAT_VERSION,
@@ -130,7 +123,7 @@ def _before(scans: list[dict], newer: dict) -> dict | None:
     for item in scans:
         scan = item["scan"]
         earlier = (scan["started_at"], scan["id"]) < (newer["started_at"], newer["id"])
-        if earlier and scan["status"] != "failed" and _site(scan) == _site(newer):
+        if earlier and scan["status"] != "failed" and site_of(scan) == site_of(newer):
             return scan
     return None
 
@@ -149,5 +142,5 @@ def compare_saved(scans_dir: Path, older_id: str | None = None, newer_id: str | 
         newer = storage.load_scan(scans_dir, scans[0]["scan"]["id"])
     older = _before(scans, newer["scan"])
     if older is None:
-        raise WaptError(f"There is no earlier scan of {newer['scan']['target']} to compare with.")
+        raise NothingToCompareError(f"There is no earlier scan of {newer['scan']['target']} to compare with.")
     return compare(storage.load_scan(scans_dir, older["id"]), newer)

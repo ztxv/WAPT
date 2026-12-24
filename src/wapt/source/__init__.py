@@ -15,7 +15,6 @@ from wapt import __version__, storage
 from wapt.engine import FinishedScan, Settings
 from wapt.masking import clean
 from wapt.models import Outcome, build_result
-from wapt.report import render_report
 from wapt.rulebook import RuleBook, load_rules
 from wapt.source import cors, database, dependencies, logins, route_checks
 from wapt.source.project import Project, read_project
@@ -51,6 +50,7 @@ def run_source_scan(folder: Path, settings: Settings = Settings()) -> FinishedSc
         scan={
             "id": storage.new_scan_id(),
             "mode": "source",
+            "kind": None,
             "target": clean(f"{project.name} (source code)"),
             "status": "incomplete" if incomplete else "complete",
             "error": None,
@@ -67,4 +67,4 @@ def run_source_scan(folder: Path, settings: Settings = Settings()) -> FinishedSc
             "requests_sent": 0,
         },
     )
-    return FinishedScan(result, storage.save_scan(settings.scans_dir, result, render_report(result)))
+    return FinishedScan(result, storage.save_scan(settings.scans_dir, result))

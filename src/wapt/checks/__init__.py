@@ -21,6 +21,7 @@ class Context:
     site: SiteContent
     rules: RuleBook
     http_port: int | None = None
+    more_files: bool = False  # a deep scan tries more file names
 
 
 @dataclass(frozen=True)

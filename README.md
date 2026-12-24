@@ -135,11 +135,11 @@ The engine works without the API or dashboard. Results are JSON in a
 
 ## How accurate is it?
 
-These numbers are measured, not claimed. WAPT's repository holds three small sample apps: React with Express, Next.js with Supabase, and FastAPI. Each has a clean version, plus copies that each have one flaw planted in them. `python -m wapt benchmark` runs WAPT on all of them, offline, and counts what it caught.
+These numbers are measured, not claimed. WAPT's repository holds three small sample apps: React with Express, Next.js with Supabase, and FastAPI. Each has a clean version, plus copies that each have one flaw planted in them. `wapt benchmark` runs WAPT on all of them, offline, and counts what it caught.
 
 **These are WAPT's own sample apps, so results on your app will be different, and probably worse.** WAPT and the apps were written together, and some rules were improved after seeing these results. Some flaws were planted knowing that WAPT can't find them, and they count as misses.
 
-<!-- benchmark numbers: written by python -m wapt benchmark --update -->
+<!-- benchmark numbers: written by wapt benchmark --update -->
 **34 of 46 planted flaws caught, 12 missed (10 of those are kinds of flaw WAPT has no rule for).**
 1 false alarm on the 3 clean apps.
 
@@ -156,6 +156,7 @@ These numbers are measured, not claimed. WAPT's repository holds three small sam
 | FILES-002 | Your Git folder is public | not measured | not measured | 0 |
 | FILES-003 | A copy of your database is public | 1 | 2 | 0 |
 | FILES-004 | Your original source code can be read | 2 | 0 | 0 |
+| FILES-005 | A file with a private key or login is public | not measured | not measured | 0 |
 | HEADERS-001 | No Content Security Policy | 1 | 0 | 0 |
 | HEADERS-002 | Content Security Policy is too loose | 1 | 0 | 0 |
 | HEADERS-003 | Browsers aren't told to always use HTTPS | 1 | 0 | 0 |
@@ -219,7 +220,7 @@ python -m pip install -e ".[dev]"
 python -m pytest
 ```
 
-After changing a check, run `python -m wapt benchmark`. If the numbers got better, add `--update` to save them.
+After changing a check, run `wapt benchmark`. If the numbers got better, add `--update` to save them.
 
 To change the dashboard, use Node 22 or newer. Run `npm ci` and then `npm run build` inside `dashboard/`.
 To refresh the list of outdated packages, run `python tools/update_advisories.py`.

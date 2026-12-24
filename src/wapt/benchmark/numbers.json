@@ -63,6 +63,11 @@
       "missed": 0,
       "false_alarms": 0
     },
+    "FILES-005": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
     "HEADERS-001": {
       "caught": 1,
       "missed": 0,

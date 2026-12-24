@@ -1,0 +1,102 @@
+/* The look of WAPT, all in one place. The dashboard, the saved reports and the plain pages use this file.
+   Colors, type, spacing and speeds are only ever set here. A test fails if a loose value shows up elsewhere.
+
+   light-dark(a, b) is a on a light page and b on a dark one. `color-scheme` picks which. */
+:root {
+  color-scheme: light dark;
+
+  /* The page */
+  --bg: light-dark(#f7f8f8, #0a0b0c);
+  --raise: light-dark(#eaecee, #17191c); /* hovered rows, fields */
+  --on: light-dark(#d3d8dc, #2a2e33); /* selected */
+  --fg: light-dark(#121416, #f4f5f6);
+  --soft: light-dark(#535a61, #a7adb4);
+  --line: light-dark(#d3d7da, #2b2f34);
+  --edge: light-dark(#7d868e, #6b737b); /* the outline of a field, which has to be seen */
+
+  /* The five severities. Never used for anything else, and never without their word. */
+  --critical: light-dark(#e8434e, #f4525c);
+  --high: light-dark(#ec8230, #f28c3b);
+  --medium: light-dark(#e6b530, #f0c648);
+  --low: light-dark(#3f8de0, #549ceb);
+  --info: light-dark(#8a939d, #9ca5af);
+  --critical-word: light-dark(#b51c28, #f4525c);
+  --high-word: light-dark(#974205, #f28c3b);
+  --medium-word: light-dark(#6f5200, #f0c648);
+  --low-word: light-dark(#195aa3, #549ceb);
+  --info-word: light-dark(#535a61, #a7adb4);
+
+  /* The eye. The iris and pupil are dark on both pages, so the number on them is always white. */
+  --eye-ink: light-dark(#26282a, #d2d3d4);
+  --eye-lid: var(--fg);
+  --eye-dark: #0a0b0c;
+  --eye-plain: #868b91; /* the iris when nothing was found: a plain gray, not a severity */
+  --eye-number: #f4f5f6;
+
+  /* Type */
+  --text: Archivo, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Sometype Mono", ui-monospace, Consolas, Menlo, monospace;
+  --size-small: .9375rem;
+  --size-body: 1.0625rem;
+  --size-large: 1.1875rem;
+  --size-logo: 1.5rem;
+  --size-title: clamp(2rem, 1.5rem + 1.5vw, 2.875rem);
+  --size-count: 13.2cqw; /* the number in the pupil, sized with the eye */
+  --weight-row: 500;
+  --weight-strong: 600;
+  --weight-logo: 800;
+  --leading: 1.5;
+  --leading-tight: 1.15;
+
+  /* Spacing steps */
+  --s1: .25rem;
+  --s2: .5rem;
+  --s3: .75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 5rem;
+  --margin: clamp(1rem, 4vw, 3rem);
+  --between: clamp(2rem, 5vw, 5rem);
+
+  /* Sizes */
+  --page: 86rem;
+  --column: 44rem;
+  --reading: 42rem;
+  --round: 7px;
+  --swatch: 12px;
+
+  /* Speeds */
+  --press: .1s;
+  --fast: .15s;
+  --fade: .18s;
+  --quick: .3s;
+  --move: .42s;
+  --spread: .45s;
+  --eye-step: .48s;
+  --eye-open: 1.3s;
+  --stagger: .022s;
+  --blink: .8s;
+  --ease: cubic-bezier(.3, .7, .1, 1);
+  --ease-spread: cubic-bezier(.4, 0, .2, 1);
+}
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }
+
+.critical { --c: var(--critical); --word: var(--critical-word); }
+.high { --c: var(--high); --word: var(--high-word); }
+.medium { --c: var(--medium); --word: var(--medium-word); }
+.low { --c: var(--low); --word: var(--low-word); }
+.info { --c: var(--info); --word: var(--info-word); }
+
+/* A monitor far wider than a laptop gets larger type and a wider page, so the middle isn't a small island. */
+@media (min-width: 160rem) { :root { font-size: 118.75%; --page: 96rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --press: 0s; --fast: 0s; --fade: 0s; --quick: 0s; --move: 0s; --spread: 0s;
+    --eye-step: 0s; --eye-open: 0s; --stagger: 0s; --blink: 0s;
+  }
+}
+@media print { :root { color-scheme: light; --bg: #fff; } }
