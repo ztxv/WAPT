@@ -13,7 +13,7 @@ from wapt.errors import BusyError, OwnershipError, WaptError
 from wapt.kinds import DEFAULT_KIND
 from wapt.masking import clean
 from wapt.models import Outcome
-from wapt.report import status_words
+from wapt.report import site_of, status_words
 from wapt.rulebook import SEVERITIES
 from wapt.scope import load_scope
 from wapt.storage import new_scan_id
@@ -28,6 +28,7 @@ KEEP = 20
 class Job:
     id: str
     target: str
+    site: str
     kind: str
     state: str = "running"  # running, finished, refused or crashed
     step: int = 0
@@ -71,7 +72,7 @@ class Jobs:
         with self._lock:
             self._make_sure_nothing_runs()
             waiting = [{"id": c.id, "title": c.title, "state": "waiting", "result": None} for c in checks]
-            job = Job(new_scan_id(), target.display, kind, checks=waiting)
+            job = Job(new_scan_id(), target.display, site_of({"mode": "web", "target": target.display}), kind, checks=waiting)
             self._jobs[job.id] = job
             while len(self._jobs) > KEEP:
                 del self._jobs[next(iter(self._jobs))]

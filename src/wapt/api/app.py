@@ -233,7 +233,7 @@ def create_app(settings: Settings, port: int = DEFAULT_PORT, web_dir: Path = WEB
         job = jobs.get(scan_id)
         if job is None:  # from before the dashboard was started, or not a scan at all
             scan = _find(scan_id)["scan"]
-            job = {"id": scan_id, "target": scan["target"], "kind": scan["kind"], "state": "finished"}
+            job = {"id": scan_id, "target": scan["target"], "site": site_of(scan), "kind": scan["kind"], "state": "finished"}
             job |= {"step": 1, "total": 1, "message": "Done", "reason": None, "checks": []}
         return job
 

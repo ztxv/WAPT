@@ -1,32 +1,25 @@
-import type { Check, Result } from "../types";
-import { count } from "../text";
+import { count, statusWords } from "../text";
+import type { Result } from "../types";
 
-const WORDS: Record<Check["status"], string> = {
-  passed: "Passed",
-  findings: "Problems found",
-  partly_checked: "Partly checked",
-  nothing_to_check: "Nothing to check",
-  could_not_check: "Couldn't check",
-  not_applicable: "Doesn't apply",
-};
-
-/** Says so if a check that found problems also missed something. */
-const words = (check: Check) =>
-  WORDS[check.status] + (check.status === "findings" && check.gaps.length + check.problems.length > 0 ? ", partly checked" : "");
-
+/** What each check did. "Couldn't check" and "nothing to check" matter as much as the findings. */
 export function Checks({ result }: { result: Result }) {
-  const { coverage } = result;
+  const { coverage, checks, scan } = result;
   return (
-    <section aria-labelledby="checks-title" id="checks">
-      <h2 id="checks-title">What was checked</h2>
+    <section className="checked" aria-labelledby="checks">
+      <h2 id="checks" tabIndex={-1}>
+        What was checked
+      </h2>
       <dl className="checks">
-        {result.checks.map((check) => (
-          <div key={check.id}>
+        {checks.map((check) => (
+          <div key={check.id} id={`check-${check.id}`}>
             <dt>{check.title}</dt>
             <dd>
-              <strong className={check.status}>{words(check)}</strong>
+              <strong>{statusWords(check)}</strong>
               {check.problems.map((text) => (
-                <p key={text}>{check.status !== "could_not_check" && "Couldn't check: "}{text}</p>
+                <p key={text}>
+                  {check.status !== "could_not_check" && "Couldn't check: "}
+                  {text}
+                </p>
               ))}
               {check.gaps.map((text) => (
                 <p key={text}>Not covered: {text}</p>
@@ -40,8 +33,11 @@ export function Checks({ result }: { result: Result }) {
       </dl>
       <details>
         <summary>
-          {result.scan.mode === "source" ? count(coverage.pages.length, "file") : `${count(coverage.pages.length, "page")} and ${count(coverage.scripts.length, "script")}`}{" "}
-          looked at{coverage.requests_sent > 0 && `, using ${count(coverage.requests_sent, "request")}`}
+          What WAPT looked at:{" "}
+          {scan.mode === "source"
+            ? count(coverage.pages.length, "file")
+            : `${count(coverage.pages.length, "page")} and ${count(coverage.scripts.length, "script")}`}
+          {coverage.requests_sent > 0 && `, using ${count(coverage.requests_sent, "request")}`}
         </summary>
         {coverage.notes.map((text) => (
           <p key={text}>{text}</p>
@@ -56,4 +52,10 @@ export function Checks({ result }: { result: Result }) {
       </details>
     </section>
   );
+}
+
+export function goToChecks(id?: string) {
+  const title = document.getElementById("checks");
+  (id ? document.getElementById(`check-${id}`) : title)?.scrollIntoView({ block: id ? "center" : "start" });
+  title?.focus({ preventScroll: true });
 }

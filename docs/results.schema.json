@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "WAPT scan result, format version 2.0",
+  "title": "WAPT scan result, format version 2.1",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "format_version", "tool", "scan", "summary", "checks", "findings", "coverage"],

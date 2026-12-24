@@ -49,6 +49,7 @@
   --leading-tight: 1.15;
 
   /* Spacing steps */
+  --hair: 2px;
   --s1: .25rem;
   --s2: .5rem;
   --s3: .75rem;
@@ -92,6 +93,7 @@
 
 /* A monitor far wider than a laptop gets larger type and a wider page, so the middle isn't a small island. */
 @media (min-width: 160rem) { :root { font-size: 118.75%; --page: 96rem; } }
+@media (min-width: 200rem) { :root { --page: 132rem; } }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
