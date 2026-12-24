@@ -14,6 +14,7 @@ from datetime import UTC, datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from wapt.commands import install
 from wapt.demo.apps import App, Request, fixed_app, insecure_app
 from wapt.errors import WaptError
 
@@ -44,7 +45,7 @@ def _make_certificates(folder: Path) -> tuple[Path, Path]:
         from cryptography.hazmat.primitives.asymmetric import ec
         from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
     except ImportError:
-        raise WaptError('The demo apps need one more package. Run: python -m pip install -e ".[all]"') from None
+        raise WaptError(f"The demo apps need one more package. Run: {install('cryptography')}") from None
 
     now = datetime.now(UTC)
 

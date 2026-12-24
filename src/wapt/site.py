@@ -129,8 +129,10 @@ def _same_site(page: Page, reference: str) -> Url | None:
     return url if url.origin == page.url.origin else None
 
 
-def collect(client: SafeClient, on_step: Callable[[str], None] = lambda text: None) -> SiteContent:
-    """Fetch the start page, then linked pages, then their scripts.
+def collect(
+    client: SafeClient, on_step: Callable[[str], None] = lambda text: None, *, scripts: bool = True
+) -> SiteContent:
+    """Fetch the start page, then linked pages, then their scripts (unless `scripts` is off).
 
     Errors on the start page are raised, since nothing can be checked without it. Later
     errors are recorded so the checks they affect can say what they missed.
@@ -146,24 +148,25 @@ def collect(client: SafeClient, on_step: Callable[[str], None] = lambda text: No
             f"The start page answered with status {start.response.status}, so only that error page was seen."
         )
     _collect_pages(client, site, on_step)
-    _collect_scripts(client, site, on_step)
+    if scripts:
+        _collect_scripts(client, site, on_step)
     return site
 
 
 def _collect_pages(client: SafeClient, site: SiteContent, on_step: Callable[[str], None]) -> None:
     seen = {client.target.path, site.start.url.path}
     queue = [site.start]
-    while queue and len(site.pages) < client.limits.max_pages:
+    most = client.limits.max_pages
+    while queue:
         page = queue.pop(0)
         links = {_same_site(page, link) for link in page.links} - {None}
         for url in sorted(links):
-            if len(site.pages) >= client.limits.max_pages:
-                site.page_gaps.append(
-                    f"Only the first {client.limits.max_pages} pages were looked at (the max_pages limit)."
-                )
-                break
             if url.path in seen or url.query or looks_like_action(url.path) or NOT_A_PAGE.search(url.path):
                 continue
+            if len(site.pages) >= most:
+                pages = "page was" if most == 1 else f"{most} pages were"
+                site.page_gaps.append(f"Only the first {pages} looked at, because that is this scan's limit.")
+                return
             seen.add(url.path)
             on_step(f"Reading {url.path}")
             try:

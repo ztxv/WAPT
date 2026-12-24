@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;sha256-hbKhkI7hUFlUCpy6YL3UYPMHpuQ4Axni0Ijbl3BdTck=&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="wapt-report" content="3">
+<title>WAPT: all reports</title>
+<style>/* The look of WAPT, all in one place. The dashboard, the saved reports and the plain pages use this file.
+   Colors, type, spacing and speeds are only ever set here. A test fails if a loose value shows up elsewhere.
+
+   light-dark(a, b) is a on a light page and b on a dark one. `color-scheme` picks which. */
+:root {
+  color-scheme: light dark;
+
+  /* The page */
+  --bg: light-dark(#f7f8f8, #0a0b0c);
+  --raise: light-dark(#eaecee, #17191c); /* hovered rows, fields */
+  --on: light-dark(#d3d8dc, #2a2e33); /* selected */
+  --fg: light-dark(#121416, #f4f5f6);
+  --soft: light-dark(#535a61, #a7adb4);
+  --line: light-dark(#d3d7da, #2b2f34);
+  --edge: light-dark(#7d868e, #6b737b); /* the outline of a field, which has to be seen */
+
+  /* The five severities. Never used for anything else, and never without their word. */
+  --critical: light-dark(#e8434e, #f4525c);
+  --high: light-dark(#ec8230, #f28c3b);
+  --medium: light-dark(#e6b530, #f0c648);
+  --low: light-dark(#3f8de0, #549ceb);
+  --info: light-dark(#8a939d, #9ca5af);
+  --critical-word: light-dark(#b51c28, #f4525c);
+  --high-word: light-dark(#974205, #f28c3b);
+  --medium-word: light-dark(#6f5200, #f0c648);
+  --low-word: light-dark(#195aa3, #549ceb);
+  --info-word: light-dark(#535a61, #a7adb4);
+
+  /* The eye. The iris and pupil are dark on both pages, so the number on them is always white. */
+  --eye-ink: light-dark(#26282a, #d2d3d4);
+  --eye-lid: var(--fg);
+  --eye-dark: #0a0b0c;
+  --eye-plain: #868b91; /* the iris when nothing was found: a plain gray, not a severity */
+  --eye-number: #f4f5f6;
+
+  /* Type */
+  --text: Archivo, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Sometype Mono", ui-monospace, Consolas, Menlo, monospace;
+  --size-small: .9375rem;
+  --size-body: 1.0625rem;
+  --size-large: 1.1875rem;
+  --size-logo: 1.5rem;
+  --size-title: clamp(2rem, 1.5rem + 1.5vw, 2.875rem);
+  --size-count: 13.2cqw; /* the number in the pupil, sized with the eye */
+  --weight-row: 500;
+  --weight-strong: 600;
+  --weight-logo: 800;
+  --leading: 1.5;
+  --leading-tight: 1.15;
+
+  /* Spacing steps */
+  --hair: 2px;
+  --s1: .25rem;
+  --s2: .5rem;
+  --s3: .75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 5rem;
+  --margin: clamp(1rem, 4vw, 3rem);
+  --between: clamp(2rem, 5vw, 5rem);
+
+  /* Sizes */
+  --page: 86rem;
+  --column: 44rem;
+  --reading: 42rem;
+  --round: 7px;
+  --swatch: 12px;
+
+  /* Speeds */
+  --press: .1s;
+  --fast: .15s;
+  --fade: .18s;
+  --quick: .3s;
+  --move: .42s;
+  --spread: .45s;
+  --eye-step: .48s;
+  --eye-open: 1.3s;
+  --stagger: .022s;
+  --blink: .8s;
+  --ease: cubic-bezier(.3, .7, .1, 1);
+  --ease-spread: cubic-bezier(.4, 0, .2, 1);
+}
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }
+
+.critical { --c: var(--critical); --word: var(--critical-word); }
+.high { --c: var(--high); --word: var(--high-word); }
+.medium { --c: var(--medium); --word: var(--medium-word); }
+.low { --c: var(--low); --word: var(--low-word); }
+.info { --c: var(--info); --word: var(--info-word); }
+
+/* A monitor far wider than a laptop gets larger type and a wider page, so the middle isn't a small island. */
+@media (min-width: 160rem) { :root { font-size: 118.75%; --page: 96rem; } }
+@media (min-width: 200rem) { :root { --page: 132rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --press: 0s; --fast: 0s; --fade: 0s; --quick: 0s; --move: 0s; --spread: 0s;
+    --eye-step: 0s; --eye-open: 0s; --stagger: 0s; --blink: 0s;
+  }
+}
+@media print { :root { color-scheme: light; --bg: #fff; } }
+
+/* The saved reports, the list of reports, and /plain. No outside files and no scripts.
+   Colors, type and spacing come from theme.css, which is put in front of this. */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: var(--size-body)/var(--leading) var(--text); overflow-wrap: anywhere; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, pre { margin: 0; }
+h1 { font-size: var(--size-title); font-weight: var(--weight-strong); line-height: var(--leading-tight); letter-spacing: -.025em; }
+h2 { font-size: var(--size-large); font-weight: var(--weight-strong); margin: var(--s7) 0 var(--s3); }
+h3 { font-size: var(--size-body); font-weight: var(--weight-strong); margin: var(--s5) 0 var(--s2); }
+h4 { font-size: var(--size-body); font-weight: var(--weight-strong); margin: var(--s4) 0 var(--s1); }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: var(--s1); }
+code, pre { font-family: var(--mono); font-size: var(--size-small); }
+pre { white-space: pre-wrap; background: var(--raise); border-radius: var(--round); padding: var(--s3) var(--s4); margin-top: var(--s2); }
+.soft { color: var(--soft); margin-top: var(--s2); }
+
+header, main, footer { max-width: var(--page); margin: 0 auto; padding: var(--s4) var(--margin); }
+header { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); align-items: center; }
+header b { font-size: var(--size-logo); font-weight: var(--weight-logo); margin-right: auto; }
+nav { display: flex; flex-wrap: wrap; gap: var(--s1); }
+nav a { padding: var(--s2) var(--s3); border-radius: var(--round); color: var(--soft); text-decoration: none; }
+nav a:hover { color: var(--fg); }
+nav [aria-current] { background: var(--raise); color: var(--fg); }
+footer { color: var(--soft); margin-top: var(--s8); }
+footer::before { content: ""; display: block; border-top: 1px solid var(--line); margin-bottom: var(--s4); }
+.board { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--between); align-items: start; }
+.single { max-width: var(--column); }
+
+.eye { display: block; width: 100%; margin-bottom: var(--s5); }
+.dots, .iris { fill: none; stroke-width: 1; }
+.dots { stroke: var(--eye-ink); }
+.disc { fill: var(--eye-dark); stroke: var(--eye-lid); stroke-width: 1.8; }
+.iris { stroke: var(--c); }
+.iris.plain { stroke: var(--eye-plain); }
+.lid, .crease { fill: none; stroke: var(--eye-lid); stroke-width: 4.3; stroke-linejoin: round; }
+.lower.lid { stroke-width: 2.5; }
+.crease { stroke-width: 1.7; }
+.number { fill: var(--eye-number); }
+.on-dark { display: none; }
+@media (prefers-color-scheme: dark) { .on-dark { display: inline; } .on-light { display: none; } }
+
+.level { display: inline-flex; align-items: baseline; gap: var(--s3); font-weight: var(--weight-strong); color: var(--word); }
+.level i { flex: none; width: var(--swatch); height: var(--swatch); border-radius: 3px; background: var(--c); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.key, .areas, .scans, .first { list-style: none; padding: 0; }
+.key li { display: flex; justify-content: space-between; padding: var(--s2) var(--s3); }
+.key .level { color: inherit; font-weight: inherit; }
+.areas li { display: grid; grid-template-columns: minmax(0, 1fr) 36% 1.5rem; gap: var(--s3); align-items: center; padding: var(--s1) var(--s3); }
+.areas b { text-align: right; }
+.areas .none { grid-column: 2 / 4; text-align: right; color: var(--soft); }
+aside h2 { padding: var(--s4) var(--s3) 0; margin: var(--s4) 0 var(--s2); border-top: 1px solid var(--line); font-size: var(--size-body); }
+.bar { display: block; width: 100%; height: 6px; }
+.bar rect { fill: var(--c); }
+
+.verdict { font-size: var(--size-large); margin-top: var(--s4); }
+.notice { border: 1px solid var(--line); border-radius: var(--round); padding: var(--s3) var(--s4); margin-top: var(--s4); }
+.first { border-top: 1px solid var(--line); }
+.first li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s3); padding: var(--s3); border-bottom: 1px solid var(--line); }
+.first strong { font-weight: var(--weight-strong); }
+.first p { color: var(--soft); }
+
+details { border-bottom: 1px solid var(--line); }
+h3 + details, .coverage { border-top: 1px solid var(--line); }
+summary { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: var(--s3); align-items: baseline; padding: var(--s3); cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary b { font-weight: var(--weight-row); }
+summary code { color: var(--soft); }
+summary:hover, details[open] { background: var(--raise); }
+.coverage summary { display: block; }
+.coverage { margin-top: var(--s5); }
+details > div { padding: 0 var(--s3) var(--s5); max-width: var(--reading); }
+details pre { background: var(--bg); }
+details p + p { margin-top: var(--s2); }
+details ol, details ul { padding-left: var(--s5); margin-top: var(--s2); }
+dt { font-weight: var(--weight-strong); }
+details dt { font-weight: inherit; color: var(--soft); margin-top: var(--s2); }
+.look { font-style: normal; color: var(--soft); white-space: nowrap; }
+.look::before { content: "("; } .look::after { content: ")"; }
+
+.checks { border-top: 1px solid var(--line); }
+.checks > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s3); padding: var(--s3); border-bottom: 1px solid var(--line); }
+.checks dt { font-weight: var(--weight-row); }
+.checks strong { font-weight: var(--weight-strong); }
+.checks p { color: var(--soft); }
+
+.scans { border-top: 1px solid var(--line); }
+.scans li { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 0 var(--s4); padding: var(--s3); border-bottom: 1px solid var(--line); }
+.scans li > a { grid-row: 1 / 4; }
+.scans .bar { margin-top: var(--s2); }
+.scans li > span { color: var(--soft); }
+.scans li > div, .scans .bar { grid-column: 2; }
+.scans .level { gap: var(--s2); }
+.scans p { color: var(--soft); }
+
+/* On a narrow screen: the eye and its key, then the findings, then where they are. */
+@media (max-width: 62rem) {
+  .board { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  .board aside { display: contents; }
+  .board .where { order: 2; }
+  .eye { max-width: 32rem; margin: 0 auto var(--s3); }
+}
+@media (max-width: 40rem) {
+  summary, .first li, .checks > div, .scans li { grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
+  .scans li > div, .scans .bar { grid-column: 1; }
+  .scans li > a { grid-row: auto; }
+}
+@media print {
+  nav { display: none; }
+  .on-dark { display: none; }
+  .on-light { display: inline; }
+  .board { display: block; }
+  .board aside { display: block; float: right; width: 40%; margin: 0 0 var(--s5) var(--s6); }
+  .first { width: 55%; }
+  .first + h2, #checks { clear: both; }
+  h2, h3, h4, summary { break-after: avoid; }
+  li, pre, .checks > div { break-inside: avoid; }
+  /* A closed finding is no use on paper. */
+  details::details-content { content-visibility: visible; display: block; }
+}
+</style>
+</head>
+<body>
+<header><b>W.A.P.T</b><nav><a aria-current="page">All reports</a></nav></header>
+<main><div class="single"><h1>All reports</h1><h2>localhost:8902</h2><ul class="scans"><li><a href="insecure-demo/report.html">24 December 2026, 07:10 UTC</a><span>Standard scan</span><div>22 problems, worst is <span class="level critical"><i></i>Critical</span></div><svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="critical" x="0.00" y="0" width="21.93" height="6"/><rect class="high" x="22.73" y="0" width="8.29" height="6"/><rect class="medium" x="31.82" y="0" width="35.56" height="6"/><rect class="low" x="68.18" y="0" width="21.93" height="6"/><rect class="info" x="90.91" y="0" width="8.29" height="6"/></svg></li></ul><h2>localhost:8786</h2><ul class="scans"><li><a href="self-scan/report.html">24 December 2026, 07:10 UTC</a><span>Standard scan</span><div><strong>Partly checked</strong>, with no problems found in that part</div><svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"></svg></li><li><a href="self-scan-before-fixes/report.html">23 December 2026, 19:25 UTC</a><span>Standard scan</span><div>4 problems, worst is <span class="level medium"><i></i>Medium</span></div><svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="medium" x="0.00" y="0" width="49.20" height="6"/><rect class="low" x="50.00" y="0" width="24.20" height="6"/><rect class="info" x="75.00" y="0" width="24.20" height="6"/></svg></li></ul><h2>sample-app (source code)</h2><ul class="scans"><li><a href="source-mode/report.html">24 December 2026, 06:18 UTC</a><span>Source code</span><div>13 things, worst is <span class="level high"><i></i>High</span></div><svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="high" x="0.00" y="0" width="29.97" height="6"/><rect class="medium" x="30.77" y="0" width="60.74" height="6"/><rect class="low" x="92.31" y="0" width="6.89" height="6"/></svg></li></ul><h2>Start a new scan</h2><p>Open the dashboard with this command:</p><pre>wapt serve --open</pre></div></main>
+<footer>A clean scan doesn't prove an app is secure.</footer>
+</body>
+</html>

@@ -1,7 +1,9 @@
-/** The scan result format. docs/results-format.md is the reference; keep the two in step. */
+/** What the API sends. docs/results-format.md is the reference for results; keep the two in step. */
 
 export const SEVERITIES = ["critical", "high", "medium", "low", "info"] as const;
 export type Severity = (typeof SEVERITIES)[number];
+export type BySeverity = Record<Severity, number>;
+export type KindId = "light" | "standard" | "deep";
 
 export interface Finding {
   id: string;
@@ -18,10 +20,18 @@ export interface Finding {
   references: { id: string; title: string; url: string }[];
 }
 
+export type Status =
+  | "passed"
+  | "findings"
+  | "partly_checked"
+  | "nothing_to_check"
+  | "could_not_check"
+  | "not_applicable";
+
 export interface Check {
   id: string;
   title: string;
-  status: "passed" | "findings" | "partly_checked" | "nothing_to_check" | "could_not_check" | "not_applicable";
+  status: Status;
   problems: string[];
   gaps: string[];
   notes: string[];
@@ -30,6 +40,7 @@ export interface Check {
 export interface ScanInfo {
   id: string;
   mode: "web" | "source";
+  kind: KindId | null;
   target: string;
   status: "complete" | "incomplete" | "failed";
   error: string | null;
@@ -39,7 +50,7 @@ export interface ScanInfo {
 
 export interface Summary {
   total: number;
-  by_severity: Record<Severity, number>;
+  by_severity: BySeverity;
   top_fixes: string[];
   /** Nothing was found and every check that applies did its whole job. */
   clear: boolean;
@@ -60,6 +71,7 @@ export interface Session {
   token: string;
   version: string;
   reports_folder: string;
+  commands: { serve: string; demo: string; source: string };
 }
 
 export interface Site {
@@ -67,18 +79,69 @@ export interface Site {
   name: string;
   url: string | null;
   local: boolean;
+  proven: boolean;
+}
+
+/** The two ways to show that a site is yours. */
+export interface Proof extends Site {
+  file: { address: string; path: string; text: string };
+  dns: { type: string; name: string; value: string };
 }
 
 export interface Job {
   id: string;
   target: string;
+  site: string;
+  kind: KindId;
   state: "running" | "finished" | "refused" | "crashed";
-  step: number;
-  total: number;
   message: string;
+  reason: string | null;
+  checks: JobCheck[];
+}
+
+export interface JobCheck {
+  id: string;
+  title: string;
+  state: "waiting" | "checking" | "done";
+  result: { status: Status; words: string; by_severity: BySeverity } | null;
 }
 
 export interface PastScan {
   scan: ScanInfo;
   summary: Summary;
+  /** The site in the words people know it by. Scans of the same site have the same one. */
+  site: string;
+  can_scan_again: boolean;
 }
+
+export interface Kind {
+  id: KindId;
+  name: string;
+  headline: string;
+  text: string;
+  max_pages: number;
+  max_requests: number;
+  /** The scope file allows less than this kind would normally do. */
+  lowered: boolean;
+}
+
+export interface Settings {
+  usual_scan: KindId;
+  requests_per_second: number;
+  slowest: number;
+  fastest: number;
+  scope_file: string;
+  scope_speed: number | null;
+  kinds: Kind[];
+}
+
+export const CHANGES = ["fixed", "new", "still_there", "not_checked"] as const;
+export type Change = (typeof CHANGES)[number];
+export type ComparedFinding = Finding & { reason: string | null };
+
+export type Comparison = Record<Change, ComparedFinding[]> & {
+  older: ScanInfo;
+  newer: ScanInfo;
+  summary: Record<Change, number>;
+  notes: string[];
+};

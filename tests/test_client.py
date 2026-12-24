@@ -70,7 +70,7 @@ def remote(tmp_path, port, **options):
 def test_a_remote_host_without_a_token_gets_no_requests_at_all(tmp_path):
     with serve({"/": OK}) as site:
         client = remote(tmp_path, site.port)
-        with pytest.raises(OwnershipError, match="python -m wapt token myapp.example"):
+        with pytest.raises(OwnershipError, match="wapt token myapp.example"):
             client.fetch(client.target)
     assert site.requests == []
 

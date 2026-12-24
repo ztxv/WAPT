@@ -1,4 +1,4 @@
-import type { Job, PastScan, Result, Session, Site } from "./types";
+import type { Comparison, Job, KindId, PastScan, Proof, Result, Session, Settings, Site } from "./types";
 
 // The first number of the result formats this dashboard can show. The API brings format 1 up to date.
 const KNOWN_FORMATS = ["1", "2"];
@@ -7,7 +7,15 @@ const KNOWN_FORMATS = ["1", "2"];
 export class OfflineError extends Error {}
 
 /** The API answered and said no. The message is written for the person using the dashboard. */
-export class RefusedError extends Error {}
+export class RefusedError extends Error {
+  constructor(
+    message: string,
+    /** One word for what kind of no it was, such as not_proven or busy. */
+    readonly reason: string,
+  ) {
+    super(message);
+  }
+}
 
 type Listener = () => void;
 
@@ -22,28 +30,35 @@ class Connection {
     return () => void this.listeners.delete(listener);
   };
   getOnline = () => this.online;
-  set(online: boolean) {
+  getSession = () => this.session;
+  setOnline(online: boolean) {
     if (online === this.online) return;
     this.online = online;
+    this.listeners.forEach((listener) => listener());
+  }
+  setSession(session: Session) {
+    if (session.token === this.session?.token) return;
+    this.session = session;
     this.listeners.forEach((listener) => listener());
   }
 }
 
 export const connection = new Connection();
 
-async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+async function request<T>(path: string, options: RequestInit = {}, seconds = 10): Promise<T> {
   let reply: Response;
   try {
-    reply = await fetch(path, { ...options, signal: AbortSignal.timeout(10_000) });
+    reply = await fetch(path, { ...options, signal: AbortSignal.timeout(seconds * 1000) });
   } catch {
-    connection.set(false);
+    connection.setOnline(false);
     throw new OfflineError("WAPT isn't answering.");
   }
-  connection.set(true);
+  connection.setOnline(true);
   const body = await reply.json().catch(() => null);
   if (!reply.ok) {
     throw new RefusedError(
       typeof body?.detail === "string" ? body.detail : `WAPT answered with an error (status ${reply.status}).`,
+      typeof body?.reason === "string" ? body.reason : "other",
     );
   }
   return body as T;
@@ -51,27 +66,47 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
 /** Fetching this also refreshes the token, which changes whenever WAPT is restarted. */
 export async function getSession(): Promise<Session> {
-  connection.session = await request<Session>("/api/session");
-  return connection.session;
+  const session = await request<Session>("/api/session");
+  connection.setSession(session);
+  return session;
 }
 
-export const getScope = () => request<{ file: string; sites: Site[] }>("/api/scope");
+/** Everything that changes something needs the session token. */
+async function change<T>(method: "POST" | "PUT" | "DELETE", path: string, body?: object, seconds?: number): Promise<T> {
+  const { token } = await getSession();
+  const headers: Record<string, string> = { "X-WAPT-Token": token };
+  if (body) headers["Content-Type"] = "application/json";
+  return request<T>(path, { method, headers, body: body ? JSON.stringify(body) : null }, seconds);
+}
+
+const at = encodeURIComponent;
+
+export const getSites = () => request<{ file: string; sites: Site[] }>("/api/scope");
+export const addSite = (address: string) => change<Proof>("POST", "/api/sites", { address });
+export const removeSite = (host: string) => change<unknown>("DELETE", `/api/sites/${at(host)}`);
+export const getProof = (host: string) => request<Proof>(`/api/sites/${at(host)}/proof`);
+// This one visits the site and asks a DNS server, so it can take a while.
+export const checkSite = (host: string) => change<{ how: string }>("POST", `/api/sites/${at(host)}/check`, {}, 60);
+
+export const getSettings = () => request<Settings>("/api/settings");
+export const saveSettings = (changes: Partial<Pick<Settings, "usual_scan" | "requests_per_second">>) =>
+  change<Settings>("PUT", "/api/settings", changes);
+
 export const getScans = () => request<{ scans: PastScan[]; running: Job | null }>("/api/scans");
-export const getProgress = (id: string) => request<Job>(`/api/scans/${encodeURIComponent(id)}/progress`);
+export const startScan = (address: string, kind: KindId) => change<Job>("POST", "/api/scans", { address, kind });
+export const getProgress = (id: string) => request<Job>(`/api/scans/${at(id)}/progress`);
+export const deleteScan = (id: string) => change<{ undo_seconds: number }>("DELETE", `/api/scans/${at(id)}`);
+export const restoreScan = (id: string) => change<unknown>("POST", `/api/scans/${at(id)}/restore`);
+export const getChanges = (id: string) =>
+  request<{ comparison: Comparison | null; why: string | null }>(`/api/scans/${at(id)}/changes`);
 
 export async function getResult(id: string): Promise<Result> {
-  const result = await request<Result>(`/api/scans/${encodeURIComponent(id)}`);
+  const result = await request<Result>(`/api/scans/${at(id)}`);
   if (!KNOWN_FORMATS.includes(result.format_version.split(".", 1).join())) {
-    throw new RefusedError("This result was saved in a format this dashboard doesn't know. Open its saved report instead.");
+    throw new RefusedError(
+      "This result was saved in a format this dashboard doesn't know. Open its saved report instead.",
+      "other",
+    );
   }
   return result;
-}
-
-export async function startScan(address: string): Promise<Job> {
-  const { token } = await getSession();
-  return request<Job>("/api/scans", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-WAPT-Token": token },
-    body: JSON.stringify({ address }),
-  });
 }

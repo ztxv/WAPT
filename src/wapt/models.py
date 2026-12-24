@@ -13,7 +13,7 @@ from wapt.masking import clean
 from wapt.rulebook import CONFIDENCES, SEVERITIES, Rule
 
 FORMAT_NAME = "wapt-result"
-FORMAT_VERSION = "2.0"
+FORMAT_VERSION = "2.1"
 
 PASSED = "passed"
 FOUND = "findings"

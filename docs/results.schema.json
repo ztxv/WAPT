@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "WAPT scan result, format version 2.0",
+  "title": "WAPT scan result, format version 2.1",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "format_version", "tool", "scan", "summary", "checks", "findings", "coverage"],
   "properties": {
     "format": { "const": "wapt-result" },
-    "format_version": { "const": "2.0" },
+    "format_version": { "const": "2.1" },
     "tool": {
       "type": "object",
       "additionalProperties": false,
@@ -20,10 +20,11 @@
     "scan": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "mode", "target", "status", "error", "started_at", "finished_at"],
+      "required": ["id", "mode", "kind", "target", "status", "error", "started_at", "finished_at"],
       "properties": {
         "id": { "type": "string", "pattern": "^\\d{8}-\\d{6}-[0-9a-f]{6}$" },
         "mode": { "enum": ["web", "source"] },
+        "kind": { "enum": ["light", "standard", "deep", null] },
         "target": { "type": "string" },
         "status": { "enum": ["complete", "incomplete", "failed"] },
         "error": { "type": ["string", "null"] },

@@ -27,7 +27,7 @@ from pathlib import Path
 import certifi
 
 from wapt import __version__, ownership
-from wapt.errors import FetchError, RequestLimitError, ScopeError
+from wapt.errors import FetchError, OwnershipError, RequestLimitError, ScopeError
 from wapt.scope import Limits, Scope
 from wapt.urls import Url
 
@@ -134,9 +134,13 @@ class SafeClient:
                 return None
             return reply.text if reply.status == 200 else None
 
-        self._owned[url.host] = ownership.verify(
-            url.host, self._token_file, fetch_file, self._txt_lookup
-        )
+        try:
+            how = ownership.verify(url.host, self._token_file, fetch_file, self._txt_lookup)
+        except OwnershipError:
+            ownership.remember_proof(self._token_file, url.host, None)
+            raise
+        self._owned[url.host] = how
+        ownership.remember_proof(self._token_file, url.host, how)
 
     def _pinned_addresses(self, url: Url) -> list[str]:
         """Look the host up once per scan and refuse addresses that don't fit the kind of host."""

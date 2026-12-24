@@ -109,6 +109,8 @@ Choices made while building WAPT, with the reason for each. The newest step is a
 
 ## Step 9: the dashboard
 
+*Round 3 replaced the look, the typeface, the port question and the missing browser tests. See below.*
+
 - **The look comes from road signs**, which already solve this problem: say how serious something is, in a word
   and a color, to someone in a hurry. The scan summary is laid out like a highway distance sign.
 - **Overpass is the typeface.** It's free, based on US highway lettering, and bundled with the dashboard. Nothing
@@ -141,7 +143,7 @@ Choices made while building WAPT, with the reason for each. The newest step is a
   understand code, so it can be wrong in both directions.
 - **It only reads files.** It never runs the project's code and never uses the network. It skips tests, built
   files, installed packages and links to other folders.
-- **It only runs from the command line** (`python -m wapt source <folder>`). If the API accepted a folder, a web
+- **It only runs from the command line** (`wapt source <folder>`). If the API accepted a folder, a web
   page might find a way to make it read any file on your computer. Results do show up in the dashboard.
 - **Routes it knows:** Next.js, Express, Fastify, Hono, Flask and FastAPI. Other frameworks get "Doesn't apply",
   with a note naming the ones it knows.
@@ -281,6 +283,72 @@ Choices made while building WAPT, with the reason for each. The newest step is a
 - **The dashboard refused to open new results until I looked at it in a browser**, because it only knew format 1. A test
   now fails if the two get out of step.
 
+## Round 3: the look
+
+- **The mockup decides.** Where it and an older choice disagreed, the mockup won. The road-sign look and Overpass are gone.
+- **`src/wapt/theme.css` is the one theme file.** The dashboard, the saved reports and the plain pages all use it. Tests fail if
+  a color, font, spacing step or speed shows up anywhere else, or if a text color is too weak to read (4.5 to 1, both modes).
+  The tab icon is the one exception, because an icon can't read the file. A test keeps its two colors the same.
+- **The eye is drawn on a canvas in the dashboard and as an SVG in reports.** Reports can't run scripts, so Python draws the
+  same dots. The number in it is drawn as shapes, so it looks right without the font.
+- **Reports don't carry the font.** Their security policy blocks fonts, and I didn't loosen it. They use Archivo if the
+  computer has it, and otherwise the computer's own plain font.
+- **An iris with nothing in it is plain gray**, not green, and not the gray of "Info".
+- **The eye takes 1.3 seconds to open on finished results, as in the mockup.** That is longer than half a second, but nothing
+  waits for it. During a scan it opens step by step, as checks finish.
+- **On a very wide screen the page gets wider and the checks get their own column**, so a 49-inch monitor isn't mostly
+  empty. Lines of text stay short enough to read.
+- **The GitHub mark is the unmodified one from GitHub's own icon set, Octicons**, in one color, next to the words "View on
+  GitHub". I couldn't open GitHub's brand page to read its rules, so please compare it with
+  <https://brand.github.com/foundations/logo> once.
+
+## Round 3: getting around
+
+- **The back button undoes one thing at a time**: an open finding, then a filter, then the screen. Moving from one finding to
+  the next replaces the step, so ten opened findings don't mean ten presses.
+- **Filters and the open finding are part of the address**, so reloading the page keeps them.
+- **Reports link to `../index.html`.** The dashboard serves that same address, so one link works in both places. Older reports are
+  written again with the link the next time WAPT saves a scan.
+- **The top three fixes are only in the saved report.** In the dashboard the list already starts with the worst.
+
+## Round 3: kinds of scan
+
+- **A kind is a list of checks and limits, kept in `kinds.py`.** The API can only name one, not change its limits.
+- **The lowest limit wins**: the kind's, the scope file's or WAPT's fixed maximum. The limits in the scope file that comes with
+  WAPT are now commented out, because 200 requests there would have cut every deep scan short.
+- **A light scan leaves checks out completely.** They don't show up as "couldn't check". A comparison with a bigger scan calls
+  them "not checked this time".
+- **The longer list of files is only for deep scans**, so a file from it that is missing in a standard scan isn't called fixed.
+
+## Round 3: adding a site from the dashboard
+
+- **This changes a round 1 rule.** The dashboard may now write to the scope file, but only to add a site as "not proven yet", or
+  to remove one that it added itself. Sites and settings written by hand are never changed.
+- **Being in the file gives a site nothing.** The engine still looks for the token before every scan. The list of proven
+  sites only decides what the page shows, so editing it doesn't get anyone past the check.
+- **Private addresses and one-word names are refused before anything is saved.** A public name that points into a private network is
+  still refused by the engine when it scans, as before.
+
+## Round 3: past scans
+
+- **Delete moves a scan to a `.deleted` folder for ten seconds**, so Undo can bring back exactly the same files. After that, or when WAPT
+  starts again, it's gone for good.
+- **Delete only accepts a scan's exact id, and only a real folder directly inside the scans folder.** Links are refused, and
+  files that WAPT didn't make are left alone.
+- **When WAPT has gained rules since the last scan**, the page says a "new" problem may have been there all along.
+
+## Round 3: starting and testing
+
+- **pipx installs the `wapt` command.** It works in any window, doesn't need PowerShell's script setting changed, and
+  keeps WAPT apart from other programs.
+- **WAPT finds its own folder**: the current folder if it has a `scope.toml`, then the folder in `WAPT_HOME`, then the folder it was
+  installed from, then `WAPT` in your user folder.
+- **Messages show the command that works on that computer.** If `wapt` isn't available in new windows yet, they show the
+  full path to Python instead.
+- **The browser tests use Playwright, as a separate extra.** The normal install doesn't include it. They only talk to this
+  computer, and fail if a page asks another website for anything.
+- **The comparison has its own format, now 1.1.** The results format is 2.1, because each result now says which kind it is.
+
 ## Not finished or not tested
 
 No step was skipped. These parts have limits you should know about:
@@ -289,10 +357,12 @@ No step was skipped. These parts have limits you should know about:
   "Tests" run in the Actions tab to see whether it has run since.
 - **Scanning a real site online hasn't been tried**, because I was told not to scan any. The ownership token, DNS lookup
   and address checks are tested with stand-ins only. Try your own site carefully the first time.
-- **The dashboard has only been looked at in Chromium.** Firefox and Safari haven't been tried.
-- **Dashboard behavior has no automated browser tests.** I checked it by hand. The API behind it does have tests.
+- **The dashboard has only been looked at in Chromium.** Firefox and Safari haven't been tried. A browser without View
+  Transitions changes screens without the fades and the gliding name.
+- **The install steps for Windows were followed on Linux**, with pipx and Python 3.14, because I have no Windows computer.
+  The tests do run on Windows, on GitHub.
+- **GitHub's own page of logo rules couldn't be opened from where I worked.** See "Round 3: the look" for what I did instead.
 - **TabSplit itself wasn't scanned in round 2**, because I don't have its code. I rebuilt the parts you described as tests.
 - **Source code mode was tried on small sample projects**, not on a large real app. Expect some false alarms and some
   misses.
-- **Comparing scans isn't in the dashboard yet.** That is planned for the next round.
 - **The older version of this tool wasn't used.** Nothing here is based on it.

@@ -4,32 +4,47 @@ from __future__ import annotations
 
 import logging
 import threading
-from dataclasses import asdict, dataclass
+from copy import deepcopy
+from dataclasses import asdict, dataclass, field
 
-from wapt.engine import Settings, run_scan
-from wapt.errors import WaptError
+from wapt import ownership
+from wapt.engine import Settings, check_ownership, checks_for, run_scan
+from wapt.errors import BusyError, OwnershipError, WaptError
+from wapt.kinds import DEFAULT_KIND
 from wapt.masking import clean
+from wapt.models import Outcome
+from wapt.report import site_of, status_words
+from wapt.rulebook import SEVERITIES
 from wapt.scope import load_scope
 from wapt.storage import new_scan_id
-from wapt.urls import parse_url
+from wapt.urls import guess_url
 
 log = logging.getLogger("wapt.api")
 
 KEEP = 20
 
 
-class BusyError(WaptError):
-    """A scan is already running."""
-
-
 @dataclass
 class Job:
     id: str
     target: str
+    site: str
+    kind: str
     state: str = "running"  # running, finished, refused or crashed
     step: int = 0
     total: int = 1
     message: str = "Starting"
+    reason: str | None = None  # not_proven, if the site's token is gone
+    checks: list[dict] = field(default_factory=list)  # each check, and its result as soon as it has one
+
+
+def _result_of(check: str, title: str, outcome: Outcome) -> dict:
+    severities = [finding.rule.severity for finding in outcome.findings]
+    return {
+        "status": outcome.status,
+        "words": status_words(outcome.to_dict(check, title)),
+        "by_severity": {name: severities.count(name) for name in SEVERITIES},
+    }
 
 
 class Jobs:
@@ -38,42 +53,72 @@ class Jobs:
         self._lock = threading.Lock()
         self._jobs: dict[str, Job] = {}
         self._thread: threading.Thread | None = None
+        self._looking = False  # an ownership check is on its way
 
-    def start(self, address: str) -> dict:
-        """Start a scan. An address outside the scope file is refused here, before any thread starts."""
-        target = parse_url(address)
+    def _make_sure_nothing_runs(self) -> None:
+        if self._looking or any(job.state == "running" for job in self._jobs.values()):
+            raise BusyError("A scan is already running. Wait for it to finish, then start the next one.")
+
+    def start(self, address: str, kind: str = DEFAULT_KIND) -> dict:
+        """Start a scan. What isn't allowed is refused here, before any thread starts.
+
+        The engine checks all of this again, and looks for the site's token before it reads anything.
+        """
+        target = guess_url(address)
+        checks = checks_for(kind)
         load_scope(self._settings.scope_file).require(target)
+        if not target.is_local and target.host not in ownership.load_proofs(self._settings.token_file):
+            raise OwnershipError(f"Refused: WAPT hasn't found the token on {target.host} yet, so it can't tell that the site is yours.")
         with self._lock:
-            if any(job.state == "running" for job in self._jobs.values()):
-                raise BusyError("A scan is already running. Wait for it to finish, then start the next one.")
-            job = Job(new_scan_id(), target.display)
+            self._make_sure_nothing_runs()
+            waiting = [{"id": c.id, "title": c.title, "state": "waiting", "result": None} for c in checks]
+            job = Job(new_scan_id(), target.display, site_of({"mode": "web", "target": target.display}), kind, checks=waiting)
             self._jobs[job.id] = job
             while len(self._jobs) > KEEP:
                 del self._jobs[next(iter(self._jobs))]
         self._thread = threading.Thread(target=self._run, args=(job, str(target)), daemon=True)
         self._thread.start()
-        return asdict(job)
+        return self.get(job.id) or {}
 
     def _run(self, job: Job, address: str) -> None:
         def progress(step: int, total: int, text: str) -> None:
             with self._lock:
                 job.step, job.total, job.message = step, total, clean(text)
 
+        def on_check(check_id: str, outcome: Outcome | None) -> None:
+            with self._lock:
+                entry = next(check for check in job.checks if check["id"] == check_id)
+                entry["state"] = "checking" if outcome is None else "done"
+                entry["result"] = _result_of(check_id, entry["title"], outcome) if outcome else None
+
         try:
-            run_scan(address, self._settings, scan_id=job.id, progress=progress)
+            run_scan(address, self._settings, kind=job.kind, scan_id=job.id, progress=progress, on_check=on_check)
             state, message = "finished", "Done"
         except WaptError as error:
-            state, message = "refused", clean(str(error))
+            if isinstance(error, OwnershipError):
+                job.reason = "not_proven"
+            state, message = "refused", clean(str(error), limit=2000)
         except Exception:
             log.exception("A scan stopped unexpectedly")
             state, message = "crashed", "The scan stopped because of a fault in WAPT. The window it runs in has details."
         with self._lock:
             job.state, job.message = state, message
 
+    def look_for_token(self, host: str) -> str:
+        """Check whether a site publishes its token. Never at the same time as a scan or another check."""
+        with self._lock:
+            self._make_sure_nothing_runs()
+            self._looking = True
+        try:
+            return check_ownership(host, self._settings)
+        finally:
+            with self._lock:
+                self._looking = False
+
     def get(self, job_id: str) -> dict | None:
         with self._lock:
             job = self._jobs.get(job_id)
-            return asdict(job) if job else None
+            return deepcopy(asdict(job)) if job else None
 
     def current(self) -> dict | None:
         with self._lock:

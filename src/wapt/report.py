@@ -8,16 +8,24 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import re
 from datetime import datetime
 from functools import cache
 from html import escape
 from pathlib import Path
 
+from wapt.errors import ScopeError
+from wapt.eye import draw_eye
+from wapt.kinds import KINDS
 from wapt.rulebook import SEVERITIES, load_rules
+from wapt.urls import is_local_host, parse_url
 
-CSS = (Path(__file__).parent / "report.css").read_text(encoding="utf-8")
+_HERE = Path(__file__).parent
+CSS = "\n".join((_HERE / name).read_text(encoding="utf-8") for name in ("theme.css", "report.css"))
 _CSS_HASH = base64.b64encode(hashlib.sha256(CSS.encode()).digest()).decode()
 CSP = f"default-src 'none'; style-src 'sha256-{_CSS_HASH}'; base-uri 'none'; form-action 'none'"
+# Says which design a saved report has, so older ones can be brought up to date.
+REPORT_MARK = '<meta name="wapt-report" content="3">'
 
 STATUS_WORDS = {
     "passed": "Passed",
@@ -58,7 +66,28 @@ def when(timestamp: str) -> str:
     return f"{moment.day} {moment:%B %Y, %H:%M} UTC"
 
 
-def render_page(title: str, header: str, body: str) -> str:
+def site_of(scan: dict) -> str:
+    """Which site a scan is about, in the words people know it by. Two scans of one site give the same answer."""
+    if scan["mode"] != "web":
+        return scan["target"]
+    try:
+        url = parse_url(scan["target"])
+    except ScopeError:  # a result file that somebody edited
+        return scan["target"]
+    # Moving a site from HTTP to HTTPS keeps it the same site. On your own computer, every port is another app.
+    usual = url.port in (80, 443) and not is_local_host(url.host)
+    return url.host if usual else f"{url.host}:{url.port}"
+
+
+def kind_words(scan: dict) -> str:
+    return "Source code" if scan["mode"] == "source" else f"{KINDS[scan['kind']].name} scan" if scan["kind"] in KINDS else "Scan"
+
+
+def render_page(title: str, links: list[tuple[str, str | None]], body: str) -> str:
+    """A page without scripts. A link without an address is the page you're on."""
+    nav = "".join(
+        f'<a href="{esc(address)}">{esc(text)}</a>' if address else f'<a aria-current="page">{esc(text)}</a>' for text, address in links
+    )
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -66,13 +95,14 @@ def render_page(title: str, header: str, body: str) -> str:
 <meta http-equiv="Content-Security-Policy" content="{esc(CSP)}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
+{REPORT_MARK}
 <title>{esc(title)}</title>
 <style>{CSS}</style>
 </head>
 <body>
-<header><div>{header}</div></header>
+<header><b>W.A.P.T</b><nav>{nav}</nav></header>
 <main>{body}</main>
-<footer>WAPT looks for common mistakes. A clean report doesn't prove that an app is secure.</footer>
+<footer>A clean scan doesn't prove an app is secure.</footer>
 </body>
 </html>
 """
@@ -101,8 +131,41 @@ def verdict(result: dict) -> str:
     return f"WAPT found {count(summary['total'], 'problem')}: {listed}."
 
 
-def _sign(severity: str) -> str:
-    return f'<span class="sign {esc(severity)}">{esc(severity.capitalize())}</span>'
+def level(severity: str) -> str:
+    """A severity: always the word, with its color next to it."""
+    return f'<span class="level {esc(severity)}"><i></i>{esc(severity.capitalize())}</span>'
+
+
+def bar(by_severity: dict[str, int], most: int) -> str:
+    """How many of each severity, as one line. `most` is the number that fills the whole width."""
+    x, parts = 0.0, []
+    for name, number in by_severity.items():
+        if number:
+            width = 100 * number / most
+            parts.append(f'<rect class="{esc(name)}" x="{x:.2f}" y="0" width="{max(width - 0.8, 0.5):.2f}" height="6"/>')
+            x += width
+    return f'<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">{"".join(parts)}</svg>'
+
+
+def _fix(text: str) -> str:
+    """The first line sums it up. Numbered lines become a list, and header lines become code."""
+    first, *lines = text.split("\n")
+    parts, steps = [f"<p><strong>{esc(first)}</strong></p>"], []
+    for line in [*lines, ""]:
+        if step := re.match(r"\d+\. (.*)", line):
+            steps.append(f"<li>{esc(step[1])}</li>")
+            continue
+        if steps:
+            parts.append(f"<ol>{''.join(steps)}</ol>")
+            steps = []
+        if line:
+            code = re.match(r"[A-Z][\w-]*-[\w-]+: \S", line)
+            parts.append(f"<pre>{esc(line)}</pre>" if code else f"<p>{esc(line)}</p>")
+    return "".join(parts)
+
+
+def _place(location: str) -> str:
+    return re.sub(r"^https?://[^/]+", "", location) or location
 
 
 def _finding(finding: dict) -> str:
@@ -115,17 +178,15 @@ def _finding(finding: dict) -> str:
         for r in finding["references"]
     )
     look = ' <i class="look">Needs a look</i>' if needs_a_look(finding) else ""
-    is_open = " open" if finding["severity"] in ("critical", "high") else ""
-    return f"""<details id="{esc(finding["id"])}"{is_open}>
-<summary>{_sign(finding["severity"])}<b>{esc(finding["title"])}{look}</b><span>{esc(finding["rule_id"])}</span></summary>
+    return f"""<details id="{esc(finding["id"])}">
+<summary>{level(finding["severity"])}<b>{esc(finding["title"])}{look}</b><code>{esc(_place(finding["location"]))}</code></summary>
 <div>
-<h3>What is wrong</h3><p class="text">{esc(finding["what"])}</p>
-<h3>Where</h3><p><code>{esc(finding["location"])}</code></p>
-<h3>Evidence</h3><dl>{evidence}</dl>
-<h3>Why it matters</h3><p class="text">{esc(finding["why"])}</p>
-<h3>How to fix it</h3><p class="text">{esc(finding["fix"])}</p>
-<h3>How sure WAPT is</h3><p>{esc(finding["confidence"].capitalize())} confidence. {esc(_guide()[finding["confidence"]])}</p>
-<h3>Read more</h3><ul>{references}</ul>
+<h4>How to fix it</h4>{_fix(finding["fix"])}
+<h4>Evidence</h4><dl><dt>Where</dt><dd><pre>{esc(finding["location"])}</pre></dd>{evidence}</dl>
+<h4>Why it matters</h4><p>{esc(finding["what"])}</p><p>{esc(finding["why"])}</p>
+<h4>How sure WAPT is</h4><p>{esc(finding["confidence"].capitalize())} confidence. {esc(_guide()[finding["confidence"]])}</p>
+<h4>Read more</h4><ul>{references}</ul>
+<p class="soft">Rule {esc(finding["rule_id"])}</p>
 </div>
 </details>"""
 
@@ -137,16 +198,13 @@ def _guide() -> dict[str, str]:
 
 def _checks(result: dict) -> str:
     rows = "".join(
-        f'<tr><th scope="row">{esc(check["title"])}</th>'
-        f'<td><span class="{esc(check["status"])}">{esc(status_words(check))}</span>'
+        f"<div><dt>{esc(check['title'])}</dt>"
+        f'<dd><strong>{esc(status_words(check))}</strong>'
         + "".join(f"<p>{esc(text)}</p>" for text in explanations(check))
-        + "</td></tr>"
+        + "</dd></div>"
         for check in result["checks"]
     )
-    return (
-        '<table class="stack"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>'
-        f"<tbody>{rows}</tbody></table>"
-    )
+    return f'<dl class="checks">{rows}</dl>'
 
 
 def _top(result: dict) -> str:
@@ -155,7 +213,7 @@ def _top(result: dict) -> str:
     if not chosen:
         return ""
     items = "".join(
-        f'<li>{_sign(f["severity"])}<div><strong><a href="#{esc(f["id"])}">{esc(f["title"])}</a></strong>'
+        f'<li>{level(f["severity"])}<div><strong><a href="#{esc(f["id"])}">{esc(f["title"])}</a></strong>'
         f"<p>{esc(f['fix'].split(chr(10))[0])}</p></div></li>"
         for f in chosen
     )
@@ -163,12 +221,56 @@ def _top(result: dict) -> str:
     return f'<h2>{heading}</h2><ol class="first">{items}</ol>'
 
 
-def render_report(result: dict) -> str:
-    scan, coverage = result["scan"], result["coverage"]
-    header = (
-        f"<p>WAPT scan report</p><h1>{esc(scan['target'])}</h1><p>Scanned {esc(when(scan['started_at']))}</p>"
+def _overview(result: dict) -> str:
+    """The left side: the eye, how many of each severity, and where they are."""
+    findings, by_severity = result["findings"], result["summary"]["by_severity"]
+    total = result["summary"]["total"]
+    eye = draw_eye(by_severity, count(total, "problem" if result["scan"]["mode"] == "web" else "thing"))
+    key = "".join(f"<li>{level(name)}<b>{number}</b></li>" for name, number in by_severity.items())
+    areas = {
+        check["id"]: {name: sum(f["check"] == check["id"] and f["severity"] == name for f in findings) for name in by_severity}
+        for check in result["checks"]
+    }
+    most = max([1, *(sum(numbers.values()) for numbers in areas.values())])
+    rows = "".join(
+        f"<li><span>{esc(check['title'])}</span>"
+        + (
+            f"{bar(areas[check['id']], most)}<b>{sum(areas[check['id']].values())}</b></li>"
+            if any(areas[check["id"]].values())
+            else f'<span class="none">{esc(status_words(check))}</span></li>'
+        )
+        for check in result["checks"]
     )
-    body = [f'<p class="verdict">{esc(verdict(result))}</p>']
+    return f'<aside><div>{eye}<ul class="key">{key}</ul></div><div class="where"><h2>Where they are</h2><ul class="areas">{rows}</ul></div></aside>'
+
+
+def _found(result: dict) -> str:
+    """Every finding, grouped by severity, all closed."""
+    parts = []
+    for name in SEVERITIES:
+        group = [finding for finding in result["findings"] if finding["severity"] == name]
+        if group:
+            parts.append(f"<h3>{name.capitalize()}: {len(group)}</h3>" + "".join(map(_finding, group)))
+    return "<h2>Everything WAPT found</h2>" + "".join(parts) if parts else ""
+
+
+def _coverage(result: dict) -> str:
+    coverage, source = result["coverage"], result["scan"]["mode"] == "source"
+    amount = (
+        count(len(coverage["pages"]), "file")
+        if source
+        else f"{count(len(coverage['pages']), 'page')} and {count(len(coverage['scripts']), 'script')}, "
+        f"using {count(coverage['requests_sent'], 'request')}"
+    )
+    seen = "".join(f"<li><code>{esc(item)}</code></li>" for item in coverage["pages"] + coverage["scripts"])
+    notes = "".join(f"<p>{esc(note)}</p>" for note in coverage["notes"])
+    return f'<details class="coverage"><summary><b>What WAPT looked at: {amount}</b></summary><div>{notes}<ul>{seen}</ul></div></details>'
+
+
+def render_report(result: dict) -> str:
+    scan, tool = result["scan"], result["tool"]
+    body = [f"<h1>{esc(site_of(scan))}</h1><p class=\"soft\">{esc(kind_words(scan))}, {esc(when(scan['started_at']))}</p>"]
+    body.append(f'<p class="verdict">{esc(verdict(result))}</p>')
     if scan["error"]:
         body.append(f'<p class="notice">{esc(scan["error"])}</p>')
     elif scan["status"] == "incomplete":
@@ -176,22 +278,13 @@ def render_report(result: dict) -> str:
             '<p class="notice">Some things couldn\'t be checked, and those are not passes. '
             '<a href="#checks">See which ones</a>.</p>'
         )
-    body.append(_top(result))
-    if result["findings"]:
-        body.append("<h2>Everything WAPT found</h2>" + "".join(map(_finding, result["findings"])))
-    body.append(f'<h2 id="checks">What was checked</h2>{_checks(result)}')
-
-    seen = "".join(f"<li><code>{esc(item)}</code></li>" for item in coverage["pages"] + coverage["scripts"])
-    notes = "".join(f"<p>{esc(note)}</p>" for note in coverage["notes"])
-    amount = (
-        count(len(coverage["pages"]), "file")
-        if scan["mode"] == "source"
-        else f"{count(len(coverage['pages']), 'page')} and {count(len(coverage['scripts']), 'script')}, "
-        f"using {count(coverage['requests_sent'], 'request')}"
-    )
-    body.append(f"<h2>What WAPT looked at</h2><p>{amount}.</p>{notes}<ul>{seen}</ul>")
-    tool = result["tool"]
+    body += [_top(result), _found(result)]
+    body.append(f'<h2 id="checks">What was checked</h2>{_checks(result)}{_coverage(result)}')
     body.append(
-        f"<p>Scan {esc(scan['id'])}, WAPT {esc(tool['version'])}, rules version {esc(tool['rules_version'])}.</p>"
+        f'<p class="soft">Address: <code>{esc(scan["target"])}</code>. '
+        f"Scan {esc(scan['id'])}, WAPT {esc(tool['version'])}, rules version {esc(tool['rules_version'])}.</p>"
     )
-    return render_page(f"WAPT report: {scan['target']}", header, "".join(body))
+    side = "" if scan["status"] == "failed" else _overview(result)
+    page = f'<div class="{"board" if side else "single"}">{side}<div>{"".join(body)}</div></div>'
+    # The address works in the scans folder and in the dashboard, because both keep the list one level up.
+    return render_page(f"WAPT report: {site_of(scan)}", [("All reports", "../index.html")], page)

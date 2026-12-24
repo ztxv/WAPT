@@ -6,7 +6,8 @@ The API listens on this computer only, but any web page can still try to send re
     changes its own name to point at 127.0.0.1).
   - Origin, when a browser sends it, must be this server's own address. Browsers also label
     where a request came from in Sec-Fetch-Site, and API calls from other sites are refused.
-  - Starting a scan also needs the session token, which other websites can't read.
+  - Anything that changes something (starting a scan, adding a site, deleting) also needs the
+    session token, which other websites can't read.
 """
 
 from __future__ import annotations

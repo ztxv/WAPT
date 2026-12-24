@@ -33,9 +33,9 @@ def result(number, findings=(), checks=None, status="complete", target="http://l
     found = {f["check"] for f in findings}
     checks = checks if checks is not None else {name: {} for name in found | {"headers"}}
     return {
-        "format": "wapt-result", "format_version": "2.0", "tool": {"name": "WAPT", "version": "0", "rules_version": rules},
+        "format": "wapt-result", "format_version": "2.1", "tool": {"name": "WAPT", "version": "0", "rules_version": rules},
         "scan": {
-            "id": f"20260101-00000{number}-abcdef", "mode": mode, "target": target, "status": status, "error": None,
+            "id": f"20260101-00000{number}-abcdef", "mode": mode, "kind": "standard" if mode == "web" else None, "target": target, "status": status, "error": None,
             "started_at": f"2026-01-01T00:00:0{number}+00:00", "finished_at": f"2026-01-01T00:00:0{number}+00:00",
         },
         "checks": [
@@ -121,7 +121,16 @@ def test_new_findings_say_if_the_older_scan_could_not_have_seen_them():
     comparison = compare(result(1, checks={"headers": {"status": "could_not_check", "looked_at": []}}), result(2, [finding()]))
     assert "may not be new" in comparison["new"][0]["reason"]
     assert compare(result(1), result(2, [finding()]))["new"][0]["reason"] is None
-    assert "rules" in compare(result(1, rules="1"), result(2))["notes"][0]
+    assert "may have been there all along" in compare(result(1, rules="1"), result(2))["notes"][0]
+
+
+def test_a_file_only_the_deep_scan_looks_for_is_not_called_fixed():
+    leak = finding("FILES-005", about="/database.sql", check="files")
+    new = result(2, checks={"files": {"looked_at": ["/.env"]}})
+    comparison = compare(result(1, [leak]), new)
+    assert words(comparison)["not_checked"] == ["FILES-005 /database.sql"] and "/database.sql" in comparison["not_checked"][0]["reason"]
+    new["checks"][0]["looked_at"].append("/database.sql")
+    assert words(compare(result(1, [leak]), new))["fixed"] == ["FILES-005 /database.sql"]
 
 
 @pytest.mark.parametrize(

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "WAPT comparison of two scans, format version 1.0",
+  "title": "WAPT comparison of two scans, format version 1.1",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -20,7 +20,7 @@
       "const": "wapt-comparison"
     },
     "format_version": {
-      "const": "1.0"
+      "const": "1.1"
     },
     "older": {
       "$ref": "#/$defs/scan"
@@ -94,6 +94,7 @@
       "required": [
         "id",
         "mode",
+        "kind",
         "target",
         "status",
         "error",
@@ -109,6 +110,14 @@
           "enum": [
             "web",
             "source"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "light",
+            "standard",
+            "deep",
+            null
           ]
         },
         "target": {

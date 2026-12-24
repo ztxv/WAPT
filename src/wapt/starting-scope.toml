@@ -1,0 +1,29 @@
+# WAPT scope file
+#
+# WAPT only ever contacts the hosts listed here. Anything else is refused.
+# Only add sites that you own.
+#
+# The easy way to add one is the dashboard's New scan page. To do it by hand:
+#
+#   [[sites]]
+#   host = "myapp.example.com"            # exact host name, no wildcards
+#   name = "My app"                       # optional
+#   url  = "https://myapp.example.com/"   # optional, where scans start
+#
+# Then run:  wapt token myapp.example.com
+# and follow the steps to prove the site is yours. Being listed isn't enough: a site that
+# is not on this computer can't be scanned until WAPT finds its token there.
+
+[[sites]]
+host = "localhost"
+name = "This computer"
+
+# Limits. Each kind of scan has its own: light 1 page and 20 requests, standard 10 and 200,
+# deep 25 and 500. The speed is set in the dashboard, 5 requests a second to start with.
+# To set lower ones for every scan, take away the # in front of a line. The lowest number wins,
+# and nothing can go above WAPT's fixed maximums (10 a second, 30 seconds, 500 requests, 25 pages).
+[limits]
+# requests_per_second = 5
+# timeout_seconds = 10
+# max_requests = 200
+# max_pages = 10

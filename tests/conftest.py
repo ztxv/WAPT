@@ -16,6 +16,13 @@ def no_internet(monkeypatch):
     monkeypatch.setattr(socket.socket, "connect", connect)
 
 
+@pytest.fixture(autouse=True)
+def own_folder(monkeypatch, tmp_path):
+    """Keep the tests away from the scans and tokens of whoever runs them, and make every message predictable."""
+    monkeypatch.setenv("WAPT_HOME", str(tmp_path / "wapt-home"))
+    monkeypatch.setattr("wapt.commands.shutil.which", lambda name: f"/bin/{name}")
+
+
 @pytest.fixture(scope="session")
 def demos():
     """Both demo apps, running for the whole test session on free ports."""

@@ -7,9 +7,12 @@ the front-end code are easy to miss.
 It's defensive only: it reads public pages, slowly, and never exploits anything. There's no AI inside. Every check is
 a fixed rule, so the same app always gets the same report.
 
-![The dashboard after scanning the insecure demo app](docs/images/dashboard.png)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/dashboard-light.png">
+  <img src="docs/images/dashboard.png" alt="The dashboard after scanning the insecure demo app: 18 problems, listed from worst to least, with the fix for the first one open">
+</picture>
 
-Sample reports are in [`examples/`](examples). Download a `report.html` and open it in a browser.
+Sample reports are in [`examples/`](examples). Download that folder and open `index.html` in a browser.
 
 ## What it checks
 
@@ -30,75 +33,113 @@ check" or "Couldn't check", and why. None of those are passes.
 
 Source code findings are all marked "Needs a look", because rules can't truly understand code.
 
-## Try it
+## Install it
 
-You need [Python](https://www.python.org/downloads/) 3.12 or newer and [Git](https://git-scm.com/downloads). You don't need Node.
+You need [Python](https://www.python.org/downloads/) 3.12 or newer and [Git](https://git-scm.com/downloads). You don't
+need Node. You only do this once.
 
-**Windows (PowerShell)**
+### Windows (PowerShell)
 
 ```powershell
 git clone https://github.com/ztxv/WAPT.git
 cd WAPT
-py -m venv .venv
-.\.venv\Scripts\python -m pip install -e ".[all]"
-.\.venv\Scripts\python -m wapt demo --open
+py -m pip install --user pipx
+py -m pipx install --editable ".[all]"
+py -m pipx ensurepath
 ```
 
-**Mac**
+Close that window and open a new one. `wapt` now works in every new window, in any folder.
+
+[pipx](https://pipx.pypa.io/) gives WAPT its own space, so it can't get in the way of other Python programs. Keep the
+`WAPT` folder where it is, because the `wapt` command runs from it. To update later, run `git pull` in that folder. If
+WAPT then says a package is missing, run `py -m pipx reinstall wapt` too.
+
+### Mac
+
+With [Homebrew](https://brew.sh/):
 
 ```bash
 git clone https://github.com/ztxv/WAPT.git
 cd WAPT
-python3 -m venv .venv
-./.venv/bin/python -m pip install -e ".[all]"
-./.venv/bin/python -m wapt demo --open
+brew install pipx
+pipx install --editable ".[all]"
+pipx ensurepath
 ```
 
-The last command starts a deliberately insecure demo app on your computer, scans it, and opens the report.
-Add `--fixed` to scan the repaired version, which should come back clean.
+Then open a new window.
 
-To start the dashboard, use the same `python` path:
+## Use it
+
+See it work first. This starts a deliberately insecure practice app on your computer, scans it, and opens the report:
 
 ```
-python -m wapt serve --open
+wapt demo --open
 ```
 
-Other commands, all starting with `python -m wapt`:
+Then open the dashboard and scan your own app:
+
+```
+wapt serve --open
+```
+
+Type the address your app runs at, such as `http://localhost:3000`, and press **Start scan**.
+
+### Three kinds of scan
+
+| | Looks at | At most |
+|---|---|---|
+| **Light** | The first page only: headers, cookies and HTTPS | 1 page, 20 requests |
+| **Standard** | All six checks | 10 pages, 200 requests |
+| **Deep** | All six checks, with a longer list of files that shouldn't be public | 25 pages, 500 requests |
+
+They only differ in how much they look at. None of them attacks anything. If `scope.toml` sets lower limits, those win.
+
+### A site of yours that's online
+
+Type its address on the **New scan** page. WAPT shows two ways to prove the site is yours, a small file or a DNS record,
+with a copy button for each. Put one of them in place and press **Check again**. WAPT won't scan the site until it finds
+that proof, and it looks again before every scan.
+
+The same thing in a terminal: add the site to `scope.toml`, run `wapt token myapp.example.com`, follow the steps, then
+run `wapt scan https://myapp.example.com/`.
+
+### Every command
 
 | Command | What it does |
 |---|---|
-| `scan http://localhost:3000` | Scan your own app while it runs on your computer |
-| `source path/to/project` | Look through a project's source code |
-| `compare` | Show what changed since the scan before: fixed, still there, new, and not checked this time |
-| `benchmark` | Measure what WAPT catches and misses in its own sample apps |
-| `self-scan` | Scan WAPT's own dashboard |
-| `rules` | List every rule |
+| `wapt serve --open` | Open the dashboard |
+| `wapt demo --open` | Scan the practice app. Add `--fixed` for the repaired version, which comes back clean |
+| `wapt scan http://localhost:3000` | Scan your own app while it runs. Add `--kind light` or `--kind deep` to change how far it looks |
+| `wapt source path/to/project` | Look through a project's source code |
+| `wapt compare` | Show what changed since the scan before: fixed, still there, new, and not checked this time |
+| `wapt history` | List saved scans |
+| `wapt scope` | Show which sites can be scanned |
+| `wapt token myapp.example.com` | Show how to prove a site is yours |
+| `wapt rules` | List every rule |
+| `wapt benchmark` | Measure what WAPT catches and misses in its own sample apps |
+| `wapt self-scan` | Scan WAPT's own dashboard |
 
-### Scanning a site of yours that's online
-
-1. Add the site to `scope.toml` by hand. The file has an example.
-2. Run `python -m wapt token myapp.example.com`. It creates a token and says where to put it: a DNS TXT record or a
-   small file on the site.
-3. Run `python -m wapt scan https://myapp.example.com/`.
+Scans are saved in the `scans` folder inside `WAPT`. Open `index.html` there to see every report, even when nothing is
+running.
 
 ## How it stays safe
 
 These rules live in the engine, so the dashboard and API can't get around them. Each one has tests.
 
 - **Scope.** WAPT only contacts hosts listed in `scope.toml`, which ships with only `localhost`. It doesn't follow
-  links or redirects anywhere else.
+  links or redirects anywhere else. A site added from the dashboard is saved as "not proven yet".
 - **Proof of ownership.** A site that isn't on your computer needs a token that only its owner could publish. No token,
   no scan.
 - **No address tricks.** WAPT looks a site's address up once, checks it, and connects to exactly that address. A public
   name can't be used to reach a private network.
-- **Gentle.** Read-only requests, 5 a second and 200 in total by default, with fixed maximums. The user agent honestly
+- **Gentle.** Read-only requests, 5 a second and 200 in total for a standard scan, with fixed maximums. The user agent honestly
   says it's WAPT.
 - **Secrets stay hidden.** Keys are masked before they reach any report, log or screen. WAPT never tests whether a key
   works.
 - **Scanned sites aren't trusted.** Their text is escaped everywhere, and the report's own security policy blocks all
   scripts.
 - **The dashboard is local.** It only listens on `127.0.0.1`, checks the `Host` and `Origin` headers, and needs a session
-  token to start a scan.
+  token to start, add, change or delete anything.
 
 WAPT also scans itself. The first run found four problems in its own dashboard. They are now fixed:
 [before](examples/self-scan-before-fixes/report.html) and [after](examples/self-scan/report.html).
@@ -125,6 +166,7 @@ flowchart LR
 | `src/wapt/benchmark/` | The sample apps with planted flaws, and what WAPT should find in each |
 | `src/wapt/rules/` | The text, severity and references for every rule |
 | `src/wapt/api/` | A small FastAPI layer on top of the engine |
+| `src/wapt/theme.css` | Every color, font, spacing step and speed, for the dashboard and the reports |
 | `src/wapt/demo/` | The insecure and fixed demo apps |
 | `dashboard/` | The React and TypeScript source. The built copy is in `src/wapt/web/` |
 
@@ -135,11 +177,11 @@ The engine works without the API or dashboard. Results are JSON in a
 
 ## How accurate is it?
 
-These numbers are measured, not claimed. WAPT's repository holds three small sample apps: React with Express, Next.js with Supabase, and FastAPI. Each has a clean version, plus copies that each have one flaw planted in them. `python -m wapt benchmark` runs WAPT on all of them, offline, and counts what it caught.
+These numbers are measured, not claimed. WAPT's repository holds three small sample apps: React with Express, Next.js with Supabase, and FastAPI. Each has a clean version, plus copies that each have one flaw planted in them. `wapt benchmark` runs WAPT on all of them, offline, and counts what it caught.
 
 **These are WAPT's own sample apps, so results on your app will be different, and probably worse.** WAPT and the apps were written together, and some rules were improved after seeing these results. Some flaws were planted knowing that WAPT can't find them, and they count as misses.
 
-<!-- benchmark numbers: written by python -m wapt benchmark --update -->
+<!-- benchmark numbers: written by wapt benchmark --update -->
 **34 of 46 planted flaws caught, 12 missed (10 of those are kinds of flaw WAPT has no rule for).**
 1 false alarm on the 3 clean apps.
 
@@ -156,6 +198,7 @@ These numbers are measured, not claimed. WAPT's repository holds three small sam
 | FILES-002 | Your Git folder is public | not measured | not measured | 0 |
 | FILES-003 | A copy of your database is public | 1 | 2 | 0 |
 | FILES-004 | Your original source code can be read | 2 | 0 | 0 |
+| FILES-005 | A file with a private key or login is public | not measured | not measured | 0 |
 | HEADERS-001 | No Content Security Policy | 1 | 0 | 0 |
 | HEADERS-002 | Content Security Policy is too loose | 1 | 0 | 0 |
 | HEADERS-003 | Browsers aren't told to always use HTTPS | 1 | 0 | 0 |
@@ -214,12 +257,39 @@ It's a first check. It doesn't replace a professional security test.
 
 ## Development
 
-```
-python -m pip install -e ".[dev]"
-python -m pytest
+In the `WAPT` folder, make a separate environment for the tests. On Windows:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python -m pip install -e ".[dev,browser]"
+.\.venv\Scripts\python -m playwright install chromium
+.\.venv\Scripts\python -m pytest
 ```
 
-After changing a check, run `python -m wapt benchmark`. If the numbers got better, add `--update` to save them.
+On a Mac, use `python3 -m venv .venv` and then `./.venv/bin/python` in place of `.\.venv\Scripts\python`.
 
-To change the dashboard, use Node 22 or newer. Run `npm ci` and then `npm run build` inside `dashboard/`.
-To refresh the list of outdated packages, run `python tools/update_advisories.py`.
+`browser` adds the tests that click through the dashboard in a real browser. Leave it out, along with the `playwright` line,
+to skip those tests.
+
+After changing a check, run `wapt benchmark`. If the numbers got better, run `wapt benchmark --update` to save them.
+
+To change the dashboard, use Node 22 or newer:
+
+```powershell
+cd dashboard
+npm ci
+npm run build
+```
+
+After changing the look of the reports, rebuild the examples. The second command refreshes the list of outdated packages:
+
+```powershell
+.\.venv\Scripts\python tools\make_examples.py
+.\.venv\Scripts\python tools\update_advisories.py
+```
+
+## Licenses of what's inside
+
+The fonts [Archivo](https://github.com/Omnibus-Type/Archivo) and
+[Sometype Mono](https://github.com/googlefonts/sometype-mono) are used under the SIL Open Font License. Their license files are in
+`src/wapt/web/assets/`. The GitHub mark in the footer belongs to GitHub and is only used to link to this repository.

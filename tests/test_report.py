@@ -22,7 +22,7 @@ def rule(number=1, severity="high", confidence="high"):
 def result_with(outcome, status="complete", error=None, target="http://localhost/"):
     return build_result(
         scan={
-            "id": "20260101-000000-abcdef", "mode": "web", "target": target, "status": status, "error": error,
+            "id": "20260101-000000-abcdef", "mode": "web", "kind": "standard", "target": target, "status": status, "error": error,
             "started_at": "2026-01-01T00:00:00+00:00", "finished_at": "2026-01-01T00:00:05+00:00",
         },
         outcomes=[("test", "Test check", outcome)],

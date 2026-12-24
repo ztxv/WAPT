@@ -51,6 +51,28 @@ def database_evidence(text: str) -> str | None:
     return None
 
 
+_PRIVATE = (
+    (re.compile(r"-----BEGIN (?:[A-Z0-9]{1,12} ){0,3}PRIVATE KEY(?: BLOCK)?-----"), "a private key"),
+    (re.compile(r"(?m)^\s*aws_secret_access_key\s*=\s*\S"), "an AWS login"),
+    (re.compile(r"(?m)^\s*(?://[\w./:-]{1,200}:)?_(?:authToken|password|auth)\s*=\s*\S"), "an npm login"),
+    (re.compile(r"(?m)^[\w.@-]{1,64}:(?:\$(?:apr1|2[aby]|5|6)\$|\{SHA\})\S"), "user names with their password hashes"),
+)
+
+
+def private_evidence(text: str) -> str | None:
+    """Say what kind of login or key a file holds, and never show any of it."""
+    if text.lstrip().startswith(("<", "{")):
+        return None
+    kind = next((name for pattern, name in _PRIVATE if pattern.search(text)), None)
+    return f"The file contains {kind}. Its contents aren't shown here." if kind else None
+
+
+def git_config_evidence(text: str) -> str | None:
+    if re.match(r"\s*\[core\]\s", text) and "repositoryformatversion" in text:
+        return "The file is a Git settings file. Its contents aren't shown here."
+    return None
+
+
 FILES = (
     ("/.env", "FILES-001", env_evidence),
     ("/.env.local", "FILES-001", env_evidence),
@@ -60,6 +82,38 @@ FILES = (
     ("/dump.sql", "FILES-003", database_evidence),
     ("/database.sqlite", "FILES-003", database_evidence),
     ("/db.sqlite3", "FILES-003", database_evidence),
+)
+# A deep scan tries these as well.
+MORE_FILES = (
+    ("/.env.development", "FILES-001", env_evidence),
+    ("/.env.staging", "FILES-001", env_evidence),
+    ("/.env.test", "FILES-001", env_evidence),
+    ("/.env.backup", "FILES-001", env_evidence),
+    ("/.env.bak", "FILES-001", env_evidence),
+    ("/.env.old", "FILES-001", env_evidence),
+    ("/.env.save", "FILES-001", env_evidence),
+    ("/api/.env", "FILES-001", env_evidence),
+    ("/backend/.env", "FILES-001", env_evidence),
+    ("/server/.env", "FILES-001", env_evidence),
+    ("/.git/config", "FILES-002", git_config_evidence),
+    ("/database.sql", "FILES-003", database_evidence),
+    ("/db.sql", "FILES-003", database_evidence),
+    ("/data.sql", "FILES-003", database_evidence),
+    ("/database.db", "FILES-003", database_evidence),
+    ("/data.db", "FILES-003", database_evidence),
+    ("/app.db", "FILES-003", database_evidence),
+    ("/dev.db", "FILES-003", database_evidence),
+    ("/db.sqlite", "FILES-003", database_evidence),
+    ("/prisma/dev.db", "FILES-003", database_evidence),
+    ("/instance/app.db", "FILES-003", database_evidence),
+    ("/.npmrc", "FILES-005", private_evidence),
+    ("/.aws/credentials", "FILES-005", private_evidence),
+    ("/.htpasswd", "FILES-005", private_evidence),
+    ("/id_rsa", "FILES-005", private_evidence),
+    ("/.ssh/id_rsa", "FILES-005", private_evidence),
+    ("/server.key", "FILES-005", private_evidence),
+    ("/private.key", "FILES-005", private_evidence),
+    ("/key.pem", "FILES-005", private_evidence),
 )
 
 
@@ -103,7 +157,8 @@ def _source_map(context: Context, script: Response, outcome: Outcome) -> str | N
 
 def run(context: Context) -> Outcome:
     outcome = Outcome(problems=list(context.site.script_problems))
-    for path, rule_id, evidence_in in FILES:
+    files = FILES + MORE_FILES if context.more_files else FILES
+    for path, rule_id, evidence_in in files:
         url = context.site.base.with_path(path)
         text = _peek(context, url, PEEK_BYTES, outcome)
         evidence = evidence_in(text) if text else None
@@ -114,5 +169,5 @@ def run(context: Context) -> Outcome:
     if maps:
         more = f"\nand {len(maps) - 10} more" if len(maps) > 10 else ""
         outcome.add(context.rules["FILES-004"], maps[0], ("Source maps found", "\n".join(maps[:10]) + more), places=maps)
-    outcome.note(f"WAPT tried {len(FILES)} common names. A private file with another name or in another folder wouldn't be noticed.")
+    outcome.note(f"WAPT tried {len(files)} common names. A private file with another name or in another folder wouldn't be noticed.")
     return outcome

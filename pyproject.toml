@@ -20,6 +20,8 @@ demo = ["cryptography>=42"]
 dashboard = ["fastapi>=0.115", "uvicorn>=0.30"]
 all = ["wapt[demo,dashboard]"]
 dev = ["wapt[all]", "pytest>=8", "httpx2>=2", "jsonschema>=4"]
+# Only the tests in tests/browser need this. It also needs a browser: python -m playwright install chromium
+browser = ["playwright>=1.50"]
 
 [project.scripts]
 wapt = "wapt.cli:main"
@@ -28,7 +30,7 @@ wapt = "wapt.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-wapt = ["rules/*.toml", "rules/*.json", "report.css", "web/**/*", "benchmark/numbers.json", "benchmark/apps/**/*"]
+wapt = ["rules/*.toml", "rules/*.json", "*.css", "starting-scope.toml", "web/**/*", "benchmark/numbers.json", "benchmark/apps/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

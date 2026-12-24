@@ -1,4 +1,4 @@
-"""The command line. Run `python -m wapt --help` to see every command."""
+"""The command line. Run `wapt --help` to see every command."""
 
 from __future__ import annotations
 
@@ -13,17 +13,30 @@ import webbrowser
 from dataclasses import replace
 from pathlib import Path
 
-from wapt import __version__, ownership, storage
+from wapt import __version__, home, ownership, storage
+from wapt.commands import command, install
 from wapt.compare import compare_saved
 from wapt.engine import FinishedScan, Settings, run_scan
 from wapt.errors import WaptError
+from wapt.kinds import DEFAULT_KIND, KINDS
 from wapt.masking import RedactingFormatter, clean
 from wapt.report import explanations, needs_a_look, status_words, verdict
 from wapt.rulebook import load_rules
-from wapt.scope import DEFAULT_SCOPE_FILE, load_scope
-from wapt.urls import is_local_host, normalise_host, parse_url
+from wapt.scope import load_scope
+from wapt.urls import guess_url, normalise_host, parse_url
 
-NEEDS_DASHBOARD = 'The dashboard needs two more packages. Run: python -m pip install -e ".[all]"'
+NEEDS_DASHBOARD = f"The dashboard needs two more packages. Run: {install('fastapi', 'uvicorn')}"
+WELCOME = """WAPT checks web apps you own for common security mistakes and explains the fixes.
+
+Try one of these:
+  {demo}
+      Scans a deliberately insecure practice app and opens the report.
+  {serve}
+      Opens the dashboard, where you can scan your own apps.
+  {scan}
+      Scans an app that is running on this computer.
+
+For every command: {help}"""
 EXIT_OK, EXIT_WORSE, EXIT_REFUSED, EXIT_FAILED = 0, 1, 2, 3
 
 
@@ -60,13 +73,14 @@ def print_summary(scan: FinishedScan) -> int:
 
 def _scan(args: argparse.Namespace) -> int:
     settings = _settings(args)
-    address = args.address
-    if "://" not in address:
+    target = guess_url(args.address)
+    if "://" not in args.address and target.path == "/":
         # Allow "scan myapp.example.com" when the scope file says where that site starts.
-        host = normalise_host(address)
-        site = next((s for s in load_scope(settings.scope_file).sites if s.host == host), None)
-        address = site.url if site and site.url else f"{'http' if is_local_host(host) else 'https'}://{host}/"
-    return print_summary(run_scan(address, settings, http_port=args.http_port, progress=_show_progress))
+        site = next((s for s in load_scope(settings.scope_file).sites if s.host == target.host), None)
+        target = parse_url(site.url) if site and site.url else target
+    return print_summary(
+        run_scan(str(target), settings, kind=args.kind, http_port=args.http_port, progress=_show_progress)
+    )
 
 
 def _demo(args: argparse.Namespace) -> int:
@@ -77,7 +91,8 @@ def _demo(args: argparse.Namespace) -> int:
     with run_demo(version, ports) as demo:
         print(f"The {version} demo app is running at {demo.http_url} and {demo.https_url}")
         if args.serve:
-            print(f"Scan it from another window: python -m wapt scan {demo.http_url}")
+            print(f"Scan it from another terminal window: {command(f'scan {demo.http_url}')}")
+            print(f"Or type {demo.http_url} on the dashboard's New scan page.")
             print("Press Ctrl+C to stop it.", flush=True)
             while True:
                 time.sleep(1)
@@ -89,9 +104,26 @@ def _demo(args: argparse.Namespace) -> int:
             progress=_show_progress,
         )
     code = print_summary(scan)
+    print(f"\n{_what_happened(version, scan)}")
     if args.open:
         webbrowser.open(scan.report.resolve().as_uri())
     return code
+
+
+def _what_happened(version: str, scan: FinishedScan) -> str:
+    found = scan.result["summary"]["total"]
+    if version == "fixed":
+        return (
+            "What just happened: WAPT started the repaired copy of its practice app on this computer, scanned it, and "
+            f"stopped it again. It found {found or 'no'} problems, because every mistake in the insecure copy is fixed here.\n"
+            f"Next, open the dashboard and scan an app of your own: {command('serve --open')}"
+        )
+    return (
+        "What just happened: WAPT started a practice app with mistakes built in on this computer, scanned it, and "
+        f"stopped it again. The {found} problems are in that app, not in yours.\n"
+        f"Next, look through them in the dashboard: {command('serve --open')}\n"
+        f"Or see how the repaired copy does: {command('demo --fixed')}"
+    )
 
 
 def _serve(args: argparse.Namespace) -> int:
@@ -108,7 +140,10 @@ def _serve(args: argparse.Namespace) -> int:
     print("Press Ctrl+C to stop.", flush=True)
     if args.open:
         threading.Timer(1, webbrowser.open, [address]).start()
-    server.run(sockets=[listener])
+    try:
+        server.run(sockets=[listener])
+    finally:
+        storage.empty_bin(args.scans)  # scans that were deleted and not brought back
     return EXIT_OK
 
 
@@ -139,7 +174,7 @@ def _token(args: argparse.Namespace) -> int:
     token = ownership.create_token(host, args.tokens, renew=args.new)
     print(ownership.instructions(host, token))
     if not load_scope(args.scope).allows(host):
-        print(f"\nNote: {host} isn't in {args.scope} yet, so add it there as well.")
+        print(f"\nNote: {host} isn't in {args.scope} yet. Add it there, or on the dashboard's New scan page.")
     return EXIT_OK
 
 
@@ -218,18 +253,20 @@ def _benchmark(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="python -m wapt",
+        prog="wapt",
         description="Checks web apps you own for common security mistakes and explains the fixes.",
     )
     parser.add_argument("--version", action="version", version=f"WAPT {__version__}")
-    parser.add_argument("--scope", type=Path, default=DEFAULT_SCOPE_FILE, help="scope file (default: scope.toml)")
-    parser.add_argument("--scans", type=Path, default=storage.DEFAULT_SCANS_DIR, help="folder for results (default: scans)")
-    parser.add_argument("--tokens", type=Path, default=ownership.DEFAULT_TOKEN_FILE, help=argparse.SUPPRESS)
+    parser.add_argument("--scope", type=Path, help="scope file (default: scope.toml in WAPT's folder)")
+    parser.add_argument("--scans", type=Path, help="folder for results (default: scans in WAPT's folder)")
+    parser.add_argument("--tokens", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--verbose", action="store_true", help="show every request")
-    commands = parser.add_subparsers(dest="command", required=True, metavar="command")
+    commands = parser.add_subparsers(dest="command", metavar="command")
 
     scan = commands.add_parser("scan", help="scan a site from the scope file")
     scan.add_argument("address", help="for example http://localhost:3000")
+    kinds = ", ".join(f"{kind.id} (up to {kind.max_pages} page{'s' if kind.max_pages > 1 else ''})" for kind in KINDS.values())
+    scan.add_argument("--kind", choices=list(KINDS), default=DEFAULT_KIND, help=f"how much to look at: {kinds}. Default: {DEFAULT_KIND}")
     scan.add_argument("--http-port", type=int, help="port that answers plain HTTP, if the site's HTTPS port isn't 443")
     scan.set_defaults(run=_scan)
 
@@ -280,12 +317,19 @@ def main(argv: list[str] | None = None) -> int:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="replace")
     args = build_parser().parse_args(argv)
+    if args.command is None:
+        print(WELCOME.format(
+            demo=command("demo --open"), serve=command("serve --open"),
+            scan=command("scan http://localhost:3000"), help=command("--help"),
+        ))  # fmt: skip
+        return EXIT_OK
     handler = logging.StreamHandler()
     handler.setFormatter(RedactingFormatter("%(name)s: %(message)s"))
     logger = logging.getLogger("wapt")
     logger.handlers = [handler]
     logger.setLevel(logging.INFO if args.verbose else logging.WARNING)
     try:
+        home.fill_in(args)
         return args.run(args)
     except WaptError as error:
         print(clean(str(error), limit=2000), file=sys.stderr)

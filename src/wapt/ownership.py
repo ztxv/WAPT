@@ -10,8 +10,10 @@ import hmac
 import json
 import secrets
 from collections.abc import Callable
+from datetime import UTC, datetime
 from pathlib import Path
 
+from wapt.commands import command
 from wapt.errors import ConfigError, OwnershipError, ScopeError
 from wapt.files import write_text_atomic
 from wapt.urls import is_local_host
@@ -79,7 +81,7 @@ def verify(
     if token is None:
         raise OwnershipError(
             f"Refused: you haven't proved that {host} is yours. "
-            f"Run this and follow the steps it prints: python -m wapt token {host}"
+            f"Run this and follow the steps it prints: {command(f'token {host}')}"
         )
     if any(_matches(record, token) for record in txt_lookup(f"{DNS_LABEL}.{host}")):
         return "dns"
@@ -89,8 +91,41 @@ def verify(
     raise OwnershipError(
         f"Refused: the ownership token for {host} was not found in DNS ({DNS_LABEL}.{host}) "
         f"or at {WELL_KNOWN_PATH}. Nothing else on the site was requested. "
-        f"To see the steps again: python -m wapt token {host}"
+        f"To see the steps again: {command(f'token {host}')}"
     )
+
+
+def file_url(host: str) -> str:
+    return f"https://{f'[{host}]' if ':' in host else host}{WELL_KNOWN_PATH}"
+
+
+# -- remembering which sites were proven -----------------------------------------------------
+# This is only for display. The engine never reads it to decide anything: it looks for the token every time.
+
+
+def _proofs_file(token_file: Path) -> Path:
+    return token_file.with_name("proofs.json")
+
+
+def load_proofs(token_file: Path) -> dict[str, dict]:
+    """Which sites had their token in place the last time WAPT looked."""
+    try:
+        data = json.loads(_proofs_file(token_file).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {host: entry for host, entry in data.items() if isinstance(entry, dict)} if isinstance(data, dict) else {}
+
+
+def remember_proof(token_file: Path, host: str, how: str | None) -> None:
+    """Note how a site was proven, or with None that its token is gone."""
+    proofs = load_proofs(token_file)
+    if how is None:
+        if host not in proofs:
+            return
+        del proofs[host]
+    else:
+        proofs[host] = {"how": how, "when": datetime.now(UTC).isoformat(timespec="seconds")}
+    write_text_atomic(_proofs_file(token_file), json.dumps(proofs, indent=2, sort_keys=True) + "\n")
 
 
 def instructions(host: str, token: str) -> str:
@@ -99,7 +134,7 @@ def instructions(host: str, token: str) -> str:
 Do ONE of these, then run your scan.
 
 Option 1: add a file to your site
-  Address:  https://{host}{WELL_KNOWN_PATH}
+  Address:  {file_url(host)}
   Contents: {proof_text(token)}
   In most Vite, Next.js and React projects, that means creating this file and deploying:
     public{WELL_KNOWN_PATH}

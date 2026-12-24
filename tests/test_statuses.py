@@ -7,10 +7,10 @@ from helpers import FAST, HTML, JS, check, scan, serve, settings_for
 from jsonschema import Draft202012Validator
 
 from wapt import storage
-from wapt.api.plain import render_plain
 from wapt.cli import print_summary
 from wapt.engine import FinishedScan, run_scan
 from wapt.models import Outcome
+from wapt.pages import render_plain
 from wapt.report import render_report, status_words, verdict
 from wapt.source import run_source_scan
 
