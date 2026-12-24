@@ -13,7 +13,10 @@ from pathlib import Path
 import pytest
 from helpers import settings_for
 
-playwright_api = pytest.importorskip("playwright.sync_api")
+try:
+    import playwright.sync_api as playwright_api
+except ImportError:  # not part of the normal install. The test files skip themselves too.
+    playwright_api = None
 
 BROWSERS = [os.environ.get("WAPT_TEST_BROWSER"), "/opt/pw-browsers/chromium"]
 

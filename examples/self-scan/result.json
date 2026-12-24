@@ -1,19 +1,20 @@
 {
   "format": "wapt-result",
-  "format_version": "2.0",
+  "format_version": "2.1",
   "tool": {
     "name": "WAPT",
     "version": "0.1.0",
-    "rules_version": "2"
+    "rules_version": "3"
   },
   "scan": {
-    "id": "20261224-061824-f7007b",
+    "id": "20261224-071012-01200f",
     "mode": "web",
+    "kind": "standard",
     "target": "http://localhost:8786/",
     "status": "complete",
     "error": null,
-    "started_at": "2026-12-24T06:18:19+00:00",
-    "finished_at": "2026-12-24T06:18:24+00:00"
+    "started_at": "2026-12-24T07:10:06+00:00",
+    "finished_at": "2026-12-24T07:10:12+00:00"
   },
   "summary": {
     "total": 0,
@@ -57,7 +58,8 @@
         "/.env.local",
         "/.env.production",
         "/.git/HEAD",
-        "/assets/index-BE40mzh6.js.map",
+        "/assets/index-Bw0rlGOe.js.map",
+        "/assets/theme.js.map",
         "/backup.sql",
         "/database.sqlite",
         "/db.sqlite3",
@@ -98,7 +100,8 @@
       "notes": [],
       "looked_at": [
         "/",
-        "/assets/index-BE40mzh6.js",
+        "/assets/index-Bw0rlGOe.js",
+        "/assets/theme.js",
         "/plain"
       ],
       "undecided": []
@@ -113,7 +116,9 @@
       "looked_at": [
         "/api/scans",
         "/api/scope",
-        "/api/session"
+        "/api/session",
+        "/api/settings",
+        "/api/sites"
       ],
       "undecided": []
     }
@@ -125,9 +130,10 @@
       "http://localhost:8786/plain"
     ],
     "scripts": [
-      "http://localhost:8786/assets/index-BE40mzh6.js"
+      "http://localhost:8786/assets/index-Bw0rlGOe.js",
+      "http://localhost:8786/assets/theme.js"
     ],
     "notes": [],
-    "requests_sent": 24
+    "requests_sent": 32
   }
 }

@@ -5,7 +5,9 @@ Every scan writes `scans/<scan id>/result.json`. The dashboard, the HTML report 
 machine-readable version is [`results.schema.json`](results.schema.json), and the test suite
 checks real scan results against it.
 
-**Current version: 2.0**
+**Current version: 2.1**
+
+2.1 added `scan.kind`. Results saved before that count as `standard`.
 
 - A new optional idea that old readers can ignore raises the second number (1.1).
 - A removed, renamed or re-typed field raises the first number (2.0). WAPT refuses to open a
@@ -32,6 +34,7 @@ checks real scan results against it.
 | --- | --- |
 | `id` | `YYYYMMDD-HHMMSS-` plus six random hex digits. Also the folder name |
 | `mode` | `web` for a running site, `source` for a project folder |
+| `kind` | `light`, `standard` or `deep`. `null` for a project folder |
 | `target` | The address or folder, without any query string |
 | `status` | `complete`: every check finished. `incomplete`: something couldn't be checked. `failed`: the target couldn't be read at all |
 | `error` | Why the scan failed, or `null` |
@@ -90,8 +93,8 @@ checks real scan results against it.
 
 ## Comparing two scans
 
-`python -m wapt compare --json` and `GET /api/compare` give a comparison in its own format. The machine-readable
-version is [`comparison.schema.json`](comparison.schema.json). **Current version: 1.0**
+`wapt compare --json`, `GET /api/compare` and `GET /api/scans/<scan id>/changes` give a comparison in its own format. The machine-readable
+version is [`comparison.schema.json`](comparison.schema.json). **Current version: 1.1**
 
 | Field | Meaning |
 | --- | --- |

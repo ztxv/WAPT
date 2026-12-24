@@ -1,19 +1,20 @@
 {
   "format": "wapt-result",
-  "format_version": "2.0",
+  "format_version": "2.1",
   "tool": {
     "name": "WAPT",
     "version": "0.1.0",
-    "rules_version": "2"
+    "rules_version": "3"
   },
   "scan": {
-    "id": "20261224-061808-e9e63b",
+    "id": "20261224-071047-140f2a",
     "mode": "web",
+    "kind": "standard",
     "target": "https://localhost:8902/",
     "status": "complete",
     "error": null,
-    "started_at": "2026-12-24T06:18:04+00:00",
-    "finished_at": "2026-12-24T06:18:08+00:00"
+    "started_at": "2026-12-24T07:10:44+00:00",
+    "finished_at": "2026-12-24T07:10:47+00:00"
   },
   "summary": {
     "total": 22,
