@@ -75,6 +75,7 @@ class Follower:
         self._helpers: dict[tuple, bool] = {}
         self._busy: set[tuple] = set()
         self._names: dict[tuple, list[tuple[int, int, str, Def]]] = {}
+        self._assigned: dict[tuple, list[tuple[set[str], int, int]]] = {}
 
     # -- reading everything a piece of code leads to --------------------------------------
 
@@ -91,7 +92,7 @@ class Follower:
             words = match.group().replace("?.", ".").split(".")
             for size in range(min(len(words), 3), 0, -1):
                 name = ".".join(words[:size])
-                definition = self.code.resolve(region.module, name.removeprefix("this."))
+                definition = self.code.resolve(region.module, name.removeprefix("this."), (region.start, region.end))
                 if definition and not (definition.module is region.module and definition.start <= region.start < definition.end):
                     end = match.start() + len(re.match(rf"(?:[\w$]+\??\.?){{{size}}}", match.group()).group().rstrip("?."))
                     found.append((match.start(), end, name, definition))
@@ -207,6 +208,13 @@ class Follower:
 
     def _assignments(self, region: Region) -> list[tuple[set[str], int, int]]:
         """Every `const x = ...` in some code, as (the names, where the value starts, where it ends)."""
+        key = (region.module.path, region.start, region.end)
+        if key not in self._assigned:
+            self._assigned[key] = self._find_assignments(region)
+        return self._assigned[key]
+
+    @staticmethod
+    def _find_assignments(region: Region) -> list[tuple[set[str], int, int]]:
         module, found = region.module, []
         if module.python:
             for match in re.compile(rf"(?m)^[ \t]*({NAME}(?:[ \t]*,[ \t]*{NAME})*)[ \t]*(?::[^=\n]+)?=(?!=)[ \t]*").finditer(module.bare, region.start, region.end):

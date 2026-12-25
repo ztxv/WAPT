@@ -1,0 +1,63 @@
+# See react-express/expected.toml for what each field means.
+# This app has no recordings, because it's only here for its source code. The clean app holds the safe versions:
+# a password check built on Node's crypto, a login check and a limit that are stored in a variable first, and a
+# signature check that uses the same comparison but isn't a password.
+
+title = "Chore Chart"
+style = "Express with TypeScript, its own password check and stored middleware"
+
+[[flaw]]
+id = "login-without-limit"
+what = "Someone can guess passwords as fast as they like, in a login built on Node's crypto"
+rules = ["SOURCE-005"]
+file = "server/routes/account.ts"
+[[flaw.edit]]
+file = "server/routes/account.ts"
+find = "router.post('/auth/login', fewTries, (req, res) => {"
+replace = "router.post('/auth/login', (req, res) => {"
+
+[[flaw]]
+id = "login-timing"
+what = "Login answers faster when nobody has that email, in a login built on Node's crypto"
+rules = ["SOURCE-008"]
+file = "server/routes/account.ts"
+[[flaw.edit]]
+file = "server/routes/account.ts"
+find = """    const matches = verifyPassword(body.password, row?.password_hash ?? NOBODY);
+    if (!row || !matches) throw"""
+replace = "    if (!row || !verifyPassword(body.password, row.password_hash)) throw"
+
+[[flaw]]
+id = "stored-check-lets-everyone-in"
+what = "The login check stored in a variable only notes who is asking, and stops nobody"
+rules = ["SOURCE-001"]
+file = "server/routes/account.ts"
+[[flaw.edit]]
+file = "server/routes/account.ts"
+find = "const signedIn = requireUser(db);"
+replace = "const signedIn = noteUser(db);"
+
+[[flaw]]
+id = "stored-check-not-used"
+what = "The login check is stored in a variable, but the list of people doesn't use it"
+rules = ["SOURCE-001"]
+file = "server/routes/account.ts"
+[[flaw.edit]]
+file = "server/routes/account.ts"
+find = "router.get('/people', signedIn, (_req, res) => {"
+replace = "router.get('/people', (_req, res) => {"
+
+[[flaw]]
+id = "stored-limit-lets-everyone-in"
+what = "The login limit stored in a variable never limits anything"
+rules = ["SOURCE-005"]
+file = "server/routes/account.ts"
+[[flaw.edit]]
+file = "server/routes/account.ts"
+find = "const fewTries = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10 });"
+replace = "const fewTries = (_req: Request, _res: Response, next: NextFunction) => next(); // TODO: add a limit"
+[[flaw.edit]]
+file = "server/routes/account.ts"
+find = """import { Router, type Response } from 'express';
+import { rateLimit } from 'express-rate-limit';"""
+replace = "import { Router, type NextFunction, type Request, type Response } from 'express';"

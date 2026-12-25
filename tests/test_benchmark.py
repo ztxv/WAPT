@@ -45,6 +45,12 @@ def test_expected_answers_make_sense():
     assert sum(not flaw.rules for _, flaw in FLAWS) >= 5, "the benchmark must include flaws WAPT can't catch"
 
 
+def test_apps_without_recordings_only_claim_what_can_be_seen_in_source_code():
+    for sample in SAMPLES:
+        if not sample.recorded:
+            assert not any(flaw.live or not all(rule.startswith("SOURCE") for rule in flaw.rules) for flaw in sample.flaws), sample.name
+
+
 def test_no_key_shaped_text_is_stored_in_the_repository():
     for path in APPS_DIR.rglob("*"):
         if path.is_file():

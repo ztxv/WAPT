@@ -1,0 +1,64 @@
+# See react-express/expected.toml for what each field means.
+# This app has no recordings, because it's only here for its source code. The clean app holds the safe versions:
+# a password check built on Python's hashlib, and a login check and a limit that are stored in a variable first.
+
+title = "Reading Club"
+style = "Flask with its own password check and stored decorators"
+
+[[flaw]]
+id = "login-without-limit"
+what = "Someone can guess passwords as fast as they like, in a login built on hashlib"
+rules = ["SOURCE-005"]
+file = "club/account.py"
+[[flaw.edit]]
+file = "club/account.py"
+find = """    @routes.post("/login")
+    @few_tries
+"""
+replace = """    @routes.post("/login")
+"""
+
+[[flaw]]
+id = "login-timing"
+what = "Login answers faster when nobody has that email, in a login built on hashlib"
+rules = ["SOURCE-008"]
+file = "club/account.py"
+[[flaw.edit]]
+file = "club/account.py"
+find = """        fits = password_fits(body.password, member["password_hash"] if member else NOBODY)
+        if member is None or not fits:
+"""
+replace = """        if member is None or not password_fits(body.password, member["password_hash"]):
+"""
+
+[[flaw]]
+id = "stored-check-lets-everyone-in"
+what = "The login check stored in a variable only notes who is asking, and stops nobody"
+rules = ["SOURCE-001"]
+file = "club/books.py"
+[[flaw.edit]]
+file = "club/books.py"
+find = "from club.guards import members_only"
+replace = "from club.guards import note_member"
+[[flaw.edit]]
+file = "club/books.py"
+find = "signed_in = members_only(db)"
+replace = "signed_in = note_member(db)"
+
+[[flaw]]
+id = "stored-check-not-used"
+what = "The login check is stored in a variable, but one route doesn't use it"
+rules = ["SOURCE-001"]
+file = "club/account.py"
+[[flaw.edit]]
+file = "club/account.py"
+find = """    @routes.get("/me")
+    @signed_in
+"""
+replace = """    @routes.get("/members")
+    def members():
+        return [row["email"] for row in db.all("SELECT email FROM members ORDER BY email")]
+
+    @routes.get("/me")
+    @signed_in
+"""

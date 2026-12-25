@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import mimetypes
 import os
+import re
 import socket
 import threading
 import time
@@ -42,6 +43,9 @@ for kind, ending in (("text/javascript", ".js"), ("text/css", ".css"), ("image/s
     mimetypes.add_type(kind, ending)
 
 
+# Vite puts a code in a file's name that changes with its content, such as index-Bw0rlGOe.js.
+NAMED_BY_CONTENT = re.compile(r"-[\w-]{8}\.(?:js|css|svg|woff2)$")
+
 UNDO_SECONDS = 10
 
 Address = Annotated[str, StringConstraints(min_length=1, max_length=2000)]
@@ -59,6 +63,16 @@ class SiteRequest(BaseModel):
 class SettingsRequest(BaseModel):
     usual_scan: str | None = None
     requests_per_second: int | None = None
+
+
+class Assets(StaticFiles):
+    """The dashboard's files. guard.py tells browsers to ask again for every file that doesn't say otherwise."""
+
+    def file_response(self, full_path, *args, **kwargs):
+        response = super().file_response(full_path, *args, **kwargs)
+        if NAMED_BY_CONTENT.search(os.path.basename(full_path)):
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        return response
 
 
 def _refusal(error: WaptError) -> tuple[int, str]:
@@ -295,7 +309,7 @@ def create_app(settings: Settings, port: int = DEFAULT_PORT, web_dir: Path = WEB
         return FileResponse(index) if index.is_file() else RedirectResponse("/plain")
 
     if (web_dir / "assets").is_dir():
-        app.mount("/assets", StaticFiles(directory=web_dir / "assets"))
+        app.mount("/assets", Assets(directory=web_dir / "assets"))
     return guard
 
 

@@ -45,6 +45,7 @@ _EXPORT_DEFAULT = re.compile(rf"(?m)^[ \t]{{0,9}}(?:export\s+default\s+|module\.
 _PY_DEF = re.compile(rf"(?m)^([ \t]*)(?:async[ \t]+)?def[ \t]+({NAME})[ \t]*\(")
 _PY_CLASS = re.compile(rf"(?m)^class[ \t]+({NAME})")
 _PY_VARIABLE = re.compile(rf"(?m)^({NAME})[ \t]*(?::[^=\n]{{1,200}})?=(?!=)[ \t]*")
+_PY_LOCAL = re.compile(rf"(?m)^[ \t]+({NAME})[ \t]*(?::[^=\n]{{1,200}})?=(?!=)[ \t]*")
 _PY_FROM = re.compile(r"(?m)^[ \t]{0,40}from[ \t]+(\.*[\w.]*)[ \t]+import[ \t]+(\([^)]{0,2000}\)|[^\n]{1,500})")
 _PY_IMPORT = re.compile(r"(?m)^import[ \t]+([^\n]{1,300})")
 DOTTED = re.compile(rf"(?<![\w$.]){NAME}(?:\??\.{NAME}){{0,3}}")
@@ -110,6 +111,8 @@ class Module:
         self.definitions: dict[str, Def] = {}
         self.holds: dict[str, str] = {}  # name -> the class it's an object of
         self._inner: dict[str, Def] = {}  # functions inside other code, used if nothing else has the name
+        self._locals: dict[str, list[tuple[int, int, int]]] | None = None  # read when first needed
+        self._found: dict[tuple, Def | None] = {}  # what `local` answered before
         (self._read_python if self.python else self._read_js)()
 
     def line(self, position: int) -> int:
@@ -121,6 +124,52 @@ class Module:
 
     def find(self, name: str) -> Def | None:
         return self.definitions.get(name) or self._inner.get(name)
+
+    def _read_locals(self) -> dict[str, list[tuple[int, int, int]]]:
+        """Variables inside functions, as name -> (where it's written, where the part that can use it starts and ends)."""
+        if self.python:
+            blocks = []
+            for match in _PY_DEF.finditer(self.bare):
+                if match.end() - 1 in self.pairs:
+                    closed = self.pairs[match.end() - 1]
+                    blocks.append((closed, self.block_end(closed, len(match.group(1).expandtabs()))))
+        else:
+            blocks = [(opened, self.pairs[opened]) for opened in self.opens]
+        found: dict[str, list[tuple[int, int, int]]] = {}
+        blocks.sort()
+        inside, at = [], 0  # the blocks around the current place, and how many blocks were looked at
+        for match in (_PY_LOCAL if self.python else _VARIABLE).finditer(self.bare):
+            while at < len(blocks) and blocks[at][0] < match.start():
+                while inside and inside[-1][1] <= blocks[at][0]:
+                    inside.pop()
+                inside.append(blocks[at])
+                at += 1
+            while inside and inside[-1][1] <= match.start():
+                inside.pop()
+            # A Python line inside brackets is an argument, and a JavaScript variable can only be inside curly ones.
+            if inside and not (not self.at_top(match.start()) if self.python else self.bare[inside[-1][0]] != "{"):
+                found.setdefault(match.group(1), []).append((match.end(), *inside[-1]))
+        return found
+
+    def local(self, name: str, region: tuple[int, int]) -> Def | None:
+        """A variable of the function around some code, such as `const signedIn = requireUser(db)` above the routes.
+
+        The nearest one counts. One that is made inside the code itself is part of that code, so it isn't looked up.
+        """
+        if (name, region) not in self._found:
+            self._found[name, region] = self._find_local(name, *region)
+        return self._found[name, region]
+
+    def _find_local(self, name: str, start: int, end: int) -> Def | None:
+        if self._locals is None:
+            self._locals = self._read_locals()
+        around = [found for found in self._locals.get(name, ()) if found[1] < start <= found[2]]
+        if not around or any(start <= position < end for position, _, _ in self._locals[name]):
+            return None
+        nearest = max(opened for _, opened, _ in around)
+        same = [position for position, opened, _ in around if opened == nearest]
+        position = self.value_after(max([p for p in same if p <= start] or same))
+        return self.function_at(position, name) or Def(self, name, "value", position, self.expression_end(position))
 
     # -- brackets and expressions ---------------------------------------------------------
 
@@ -426,9 +475,14 @@ class Code:
             return self._locate(joined, module.path)
         return self._locate(origin.source, module.path)
 
-    def resolve(self, module: Module, dotted: str) -> Def | None:
-        """Find what a name means, following imports. None if the project doesn't define it."""
+    def resolve(self, module: Module, dotted: str, region: tuple[int, int] | None = None) -> Def | None:
+        """Find what a name means, following imports. None if the project doesn't define it.
+
+        With the start and end of the code that uses the name, variables of the function around it count too.
+        """
         first, *rest = dotted.replace("?.", ".").split(".")
+        if region and not rest and (found := module.local(first, region)):
+            return found
         if not rest:
             return module.find(first) or (self._through(module, first) if first in module.imports else None)
         if target := self.namespace(module, first):

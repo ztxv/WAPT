@@ -1,8 +1,8 @@
 {
   "summary": {
-    "apps": 3,
-    "flaws": 46,
-    "caught": 34,
+    "apps": 5,
+    "flaws": 55,
+    "caught": 43,
     "missed": 12,
     "missed_with_no_rule": 10,
     "false_alarms": 1
@@ -134,7 +134,7 @@
       "false_alarms": 0
     },
     "SOURCE-001": {
-      "caught": 3,
+      "caught": 7,
       "missed": 0,
       "false_alarms": 1
     },
@@ -154,7 +154,7 @@
       "false_alarms": 0
     },
     "SOURCE-005": {
-      "caught": 2,
+      "caught": 5,
       "missed": 0,
       "false_alarms": 0
     },
@@ -169,12 +169,57 @@
       "false_alarms": 0
     },
     "SOURCE-008": {
-      "caught": 2,
+      "caught": 4,
       "missed": 0,
       "false_alarms": 0
     }
   },
   "flaws": [
+    {
+      "app": "express-own-login",
+      "flaw": "login-without-limit",
+      "what": "Someone can guess passwords as fast as they like, in a login built on Node's crypto",
+      "caught_by": [
+        "SOURCE-005"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "express-own-login",
+      "flaw": "login-timing",
+      "what": "Login answers faster when nobody has that email, in a login built on Node's crypto",
+      "caught_by": [
+        "SOURCE-008"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "express-own-login",
+      "flaw": "stored-check-lets-everyone-in",
+      "what": "The login check stored in a variable only notes who is asking, and stops nobody",
+      "caught_by": [
+        "SOURCE-001"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "express-own-login",
+      "flaw": "stored-check-not-used",
+      "what": "The login check is stored in a variable, but the list of people doesn't use it",
+      "caught_by": [
+        "SOURCE-001"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "express-own-login",
+      "flaw": "stored-limit-lets-everyone-in",
+      "what": "The login limit stored in a variable never limits anything",
+      "caught_by": [
+        "SOURCE-005"
+      ],
+      "missed_by": []
+    },
     {
       "app": "fastapi",
       "flaw": "cors-any-origin",
@@ -312,6 +357,42 @@
       "flaw": "read-any-file",
       "what": "The photo address can be changed to download any file on the server",
       "caught_by": [],
+      "missed_by": []
+    },
+    {
+      "app": "flask-own-login",
+      "flaw": "login-without-limit",
+      "what": "Someone can guess passwords as fast as they like, in a login built on hashlib",
+      "caught_by": [
+        "SOURCE-005"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "flask-own-login",
+      "flaw": "login-timing",
+      "what": "Login answers faster when nobody has that email, in a login built on hashlib",
+      "caught_by": [
+        "SOURCE-008"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "flask-own-login",
+      "flaw": "stored-check-lets-everyone-in",
+      "what": "The login check stored in a variable only notes who is asking, and stops nobody",
+      "caught_by": [
+        "SOURCE-001"
+      ],
+      "missed_by": []
+    },
+    {
+      "app": "flask-own-login",
+      "flaw": "stored-check-not-used",
+      "what": "The login check is stored in a variable, but one route doesn't use it",
+      "caught_by": [
+        "SOURCE-001"
+      ],
       "missed_by": []
     },
     {
