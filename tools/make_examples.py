@@ -4,12 +4,19 @@ The results stay as they are. To replace one, copy a scan's result.json into its
 """
 
 import json
+import os
 import shutil
 import tempfile
+import time
 from pathlib import Path
 
 from wapt import storage
 from wapt.files import write_text_atomic
+
+# Reports show the time zone of the computer that writes them. These are for everyone, so they don't say where that is.
+os.environ["TZ"] = "UTC0"
+if hasattr(time, "tzset"):  # Windows reads TZ by itself
+    time.tzset()
 
 EXAMPLES = Path(__file__).parent.parent / "examples"
 

@@ -99,13 +99,15 @@ class Router {
   private turn = 0;
   private scrolls = new Map<number, number>();
   private entry = 0;
+  /** The entry that is on the screen. While the next one loads, scrolling still belongs to this one. */
+  private showing = 0;
   private goingBack = false;
 
   constructor() {
     history.scrollRestoration = "manual";
     this.entry = typeof history.state?.entry === "number" ? history.state.entry : Date.now();
     history.replaceState({ ...history.state, entry: this.entry }, "");
-    addEventListener("scroll", () => this.scrolls.set(this.entry, scrollY), { passive: true });
+    addEventListener("scroll", () => this.scrolls.set(this.showing, scrollY), { passive: true });
     addEventListener("popstate", () => {
       // The back and forward buttons, and someone typing in the address bar.
       this.goingBack = false;
@@ -167,20 +169,24 @@ class Router {
       this.set({ route: to });
     } else {
       this.push(to, { picked: name, before: hrefOf(route) });
+      this.showing = this.entry;
       this.set({ route: to });
     }
   }
 
   private async show(route: Route, ready?: Page) {
     const turn = ++this.turn;
+    const entry = this.entry;
     if (!ready && this.shown.page && this.shown.page.screen !== "failed" && samePlace(route, this.shown.route)) {
+      this.showing = entry;
       return this.set({ route });
     }
     const page = ready ?? (await load(route));
     if (turn !== this.turn) return; // something else was opened in the meantime
     const first = this.shown.page === null;
-    const top = this.scrolls.get(this.entry) ?? 0;
+    const top = this.scrolls.get(entry) ?? 0;
     const update = () => {
+      this.showing = entry;
       flushSync(() => this.set({ route, page }));
       scrollTo(0, top);
       if (!first) document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });

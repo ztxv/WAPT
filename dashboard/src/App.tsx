@@ -78,7 +78,6 @@ export function App() {
         <div className="wrap">
           <span>A clean scan doesn't prove an app is secure.</span>
           <span>
-            <a href="/plain">Plain view</a>
             <a href="https://github.com/ztxv/WAPT" target="_blank" rel="noreferrer">
               <GitHubMark />
               View on GitHub

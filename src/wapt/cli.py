@@ -20,7 +20,7 @@ from wapt.engine import FinishedScan, Settings, run_scan
 from wapt.errors import WaptError
 from wapt.kinds import DEFAULT_KIND, KINDS
 from wapt.masking import RedactingFormatter, clean
-from wapt.report import explanations, needs_a_look, status_words, verdict
+from wapt.report import explanations, needs_a_look, status_words, verdict, when
 from wapt.rulebook import load_rules
 from wapt.scope import load_scope
 from wapt.urls import guess_url, normalise_host, parse_url
@@ -197,9 +197,10 @@ def _rules(args: argparse.Namespace) -> int:
 def _history(args: argparse.Namespace) -> int:
     scans = storage.list_scans(args.scans)
     for item in scans:
-        print(f"{item['scan']['id']}  {item['scan']['status']:<11}{item['summary']['total']:>3} found  {item['scan']['target']}")
+        scan, total = item["scan"], item["summary"]["total"]
+        print(f"{scan['id']}  {when(scan['started_at']):<22}  {scan['status']:<11}{total:>3} found  {scan['target']}")
     if not scans:
-        print("No saved scans yet.")
+        print("No past scans yet.")
     return EXIT_OK
 
 
@@ -213,8 +214,8 @@ def _compare(args: argparse.Namespace) -> int:
         return EXIT_OK
     older, newer, summary = comparison["older"], comparison["newer"], comparison["summary"]
     print(newer["target"])
-    print(f"Older scan: {older['id']}")
-    print(f"Newer scan: {newer['id']}\n")
+    print(f"Older scan: {older['id']}, {when(older['started_at'])}")
+    print(f"Newer scan: {newer['id']}, {when(newer['started_at'])}\n")
     print(", ".join(f"{summary[name]} {title.lower()}" for name, title in _GROUPS.items()))
     for note in comparison["notes"]:
         print(note)
@@ -307,7 +308,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     commands.add_parser("scope", help="show which sites can be scanned").set_defaults(run=_scope)
     commands.add_parser("rules", help="list every rule").set_defaults(run=_rules)
-    commands.add_parser("history", help="list saved scans").set_defaults(run=_history)
+    commands.add_parser("history", help="list past scans").set_defaults(run=_history)
     return parser
 
 

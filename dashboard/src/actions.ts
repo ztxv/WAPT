@@ -1,4 +1,4 @@
-import { deleteScan, RefusedError, restoreScan, startScan } from "./api";
+import { deleteScan, getReport, RefusedError, restoreScan, startScan } from "./api";
 import { router } from "./router";
 import { when } from "./text";
 import { showToast } from "./toast";
@@ -29,6 +29,20 @@ export async function scanAgain(address: string, kind: KindId) {
   } catch (error) {
     if (error instanceof RefusedError && (error.reason === "not_proven" || error.reason === "not_in_scope")) explain(address);
     else showToast({ text: (error as Error).message });
+  }
+}
+
+/** Save a scan's report as a file. The page stays where it is, also if that goes wrong. */
+export async function download(id: string) {
+  try {
+    const { file, name } = await getReport(id);
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60_000); // the browser may still be reading it
+  } catch (error) {
+    showToast({ text: (error as Error).message });
   }
 }
 

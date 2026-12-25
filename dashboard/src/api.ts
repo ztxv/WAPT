@@ -45,7 +45,7 @@ class Connection {
 
 export const connection = new Connection();
 
-async function request<T>(path: string, options: RequestInit = {}, seconds = 10): Promise<T> {
+async function ask(path: string, options: RequestInit = {}, seconds = 10): Promise<Response> {
   let reply: Response;
   try {
     reply = await fetch(path, { ...options, signal: AbortSignal.timeout(seconds * 1000) });
@@ -54,14 +54,19 @@ async function request<T>(path: string, options: RequestInit = {}, seconds = 10)
     throw new OfflineError("WAPT isn't answering.");
   }
   connection.setOnline(true);
-  const body = await reply.json().catch(() => null);
   if (!reply.ok) {
+    const body = await reply.json().catch(() => null);
     throw new RefusedError(
       typeof body?.detail === "string" ? body.detail : `WAPT answered with an error (status ${reply.status}).`,
       typeof body?.reason === "string" ? body.reason : "other",
     );
   }
-  return body as T;
+  return reply;
+}
+
+async function request<T>(path: string, options?: RequestInit, seconds?: number): Promise<T> {
+  const reply = await ask(path, options, seconds);
+  return (await reply.json().catch(() => null)) as T;
 }
 
 /** Fetching this also refreshes the token, which changes whenever WAPT is restarted. */
@@ -100,11 +105,18 @@ export const restoreScan = (id: string) => change<unknown>("POST", `/api/scans/$
 export const getChanges = (id: string) =>
   request<{ comparison: Comparison | null; why: string | null }>(`/api/scans/${at(id)}/changes`);
 
+/** The report as a file, with the name that WAPT gives it. */
+export async function getReport(id: string) {
+  const reply = await ask(`/api/scans/${at(id)}/report`);
+  const name = /filename\*=UTF-8''(.+)/.exec(reply.headers.get("Content-Disposition") ?? "")?.[1];
+  return { file: await reply.blob(), name: decodeURIComponent(name ?? "WAPT report.html") };
+}
+
 export async function getResult(id: string): Promise<Result> {
   const result = await request<Result>(`/api/scans/${at(id)}`);
   if (!KNOWN_FORMATS.includes(result.format_version.split(".", 1).join())) {
     throw new RefusedError(
-      "This result was saved in a format this dashboard doesn't know. Open its saved report instead.",
+      "This scan was saved in a format this dashboard doesn't know. Its report in the scans folder still works.",
       "other",
     );
   }
