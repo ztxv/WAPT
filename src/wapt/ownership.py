@@ -1,7 +1,7 @@
 """Site ownership for the dashboard, CLI and scans.
 
 Start at Verifier.prove for a live check. Each SafeClient has its own verifier.
-verify tries DNS first, then the file at WELL_KNOWN_PATH through the same client.
+verify checks the host's DNS TXT records without contacting its web server.
 The dashboard uses saved proofs to list sites and queue jobs. Every new scan
 checks the site again before reading it.
 """
@@ -19,20 +19,17 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 
 from wapt.commands import command
-from wapt.errors import ConfigError, FetchError, OwnershipError, ScopeError
+from wapt.errors import ConfigError, OwnershipError, ScopeError
 from wapt.files import write_text_atomic
 from wapt.urls import Url, is_local_host
 
 if TYPE_CHECKING:
-    from wapt.client import Response, SafeClient
+    from wapt.client import SafeClient
     from wapt.scope import Site
-
-    ReadChallenge = Callable[[Url], Response]
 
 log = logging.getLogger("wapt.client")
 
 DEFAULT_TOKEN_FILE = Path(".wapt") / "tokens.json"
-WELL_KNOWN_PATH = "/.well-known/wapt-verification.txt"
 DNS_LABEL = "_wapt"
 _PREFIX = "wapt-verification="
 
@@ -42,16 +39,8 @@ _PREFIX = "wapt-verification="
 
 @dataclass(frozen=True)
 class VerifiedToken:
-    how: Literal["dns", "file"]
+    how: Literal["dns"]
     token: str
-
-
-class ProofPending(OwnershipError):
-    """A retryable check still fails the ownership requirement."""
-
-    def __init__(self, reason: Literal["file_missing", "verification_timeout"], message: str):
-        super().__init__(message)
-        self.reason = reason
 
 
 class Verifier:
@@ -62,12 +51,12 @@ class Verifier:
         self._txt_lookup = txt_lookup
         self._verified: set[str] = set()
 
-    def prove(self, url: Url, read_challenge: ReadChallenge) -> VerifiedToken | None:
+    def prove(self, url: Url) -> VerifiedToken | None:
         if url.is_local or url.host in self._verified:
             return None
 
         try:
-            proof = verify(url.host, self._token_file, lambda: _fetch_file(url, read_challenge), self._txt_lookup)
+            proof = verify(url.host, self._token_file, self._txt_lookup)
         except OwnershipError:
             remember_proof(self._token_file, url.host, None)
             raise
@@ -82,24 +71,6 @@ def check_site(client: SafeClient) -> VerifiedToken:
     if proof is None:
         raise ScopeError(f"{client.target.host} is local and needs no ownership token.")
     return proof
-
-
-def _fetch_file(url: Url, read_challenge: ReadChallenge) -> str | None:
-    """Read only the challenge file, without following redirects or accepting partial responses."""
-    try:
-        reply = read_challenge(url)
-    except FetchError as error:
-        log.info("Ownership file could not be fetched: %s", error)
-        if error.kind == "timeout":
-            raise ProofPending(
-                "verification_timeout", f"The verification request to {url.host} timed out. Try again."
-            ) from error
-        return None
-    if reply.status == 404:
-        raise ProofPending(
-            "file_missing", f"The verification file was not found at {url.host}{WELL_KNOWN_PATH} (404)."
-        )
-    return reply.text if reply.status == 200 and not reply.cut_short else None
 
 
 def lookup_txt(name: str) -> list[str]:
@@ -124,13 +95,9 @@ def _matched_token(candidate: str, token: str) -> str | None:
 def verify(
     host: str,
     token_file: Path,
-    fetch_file: Callable[[], str | None],
     txt_lookup: Callable[[str], list[str]] = lookup_txt,
 ) -> VerifiedToken:
-    """Raise OwnershipError unless the host publishes its exact token.
-
-    DNS is tried first because it involves no contact with the site at all.
-    """
+    """Require the exact token in a DNS TXT record for this host."""
     token = load_tokens(token_file).get(host)
     if token is None:
         raise OwnershipError(
@@ -140,13 +107,9 @@ def verify(
     for record in txt_lookup(f"{DNS_LABEL}.{host}"):
         if matched := _matched_token(record, token):
             return VerifiedToken("dns", matched)
-    body = fetch_file()
-    if body is not None and (matched := _matched_token(body, token)):
-        return VerifiedToken("file", matched)
     raise OwnershipError(
-        f"Refused: the ownership token for {host} was not found in DNS ({DNS_LABEL}.{host}) "
-        f"or at {WELL_KNOWN_PATH}. Nothing else on the site was requested. "
-        f"To see the steps again: {command(f'token {host}')}"
+        f"Refused: no matching TXT record at {DNS_LABEL}.{host}. "
+        f"Run {command(f'token {host}')} for instructions."
     )
 
 
@@ -222,17 +185,12 @@ def remember_proof(token_file: Path, host: str, how: str | None) -> None:
 # -- instructions for the dashboard and CLI -----------------------------------------------
 
 
-def file_url(host: str) -> str:
-    return f"https://{f'[{host}]' if ':' in host else host}{WELL_KNOWN_PATH}"
-
-
 def challenge(site: Site, token_file: Path) -> dict:
-    """Return the file and DNS instructions without contacting the site."""
+    """Return DNS instructions without contacting the site."""
     host = site.host
     text = proof_text(create_token(host, token_file))
     return {
         **site_entry(site, load_proofs(token_file)),
-        "file": {"address": file_url(host), "path": WELL_KNOWN_PATH, "text": text},
         "dns": {"type": "TXT", "name": f"{DNS_LABEL}.{host}", "value": text},
     }
 
@@ -240,15 +198,7 @@ def challenge(site: Site, token_file: Path) -> dict:
 def instructions(host: str, token: str) -> str:
     return f"""Ownership token for {host}
 
-Do ONE of these, then run your scan.
-
-Option 1: add a file to your site
-  Address:  {file_url(host)}
-  Contents: {proof_text(token)}
-  In most Vite, Next.js and React projects, that means creating this file and deploying:
-    public{WELL_KNOWN_PATH}
-
-Option 2: add a DNS record where you manage your domain
+Add a DNS record where you manage your domain:
   Type:  TXT
   Name:  {DNS_LABEL}.{host}
   Value: {proof_text(token)}

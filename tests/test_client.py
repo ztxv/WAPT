@@ -7,7 +7,7 @@ from helpers import HTML, client_for, pretend_remote, serve
 
 from wapt.client import USER_AGENT
 from wapt.errors import FetchError, OwnershipError, RequestLimitError, ScopeError
-from wapt.ownership import WELL_KNOWN_PATH, create_token, proof_text
+from wapt.ownership import create_token, proof_text
 from wapt.urls import parse_url
 
 OK = (200, HTML, "<p>hello</p>")
@@ -75,24 +75,13 @@ def test_a_remote_host_without_a_token_gets_no_requests_at_all(tmp_path):
     assert site.requests == []
 
 
-def test_a_remote_host_that_does_not_show_the_token_is_not_scanned(tmp_path):
+@pytest.mark.parametrize("records", [[], [proof_text("0" * 48)]])
+def test_missing_or_wrong_dns_proof_sends_no_http(tmp_path, records):
     create_token("myapp.example", tmp_path / "tokens.json")
-    wrong = (200, [], proof_text("0" * 48))
-    for routes in ({"/": OK}, {"/": OK, WELL_KNOWN_PATH: wrong}, {"/": OK, WELL_KNOWN_PATH: redirect("/proof")}):
-        with serve(routes) as site:
-            client = remote(tmp_path, site.port)
-            with pytest.raises(OwnershipError, match="was not found"):
-                client.fetch(client.target)
-        assert site.paths == [WELL_KNOWN_PATH]
-
-
-def test_the_token_file_unlocks_the_host_and_is_checked_once(tmp_path):
-    token = create_token("myapp.example", tmp_path / "tokens.json")
-    with serve({"/": OK, WELL_KNOWN_PATH: (200, [], proof_text(token) + "\n")}) as site:
-        client = remote(tmp_path, site.port)
+    client = remote(tmp_path, 1, txt_lookup=lambda _: records, resolve=pytest.fail, connect=pytest.fail)
+    with pytest.raises(OwnershipError, match="_wapt.myapp.example"):
         client.fetch(client.target)
-        client.fetch(client.target)
-    assert site.paths == [WELL_KNOWN_PATH, "/", "/"]
+    assert client.requests_sent == 0
 
 
 def test_the_dns_record_unlocks_the_host(tmp_path):
@@ -106,14 +95,15 @@ def test_the_dns_record_unlocks_the_host(tmp_path):
     with serve({"/": OK}) as site:
         client = remote(tmp_path, site.port, txt_lookup=lookup)
         client.fetch(client.target)
-    assert asked == ["_wapt.myapp.example"] and site.paths == ["/"]
+        client.fetch(client.target)
+    assert asked == ["_wapt.myapp.example"] and site.paths == ["/", "/"]
 
 
 def test_a_redirect_to_a_second_host_needs_its_own_token(tmp_path):
     token = create_token("myapp.example", tmp_path / "tokens.json")
-    routes = {"/": redirect("http://other.example/"), WELL_KNOWN_PATH: (200, [], proof_text(token))}
+    routes = {"/": redirect("http://other.example/")}
     with serve(routes) as site:
-        options = {**pretend_remote(site.port), "txt_lookup": lambda name: []}
+        options = {**pretend_remote(site.port), "txt_lookup": lambda name: [proof_text(token)]}
         client = client_for(tmp_path, "http://myapp.example/", "myapp.example", "other.example", **options)
         with pytest.raises(OwnershipError, match="other.example"):
             client.fetch(client.target)
@@ -121,8 +111,8 @@ def test_a_redirect_to_a_second_host_needs_its_own_token(tmp_path):
 
 @pytest.mark.parametrize("address", ["127.0.0.1", "10.1.2.3", "192.168.1.1", "169.254.169.254", "::1", "::ffff:127.0.0.1"])
 def test_a_remote_name_may_not_point_inside_this_network(tmp_path, address):
-    create_token("myapp.example", tmp_path / "tokens.json")
-    client = remote(tmp_path, 1, resolve=lambda host, port: [address], connect=pytest.fail)
+    token = create_token("myapp.example", tmp_path / "tokens.json")
+    client = remote(tmp_path, 1, resolve=lambda host, port: [address], connect=pytest.fail, txt_lookup=lambda _: [proof_text(token)])
     with pytest.raises(ScopeError, match="private network"):
         client.fetch(client.target)
 

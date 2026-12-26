@@ -28,5 +28,22 @@ def test_a_damaged_token_file_is_an_error_and_not_a_pass(tmp_path):
 
 def test_the_instructions_say_exactly_where_the_token_goes():
     text = instructions("a.example", "f" * 48)
-    assert "https://a.example/.well-known/wapt-verification.txt" in text
+    assert "TXT" in text and "https://" not in text
     assert "_wapt.a.example" in text and "wapt-verification=" + "f" * 48 in text
+
+
+def test_dns_verification_uses_exact_record_and_token(tmp_path, monkeypatch):
+    import dns.resolver
+    import dns.rrset
+
+    from wapt.ownership import VerifiedToken, verify
+
+    path = tmp_path / "tokens.json"
+    token = create_token("a.example", path)
+
+    def resolve(name, record_type, lifetime):
+        assert (name, record_type) == ("_wapt.a.example", "TXT")
+        return dns.rrset.from_text(name, 60, "IN", "TXT", '"unrelated"', f'"wapt-verification=" "{token}"')
+
+    monkeypatch.setattr(dns.resolver, "resolve", resolve)
+    assert verify("a.example", path) == VerifiedToken("dns", token)

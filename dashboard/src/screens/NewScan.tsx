@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { draft, start } from "../actions";
-import { addSite, checkSite, connection, getProof, RefusedError, removeSite, type Verification } from "../api";
+import { addSite, checkSite, connection, getProof, RefusedError, removeSite, type Proof, type Verification } from "../api";
 import { Copy, Notice } from "../parts/basics";
 import { EyeView } from "../parts/EyeView";
 import { KindChoice } from "../parts/KindChoice";
 import { router, type Page } from "../router";
 import { noFindings } from "../text";
-import type { KindId, Proof, Site } from "../types";
+import type { KindId, Site } from "../types";
 
 /** What the space under the address box says, if anything. */
 type Verified = Extract<Verification, { state: "verified" }>;
@@ -165,7 +165,7 @@ export function NewScan({ page }: { page: Extract<Page, { screen: "new" }> }) {
                 {answer?.kind === "verified" && (
                   <Notice title="Verified">
                     <p data-verification={answer.result.state}>
-                      WAPT verified {answer.host} through {answer.result.how === "dns" ? "DNS" : "the file on your site"}.
+                      WAPT verified {answer.host} through DNS.
                     </p>
                     <Copy text={answer.result.token} label="the verified token" />
                   </Notice>
@@ -207,7 +207,7 @@ function Sites({ title, sites, choose }: { title: string; sites: Site[]; choose:
 
 /** The two ways to prove a site is yours, with everything ready to copy. */
 function Prove({ proof, proven, removed }: { proof: Proof; proven: (result: Verified) => void; removed: () => void }) {
-  const [state, setState] = useState<"idle" | "checking" | "removing" | "local-override" | "timeout">("idle");
+  const [state, setState] = useState<"idle" | "checking" | "removing">("idle");
   const [problem, setProblem] = useState<string | null>(null);
   const active = useRef(true);
   useEffect(() => {
@@ -228,8 +228,7 @@ function Prove({ proof, proven, removed }: { proof: Proof; proven: (result: Veri
       }
       const result = await checkSite(proof.host);
       if (!active.current) return;
-      if (result.state === "verified") proven(result);
-      else setState(result.state);
+      proven(result);
     } catch (error) {
       if (!active.current) return;
       setState("idle");
@@ -239,42 +238,21 @@ function Prove({ proof, proven, removed }: { proof: Proof; proven: (result: Veri
   return (
     <section className="notice" aria-labelledby="prove">
       <h2 id="prove">First, prove {proof.host} is yours</h2>
-      <p>WAPT won't scan it until one of these is in place. You only need one.</p>
-      <ol>
-        <li>
-          <h3>Put a file on your site</h3>
-          <dl>
-            <dt>In your project, make this file</dt>
-            <dd>
-              <Copy text={`public${proof.file.path}`} label="the file name" />
-            </dd>
-            <dt>With this inside</dt>
-            <dd>
-              <Copy text={proof.file.text} label="what goes in the file" />
-            </dd>
-          </dl>
-          <p>
-            Then put your site online again. This address should show it: <code>{proof.file.address}</code>
-          </p>
-        </li>
-        <li>
-          <h3>Or add a DNS record where you manage your domain</h3>
-          <dl>
-            <dt>Type</dt>
-            <dd>
-              <code>{proof.dns.type}</code>
-            </dd>
-            <dt>Name</dt>
-            <dd>
-              <Copy text={proof.dns.name} label="the record's name" />
-            </dd>
-            <dt>Value</dt>
-            <dd>
-              <Copy text={proof.dns.value} label="the record's value" />
-            </dd>
-          </dl>
-        </li>
-      </ol>
+      <p>Add this DNS record where you manage your domain, then choose Check again.</p>
+      <dl>
+        <dt>Type</dt>
+        <dd>
+          <code>{proof.dns.type}</code>
+        </dd>
+        <dt>Name</dt>
+        <dd>
+          <Copy text={proof.dns.name} label="the record's name" />
+        </dd>
+        <dt>Value</dt>
+        <dd>
+          <Copy text={proof.dns.value} label="the record's value" />
+        </dd>
+      </dl>
       <p className="choices">
         <button type="button" className="go" disabled={busy} onClick={() => void run("checking")}>
           {state === "checking" ? "Looking for it" : "Check again"}
@@ -283,16 +261,6 @@ function Prove({ proof, proven, removed }: { proof: Proof; proven: (result: Veri
           Remove this site
         </button>
       </p>
-      {state === "local-override" && (
-        <p role="status" data-verification={state}>
-          <strong>Local Override</strong> · The file returned 404. Verification is pending. Check again once the file is online.
-        </p>
-      )}
-      {state === "timeout" && (
-        <p role="status" data-verification={state}>
-          The ownership check timed out. Check again when the connection improves.
-        </p>
-      )}
       {problem && (
         <p className="reason" role="alert">
           {problem}

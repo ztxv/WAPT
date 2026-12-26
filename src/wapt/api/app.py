@@ -82,8 +82,6 @@ def _refusal(error: WaptError) -> tuple[int, str]:
         return 409, "busy"
     if isinstance(error, NotInScopeError):
         return 403, "not_in_scope"
-    if isinstance(error, ownership.ProofPending):
-        return 403, error.reason
     if isinstance(error, OwnershipError):
         return 403, "not_proven"
     return (403, "not_allowed") if isinstance(error, ScopeError) else (400, "other")

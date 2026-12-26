@@ -5,15 +5,11 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from wapt import ownership
 from wapt.errors import ScopeError, WaptError
 from wapt.scope import Scope, load_scope
 from wapt.urls import Url
-
-if TYPE_CHECKING:
-    from wapt.client import Response
 
 ALLOWED_METHODS = frozenset({"GET", "OPTIONS"})
 ALLOWED_EXTRA_HEADERS = frozenset({"Origin", "Access-Control-Request-Method"})
@@ -69,13 +65,12 @@ class ScanPolicy:
         target: Url,
         http_port: int | None,
         verifier: ownership.Verifier,
-        send: Callable[[ApprovedRequest], Response],
+        send: Callable[[ApprovedRequest], object],  # Retained for existing callers. DNS needs no HTTP transport.
         reserve: Callable[[Url], list[str]],
     ):
         self._scope = scope
         self._ports = {target.port} | ({http_port} if http_port else set())
         self._verifier = verifier
-        self._send = send
         self._reserve = reserve
 
     def require_destination(self, url: Url) -> None:
@@ -86,15 +81,9 @@ class ScanPolicy:
                 f"Refused: port {url.port} on {url.host} is a different app from the one being scanned."
             )
 
-    def _read_challenge(self, url: Url) -> Response:
-        """The only pre-proof HTTP operation is a bounded GET with no redirects."""
-        challenge = url.with_path(ownership.WELL_KNOWN_PATH)
-        self.require_destination(challenge)
-        return self._send(ApprovedRequest(challenge, "GET", (), 1_000, tuple(self._reserve(challenge))))
-
     def _require_target(self, url: Url) -> ownership.VerifiedToken | None:
         self.require_destination(url)
-        return self._verifier.prove(url, self._read_challenge)
+        return self._verifier.prove(url)
 
     def target(self, url: Url) -> Decision[ownership.VerifiedToken | None]:
         """Check scope, port and ownership. This alone never authorizes a send."""

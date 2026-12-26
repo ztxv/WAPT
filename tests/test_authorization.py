@@ -5,9 +5,7 @@ from helpers import client_for, settings_for
 
 from wapt import authorization, ownership
 from wapt.api.jobs import Jobs
-from wapt.client import Response
 from wapt.errors import NotInScopeError, OwnershipError, RequestLimitError, ScopeError
-from wapt.scope import load_scope
 from wapt.urls import parse_url
 
 TARGET = parse_url("https://app.example/")
@@ -25,7 +23,7 @@ def test_queue_decision_preserves_the_reason_and_never_grants_live_access(tmp_pa
     with pytest.raises(OwnershipError):
         Jobs(settings).start(str(TARGET))
 
-    ownership.remember_proof(settings.token_file, TARGET.host, "file")
+    ownership.remember_proof(settings.token_file, TARGET.host, "dns")
     queued = authorization.queue_job(TARGET, settings.scope_file, settings.token_file)
     assert queued.allowed is True and queued
     client = client_for(tmp_path, str(TARGET), TARGET.host, txt_lookup=pytest.fail, resolve=pytest.fail)
@@ -75,25 +73,11 @@ def test_each_request_needs_its_own_approval_and_budget(tmp_path):
     assert client.requests_sent == 1
 
 
-def test_challenge_is_the_only_preapproval_request_and_retains_the_reason(tmp_path):
-    settings = settings_for(tmp_path, TARGET.host)
-    ownership.create_token(TARGET.host, settings.token_file)
-    sent = []
-
-    def missing(request):
-        sent.append(request)
-        return Response(request.url, 404, ())
-
-    policy = authorization.ScanPolicy(
-        scope=load_scope(settings.scope_file), target=TARGET, http_port=None,
-        verifier=ownership.Verifier(settings.token_file, lambda _: []),
-        send=missing, reserve=lambda _: ["93.184.215.14"],
-    )
-    denied = policy.request(parse_url("https://app.example/page?q=1"), "OPTIONS", {"Origin": "x"}, 5000)
+def test_missing_dns_refuses_before_reserving_any_request(tmp_path):
+    ownership.create_token(TARGET.host, tmp_path / "tokens.json")
+    client = client_for(tmp_path, str(TARGET), TARGET.host, txt_lookup=lambda _: [], resolve=pytest.fail, connect=pytest.fail)
+    denied = client._policy.request(TARGET, "OPTIONS", {"Origin": "x"}, 5000)
     assert denied.allowed is False
-    with pytest.raises(ownership.ProofPending) as caught:
+    with pytest.raises(OwnershipError, match="wapt token app.example"):
         denied.require()
-    assert caught.value.reason == "file_missing"
-    assert sent == [authorization.ApprovedRequest(
-        TARGET.with_path(ownership.WELL_KNOWN_PATH), "GET", (), 1000, ("93.184.215.14",)
-    )]
+    assert client.requests_sent == 0

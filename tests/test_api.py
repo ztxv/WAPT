@@ -136,7 +136,7 @@ def test_queued_job_can_still_be_refused_by_live_policy(tmp_path, web, monkeypat
     job = api.get(f"/api/scans/{job_id}/progress").json()
     assert lookups == ["_wapt.app.example"]
     assert job["state"] == "refused" and job["reason"] == "not_proven"
-    assert "was not found" in job["message"]
+    assert "_wapt.app.example" in job["message"] and "wapt token app.example" in job["message"]
     assert api.get("/api/scope").json()["sites"][0]["proven"] is False
 
 
@@ -146,7 +146,7 @@ def test_the_api_cannot_get_around_ownership(tmp_path, web, monkeypatch):
     reply = start(api, "https://myapp.example/")
     assert reply.status_code == 403 and reply.json()["reason"] == "not_proven"
     # Even if the note that a site was proven is wrong, the engine looks for the token itself.
-    ownership.remember_proof(tmp_path / "tokens.json", "myapp.example", "a file")
+    ownership.remember_proof(tmp_path / "tokens.json", "myapp.example", "dns")
     job = api.get(f"/api/scans/{run(api, 'https://myapp.example/')}/progress").json()
     assert job["state"] == "refused" and job["reason"] == "not_proven" and "wapt token myapp.example" in job["message"]
     assert api.get("/api/scope").json()["sites"][0]["proven"] is False
@@ -199,11 +199,11 @@ def test_a_site_is_added_as_not_proven_and_cannot_be_scanned_yet(api, tmp_path):
     reply = send(api, "POST", "/api/sites", {"address": "my-new-app.example"})
     assert reply.status_code == 201 and reply.json()["proven"] is False
     token = json.loads((tmp_path / "tokens.json").read_text("utf-8"))["my-new-app.example"]
-    assert token in reply.json()["file"]["text"] and token in reply.json()["dns"]["value"]
-    assert reply.json()["file"]["address"] == "https://my-new-app.example/.well-known/wapt-verification.txt"
+    assert set(reply.json()) == {"host", "name", "url", "local", "proven", "dns"}
+    assert reply.json()["dns"] == {"type": "TXT", "name": "_wapt.my-new-app.example", "value": ownership.proof_text(token)}
     assert (tmp_path / "scope.toml").read_text("utf-8").startswith(before.rstrip())
     assert start(api, "https://my-new-app.example/").json()["reason"] == "not_proven"
-    assert send(api, "POST", "/api/sites", {"address": "https://my-new-app.example/x"}).json()["file"] == reply.json()["file"]
+    assert send(api, "POST", "/api/sites", {"address": "https://my-new-app.example/x"}).json()["dns"] == reply.json()["dns"]
     assert api.get("/api/sites/my-new-app.example/proof").json() == reply.json()
     assert send(api, "DELETE", "/api/sites/my-new-app.example").status_code == 200
     assert (tmp_path / "scope.toml").read_text("utf-8").rstrip() == before.rstrip()
@@ -236,11 +236,11 @@ def test_check_again_remembers_what_it_finds(tmp_path, web, monkeypatch):
     api = api_for(tmp_path, web, "localhost", "myapp.example")
 
     def look(host, settings):
-        ownership.remember_proof(settings.token_file, host, "file")
-        return ownership.VerifiedToken("file", "a" * 48)
+        ownership.remember_proof(settings.token_file, host, "dns")
+        return ownership.VerifiedToken("dns", "a" * 48)
 
     monkeypatch.setattr("wapt.api.jobs.check_ownership", look)
-    assert send(api, "POST", "/api/sites/myapp.example/check").json() == {"proven": True, "how": "file", "token": "a" * 48}
+    assert send(api, "POST", "/api/sites/myapp.example/check").json() == {"proven": True, "how": "dns", "token": "a" * 48}
     assert [site["proven"] for site in api.get("/api/scope").json()["sites"]] == [True, True]
     assert send(api, "POST", "/api/sites/other.example/check").status_code == 404
 

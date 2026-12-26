@@ -1,4 +1,4 @@
-import type { Comparison, Job, KindId, PastScan, Proof, Result, Session, Settings, Site } from "./types";
+import type { Comparison, Job, KindId, PastScan, Proof as SiteProof, Result, Session, Settings, Site } from "./types";
 
 // The first number of the result formats this dashboard can show. The API brings format 1 up to date.
 const KNOWN_FORMATS = ["1", "2"];
@@ -49,11 +49,7 @@ async function ask(path: string, options: RequestInit = {}, seconds = 10): Promi
   let reply: Response;
   try {
     reply = await fetch(path, { ...options, signal: AbortSignal.timeout(seconds * 1000) });
-  } catch (error) {
-    // A slow site can outlast the check deadline even while the dashboard is online.
-    if (error instanceof DOMException && error.name === "TimeoutError" && path.startsWith("/api/sites/") && path.endsWith("/check")) {
-      throw new RefusedError("The ownership check timed out.", "verification_timeout");
-    }
+  } catch {
     connection.setOnline(false);
     throw new OfflineError("WAPT isn't answering.");
   }
@@ -91,36 +87,21 @@ async function change<T>(method: "POST" | "PUT" | "DELETE", path: string, body?:
 const at = encodeURIComponent;
 
 export const getSites = () => request<{ file: string; sites: Site[] }>("/api/scope");
+export type Proof = Site & Pick<SiteProof, "dns">;
 export const addSite = (address: string) => change<Proof>("POST", "/api/sites", { address });
 export const removeSite = (host: string) => change<unknown>("DELETE", `/api/sites/${at(host)}`);
 export const getProof = (host: string) => request<Proof>(`/api/sites/${at(host)}/proof`);
 
-export type Verification =
-  | { state: "verified"; how: "dns" | "file"; token: string }
-  | { state: "local-override" | "timeout" };
+export type Verification = { state: "verified"; how: "dns"; token: string };
 
 export async function checkSite(host: string): Promise<Verification> {
-  try {
-    const result = await change<{ proven: boolean; how: string; token: string }>(
-      "POST", `/api/sites/${at(host)}/check`, {}, 60,
-    );
-    if (
-      result?.proven !== true ||
-      (result.how !== "dns" && result.how !== "file") ||
-      typeof result.token !== "string" ||
-      !result.token.trim()
-    ) {
-      throw new Error("WAPT did not return a verified token.");
-    }
-    return { state: "verified", how: result.how, token: result.token };
-  } catch (error) {
-    // Only a missing challenge file enters this UI state. An API 404 may mean an unknown site.
-    if (error instanceof RefusedError) {
-      if (error.reason === "file_missing") return { state: "local-override" };
-      if (error.reason === "verification_timeout") return { state: "timeout" };
-    }
-    throw error;
+  const result = await change<{ proven: boolean; how: string; token: string }>(
+    "POST", "/api/sites/" + at(host) + "/check", {}, 60,
+  );
+  if (result?.proven !== true || result.how !== "dns" || typeof result.token !== "string" || !result.token.trim()) {
+    throw new Error("WAPT did not return a verified DNS token.");
   }
+  return { state: "verified", how: result.how, token: result.token };
 }
 
 export const getSettings = () => request<Settings>("/api/settings");
