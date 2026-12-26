@@ -501,4 +501,6 @@ No step was skipped. These parts have limits you should know about:
 - **The 1,000 ports are WAPT's own list**, not Nmap's: the 100 that web apps and their tools use, then the ranges around them. Nmap's
   list has its own license, and it leaves out ports such as Redis, MongoDB and Docker.
 - **Opening a port is five times faster than a page request**, so a deep scan's ports take about 40 seconds at the normal speed.
-- **Tested against stand-ins that speak like the real services**, not against real ones.
+- **Tested against real Redis 7, PostgreSQL 17 and MongoDB 8**, with and without a password, in Docker on one PC. That showed that Redis
+  in protected mode speaks before it's asked, which the stand-in had wrong. The other services were only tested against stand-ins, and
+  the check hasn't run over the internet yet.

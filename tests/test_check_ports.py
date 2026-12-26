@@ -163,7 +163,7 @@ def test_a_port_number_alone_proves_nothing(tmp_path):
 
 def test_protected_services_that_turn_strangers_away_are_only_information(tmp_path):
     refused = b"\xff\x6a\x04Host '1.2.3.4' is not allowed to connect to this MySQL server"
-    services = {6379: answers({b"PING": b"-DENIED Redis is running in protected mode\r\n"}), 3306: says(len(refused).to_bytes(3, "little") + b"\0" + refused)}
+    services = {6379: says(b"-DENIED Redis is running in protected mode because protected mode is enabled\r\n"), 3306: says(len(refused).to_bytes(3, "little") + b"\0" + refused)}
     with server(services) as pretend:
         assert found(look(tmp_path, pretend)) == {("PORTS-006", "info", ("port 3306", "port 6379"))}
 

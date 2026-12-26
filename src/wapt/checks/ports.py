@@ -53,6 +53,8 @@ def _speaks_first(reply: bytes) -> Service | None:
         return Service("FTP file transfer", LOGIN, SHELL, text)
     if reply.startswith((b"+OK", b"* OK")):
         return Service("email", OTHER)
+    if reply.startswith(b"-DENIED Redis"):  # it says this and hangs up, before anybody asks
+        return Service("Redis database that only lets its own computer in", OTHER)
     if reply[:1] == b"\xff" and reply[1:2] in (b"\xfb", b"\xfc", b"\xfd", b"\xfe"):
         return Service("Telnet remote login", LOGIN, CONTROL)
     # MySQL: a length, a zero, then protocol 10 and its version. Or an error, if this visitor may not even try.
@@ -108,9 +110,7 @@ class _Port:
         reply = self.ask(ports.REDIS)
         if reply.startswith(b"+PONG"):
             return Service("Redis database", OPEN, DATABASE, _words(reply))
-        if reply.startswith(b"-NOAUTH"):
-            return Service("Redis database", LOGIN, DATABASE, _words(reply))
-        return Service("Redis database that only lets its own computer in", OTHER) if reply.startswith(b"-DENIED") else None
+        return Service("Redis database", LOGIN, DATABASE, _words(reply)) if reply.startswith(b"-NOAUTH") else None
 
     def _memcached(self) -> Service | None:
         reply = self.ask(ports.MEMCACHED)
