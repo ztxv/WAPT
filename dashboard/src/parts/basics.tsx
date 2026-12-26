@@ -79,8 +79,8 @@ export function Switch({ title, text, on, onChange }: { title: string; text: str
   );
 }
 
-/** Something to copy exactly, with a button that does it. */
-export function Copy({ text, label }: { text: string; label?: string }) {
+/** Copies something, and says for two seconds if that worked. */
+function useCopy(text: string) {
   const [copied, setCopied] = useState<"yes" | "no" | null>(null);
   useEffect(() => {
     if (!copied) return;
@@ -92,6 +92,27 @@ export function Copy({ text, label }: { text: string; label?: string }) {
       () => setCopied("yes"),
       () => setCopied("no"),
     );
+  return { copied, copy };
+}
+
+/** For text that is too long to show. If the browser won't copy it, it appears so it can be copied by hand. */
+export function CopyButton({ text, title }: { text: string; title: string }) {
+  const { copied, copy } = useCopy(text);
+  const [failed, setFailed] = useState(false);
+  if (copied === "no" && !failed) setFailed(true);
+  return (
+    <>
+      <button type="button" className="go" onClick={copy} aria-label={title}>
+        <span role="status">{copied === "yes" ? "Copied" : title}</span>
+      </button>
+      {failed && <textarea readOnly rows={8} value={text} aria-label={title} onFocus={(event) => event.target.select()} />}
+    </>
+  );
+}
+
+/** Something to copy exactly, with a button that does it. */
+export function Copy({ text, label }: { text: string; label?: string }) {
+  const { copied, copy } = useCopy(text);
   return (
     <span className="copy">
       <code>{text}</code>

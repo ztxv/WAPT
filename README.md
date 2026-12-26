@@ -84,6 +84,9 @@ wapt serve --open
 
 Type the address your app runs at, such as `http://localhost:3000`, and press **Start scan**.
 
+Each problem has a **Copy prompt** button that puts everything a coding assistant needs on your clipboard. When the fix is live,
+**Check again** looks at just that problem and says whether it's gone.
+
 ### Three kinds of scan
 
 | | Looks at | At most |

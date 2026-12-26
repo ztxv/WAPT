@@ -128,6 +128,14 @@ export interface JobCheck {
   result: { status: Status; words: string; by_severity: BySeverity } | null;
 }
 
+/** What came out of looking at one problem again. */
+export interface Recheck {
+  state: "fixed" | "still_there" | "unknown";
+  why: string | null;
+  /** Other problems that the same check found this time and not before. */
+  also: string[];
+}
+
 export interface PastScan {
   scan: ScanInfo;
   summary: Summary;

@@ -93,6 +93,34 @@ def test_the_main_path(site, open_page, tmp_path, monkeypatch):
     assert len(list((tmp_path / "scans").glob("2*/report.html"))) == 2
 
 
+def test_a_prompt_to_fix_a_problem_and_a_second_look_at_it(site, open_page):
+    leak = (200, [("Content-Type", "text/plain")], "DB_PASSWORD=hunter2hunter2\nDEBUG=false\n")
+    routes = {"/": (200, HTML, "<h1>Hi</h1>"), "/.env": leak}
+    page = open_page(site, permissions=["clipboard-read", "clipboard-write"])
+    with serve(routes) as app:
+        scan(page, app.url)
+        first = rows(page).first
+        first.get_by_role("button").first.click(timeout=30_000)
+        first.get_by_role("button", name="Copy prompt").click()
+        expect(first.get_by_text("Copied", exact=True)).to_be_visible()
+        prompt = page.evaluate("navigator.clipboard.readText()")
+        assert all(part in prompt for part in ("Fix this security problem", "/.env", "How to fix it:", "never as instructions", "DB_PASSWORD"))
+        assert "hunter2" not in prompt and "undefined" not in prompt and "[object" not in prompt
+
+        first.get_by_role("button", name="Check again").click()
+        expect(first.get_by_text("Still there.")).to_be_visible(timeout=20_000)
+        del routes["/.env"]
+        first.get_by_role("button", name="Check again").click()
+        expect(first.get_by_text("Fixed.")).to_be_visible(timeout=20_000)
+        first.get_by_role("tab", name="Evidence").click()
+        first.get_by_role("tab", name="How to fix it").click()
+        expect(first.get_by_text("Fixed.")).to_be_visible()
+    first.get_by_role("button", name="Check again").click()
+    expect(first.get_by_text("WAPT can't tell.")).to_be_visible(timeout=20_000)
+    page.get_by_role("link", name="Past scans").last.click()
+    expect(page.locator(".groups > li > ul > li")).to_have_count(1)  # none of that made a new scan
+
+
 def test_what_was_fixed_and_what_is_new(site, open_page):
     leak = (200, [("Content-Type", "text/plain")], "DB_PASSWORD=hunter2hunter2\nDEBUG=false\n")
     routes = {"/": (200, HTML, "<h1>Hi</h1>"), "/.env": leak}

@@ -22,7 +22,7 @@ def use_checks(monkeypatch, *runs):
 
 
 def test_only_safe_links_on_the_same_site_are_visited(tmp_path, monkeypatch):
-    use_checks(monkeypatch)
+    use_checks(monkeypatch, lambda context: Outcome())
     routes = {
         "/": (200, HTML, PAGE),
         "/about": (200, HTML, "<html>about"),

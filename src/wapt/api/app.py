@@ -255,6 +255,14 @@ def create_app(settings: Settings, port: int = DEFAULT_PORT, web_dir: Path = WEB
     def result(scan_id: str) -> dict:
         return _find(scan_id)
 
+    @app.post("/api/scans/{scan_id}/findings/{finding_id}/check")
+    def check_again(scan_id: str, finding_id: str) -> dict:
+        """Look at one problem again and say if it's fixed. The saved scan stays as it is."""
+        result = _find(scan_id)
+        if result["scan"]["mode"] != "web":
+            raise WaptError("Source code can't be checked again from the dashboard.")
+        return jobs.check_again(result, finding_id)
+
     @app.get("/api/scans/{scan_id}/report")
     def download(scan_id: str) -> HTMLResponse:
         """The report as a file to keep or send. It has no links to WAPT's other pages, because they won't be there."""

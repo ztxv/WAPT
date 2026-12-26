@@ -31,6 +31,7 @@ class Check:
     run: Callable[[Context], Outcome]
     text: str = ""  # what it looks for, for the Settings page
     opt_in: bool = False  # off until somebody turns it on
+    reads_scripts: bool = True  # if no check does, a scan doesn't fetch them
 
 
 def all_checks() -> tuple[Check, ...]:
@@ -38,10 +39,10 @@ def all_checks() -> tuple[Check, ...]:
     from wapt.checks import cookies, cors, exposed_files, frontend_secrets, headers, https
 
     return (
-        Check("headers", "Security headers", headers.run, "Instructions that tell browsers how to protect your visitors."),
+        Check("headers", "Security headers", headers.run, "Instructions that tell browsers how to protect your visitors.", reads_scripts=False),
         Check("files", "Exposed files", exposed_files.run, "Settings files, code history and backups that anyone can download."),
-        Check("cookies", "Cookies", cookies.run, "Login cookies without their safety settings."),
-        Check("https", "HTTP to HTTPS redirect", https.run, "Whether visitors always end up on the secure address."),
+        Check("cookies", "Cookies", cookies.run, "Login cookies without their safety settings.", reads_scripts=False),
+        Check("https", "HTTP to HTTPS redirect", https.run, "Whether visitors always end up on the secure address.", reads_scripts=False),
         Check("secrets", "Secrets in front-end code", frontend_secrets.run, "Private keys in the code your site sends to browsers."),
         Check("cors", "Access from other websites (CORS)", cors.run, "Whether other websites can read your API's answers."),
     )

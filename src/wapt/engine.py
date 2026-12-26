@@ -11,6 +11,7 @@ from pathlib import Path
 from wapt import __version__, ownership, siteinfo, storage
 from wapt.checks import Check, Context, all_checks
 from wapt.client import SafeClient
+from wapt.compare import compare
 from wapt.errors import FetchError, RequestLimitError, ScopeError, WaptError
 from wapt.kinds import DEFAULT_KIND, get_kind, limits_for
 from wapt.masking import clean
@@ -74,6 +75,7 @@ def run_scan(
     on_check: CheckWatcher = lambda check_id, outcome: None,
     client_options: dict | None = None,
     lookups: siteinfo.Lookups = siteinfo.Lookups(),
+    save: bool = True,
 ) -> FinishedScan:
     """Scan one site and save the result.
 
@@ -84,6 +86,7 @@ def run_scan(
     preferences: what was chosen in Settings. Read from the settings file if left out.
     http_port: which port should answer plain HTTP, when the HTTPS port isn't 443.
     local_ca_file: an extra certificate to trust, used only for hosts on this computer.
+    save: False only gives the result back, as if the scan had never been made.
     """
     target = parse_url(address)
     scope = load_scope(settings.scope_file)
@@ -112,7 +115,7 @@ def run_scan(
     try:
         client.prove_ownership(target)
         progress(1, total, "Reading the site's pages and scripts")
-        site = collect(client, lambda text: progress(1, total, text), scripts=depth.reads_scripts)
+        site = collect(client, lambda text: progress(1, total, text), scripts=any(check.reads_scripts for check in checks))
     except (FetchError, RequestLimitError) as error:
         failure = clean(str(error))
     except ScopeError as error:
@@ -159,9 +162,36 @@ def run_scan(
         coverage={**coverage, "requests_sent": client.requests_sent},
         site_info=info.data if info else None,
     )
-    folder = storage.save_scan(settings.scans_dir, result)
+    folder = storage.save_scan(settings.scans_dir, result) if save else settings.scans_dir
     progress(total, total, "Done")
     return FinishedScan(result, folder)
+
+
+def check_again(older: dict, finding_id: str, settings: Settings, **options) -> dict:
+    """Look at one problem from a saved scan again, and say if it's gone. Nothing is saved.
+
+    `state` is fixed, still_there or unknown, and `why` explains an unknown. `also` names other problems that the same
+    check found this time and not before, because a wrong fix can swap one problem for another.
+    """
+    finding = next((f for f in older["findings"] if f["id"] == finding_id), None)
+    if finding is None or older["scan"]["mode"] != "web":
+        raise WaptError("That problem isn't in this scan, or it can't be checked on its own.")
+    chosen = load_preferences(settings.preferences_file)
+    only = {check.id: check.id == finding["check"] for check in all_checks()}
+    if not any(only.values()):
+        raise WaptError("This version of WAPT doesn't have that check any more.")
+    chosen = replace(chosen, checks=only, outside_lookups=False)
+    scan = older["scan"]
+    newer = run_scan(scan["target"], settings, kind=scan["kind"], preferences=chosen, save=False, **options).result
+    comparison = compare(older, newer)
+
+    # These two groups hold the older scan's own findings, so the id is exact. Anything else is still there, maybe with a new id.
+    gone = {f["id"] for f in comparison["fixed"]}
+    missed = {f["id"]: f["reason"] for f in comparison["not_checked"]}
+    if finding_id in missed:
+        return {"state": "unknown", "why": missed[finding_id], "also": []}
+    also = [f["title"] for f in comparison["new"] if f["check"] == finding["check"]]
+    return {"state": "fixed" if finding_id in gone else "still_there", "why": None, "also": also}
 
 
 def check_ownership(host: str, settings: Settings, *, client_options: dict | None = None) -> ownership.VerifiedToken:

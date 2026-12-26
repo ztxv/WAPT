@@ -22,11 +22,6 @@ class Kind:
     checks: tuple[str, ...] | None = None  # None means every check
     more_files: bool = False  # try the longer list of files that shouldn't be public
 
-    @property
-    def reads_scripts(self) -> bool:
-        return self.checks is None
-
-
 KINDS = {
     kind.id: kind
     for kind in (

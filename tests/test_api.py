@@ -157,7 +157,7 @@ CHANGES = [
     ("POST", "/api/sites", {"address": "https://new.example/"}), ("DELETE", "/api/sites/myapp.example", None),
     ("POST", "/api/sites/myapp.example/check", None), ("PUT", "/api/settings", {"usual_scan": "deep"}),
     ("DELETE", "/api/scans/20260101-000000-abcdef", None), ("POST", "/api/scans/20260101-000000-abcdef/restore", None),
-    ("POST", "/api/scans", {"address": "http://localhost:1/"}),
+    ("POST", "/api/scans", {"address": "http://localhost:1/"}), ("POST", "/api/scans/20260101-000000-abcdef/findings/CORS-001-0/check", None),
 ]  # fmt: skip
 
 

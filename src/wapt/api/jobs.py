@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import logging
 import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 
 from wapt import authorization, ownership
-from wapt.engine import Settings, check_ownership, checks_for, run_scan
+from wapt.engine import Settings, check_again, check_ownership, checks_for, run_scan
 from wapt.errors import BusyError, OwnershipError, WaptError
 from wapt.kinds import DEFAULT_KIND
 from wapt.masking import clean
@@ -53,7 +55,7 @@ class Jobs:
         self._lock = threading.Lock()
         self._jobs: dict[str, Job] = {}
         self._thread: threading.Thread | None = None
-        self._looking = False  # an ownership check is on its way
+        self._looking = False  # a token or one problem is being checked
 
     def _make_sure_nothing_runs(self) -> None:
         if self._looking or any(job.state == "running" for job in self._jobs.values()):
@@ -106,16 +108,29 @@ class Jobs:
         with self._lock:
             job.state, job.message = state, message
 
-    def look_for_token(self, host: str) -> ownership.VerifiedToken:
-        """Check whether a site publishes its token. Never at the same time as a scan or another check."""
+    @contextmanager
+    def _alone(self) -> Iterator[None]:
+        """Do something short that contacts a site. Never at the same time as a scan or another one of these."""
         with self._lock:
             self._make_sure_nothing_runs()
             self._looking = True
         try:
-            return check_ownership(host, self._settings)
+            yield
         finally:
             with self._lock:
                 self._looking = False
+
+    def look_for_token(self, host: str) -> ownership.VerifiedToken:
+        """Check whether a site publishes its token."""
+        with self._alone():
+            return check_ownership(host, self._settings)
+
+    def check_again(self, result: dict, finding_id: str) -> dict:
+        """Look at one problem from a saved scan again. The same rules as for a scan decide if that's allowed."""
+        target = guess_url(result["scan"]["target"])
+        authorization.queue_job(target, self._settings.scope_file, self._settings.token_file).require()
+        with self._alone():
+            return check_again(result, finding_id, self._settings)
 
     def get(self, job_id: str) -> dict | None:
         with self._lock:

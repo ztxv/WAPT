@@ -195,7 +195,7 @@ export function Scan({ page, route }: { page: ScanPage; route: ScanRoute }) {
               <Since comparison={comparison} why={page.changes.why} picked={change} pick={(next) => pick({ change: change === next ? undefined : next })} />
               {result.site_info && <AboutSite info={result.site_info} />}
               {(result.findings.length > 0 || change) && (
-                <Listing filter={filter} shown={shown} result={result} clear={() => pick({ severity: undefined, area: undefined, change: undefined })} />
+                <Listing filter={filter} shown={shown} result={result} scan={again && change !== "fixed" && change !== "not_checked" ? route.id : null} clear={() => pick({ severity: undefined, area: undefined, change: undefined })} />
               )}
               {result.findings.length === 0 && !change && <p className="verdict">{verdict(result)}</p>}
               <Checks result={result} />
@@ -207,7 +207,7 @@ export function Scan({ page, route }: { page: ScanPage; route: ScanRoute }) {
   );
 }
 
-function Listing({ filter, shown, result, clear }: { filter: Filter; shown: Finding[]; result: Result; clear: () => void }) {
+function Listing({ filter, shown, result, scan, clear }: { filter: Filter; shown: Finding[]; result: Result; scan: string | null; clear: () => void }) {
   const { severity, area, change } = filter;
   const names = [
     change && capital(CHANGE_WORDS[change]),
@@ -231,7 +231,7 @@ function Listing({ filter, shown, result, clear }: { filter: Filter; shown: Find
           </button>
         )}
       </div>
-      <FindingRows findings={shown} filter={filter} />
+      <FindingRows findings={shown} filter={filter} scan={scan} />
       {shown.length === 0 && <p className="nothing">Nothing here. Pick something else, or show all.</p>}
     </section>
   );

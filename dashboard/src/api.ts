@@ -1,4 +1,4 @@
-import type { Comparison, Job, KindId, PastScan, Proof, Result, Session, Settings, SettingsChanges, Site } from "./types";
+import type { Comparison, Job, KindId, PastScan, Proof, Recheck, Result, Session, Settings, SettingsChanges, Site } from "./types";
 
 // The first number of the result formats this dashboard can show. The API brings format 1 up to date.
 const KNOWN_FORMATS = ["1", "2"];
@@ -108,6 +108,9 @@ export const saveSettings = (changes: SettingsChanges) => change<Settings>("PUT"
 
 export const getScans = () => request<{ scans: PastScan[]; running: Job | null }>("/api/scans");
 export const startScan = (address: string, kind: KindId) => change<Job>("POST", "/api/scans", { address, kind });
+/** This reads the site again, so it can take as long as a small scan. */
+export const checkAgain = (scan: string, finding: string) =>
+  change<Recheck>("POST", `/api/scans/${at(scan)}/findings/${at(finding)}/check`, undefined, 300);
 export const getProgress = (id: string) => request<Job>(`/api/scans/${at(id)}/progress`);
 export const deleteScan = (id: string) => change<{ undo_seconds: number }>("DELETE", `/api/scans/${at(id)}`);
 export const restoreScan = (id: string) => change<unknown>("POST", `/api/scans/${at(id)}/restore`);

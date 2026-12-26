@@ -461,3 +461,11 @@ No step was skipped. These parts have limits you should know about:
   `vercel.app` would describe somebody else.
 - **Shodan isn't asked about shared machines**, and its list of possible vulnerabilities is left out. It guesses those from version
   numbers, so many would be wrong.
+
+## Round 4: fixing and checking again
+
+- **The prompt marks the evidence as data.** Part of it was written by the scanned site, and a coding assistant could mistake it for
+  instructions. It never holds a full key, because evidence is masked before it's saved.
+- **"Check again" runs only the check the problem came from**, and saves nothing, so past scans and comparisons stay clean.
+- **"Fixed" has the same strict meaning as in a comparison**: the same place was looked at again and the problem was gone. Anything else
+  is "can't tell", with the reason. If the same check now finds something new, the answer says so.

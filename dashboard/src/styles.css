@@ -146,6 +146,11 @@ main { padding-block: var(--s5) var(--s8); }
 .pane li + li { margin-top: var(--s2); }
 .pane dt { color: var(--soft); margin-bottom: var(--s1); }
 
+.act { padding-top: var(--s4); border-top: 1px solid var(--line); }
+.act .choices { margin-top: 0; }
+.act textarea { flex-basis: 100%; min-width: 0; font: var(--size-small)/var(--leading) var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--edge); border-radius: var(--round); padding: var(--s3); }
+.act .soft { margin-top: var(--s2); }
+
 .run li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s4); padding: var(--s3); transition: background var(--fast); }
 .run span { color: var(--soft); }
 .run .done span { color: var(--fg); font-weight: var(--weight-strong); }

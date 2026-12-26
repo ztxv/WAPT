@@ -1,9 +1,11 @@
-import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { router, type Filter } from "../router";
 import { capital, pathOf } from "../text";
+import { checkAgain } from "../api";
+import { promptFor } from "../prompt";
 import { ease, speed } from "../theme";
-import type { ComparedFinding, Finding } from "../types";
-import { Level, Look } from "./basics";
+import type { ComparedFinding, Finding, Recheck } from "../types";
+import { CopyButton, Level, Look } from "./basics";
 import { Slide } from "./Slide";
 
 const TABS = [
@@ -19,8 +21,8 @@ const CONFIDENCE = {
   low: "This looks like a problem, but a person has to check it.",
 };
 
-/** One line per finding, all closed at first. Only one is open at a time. */
-export function FindingRows({ findings, filter }: { findings: (Finding | ComparedFinding)[]; filter: Filter }) {
+/** One line per finding, all closed at first. Only one is open at a time. `scan` is set if one can be checked again. */
+export function FindingRows({ findings, filter, scan }: { findings: (Finding | ComparedFinding)[]; filter: Filter; scan: string | null }) {
   const toggle = (id: string) => {
     if (filter.open === id) router.pick("open", { ...filter, open: undefined }, "drop");
     else router.pick("open", { ...filter, open: id }, filter.open ? "swap" : "add");
@@ -28,13 +30,21 @@ export function FindingRows({ findings, filter }: { findings: (Finding | Compare
   return (
     <Slide className="rows" order={findings.map(({ id }) => id).join()}>
       {findings.map((finding) => (
-        <Row key={finding.id} finding={finding} open={filter.open === finding.id} toggle={() => toggle(finding.id)} />
+        <Row key={finding.id} finding={finding} scan={scan} open={filter.open === finding.id} toggle={() => toggle(finding.id)} />
       ))}
     </Slide>
   );
 }
 
-function Row({ finding, open, toggle }: { finding: Finding | ComparedFinding; open: boolean; toggle: () => void }) {
+type Answer = "busy" | Recheck | { state: "failed"; why: string };
+
+function Row({ finding, scan, open, toggle }: { finding: Finding | ComparedFinding; scan: string | null; open: boolean; toggle: () => void }) {
+  const [answer, setAnswer] = useState<Answer | null>(null); // here, so it's still there after a look at another tab
+  const check = async (scan: string) => {
+    setAnswer("busy");
+    setAnswer(await checkAgain(scan, finding.id).catch((error: Error) => ({ state: "failed" as const, why: error.message })));
+  };
+  const act = <Act finding={finding} answer={answer} {...(scan && { check: () => void check(scan) })} />;
   const [wasOpen, setWasOpen] = useState(open);
   const [filled, setFilled] = useState(open);
   const [tab, setTab] = useState<Tab>("fix");
@@ -60,7 +70,7 @@ function Row({ finding, open, toggle }: { finding: Finding | ComparedFinding; op
           {filled && (
             <div className="inside">
               {reason && <p className="reason">{reason}</p>}
-              <Tabs finding={finding} tab={tab} pick={setTab} open={open} />
+              <Tabs finding={finding} act={act} tab={tab} pick={setTab} open={open} />
             </div>
           )}
         </div>
@@ -69,7 +79,7 @@ function Row({ finding, open, toggle }: { finding: Finding | ComparedFinding; op
   );
 }
 
-function Tabs({ finding, tab, pick, open }: { finding: Finding; tab: Tab; pick: (tab: Tab) => void; open: boolean }) {
+function Tabs({ finding, act, tab, pick, open }: { finding: Finding; act: ReactNode; tab: Tab; pick: (tab: Tab) => void; open: boolean }) {
   const bar = useRef<HTMLDivElement>(null);
   const clip = useRef<HTMLDivElement>(null);
   const [leaving, setLeaving] = useState<Tab | null>(null);
@@ -145,11 +155,11 @@ function Tabs({ finding, tab, pick, open }: { finding: Finding; tab: Tab; pick: 
       </div>
       <div ref={clip} className="clip">
         <div key={tab} className="pane now" role="tabpanel" id={`pane-${finding.id}`} aria-labelledby={`${finding.id}-${tab}`}>
-          <Pane finding={finding} tab={tab} />
+          <Pane finding={finding} act={act} tab={tab} />
         </div>
         {leaving && leaving !== tab && (
           <div key={`old-${leaving}`} className="pane old" aria-hidden="true" inert>
-            <Pane finding={finding} tab={leaving} />
+            <Pane finding={finding} act={act} tab={leaving} />
           </div>
         )}
       </div>
@@ -158,8 +168,15 @@ function Tabs({ finding, tab, pick, open }: { finding: Finding; tab: Tab; pick: 
 }
 
 /** Everything here can include text from the scanned site. React escapes all of it. */
-function Pane({ finding, tab }: { finding: Finding; tab: Tab }) {
-  if (tab === "fix") return <Fix text={finding.fix} />;
+function Pane({ finding, act, tab }: { finding: Finding; act: ReactNode; tab: Tab }) {
+  if (tab === "fix") {
+    return (
+      <>
+        <Fix text={finding.fix} />
+        {act}
+      </>
+    );
+  }
   if (tab === "evidence") {
     return (
       <dl>
@@ -195,6 +212,42 @@ function Pane({ finding, tab }: { finding: Finding; tab: Tab }) {
       </ul>
       <p className="soft">Rule {finding.rule_id}</p>
     </>
+  );
+}
+
+/** Hand the problem to a coding assistant, and see afterwards if it's really gone. */
+function Act({ finding, answer, check }: { finding: Finding; answer: Answer | null; check?: () => void }) {
+  const busy = answer === "busy";
+  return (
+    <div className="act">
+      <p className="choices">
+        <CopyButton title="Copy prompt" text={promptFor(finding)} />
+        {check && (
+          <button type="button" className="quiet" disabled={busy} onClick={check}>
+            {busy ? "Checking" : "Check again"}
+          </button>
+        )}
+      </p>
+      <p className="soft">
+        Paste the prompt into Claude, Codex or another coding assistant.{check && " When the fix is live, check again to see if it worked."}
+      </p>
+      <div role="status">{answer && !busy && <Answered answer={answer} />}</div>
+    </div>
+  );
+}
+
+function Answered({ answer }: { answer: Exclude<Answer, "busy"> }) {
+  if (answer.state === "failed") return <p className="reason">That didn't work. {answer.why}</p>;
+  if (answer.state === "unknown") return <p className="reason"><b>WAPT can't tell.</b> {answer.why}</p>;
+  if (answer.state === "still_there") {
+    return <p className="reason"><b>Still there.</b> If you just fixed it, make sure the new version is live.</p>;
+  }
+  return (
+    <p className="reason">
+      <b>Fixed.</b>{" "}
+      {answer.also.length > 0 ? `But the same check now found something else: ${answer.also.join(", ")}. ` : ""}
+      This list still shows the earlier scan. Scan again to bring it up to date.
+    </p>
   );
 }
 
