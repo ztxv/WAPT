@@ -7,7 +7,7 @@ checks real scan results against it.
 
 **Current version: 2.2**
 
-2.2 added `scan.turned_off`.
+2.2 added `scan.turned_off` and `site_info`.
 
 2.1 added `scan.kind`. Results saved before that count as `standard`.
 
@@ -29,6 +29,7 @@ checks real scan results against it.
 | `checks` | One entry per check, including the ones that passed |
 | `findings` | Every problem found, in a fixed order |
 | `coverage` | Which pages and scripts were looked at, and how many requests were sent. In `source` mode, `pages` lists files and nothing is sent |
+| `site_info` | What WAPT knows about the site besides its problems. Not there for source code or a failed scan |
 
 ## `scan`
 
@@ -84,14 +85,28 @@ checks real scan results against it.
 | `evidence` | A list of `label` and `value` pairs. Keys and passwords are already masked |
 | `references` | Matching OWASP or CWE entries, each with `id`, `title` and `url` |
 
+## `site_info`
+
+None of this is a finding. `hosted_by` and each entry of `built_with` have a `name`, a `why`, and `sure`. If `sure` is `false` it's a
+guess, and has to be shown as one.
+
+- `hosted_by`: the company that runs the server, or `null` if nothing gave it away.
+- `built_with`: the software that was recognised.
+- `dns`: the site's DNS records, each with `type`, `name` and `value`.
+- `outside`: `null` unless outside lookups were on. Otherwise:
+  - `domain`: `name`, `registrar`, `registered` and `expires`, from rdap.org. `null` if it isn't known.
+  - `subdomains`: names that ever got a certificate, from crt.sh.
+  - `seen_ports`: ports that **Shodan** saw open at some point. WAPT hasn't confirmed them.
+  - `notes`: what wasn't asked or didn't answer.
+
 ## Promises
 
 1. **Repeatable.** Two scans of an unchanged app are identical except for `scan.id`,
-   `scan.started_at` and `scan.finished_at`.
+   `scan.started_at` and `scan.finished_at`. `site_info` can also differ, because DNS and the outside services can.
 2. **Fixed order.** Findings sort by severity, then confidence, rule id, location and finding id.
 3. **Masked.** No key or password appears in full.
 4. **Untrusted.** `location`, `evidence`, `target`, `coverage`, `problems`, `gaps`,
-   `notes`, `about`, `places` and `looked_at` can hold text
+   `notes`, `about`, `places`, `looked_at` and everything in `site_info` can hold text
    written by the scanned site. Anything that displays them must escape them.
 
 ## Comparing two scans

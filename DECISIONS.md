@@ -449,3 +449,15 @@ No step was skipped. These parts have limits you should know about:
 - **A check that is off is named in the report** (`scan.turned_off`). It would otherwise look like something WAPT had checked.
 - **One scan keeps the settings it started with**, even if somebody changes them while it runs.
 - **Outside lookups are off until somebody turns them on**, because they tell other companies which site you look after.
+
+## Round 4: about the site
+
+- **Site info is never a finding.** Knowing that a site runs WordPress isn't a problem, so it has no severity and can't make a scan fail.
+- **"Probably" is for every clue that could be copied or left over**, such as a header, a cookie or a folder name. It's only certain
+  if the address belongs to one company, or the software names itself.
+- **`outside.py` is the second file that may open a connection.** It can't reach the scanned site: only three named services, over
+  HTTPS. `client.py` is still the only way to a site.
+- **An address that a hosting company gave out isn't looked up.** `my-app.vercel.app` has no registration of its own, and asking about
+  `vercel.app` would describe somebody else.
+- **Shodan isn't asked about shared machines**, and its list of possible vulnerabilities is left out. It guesses those from version
+  numbers, so many would be wrong.

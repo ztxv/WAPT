@@ -4,6 +4,7 @@ import { connection, getProgress, OfflineError } from "../api";
 import { BackArrow, Bar, Copy, Notice, Swatch } from "../parts/basics";
 import { Checks, goToChecks } from "../parts/Checks";
 import { EyeView } from "../parts/EyeView";
+import { AboutSite } from "../parts/AboutSite";
 import { FindingRows } from "../parts/Findings";
 import { load, router, type Filter, type Page, type Route } from "../router";
 import { bySeverity, capital, count, found, isThisComputer, kindOf, noFindings, statusWords, unsure, verdict, when } from "../text";
@@ -192,6 +193,7 @@ export function Scan({ page, route }: { page: ScanPage; route: ScanRoute }) {
           {result && !failed && (
             <>
               <Since comparison={comparison} why={page.changes.why} picked={change} pick={(next) => pick({ change: change === next ? undefined : next })} />
+              {result.site_info && <AboutSite info={result.site_info} />}
               {(result.findings.length > 0 || change) && (
                 <Listing filter={filter} shown={shown} result={result} clear={() => pick({ severity: undefined, area: undefined, change: undefined })} />
               )}

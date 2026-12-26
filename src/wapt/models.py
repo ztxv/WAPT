@@ -159,6 +159,7 @@ def build_result(
     rules_version: str,
     tool_version: str,
     coverage: dict,
+    site_info: dict | None = None,
 ) -> dict:
     """Assemble the JSON result. Only scan.id, scan.started_at and scan.finished_at may vary."""
     findings = sorted((f for _, _, o in outcomes for f in o.findings), key=lambda f: f.sort_key)
@@ -180,4 +181,5 @@ def build_result(
         "checks": [outcome.to_dict(check_id, title) for check_id, title, outcome in outcomes],
         "findings": [finding.to_dict() for finding in findings],
         "coverage": coverage,
+        **({"site_info": site_info} if site_info else {}),
     }

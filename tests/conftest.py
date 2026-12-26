@@ -17,6 +17,17 @@ def no_internet(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def no_lookups(monkeypatch):
+    """DNS and the outside services too. A test that needs answers brings its own."""
+
+    def refuse(address):
+        raise AssertionError(f"A test tried to ask {address}")
+
+    monkeypatch.setattr("wapt.siteinfo.lookup", lambda name, kind: [])
+    monkeypatch.setattr("wapt.outside.get_json", refuse)
+
+
+@pytest.fixture(autouse=True)
 def own_folder(monkeypatch, tmp_path):
     """Keep the tests away from the scans and tokens of whoever runs them, and make every message predictable."""
     monkeypatch.setenv("WAPT_HOME", str(tmp_path / "wapt-home"))

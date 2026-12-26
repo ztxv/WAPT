@@ -20,7 +20,7 @@ from wapt.engine import FinishedScan, Settings, run_scan
 from wapt.errors import WaptError
 from wapt.kinds import DEFAULT_KIND, KINDS
 from wapt.masking import RedactingFormatter, clean
-from wapt.report import explanations, needs_a_look, status_words, turned_off, verdict, when
+from wapt.report import explanations, needs_a_look, site_facts, status_words, turned_off, verdict, when
 from wapt.rulebook import load_rules
 from wapt.scope import load_scope
 from wapt.urls import guess_url, normalise_host, parse_url
@@ -55,6 +55,9 @@ def print_summary(scan: FinishedScan) -> int:
     if result["scan"]["error"]:
         print(result["scan"]["error"])
     print()
+    for title, facts in site_facts(result):
+        if title in ("Hosted by", "Built with"):
+            print(f"  {title}: {', '.join(fact for fact, _ in facts)}")
     for finding in result["findings"]:
         look = " (needs a look)" if needs_a_look(finding) else ""
         print(f"  {finding['severity'].upper():<9} {finding['rule_id']:<12} {finding['title']}{look}")

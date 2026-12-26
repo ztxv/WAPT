@@ -235,6 +235,47 @@ def _guide() -> dict[str, str]:
     return load_rules().confidence_guide
 
 
+def guess(known: dict) -> str:
+    """Something WAPT worked out about the site. It says so if it's only a guess."""
+    return known["name"] if known["sure"] else f"Probably {known['name']}"
+
+
+def site_facts(result: dict) -> list[tuple[str, list[tuple[str, str]]]]:
+    """What is known about the site besides its problems, as (title, [(fact, where it comes from)])."""
+    info = result.get("site_info")
+    if not info:
+        return []
+    outside = info["outside"] or {"domain": None, "subdomains": [], "seen_ports": [], "notes": []}
+    domain = outside["domain"] or {}
+    dates = [(f"{word} {domain[key]}", "") for word, key in (("Registered", "registered"), ("Expires", "expires")) if domain.get(key)]
+    registrar = [(f"{domain['name']}, at {domain['registrar']}", "According to rdap.org.")] if domain.get("registrar") else []
+    facts = [
+        ("Hosted by", [(guess(info["hosted_by"]), info["hosted_by"]["why"])] if info["hosted_by"] else []),
+        ("Built with", [(guess(tool), tool["why"]) for tool in info["built_with"]]),
+        ("Domain", registrar + dates),
+        ("Subdomains", [(name, "") for name in outside["subdomains"]]),
+        ("Seen by Shodan", [(f"Ports {', '.join(map(str, outside['seen_ports']))}", "Open at some point. WAPT hasn't confirmed this.")] if outside["seen_ports"] else []),
+        ("DNS records", [(f"{record['type']} {record['value']}", "") for record in info["dns"]]),
+        ("Not looked up", [(note, "") for note in outside["notes"]]),
+    ]
+    return [(title, rows) for title, rows in facts if rows]
+
+
+_LONG_LISTS = ("Subdomains", "DNS records")  # closed, so the problems aren't pushed off the page
+
+
+def _site_info(result: dict) -> str:
+    rows, lists = "", ""
+    for title, facts in site_facts(result):
+        if title in _LONG_LISTS:
+            items = "".join(f"<li><code>{esc(fact)}</code></li>" for fact, _ in facts)
+            lists += f'<details class="coverage"><summary><b>{esc(title)}: {len(facts)}</b></summary><div><ul>{items}</ul></div></details>'
+        else:
+            told = "".join(f"<div>{esc(fact)}</div>" + (f"<p>{esc(why)}</p>" if why else "") for fact, why in facts)
+            rows += f"<div><dt>{esc(title)}</dt><dd>{told}</dd></div>"
+    return f'<h2>About this site</h2><dl class="checks">{rows}</dl>{lists}' if rows or lists else ""
+
+
 def _checks(result: dict) -> str:
     rows = "".join(
         f"<div><dt>{esc(check['title'])}</dt>"
@@ -326,7 +367,7 @@ def render_report(result: dict, alone: bool = False) -> str:
             '<p class="notice">Some things couldn\'t be checked, and those are not passes. '
             '<a href="#checks">See which ones</a>.</p>'
         )
-    body += [_top(result), _found(result)]
+    body += [_site_info(result), _top(result), _found(result)]
     body.append(f'<h2 id="checks">What was checked</h2>{_checks(result)}{_coverage(result)}')
     body.append(
         f'<p class="soft">Address: <code>{esc(scan["target"])}</code>. '

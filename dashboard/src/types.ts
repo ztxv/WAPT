@@ -58,6 +58,26 @@ export interface Summary {
   clear: boolean;
 }
 
+/** Something WAPT worked out. If it isn't sure, it has to be shown as a guess. */
+export interface Known {
+  name: string;
+  sure: boolean;
+  why: string;
+}
+
+export interface SiteInfo {
+  hosted_by: Known | null;
+  built_with: Known[];
+  dns: { type: string; name: string; value: string }[];
+  /** Null if outside lookups were off. */
+  outside: {
+    domain: { name: string; registrar: string | null; registered: string | null; expires: string | null } | null;
+    subdomains: string[];
+    seen_ports: number[];
+    notes: string[];
+  } | null;
+}
+
 export interface Result {
   format: string;
   format_version: string;
@@ -67,6 +87,7 @@ export interface Result {
   checks: Check[];
   findings: Finding[];
   coverage: { pages: string[]; scripts: string[]; notes: string[]; requests_sent: number };
+  site_info?: SiteInfo;
 }
 
 export interface Session {

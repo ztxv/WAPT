@@ -127,6 +127,8 @@ These rules live in the engine, so the dashboard and API can't get around them. 
 - **Proof of ownership.** Before the first scan of a site that isn't on your computer, WAPT looks for a DNS record that only
   the site's owner can add, and refuses without it. Verified sites are saved in `.wapt/proofs.json`, so you only do this once.
   To take that back, delete the site's entry there.
+- **Nothing is told to anybody else.** Outside lookups are off until you turn them on in Settings. Then WAPT asks rdap.org and
+  crt.sh about the domain's name and Shodan about the server's address. They never get findings or keys.
 - **No address tricks.** WAPT looks a site's address up once, checks it, and connects to exactly that address. A public
   name can't be used to reach a private network.
 - **Gentle.** Read-only requests, 5 a second and 200 in total for a standard scan, with fixed maximums. The user agent honestly

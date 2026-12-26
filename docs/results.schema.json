@@ -129,6 +129,53 @@
         "notes": { "type": "array", "items": { "type": "string" } },
         "requests_sent": { "type": "integer" }
       }
+    },
+    "site_info": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hosted_by", "built_with", "dns", "outside"],
+      "properties": {
+        "hosted_by": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/known" }] },
+        "built_with": { "type": "array", "items": { "$ref": "#/$defs/known" } },
+        "dns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "name", "value"],
+            "properties": { "type": { "type": "string" }, "name": { "type": "string" }, "value": { "type": "string" } }
+          }
+        },
+        "outside": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["domain", "subdomains", "seen_ports", "notes"],
+          "properties": {
+            "domain": {
+              "type": ["object", "null"],
+              "additionalProperties": false,
+              "required": ["name", "registrar", "registered", "expires"],
+              "properties": {
+                "name": { "type": "string" },
+                "registrar": { "type": ["string", "null"] },
+                "registered": { "type": ["string", "null"] },
+                "expires": { "type": ["string", "null"] }
+              }
+            },
+            "subdomains": { "type": "array", "items": { "type": "string" } },
+            "seen_ports": { "type": "array", "items": { "type": "integer" } },
+            "notes": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "known": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "sure", "why"],
+      "properties": { "name": { "type": "string" }, "sure": { "type": "boolean" }, "why": { "type": "string" } }
     }
   }
 }

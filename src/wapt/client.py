@@ -123,6 +123,10 @@ class SafeClient:
         """Whether the owner told WAPT not to open this page. A request to it would be refused anyway."""
         return is_skipped(url.path, self._skip_pages)
 
+    def address_of(self, host: str) -> str | None:
+        """The IP address this scan has been reading a host from, if it has."""
+        return next(iter(self._addresses.get(host, [])), None)
+
     def prove_ownership(self, url: Url, *, fresh: bool = False) -> ownership.VerifiedToken | None:
         return self._policy.target(url, fresh=fresh).require()
 

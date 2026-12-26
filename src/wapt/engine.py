@@ -8,7 +8,7 @@ from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
 
-from wapt import __version__, ownership, storage
+from wapt import __version__, ownership, siteinfo, storage
 from wapt.checks import Check, Context, all_checks
 from wapt.client import SafeClient
 from wapt.errors import FetchError, RequestLimitError, ScopeError, WaptError
@@ -18,7 +18,7 @@ from wapt.models import Outcome, build_result
 from wapt.preferences import Preferences, load_preferences
 from wapt.rulebook import load_rules
 from wapt.scope import DEFAULT_SCOPE_FILE, load_scope
-from wapt.site import collect
+from wapt.site import SiteContent, collect
 from wapt.urls import parse_url
 
 log = logging.getLogger("wapt.engine")
@@ -73,6 +73,7 @@ def run_scan(
     progress: Progress = lambda step, total, text: None,
     on_check: CheckWatcher = lambda check_id, outcome: None,
     client_options: dict | None = None,
+    lookups: siteinfo.Lookups = siteinfo.Lookups(),
 ) -> FinishedScan:
     """Scan one site and save the result.
 
@@ -105,6 +106,7 @@ def run_scan(
     outcomes: list[tuple[str, str, Outcome]] = []
     coverage: dict = {"pages": [], "scripts": [], "notes": []}
     failure: str | None = None
+    info: siteinfo.SiteInfo | None = None
 
     progress(0, total, "Making sure this site is yours to scan")
     try:
@@ -128,6 +130,8 @@ def run_scan(
             "scripts": sorted(clean(script.url.display) for script in site.scripts),
             "notes": site.page_gaps + site.script_gaps,
         }
+        progress(1, total, "Looking up who hosts the site")
+        info = _site_info(client, site, preferences, lookups)
         context = Context(client, site, rules, http_port, depth.more_files)
         for number, check in enumerate(checks, start=2):
             progress(number, total, f"Checking: {check.title}")
@@ -153,6 +157,7 @@ def run_scan(
         rules_version=rules.version,
         tool_version=__version__,
         coverage={**coverage, "requests_sent": client.requests_sent},
+        site_info=info.data if info else None,
     )
     folder = storage.save_scan(settings.scans_dir, result)
     progress(total, total, "Done")
@@ -166,6 +171,17 @@ def check_ownership(host: str, settings: Settings, *, client_options: dict | Non
     target = parse_url(site.url if site and site.url else f"https://{f'[{host}]' if ':' in host else host}/")
     client = SafeClient(scope, target, token_file=settings.token_file, **(client_options or {}))
     return ownership.check_site(client)
+
+
+def _site_info(
+    client: SafeClient, site: SiteContent, preferences: Preferences, lookups: siteinfo.Lookups
+) -> siteinfo.SiteInfo | None:
+    """This is extra, so a fault in it must never cost anybody their scan."""
+    try:
+        return siteinfo.describe(site, client.address_of(site.base.host), use_outside=preferences.outside_lookups, lookups=lookups)
+    except Exception:
+        log.exception("The information about the site could not be put together")
+        return None
 
 
 def _run_check(check: Check, context: Context) -> Outcome:
