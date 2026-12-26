@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef } from "react";
-import { explain, scanAgain } from "../actions";
+import { download, explain, scanAgain } from "../actions";
 import { connection, getProgress, OfflineError } from "../api";
 import { BackArrow, Bar, Copy, Notice, Swatch } from "../parts/basics";
 import { Checks, goToChecks } from "../parts/Checks";
@@ -169,7 +169,9 @@ export function Scan({ page, route }: { page: ScanPage; route: ScanRoute }) {
             {result ? (
               <p>
                 {kindOf(result.scan)}, {when(result.scan.started_at)}.{" "}
-                <a href={`/reports/${result.scan.id}/report.html`}>Open the saved report</a>
+                <button className="link" onClick={() => void download(result.scan.id)}>
+                  Download report
+                </button>
               </p>
             ) : (
               <p>{capital(job?.kind ?? "standard")} scan</p>

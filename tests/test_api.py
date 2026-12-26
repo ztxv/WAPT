@@ -265,7 +265,6 @@ def test_a_scan_from_start_to_finish(api):
     assert [item["scan"]["id"] for item in api.get("/api/scans").json()["scans"]] == [scan_id]
     assert "HEADERS-001" in api.get(f"/reports/{scan_id}").text
     assert f"/reports/{scan_id}/report.html" in api.get("/plain").text
-    assert f'href="{scan_id}/report.html"' in api.get("/reports/index.html").text
     assert result["scan"]["kind"] == "standard"
 
 
@@ -297,7 +296,7 @@ def test_delete_undo_and_delete_for_good(api, site, tmp_path, monkeypatch):
     before = everything_in(scans)
     assert send(api, "DELETE", f"/api/scans/{scan_id}").status_code == 200
     assert api.get("/api/scans").json()["scans"] == [] and api.get(f"/reports/{scan_id}/report.html").status_code == 404
-    assert scan_id not in api.get("/reports/index.html").text and scan_id not in (scans / "index.html").read_text("utf-8")
+    assert scan_id not in api.get("/plain").text and scan_id not in (scans / "index.html").read_text("utf-8")
     assert send(api, "POST", f"/api/scans/{scan_id}/restore").status_code == 200
     assert everything_in(scans) == before
     monkeypatch.setattr("wapt.api.app.UNDO_SECONDS", 0.05)

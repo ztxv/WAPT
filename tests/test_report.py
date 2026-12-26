@@ -44,7 +44,7 @@ def test_text_from_a_scanned_site_cannot_become_html():
 
 
 def test_the_report_needs_no_other_files():
-    html = render_report(result_with(Outcome()))
+    html = render_report(result_with(Outcome())).replace("url(data:font/woff2;base64,", "", 1)  # inside the file already
     for word in ("<link", "<script", "@import", "url(", " src="):
         assert word not in html
 

@@ -13,6 +13,7 @@ from contextlib import contextmanager
 from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated
+from urllib.parse import quote
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
@@ -28,9 +29,9 @@ from wapt.compare import compare_saved
 from wapt.engine import Settings
 from wapt.errors import BusyError, NothingToCompareError, NotInScopeError, OwnershipError, ScopeError, WaptError
 from wapt.kinds import DEFAULT_KIND, KINDS, describe, limits_for
-from wapt.pages import render_index, render_plain
+from wapt.pages import render_plain
 from wapt.preferences import FASTEST, SLOWEST, Preferences, load_preferences, save_preferences
-from wapt.report import site_of
+from wapt.report import file_name, render_report, site_of
 from wapt.scope import add_site, load_scope, remove_site
 from wapt.urls import guess_url, is_local_host, normalise_host
 
@@ -255,6 +256,15 @@ def create_app(settings: Settings, port: int = DEFAULT_PORT, web_dir: Path = WEB
     def result(scan_id: str) -> dict:
         return _find(scan_id)
 
+    @app.get("/api/scans/{scan_id}/report")
+    def download(scan_id: str) -> HTMLResponse:
+        """The report as a file to keep or send. It has no links to WAPT's other pages, because they won't be there."""
+        result = _find(scan_id)
+        name = quote(file_name(result["scan"]))
+        return HTMLResponse(
+            render_report(result, alone=True), headers={**page_headers, "Content-Disposition": f"attachment; filename*=UTF-8''{name}"}
+        )
+
     @app.get("/api/scans/{scan_id}/changes")
     def changes(scan_id: str) -> dict:
         """What changed since the scan of this site before this one. If there's nothing to compare, `why` can say why."""
@@ -279,10 +289,10 @@ def create_app(settings: Settings, port: int = DEFAULT_PORT, web_dir: Path = WEB
             raise HTTPException(404, str(error)) from None
         return compare_saved(settings.scans_dir, older, newer)
 
-    # The list and the reports sit at the same places as in the scans folder, so the same links work in both.
+    # Reports are the files from the scans folder. Their way back leads to this address, and there's only one list here.
     @app.get("/reports/index.html")
-    def reports() -> HTMLResponse:
-        return HTMLResponse(render_index(storage.list_scans(settings.scans_dir), served=True), headers=page_headers)
+    def reports() -> RedirectResponse:
+        return RedirectResponse("/plain")
 
     @app.get("/reports/{scan_id}")
     def report_folder(scan_id: str) -> RedirectResponse:

@@ -135,7 +135,7 @@ def _iris(counts: list[int]) -> str:
 
 
 def _number(number: int) -> str:
-    """The number in the pupil, drawn from outlines because a report can't load a font."""
+    """The number in the pupil, drawn from outlines, so it always looks the same."""
     size, spacing = 35 / CELL, -40
     text = str(number)
     width = sum(DIGITS[c][0] + spacing for c in text) - spacing

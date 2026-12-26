@@ -10,7 +10,7 @@ import { SEVERITIES, type PastScan } from "../types";
 function outcome({ scan, summary }: PastScan) {
   if (scan.status === "failed") return "Couldn't be checked";
   if (summary.total > 0) return found(scan.mode, summary.total);
-  return summary.clear ? "No problems found" : "No problems found in what could be checked";
+  return summary.clear ? "No problems found" : "Partly checked, with no problems found in that part";
 }
 
 /** Every scan, grouped by site, newest first, so it's easy to see a site getting better. */

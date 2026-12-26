@@ -75,10 +75,11 @@ def test_the_browser_asks_again_for_everything_that_can_change(tmp_path):
         answer = api.get(path, headers=headers, follow_redirects=False)
         return answer.status_code, answer.headers.get("cache-control")
 
-    for path in ("/", "/plain", "/reports/index.html", f"/reports/{scan_id}/report.html", "/assets/theme.js"):
+    for path in ("/", "/plain", f"/reports/{scan_id}/report.html", "/assets/theme.js"):
         assert rule(path) == (200, "no-cache"), path
     assert rule("/assets/not-there.js") == (404, "no-cache")
-    assert rule(f"/reports/{scan_id}") == (307, "no-cache")
+    for path in ("/reports/index.html", f"/reports/{scan_id}"):
+        assert rule(path) == (307, "no-cache"), path
     etag = api.get("/assets/theme.js").headers["etag"]
     assert rule("/assets/theme.js", **{"If-None-Match": etag}) == (304, "no-cache")
     assert rule("/api/session") == (200, "no-store")

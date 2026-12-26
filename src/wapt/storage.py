@@ -1,7 +1,7 @@
 """Saves scan results to disk, reads them back, and deletes them.
 
 Each scan gets its own folder:  scans/<scan id>/result.json  and  report.html
-scans/index.html lists every report, so they can be opened with nothing running.
+scans/index.html lists the past scans, so their reports can be opened with nothing running.
 A deleted scan waits in scans/.deleted for a few seconds, in case the person wants it back.
 """
 
@@ -51,7 +51,7 @@ def save_scan(scans_dir: Path, result: dict) -> Path:
 
 
 def update_index(scans_dir: Path) -> None:
-    """Write the list of all reports, and bring reports from older versions up to date so they link to it."""
+    """Write the list of past scans, and bring reports from older versions up to date so they match it."""
     if not scans_dir.is_dir():
         return
     scans = list_scans(scans_dir)
@@ -65,7 +65,7 @@ def update_index(scans_dir: Path) -> None:
     try:
         write_text_atomic(scans_dir / INDEX, render_index(scans))
     except OSError as error:  # the scan itself is saved, so this isn't worth stopping for
-        log.warning("The list of reports could not be updated: %s", error)
+        log.warning("The list of past scans could not be updated: %s", error)
 
 
 # -- deleting --------------------------------------------------------------------------------

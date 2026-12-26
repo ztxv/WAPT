@@ -39,7 +39,7 @@ class ShortPen(BasePen):
         self.parts.append("Z")
 
 
-font = instantiateVariableFont(TTFont(ROOT / "dashboard" / "src" / "fonts" / "archivo.woff2"), {"wght": 600})
+font = instantiateVariableFont(TTFont(ROOT / "src" / "wapt" / "archivo.woff2"), {"wght": 600})
 glyphs, names, scale = font.getGlyphSet(), font.getBestCmap(), 1000 / font["head"].unitsPerEm
 assert scale == 1, "The outlines are written for a font with 1000 units to the em."
 lines = ['"""Outlines of the digits in Archivo SemiBold (SIL Open Font License). Written by tools/make_digits.py."""', "", "DIGITS = {"]

@@ -1,4 +1,4 @@
-"""Every page: a way back, readable text, room on every screen, calm when nothing happens."""
+"""Every page: readable text, room on every screen, calm when nothing happens."""
 
 import re
 
@@ -10,7 +10,7 @@ SIZES = {"phone": (360, 740), "tablet": (820, 1180), "laptop": (1366, 768), "ver
 
 
 def screens(ids):
-    return ["/#/", "/#/past", "/#/settings", *(f"/#/scan/{ids[name]}" for name in ids), "/plain", "/reports/index.html", f"/reports/{ids['problems']}/report.html"]
+    return ["/#/", "/#/past", "/#/settings", *(f"/#/scan/{ids[name]}" for name in ids), "/plain", f"/reports/{ids['problems']}/report.html"]
 
 
 def wait_until(page, expression):
@@ -25,51 +25,6 @@ def wait_until(page, expression):
 def ready(page):
     page.locator("h1").first.wait_for()
     wait_until(page, "!document.documentElement.dataset.changing && !document.getAnimations().some(a => a.playState === 'running')")
-
-
-def ways_on(page):
-    """Links that lead to another page of WAPT and can be seen without scrolling to the bottom."""
-    return page.evaluate(
-        """() => [...document.querySelectorAll('a[href]')].filter(a => a.checkVisibility() && !a.closest('footer')
-             && !/^https?:/.test(a.getAttribute('href')) && a.href.split('?')[0] !== location.href.split('?')[0]
-             && !(a.getAttribute('href').startsWith('#') && !a.getAttribute('href').startsWith('#/')))
-             .map(a => a.href)"""
-    )
-
-
-def test_no_page_is_a_dead_end(full_site, open_page):
-    """Follow every link from the home screen. Every page has to lead back to a list, in one click, near the top."""
-    address, ids, _ = full_site
-    page = open_page(f"{address}/")
-    waiting, seen = [f"{address}/#/"], set()
-    while waiting:
-        url = waiting.pop()
-        if url in seen:
-            continue
-        seen.add(url)
-        page.goto("about:blank")
-        page.goto(url)
-        ready(page)
-        links = ways_on(page)
-        back = [link for link in links if re.search(r"#/(past)?$|/reports/index\.html$", link)]
-        assert back, f"{url} has no way back"
-        top = page.locator("header a, .back").first.bounding_box()
-        assert top and top["y"] < 200, f"the way back on {url} is too far down"
-        waiting += links
-    kinds = {re.sub(r"\d{8}-\d{6}-[0-9a-f]{6}", "ID", url.removeprefix(address)) for url in seen}
-    assert kinds == {"/#/", "/#/past", "/#/settings", "/#/scan/ID", "/reports/index.html", "/reports/ID/report.html"}
-    page.goto(f"{address}/plain")
-    assert any(link.endswith("#/past") for link in ways_on(page))
-
-
-def test_the_folder_works_with_nothing_running(full_site, open_page):
-    _, ids, scans = full_site
-    page = open_page((scans / "index.html").as_uri())
-    for link in ways_on(page):
-        page.goto(link)
-        page.get_by_role("link", name="All reports").click()
-        assert page.url == (scans / "index.html").as_uri()
-    assert page.locator(".scans a").count() == len(ids)
 
 
 # Works out what is really behind each piece of text, and how well it stands out.

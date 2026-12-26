@@ -292,7 +292,7 @@ Choices made while building WAPT, with the reason for each. The newest step is a
 - **The eye is drawn on a canvas in the dashboard and as an SVG in reports.** Reports can't run scripts, so Python draws the
   same dots. The number in it is drawn as shapes, so it looks right without the font.
 - **Reports don't carry the font.** Their security policy blocks fonts, and I didn't loosen it. They use Archivo if the
-  computer has it, and otherwise the computer's own plain font.
+  computer has it, and otherwise the computer's own plain font. (Changed later: see "One app".)
 - **An iris with nothing in it is plain gray**, not green, and not the gray of "Info".
 - **The eye takes 1.3 seconds to open on finished results, as in the mockup.** That is longer than half a second, but nothing
   waits for it. During a scan it opens step by step, as checks finish.
@@ -307,7 +307,7 @@ Choices made while building WAPT, with the reason for each. The newest step is a
 - **The back button undoes one thing at a time**: an open finding, then a filter, then the screen. Moving from one finding to
   the next replaces the step, so ten opened findings don't mean ten presses.
 - **Filters and the open finding are part of the address**, so reloading the page keeps them.
-- **Reports link to `../index.html`.** The dashboard serves that same address, so one link works in both places. Older reports are
+- **Reports link to `../index.html`.** WAPT answers at that same address, so one link works in both places. Older reports are
   written again with the link the next time WAPT saves a scan.
 - **The top three fixes are only in the saved report.** In the dashboard the list already starts with the worst.
 
@@ -392,6 +392,37 @@ planted flaws instead of 46, so the first two rows are the same scanner measured
   turn people away. A stored check that stops nobody, or that a route doesn't use, is still reported.
 - **The nearest variable with a name counts**, so two functions can both use the name `signedIn` for different things.
 - I raised the rules version to 4, because two rules changed what they look for.
+
+## One app
+
+- **The dashboard is the app, a report is a file, and `/plain` is the backup.** Nothing in the dashboard links to the other two any
+  more. Only the line that shows when JavaScript is off still links to `/plain`.
+- **"Download report" sits where "Open the saved report" was**, as underlined text, so the dashboard looks the same. If the
+  download fails, a message says why and the page stays.
+- **A downloaded report is made fresh from the saved result, without the way back.** The copy in the folder is the same page with a
+  "Past scans" link.
+- **The date in the file's name is the scan's date on this computer's clock**, so it matches the time in the report. Letters such as
+  "é" are kept, because they're safe on both Windows and Mac. Everything else unusual becomes a space.
+- **Reports, the folder's list and `/plain` have only the logo in their header.** The dashboard's links wouldn't work in a file.
+  The way back is above the site's name, exactly where the dashboard has it. A test
+  compares the two at four screen sizes.
+- **`/plain` serves the same report files as the folder.** Their link leads to `/reports/index.html`, which now goes to `/plain`. That
+  also keeps links from older reports and bookmarks working.
+- **Older reports are written again in the new look** the next time WAPT starts or saves a scan. It already did that after earlier
+  changes, and leaving them would have mixed two headers in one folder. Only `report.html` changes, never `result.json`. If a result
+  can't be read, its old report stays as it is.
+- **Reports and lists use one way of writing times: `Dec 24, 2026, 11:57 PM`.** That is what the dashboard shows in a browser set to
+  American English. In another language the dashboard follows the browser, and reports don't.
+- **The time zone is written as `UTC-5`**, not as a name, because Windows and Mac have different names for the same zone. The lists don't
+  show it.
+- **A report shows the time zone of the computer that wrote it.** The examples in this repo are written in UTC.
+- **Scan ids still start with the date and time in UTC.** They are names of folders, and changing them would break old links.
+  `wapt history` and `wapt compare` now show the local time next to them.
+- **Archivo makes a report 47 KB bigger.** The policy gained `font-src data:` and nothing else. Addresses and code still use the
+  computer's own fixed-width font, because only Archivo was asked for. Adding Sometype Mono would take 22 KB more.
+- **The dashboard and the reports share one font file**, `src/wapt/archivo.woff2`, like they share `theme.css`.
+- **A screen always opens at its top now.** If you were still scrolling when you clicked, the next screen could open partway down,
+  with its header out of sight. The new test found that.
 
 ## Not finished or not tested
 

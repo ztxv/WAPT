@@ -26,10 +26,11 @@ SECURITY_HEADERS = {
     "referrer-policy": "same-origin",
     "cross-origin-resource-policy": "same-origin",
 }
-# For /plain and saved reports, which have their styles inside the page and no scripts at all.
+# For /plain and the reports, which have their styles and font inside the page and no scripts at all.
 # Each page also carries a stricter policy of its own that names its exact styles.
 PAGE_POLICY = (
-    "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    "default-src 'none'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'; "
+    "frame-ancestors 'none'"
 )
 TOKEN_HEADER = "x-wapt-token"
 SAFE_METHODS = frozenset({"GET", "HEAD"})

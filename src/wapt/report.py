@@ -1,5 +1,7 @@
 """Builds the single-file HTML report. It works from a double-click, with nothing running.
 
+The copy in the scans folder links back to the list of past scans. One that was downloaded stands alone.
+
 Everything from a scanned site is untrusted, so every value goes through `esc`. As a second
 layer the page's own Content Security Policy blocks all scripts and outside files.
 """
@@ -9,7 +11,8 @@ from __future__ import annotations
 import base64
 import hashlib
 import re
-from datetime import datetime
+import unicodedata
+from datetime import UTC, datetime
 from functools import cache
 from html import escape
 from pathlib import Path
@@ -21,11 +24,18 @@ from wapt.rulebook import SEVERITIES, load_rules
 from wapt.urls import is_local_host, parse_url
 
 _HERE = Path(__file__).parent
-CSS = "\n".join((_HERE / name).read_text(encoding="utf-8") for name in ("theme.css", "report.css"))
+_FONT = base64.b64encode((_HERE / "archivo.woff2").read_bytes()).decode()
+CSS = "\n".join(
+    [
+        "/* Archivo, copyright 2020 The Archivo Project Authors, under the SIL Open Font License 1.1 (https://openfontlicense.org) */",
+        f'@font-face {{ font-family: Archivo; src: url(data:font/woff2;base64,{_FONT}) format("woff2"); font-weight: 100 900; }}',
+        *((_HERE / name).read_text(encoding="utf-8") for name in ("theme.css", "report.css")),
+    ]
+)
 _CSS_HASH = base64.b64encode(hashlib.sha256(CSS.encode()).digest()).decode()
-CSP = f"default-src 'none'; style-src 'sha256-{_CSS_HASH}'; base-uri 'none'; form-action 'none'"
+CSP = f"default-src 'none'; style-src 'sha256-{_CSS_HASH}'; font-src data:; base-uri 'none'; form-action 'none'"
 # Says which design a saved report has, so older ones can be brought up to date.
-REPORT_MARK = '<meta name="wapt-report" content="3">'
+REPORT_MARK = '<meta name="wapt-report" content="4">'
 
 STATUS_WORDS = {
     "passed": "Passed",
@@ -61,9 +71,33 @@ def count(number: int, noun: str) -> str:
     return f"{number} {noun}" if number == 1 else f"{number} {noun}s"
 
 
-def when(timestamp: str) -> str:
+def found(mode: str, number: int) -> str:
+    """Source code findings are things to look at, because WAPT can't see how the code is really used."""
+    return f"{count(number, 'thing')} to look at" if mode == "source" else count(number, "problem")
+
+
+def _here(timestamp: str) -> datetime:
+    """A saved time, which is in UTC, on this computer's clock."""
     moment = datetime.fromisoformat(timestamp)
-    return f"{moment.day} {moment:%B %Y, %H:%M} UTC"
+    return (moment if moment.tzinfo else moment.replace(tzinfo=UTC)).astimezone()
+
+
+def when(timestamp: str, zone: bool = False) -> str:
+    """This computer's local time, written like the dashboard does. `zone` is for files that may be opened somewhere else."""
+    moment = _here(timestamp)
+    text = f"{moment:%b} {moment.day}, {moment.year}, {moment.hour % 12 or 12}:{moment:%M %p}"
+    if not zone:
+        return text
+    minutes = int(moment.utcoffset().total_seconds() // 60)
+    hours, rest = divmod(abs(minutes), 60)
+    offset = f"{'-' if minutes < 0 else '+'}{hours}{f':{rest:02}' if rest else ''}" if minutes else ""
+    return f"{text} (UTC{offset})"
+
+
+def file_name(scan: dict) -> str:
+    """What a downloaded report is called. Only letters, digits, spaces, dots, dashes and underscores, for Windows and Mac."""
+    site = re.sub(r"[^\w.-]+", " ", unicodedata.normalize("NFC", site_of(scan)))
+    return f"WAPT report - {site.strip(' .')[:80].strip(' .') or 'scan'} - {_here(scan['started_at']):%Y-%m-%d}.html"
 
 
 def site_of(scan: dict) -> str:
@@ -83,11 +117,8 @@ def kind_words(scan: dict) -> str:
     return "Source code" if scan["mode"] == "source" else f"{KINDS[scan['kind']].name} scan" if scan["kind"] in KINDS else "Scan"
 
 
-def render_page(title: str, links: list[tuple[str, str | None]], body: str) -> str:
-    """A page without scripts. A link without an address is the page you're on."""
-    nav = "".join(
-        f'<a href="{esc(address)}">{esc(text)}</a>' if address else f'<a aria-current="page">{esc(text)}</a>' for text, address in links
-    )
+def render_page(title: str, body: str) -> str:
+    """A page without scripts. Reports and lists all have this same header."""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -100,7 +131,7 @@ def render_page(title: str, links: list[tuple[str, str | None]], body: str) -> s
 <style>{CSS}</style>
 </head>
 <body>
-<header><b>W.A.P.T</b><nav>{nav}</nav></header>
+<header><b>W.A.P.T</b></header>
 <main>{body}</main>
 <footer>A clean scan doesn't prove an app is secure.</footer>
 </body>
@@ -117,13 +148,13 @@ def verdict(result: dict) -> str:
     """One plain sentence that sums up the scan."""
     scan, summary = result["scan"], result["summary"]
     if scan["status"] == "failed":
-        return "WAPT couldn't check this site, so there are no results. This is not a pass."
+        return "This site couldn't be checked, so there are no results. This is not a pass."
     if summary["total"] == 0:
         if summary["clear"]:
-            return "WAPT found no problems, and every check that applies did its whole job."
+            return "No problems found, and every check that applies did its whole job."
         unsure = sum(check["status"] not in ("passed", "not_applicable") for check in result["checks"])
         seen = f"{unsure} of its {len(result['checks'])} checks saw only part of what they look for, or nothing at all."
-        return f"WAPT found no problems in what it could check, but {seen}"
+        return f"No problems found in what WAPT could check, but {seen}"
     counts = [f"{n} {name}" for name in SEVERITIES if (n := summary["by_severity"][name])]
     listed = counts[0] if len(counts) == 1 else f"{', '.join(counts[:-1])} and {counts[-1]}"
     if scan["mode"] == "source":
@@ -225,7 +256,7 @@ def _overview(result: dict) -> str:
     """The left side: the eye, how many of each severity, and where they are."""
     findings, by_severity = result["findings"], result["summary"]["by_severity"]
     total = result["summary"]["total"]
-    eye = draw_eye(by_severity, count(total, "problem" if result["scan"]["mode"] == "web" else "thing"))
+    eye = draw_eye(by_severity, found(result["scan"]["mode"], total))
     key = "".join(f"<li>{level(name)}<b>{number}</b></li>" for name, number in by_severity.items())
     areas = {
         check["id"]: {name: sum(f["check"] == check["id"] and f["severity"] == name for f in findings) for name in by_severity}
@@ -251,7 +282,7 @@ def _found(result: dict) -> str:
         group = [finding for finding in result["findings"] if finding["severity"] == name]
         if group:
             parts.append(f"<h3>{name.capitalize()}: {len(group)}</h3>" + "".join(map(_finding, group)))
-    return "<h2>Everything WAPT found</h2>" + "".join(parts) if parts else ""
+    return "<h2>Everything found, worst first</h2>" + "".join(parts) if parts else ""
 
 
 def _coverage(result: dict) -> str:
@@ -267,9 +298,18 @@ def _coverage(result: dict) -> str:
     return f'<details class="coverage"><summary><b>What WAPT looked at: {amount}</b></summary><div>{notes}<ul>{seen}</ul></div></details>'
 
 
-def render_report(result: dict) -> str:
+# The same arrow as in the dashboard.
+_BACK = (
+    '<a class="back" href="../index.html"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" '
+    'stroke-width="2" aria-hidden="true"><path d="M8 3 2 9l6 6M2 9h14"/></svg>Past scans</a>'
+)
+
+
+def render_report(result: dict, alone: bool = False) -> str:
+    """One scan as a page. `alone` leaves out the link to the list, for a copy that is kept somewhere else."""
     scan, tool = result["scan"], result["tool"]
-    body = [f"<h1>{esc(site_of(scan))}</h1><p class=\"soft\">{esc(kind_words(scan))}, {esc(when(scan['started_at']))}</p>"]
+    head = f"<h1>{esc(site_of(scan))}</h1><p class=\"soft\">{esc(kind_words(scan))}, {esc(when(scan['started_at'], zone=True))}</p>"
+    body = []
     body.append(f'<p class="verdict">{esc(verdict(result))}</p>')
     if scan["error"]:
         body.append(f'<p class="notice">{esc(scan["error"])}</p>')
@@ -285,6 +325,5 @@ def render_report(result: dict) -> str:
         f"Scan {esc(scan['id'])}, WAPT {esc(tool['version'])}, rules version {esc(tool['rules_version'])}.</p>"
     )
     side = "" if scan["status"] == "failed" else _overview(result)
-    page = f'<div class="{"board" if side else "single"}">{side}<div>{"".join(body)}</div></div>'
-    # The address works in the scans folder and in the dashboard, because both keep the list one level up.
-    return render_page(f"WAPT report: {site_of(scan)}", [("All reports", "../index.html")], page)
+    right = f'<div class="right"><div class="head">{"" if alone else _BACK}{head}</div><div class="rest">{"".join(body)}</div></div>'
+    return render_page(f"WAPT report: {site_of(scan)}", f'<div class="{"board" if side else "single"}">{side}{right}</div>')

@@ -112,7 +112,7 @@ run `wapt scan https://myapp.example.com/`.
 | `wapt scan http://localhost:3000` | Scan your own app while it runs. Add `--kind light` or `--kind deep` to change how far it looks |
 | `wapt source path/to/project` | Look through a project's source code |
 | `wapt compare` | Show what changed since the scan before: fixed, still there, new, and not checked this time |
-| `wapt history` | List saved scans |
+| `wapt history` | List past scans |
 | `wapt scope` | Show which sites can be scanned |
 | `wapt token myapp.example.com` | Show how to prove a site is yours |
 | `wapt rules` | List every rule |
@@ -120,7 +120,8 @@ run `wapt scan https://myapp.example.com/`.
 | `wapt self-scan` | Scan WAPT's own dashboard |
 
 Scans are saved in the `scans` folder inside `WAPT`. Open `index.html` there to see every report, even when nothing is
-running.
+running. To keep a report somewhere else or send it to someone, use **Download report** on its page in the dashboard. That
+file works on its own. Times are your computer's, and reports also say which time zone that is.
 
 ## How it stays safe
 
@@ -166,7 +167,7 @@ flowchart LR
 | `src/wapt/benchmark/` | The sample apps with planted flaws, and what WAPT should find in each |
 | `src/wapt/rules/` | The text, severity and references for every rule |
 | `src/wapt/api/` | A small FastAPI layer on top of the engine |
-| `src/wapt/theme.css` | Every color, font, spacing step and speed, for the dashboard and the reports |
+| `src/wapt/theme.css`, `archivo.woff2` | Every color, font, spacing step and speed, for the dashboard and the reports |
 | `src/wapt/demo/` | The insecure and fixed demo apps |
 | `dashboard/` | The React and TypeScript source. The built copy is in `src/wapt/web/` |
 
