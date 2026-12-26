@@ -23,6 +23,7 @@ Sample reports are in [`examples/`](examples). Download that folder and open `in
 | Cookies and HTTPS | Login cookies without `Secure`, `HttpOnly` or `SameSite`; HTTP that doesn't redirect to HTTPS |
 | Front-end secrets | Secret keys in JavaScript, told apart from keys that are meant to be public |
 | CORS | APIs that let any website read a logged-in visitor's data |
+| Open database (off until you turn it on in Settings) | Supabase and Firebase tables that anyone can read. WAPT asks for names and counts, and never for what's in a table |
 | Source code | Routes with no visible login or input check; logins with no limit on attempts, unsafe cookies or telling answer times; CORS open to every website with logins; Supabase tables without row-level security; outdated packages |
 
 Each finding has a severity, a confidence level, where it was found, the evidence, why it matters, how to fix it, and an
@@ -196,6 +197,10 @@ These numbers are measured, not claimed. WAPT's repository holds five small samp
 | CORS-001 | Any website can read your logged-in users' data | 2 | 1 | 0 |
 | CORS-002 | Pages with a hidden origin can read logged-in users' data | not measured | not measured | 0 |
 | CORS-003 | Any website can read this API's public answers | 1 | 0 | 0 |
+| DATABASE-001 | Anyone can read private details in your database | not measured | not measured | 0 |
+| DATABASE-002 | A table that sounds private can be read by anyone | not measured | not measured | 0 |
+| DATABASE-003 | Some tables can be read by anyone | not measured | not measured | 0 |
+| DATABASE-004 | Anyone can read your whole Firebase database | not measured | not measured | 0 |
 | FILES-001 | Your .env settings file is public | 1 | 0 | 0 |
 | FILES-002 | Your Git folder is public | not measured | not measured | 0 |
 | FILES-003 | A copy of your database is public | 1 | 2 | 0 |

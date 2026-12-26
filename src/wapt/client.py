@@ -10,6 +10,9 @@ For each request, in this order:
   4. a host that isn't this computer must have been verified as yours, now or before
   5. the request must fit in the scan's allowance, and waits its turn under the rate limit
   6. the connection goes to an address checked once per scan, so DNS can't switch it later
+
+The one exception to 1 to 3 is ask_database: the check for open databases, which is off until somebody turns it on, may ask
+the Supabase or Firebase project in the site's own code a few fixed questions. databases.py lists them.
 """
 
 from __future__ import annotations
@@ -193,6 +196,10 @@ class SafeClient:
             if len(history) > MAX_REDIRECTS:
                 raise FetchError("redirects", f"{history[0].url.display} redirects too many times.")
             url = url.join(location)
+
+    def ask_database(self, url: Url, *, method: str = "GET", headers: dict[str, str] | None = None) -> Response:
+        """Ask the site's database one of the questions in databases.py. Redirects aren't followed."""
+        return self._send(self._policy.database(url, method, dict(headers or {}), MAX_BODY).require())
 
     def _send(self, request: authorization.ApprovedRequest) -> Response:
         url, method = request.url, request.method

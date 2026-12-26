@@ -36,7 +36,7 @@ class Check:
 
 def all_checks() -> tuple[Check, ...]:
     # Imported here because each check module imports Context from this one.
-    from wapt.checks import cookies, cors, exposed_files, frontend_secrets, headers, https
+    from wapt.checks import cookies, cors, database, exposed_files, frontend_secrets, headers, https
 
     return (
         Check("headers", "Security headers", headers.run, "Instructions that tell browsers how to protect your visitors.", reads_scripts=False),
@@ -45,4 +45,10 @@ def all_checks() -> tuple[Check, ...]:
         Check("https", "HTTP to HTTPS redirect", https.run, "Whether visitors always end up on the secure address.", reads_scripts=False),
         Check("secrets", "Secrets in front-end code", frontend_secrets.run, "Private keys in the code your site sends to browsers."),
         Check("cors", "Access from other websites (CORS)", cors.run, "Whether other websites can read your API's answers."),
+        Check(
+            "database", "Open database", database.run,
+            "Whether strangers can read your Supabase or Firebase tables. WAPT asks the database behind your site for table names and "
+            "row counts, never for what's in them.",
+            opt_in=True,
+        ),
     )

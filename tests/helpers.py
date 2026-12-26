@@ -44,11 +44,12 @@ def serve(routes):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             try:
-                self.wfile.write(body)
+                if self.command != "HEAD":
+                    self.wfile.write(body)
             except OSError:
                 pass  # the scanner stopped reading early, which it's allowed to do
 
-        do_GET = do_OPTIONS = do_POST = answer
+        do_GET = do_HEAD = do_OPTIONS = do_POST = answer
 
         def log_message(self, *args):
             pass

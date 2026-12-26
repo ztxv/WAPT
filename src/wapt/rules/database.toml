@@ -1,0 +1,65 @@
+# Databases that a site's own front-end code talks to. This check is off until somebody turns it on.
+
+[[rule]]
+id = "DATABASE-001"
+check = "database"
+title = "Anyone can read private details in your database"
+severity = "critical"
+confidence = "medium"
+trigger = "Without a login, a Supabase table reports rows that have something in a column whose name says it's private, such as email, phone or password."
+what = "Your site's public key is enough to read this table, and it has private details in it. WAPT counted the rows and didn't read any."
+why = "That key is in the code every visitor gets, so anybody can copy the whole table with one request. This is how most leaks from Supabase apps happen. It's only fine if these details are meant for everyone, such as a shop's own contact address."
+fix = """
+Turn on row-level security for this table, and only let people read their own rows.
+1. In Supabase, open the table and turn on row-level security (RLS). From then on nobody can read it without a rule that allows it.
+2. Add a rule that only lets people read rows that are theirs, such as using ((select auth.uid()) = user_id).
+3. If visitors need part of it, make a view with only the columns that are safe to show.
+4. Treat what was in the table as leaked. Somebody may already have copied it."""
+references = ["OWASP A01:2025", "CWE-862"]
+
+[[rule]]
+id = "DATABASE-002"
+check = "database"
+title = "A table that sounds private can be read by anyone"
+severity = "medium"
+confidence = "low"
+trigger = "Without a login, a table or collection with a name such as users, orders or messages reports at least one row."
+what = "Your site's public key is enough to read this table. Its name suggests that it's private, but WAPT didn't read any of it, so it can't be sure."
+why = "If these rows are about people, anybody can copy them. It's fine if the table only holds things that every visitor may see, such as public profile names."
+fix = """
+Look at what is in this table, and decide who may read it.
+1. In Supabase, turn on row-level security (RLS) and add a rule that only lets people read their own rows.
+2. In Firebase, change the rule for this collection from "allow read: if true" to one that checks request.auth.uid.
+3. If everybody may see all of it, leave it as it is."""
+references = ["OWASP A01:2025", "CWE-862"]
+
+[[rule]]
+id = "DATABASE-003"
+check = "database"
+title = "Some tables can be read by anyone"
+severity = "info"
+confidence = "high"
+trigger = "Without a login, tables or collections report at least one row, and neither their names nor their columns sound private."
+what = "Your site's public key is enough to read these tables."
+why = "That's normal for things like blog posts and products. It's listed so you can check that each one is meant to be public."
+fix = """
+Check that everything on this list is meant for everyone.
+If one isn't, turn on row-level security for it in Supabase, or change its rule in Firebase, so that only the right people can read it."""
+references = ["OWASP A01:2025", "CWE-862"]
+
+[[rule]]
+id = "DATABASE-004"
+check = "database"
+title = "Anyone can read your whole Firebase database"
+severity = "critical"
+confidence = "medium"
+trigger = "Without a login, a Firebase Realtime Database lists what is at its top level. Its rules pass that permission down to everything below."
+what = "The rules at the top of your database let everybody read. In Firebase that covers everything in it, and no rule further down can take it back."
+why = "Anybody can download the whole database with one request. It's only fine if there is nothing in it that a stranger may not see."
+fix = """
+Take the read permission off the top of the database, and give it per folder.
+1. In the Firebase console, open Realtime Database, then Rules.
+2. Set ".read" at the top to false. Test mode sets it to true.
+3. Below that, give each folder its own rule, such as ".read": "auth.uid === $uid" for data that belongs to one person.
+4. Treat what was in the database as leaked. Somebody may already have copied it."""
+references = ["OWASP A01:2025", "CWE-862"]

@@ -469,3 +469,19 @@ No step was skipped. These parts have limits you should know about:
 - **"Check again" runs only the check the problem came from**, and saves nothing, so past scans and comparisons stay clean.
 - **"Fixed" has the same strict meaning as in a comparison**: the same place was looked at again and the problem was gone. Anything else
   is "can't tell", with the reason. If the same check now finds something new, the answer says so.
+
+## Round 4: open databases
+
+- **The check is off until somebody turns it on**, because it talks to a second company's server: the Supabase or Firebase project named in
+  the site's own code. The site itself still has to be allowed and verified first.
+- **No row is ever asked for.** Supabase gets `HEAD` requests, whose answers have no body, and gives a count in a header. Firebase gets
+  `shallow=true`, or a request that names a field nobody has. `databases.py` lists every allowed question, and `authorization.py`
+  refuses the rest, so a mistake in the check can't read data.
+- **Names inside Firebase aren't shown** unless they are in the site's code or are a usual word such as `users`, because people's names
+  and ids are often used there.
+- **Only a public key is used**, and a key that names its project is only sent to that project. A secret key in the code is reported by
+  another check and never tried.
+- **Critical needs a private column with something in it.** A table that only has a private-sounding name is marked "Needs a look", and other
+  open tables are Info, because many tables are meant to be public.
+- **WAPT never tries to add, change or delete a row**, so it can't say if strangers could.
+- **Tested against stand-ins that follow the two companies' documentation**, not against a real Supabase or Firebase project.

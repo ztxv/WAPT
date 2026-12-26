@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from wapt import ownership
+from wapt.databases import require_harmless
 from wapt.errors import ScopeError, WaptError
 from wapt.scope import Scope, load_scope
 from wapt.skip import require_not_skipped
@@ -69,7 +70,7 @@ class ScanPolicy:
         reserve: Callable[[Url], list[str]],
         skip_pages: tuple[str, ...] = (),
     ):
-        self._scope = scope
+        self._scope, self._site = scope, target
         self._ports = {target.port} | ({http_port} if http_port else set())
         self._verifier = verifier
         self._reserve = reserve
@@ -106,5 +107,19 @@ class ScanPolicy:
             self._require_target(url)
             addresses = tuple(self._reserve(url))
             return Decision(ApprovedRequest(url, method, fields, max_bytes, addresses))
+        except WaptError as error:
+            return Decision(error)
+
+    def database(self, url: Url, method: str, headers: dict[str, str], max_bytes: int) -> Decision[ApprovedRequest]:
+        """Authorize one question to the database behind the site. It's the only request that may leave the scope file.
+
+        The site itself still has to be allowed and verified, and only the questions listed in databases.py may be asked.
+        """
+        try:
+            self._scope.require(self._site)
+            self._verifier.prove(self._site)
+            require_harmless(self._site, url, method, headers)
+            addresses = tuple(self._reserve(url))
+            return Decision(ApprovedRequest(url, method, tuple(headers.items()), max_bytes, addresses))
         except WaptError as error:
             return Decision(error)

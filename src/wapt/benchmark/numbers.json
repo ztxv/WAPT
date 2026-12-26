@@ -43,6 +43,26 @@
       "missed": 0,
       "false_alarms": 0
     },
+    "DATABASE-001": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "DATABASE-002": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "DATABASE-003": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "DATABASE-004": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
     "FILES-001": {
       "caught": 1,
       "missed": 0,
