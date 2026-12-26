@@ -35,6 +35,8 @@ export const unsure = (checks: Check[]) =>
 /** One sentence that says how the scan went, when there's nothing to list. */
 export function verdict({ scan, summary, checks }: Result): string {
   if (scan.status === "failed") return "This site couldn't be checked, so there are no results. This is not a pass.";
+  if (summary.clear && scan.turned_off?.length)
+    return `No problems found by the checks that ran. ${count(scan.turned_off.length, "check")} turned off in Settings.`;
   if (summary.clear) return "No problems found, and every check that applies did its whole job.";
   const some = unsure(checks).length;
   return `No problems found in what WAPT could check, but ${some} of its ${checks.length} checks saw only part of what they look for, or nothing at all.`;

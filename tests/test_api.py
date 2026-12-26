@@ -462,3 +462,33 @@ def test_comparisons_that_make_no_sense_are_refused(api, site):
     reply = api.get("/api/compare", params={"older": scan_id, "newer": scan_id})
     assert reply.status_code == 400 and "same scan" in reply.json()["detail"]
     assert api.get("/api/compare", headers={"Host": "evil.example"}).status_code == 403
+
+
+def test_checks_pages_to_skip_and_outside_lookups_are_saved_and_followed(tmp_path, web):
+    api = api_for(tmp_path, web, "localhost")
+    before = api.get("/api/settings").json()
+    assert all(check["on"] and check["text"] for check in before["checks"] if check["id"] not in ("database", "ports"))
+    assert before["outside_lookups"] is False and before["skip_pages"] == []
+    send(api, "PUT", "/api/settings", {"checks": {"cors": False}})
+    send(api, "PUT", "/api/settings", {"checks": {"files": False}, "skip_pages": ["https://myapp.example/admin/*", "admin/"]})
+    after = send(api, "PUT", "/api/settings", {"outside_lookups": True}).json()
+    assert {check["id"] for check in after["checks"] if not check["on"]} >= {"cors", "files"}
+    assert after["skip_pages"] == ["/admin"] and after["outside_lookups"] is True
+    for wrong in ({"checks": {"nothing": True}}, {"skip_pages": ["/"]}, {"skip_pages": ["/a b"]}):
+        assert send(api, "PUT", "/api/settings", wrong).status_code == 400
+    assert api.get("/api/settings").json() == after
+
+    with serve({"/": (200, HTML, "<html>")}) as site:
+        job = send(api, "POST", "/api/scans", {"address": site.url}).json()
+        api.jobs.wait()
+    result = api.get(f"/api/scans/{job['id']}").json()
+    ran = [check["id"] for check in result["checks"]]
+    assert ran == [check["id"] for check in job["checks"]] and not {"cors", "files"} & set(ran)
+    assert result["scan"]["turned_off"] == ["Exposed files", "Access from other websites (CORS)"]
+
+
+def test_a_scan_with_every_check_off_is_refused(tmp_path, web):
+    api = api_for(tmp_path, web, "localhost")
+    send(api, "PUT", "/api/settings", {"checks": dict.fromkeys(("headers", "cookies", "https"), False)})
+    refused = send(api, "POST", "/api/scans", {"address": "http://localhost:1", "kind": "light"})
+    assert refused.status_code == 400 and "turned off" in refused.json()["detail"]

@@ -158,6 +158,26 @@ def test_every_refusal_says_why(site, open_page, address, words):
     expect(page.locator(".notice")).to_contain_text(words)
 
 
+def test_checks_and_skipped_pages_can_be_chosen(site, open_page):
+    page = open_page(f"{site}/#/settings")
+    page.get_by_role("switch", name="Cookies").click()
+    page.get_by_label("Pages to skip").fill("https://myapp.example/admin/*")
+    page.get_by_role("button", name="Add").click()
+    expect(page.locator(".skipped code")).to_have_text("/admin")
+    page.get_by_label("Pages to skip").fill("/")
+    page.get_by_role("button", name="Add").click()
+    expect(page.get_by_role("alert")).to_contain_text("whole site")
+    expect(page.locator(".skipped code")).to_have_count(1)
+    page.reload()
+    expect(page.get_by_role("switch", name="Cookies")).not_to_be_checked()
+    expect(page.get_by_role("switch", name="Use outside lookups")).not_to_be_checked()
+    page.get_by_role("button", name="Stop skipping /admin").click()
+    expect(page.locator(".skipped")).to_have_count(0)
+    page.get_by_role("switch", name="Cookies").click()
+    page.reload()
+    expect(page.get_by_role("switch", name="Cookies")).to_be_checked()
+
+
 def test_settings_are_kept(site, open_page):
     page = open_page(f"{site}/#/settings", color_scheme="dark")
     page.get_by_text("Deep", exact=True).click()

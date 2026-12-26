@@ -31,6 +31,7 @@ export function Checks({ result }: { result: Result }) {
           </div>
         ))}
       </dl>
+      {!!scan.turned_off?.length && <p className="off">Turned off in Settings, so not checked: {scan.turned_off.join(", ")}.</p>}
       <details>
         <summary>
           What WAPT looked at:{" "}

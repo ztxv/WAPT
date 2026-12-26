@@ -9,6 +9,7 @@ from pathlib import Path
 from wapt import ownership
 from wapt.errors import ScopeError, WaptError
 from wapt.scope import Scope, load_scope
+from wapt.skip import require_not_skipped
 from wapt.urls import Url
 
 ALLOWED_METHODS = frozenset({"GET", "OPTIONS"})
@@ -66,11 +67,13 @@ class ScanPolicy:
         http_port: int | None,
         verifier: ownership.Verifier,
         reserve: Callable[[Url], list[str]],
+        skip_pages: tuple[str, ...] = (),
     ):
         self._scope = scope
         self._ports = {target.port} | ({http_port} if http_port else set())
         self._verifier = verifier
         self._reserve = reserve
+        self._skip_pages = skip_pages
 
     def require_destination(self, url: Url) -> None:
         self._scope.require(url)
@@ -79,6 +82,7 @@ class ScanPolicy:
             raise ScopeError(
                 f"Refused: port {url.port} on {url.host} is a different app from the one being scanned."
             )
+        require_not_skipped(url.path, self._skip_pages)
 
     def _require_target(self, url: Url, *, fresh: bool = False) -> ownership.VerifiedToken | None:
         self.require_destination(url)

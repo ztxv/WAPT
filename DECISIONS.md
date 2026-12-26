@@ -440,3 +440,12 @@ No step was skipped. These parts have limits you should know about:
 - **Source code mode was tried on small sample projects**, not on a large real app. Expect some false alarms and some
   misses.
 - **The older version of this tool wasn't used.** Nothing here is based on it.
+
+## Round 4: choosing what a scan does
+
+- **Pages to skip are enforced where requests are approved**, not only in the crawler. Every check, redirect and script goes
+  through the same rule. Other spellings of an address, such as `//Admin` or `/%61dmin`, count as the same page.
+- **A skipped page is a gap in the checks it affects**, so those say "partly checked". The scan itself still counts as complete.
+- **A check that is off is named in the report** (`scan.turned_off`). It would otherwise look like something WAPT had checked.
+- **One scan keeps the settings it started with**, even if somebody changes them while it runs.
+- **Outside lookups are off until somebody turns them on**, because they tell other companies which site you look after.

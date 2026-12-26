@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { capital } from "../text";
 import { SEVERITIES, type BySeverity, type Finding, type Severity } from "../types";
 
@@ -55,6 +55,27 @@ export function Failed({ message, again }: { message: string; again: () => void 
         </a>
       </p>
     </>
+  );
+}
+
+/** On or off. It's a real checkbox, so the space bar works. */
+export function Switch({ title, text, on, onChange }: { title: string; text: string; on: boolean; onChange: (on: boolean) => void }) {
+  const id = useId();
+  return (
+    <label className="switch">
+      <span>
+        <b id={`${id}-title`}>{title}</b>
+        <span id={`${id}-text`}>{text}</span>
+      </span>
+      <input
+        type="checkbox"
+        role="switch"
+        checked={on}
+        aria-labelledby={`${id}-title`}
+        aria-describedby={`${id}-text`}
+        onChange={(event) => onChange(event.target.checked)}
+      />
+    </label>
   );
 }
 

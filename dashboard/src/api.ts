@@ -1,4 +1,4 @@
-import type { Comparison, Job, KindId, PastScan, Proof, Result, Session, Settings, Site } from "./types";
+import type { Comparison, Job, KindId, PastScan, Proof, Result, Session, Settings, SettingsChanges, Site } from "./types";
 
 // The first number of the result formats this dashboard can show. The API brings format 1 up to date.
 const KNOWN_FORMATS = ["1", "2"];
@@ -104,8 +104,7 @@ export async function checkSite(host: string): Promise<Verification> {
 }
 
 export const getSettings = () => request<Settings>("/api/settings");
-export const saveSettings = (changes: Partial<Pick<Settings, "usual_scan" | "requests_per_second">>) =>
-  change<Settings>("PUT", "/api/settings", changes);
+export const saveSettings = (changes: SettingsChanges) => change<Settings>("PUT", "/api/settings", changes);
 
 export const getScans = () => request<{ scans: PastScan[]; running: Job | null }>("/api/scans");
 export const startScan = (address: string, kind: KindId) => change<Job>("POST", "/api/scans", { address, kind });

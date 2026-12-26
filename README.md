@@ -89,11 +89,13 @@ Type the address your app runs at, such as `http://localhost:3000`, and press **
 | | Looks at | At most |
 |---|---|---|
 | **Light** | The first page only: headers, cookies and HTTPS | 1 page, 20 requests |
-| **Standard** | All six checks | 10 pages, 200 requests |
-| **Deep** | All six checks, with a longer list of files that shouldn't be public | 25 pages, 500 requests |
+| **Standard** | Every check that's on in Settings | 10 pages, 200 requests |
+| **Deep** | The same, with a longer list of files that shouldn't be public | 25 pages, 500 requests |
 
 They only differ in how much they look at. None of them attacks anything. If `scope.toml` sets lower limits, those win.
 
+In **Settings** you can turn each check on or off, and list pages WAPT must never open. `/admin` covers everything under it,
+on every site. A report always names the checks that were off and the pages that were skipped, so neither looks like a pass.
 
 
 ### Every command

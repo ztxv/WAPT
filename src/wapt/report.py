@@ -63,6 +63,12 @@ def explanations(check: dict) -> list[str]:
     return [*problems, *(f"Not covered: {text}" for text in check["gaps"]), *check["notes"]]
 
 
+def turned_off(result: dict) -> str | None:
+    """Which checks didn't run because somebody turned them off, so nobody reads their absence as a pass."""
+    titles = result["scan"].get("turned_off")
+    return f"Turned off in Settings, so not checked: {', '.join(titles)}." if titles else None
+
+
 def esc(value: object) -> str:
     return escape(str(value), quote=True)
 
@@ -151,6 +157,8 @@ def verdict(result: dict) -> str:
         return "This site couldn't be checked, so there are no results. This is not a pass."
     if summary["total"] == 0:
         if summary["clear"]:
+            if scan.get("turned_off"):
+                return f"No problems found by the checks that ran. {count(len(scan['turned_off']), 'check')} turned off in Settings."
             return "No problems found, and every check that applies did its whole job."
         unsure = sum(check["status"] not in ("passed", "not_applicable") for check in result["checks"])
         seen = f"{unsure} of its {len(result['checks'])} checks saw only part of what they look for, or nothing at all."
@@ -235,7 +243,7 @@ def _checks(result: dict) -> str:
         + "</dd></div>"
         for check in result["checks"]
     )
-    return f'<dl class="checks">{rows}</dl>'
+    return f'<dl class="checks">{rows}</dl>' + (f'<p class="soft">{esc(text)}</p>' if (text := turned_off(result)) else "")
 
 
 def _top(result: dict) -> str:

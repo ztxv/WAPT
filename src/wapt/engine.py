@@ -15,7 +15,7 @@ from wapt.errors import FetchError, RequestLimitError, ScopeError, WaptError
 from wapt.kinds import DEFAULT_KIND, get_kind, limits_for
 from wapt.masking import clean
 from wapt.models import Outcome, build_result
-from wapt.preferences import load_preferences
+from wapt.preferences import Preferences, load_preferences
 from wapt.rulebook import load_rules
 from wapt.scope import DEFAULT_SCOPE_FILE, load_scope
 from wapt.site import collect
@@ -51,10 +51,14 @@ class FinishedScan:
         return self.folder / "report.html"
 
 
-def checks_for(kind: str) -> tuple[Check, ...]:
-    """The checks that a kind of scan runs, in order."""
+def checks_for(kind: str, preferences: Preferences) -> tuple[tuple[Check, ...], tuple[Check, ...]]:
+    """The checks that a kind of scan runs, in order, and the ones it leaves out because somebody turned them off."""
     wanted = get_kind(kind).checks
-    return tuple(check for check in all_checks() if wanted is None or check.id in wanted)
+    usual = [check for check in all_checks() if wanted is None or check.id in wanted]
+    running = tuple(check for check in usual if preferences.checks.get(check.id, not check.opt_in))
+    if usual and not running:
+        raise WaptError(f"Every check in a {kind} scan is turned off. Turn one on in Settings first.")
+    return running, tuple(check for check in usual if check not in running and not check.opt_in)
 
 
 def run_scan(
@@ -62,6 +66,7 @@ def run_scan(
     settings: Settings = Settings(),
     *,
     kind: str = DEFAULT_KIND,
+    preferences: Preferences | None = None,
     scan_id: str | None = None,
     http_port: int | None = None,
     local_ca_file: Path | None = None,
@@ -75,14 +80,16 @@ def run_scan(
     A target that is allowed but can't be reached gives a saved result with status "failed".
 
     kind: light, standard or deep. It decides how much to look at, within the scope file's limits.
+    preferences: what was chosen in Settings. Read from the settings file if left out.
     http_port: which port should answer plain HTTP, when the HTTPS port isn't 443.
     local_ca_file: an extra certificate to trust, used only for hosts on this computer.
     """
     target = parse_url(address)
     scope = load_scope(settings.scope_file)
     depth = get_kind(kind)
-    speed = load_preferences(settings.preferences_file).requests_per_second
-    scope = replace(scope, limits=limits_for(depth, scope, speed))
+    preferences = preferences or load_preferences(settings.preferences_file)
+    checks, turned_off = checks_for(kind, preferences)
+    scope = replace(scope, limits=limits_for(depth, scope, preferences.requests_per_second))
     rules = load_rules()
     client = SafeClient(
         scope,
@@ -90,9 +97,9 @@ def run_scan(
         token_file=settings.token_file,
         http_port=http_port,
         local_ca_file=local_ca_file,
+        skip_pages=preferences.skip_pages,
         **(client_options or {}),
     )
-    checks = checks_for(kind)
     total = len(checks) + 2
     started = datetime.now(UTC)
     outcomes: list[tuple[str, str, Outcome]] = []
@@ -138,6 +145,7 @@ def run_scan(
             "target": target.display,
             "status": "failed" if failure else "incomplete" if incomplete else "complete",
             "error": failure,
+            "turned_off": [check.title for check in turned_off],
             "started_at": started.isoformat(timespec="seconds"),
             "finished_at": datetime.now(UTC).isoformat(timespec="seconds"),
         },

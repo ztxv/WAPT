@@ -5,7 +5,9 @@ Every scan writes `scans/<scan id>/result.json`. The dashboard, the HTML report 
 machine-readable version is [`results.schema.json`](results.schema.json), and the test suite
 checks real scan results against it.
 
-**Current version: 2.1**
+**Current version: 2.2**
+
+2.2 added `scan.turned_off`.
 
 2.1 added `scan.kind`. Results saved before that count as `standard`.
 
@@ -38,6 +40,7 @@ checks real scan results against it.
 | `target` | The address or folder, without any query string |
 | `status` | `complete`: every check finished. `incomplete`: something couldn't be checked. `failed`: the target couldn't be read at all |
 | `error` | Why the scan failed, or `null` |
+| `turned_off` | The titles of checks that this kind of scan has but that were turned off in Settings. Only for running sites |
 | `started_at`, `finished_at` | UTC times |
 
 ## `summary`

@@ -11,6 +11,7 @@ from wapt.checks.api_addresses import find_addresses
 from wapt.client import Response
 from wapt.errors import FetchError, RequestLimitError, ScopeError
 from wapt.models import Outcome
+from wapt.skip import not_opened
 from wapt.urls import Url
 
 STRANGER = "https://wapt-cors-check.example"
@@ -73,10 +74,13 @@ def run(context: Context) -> Outcome:
     texts = [page.response.text for page in site.pages] + [script.text for script in site.scripts]
     addresses = find_addresses(texts, site.base.origin)
     paths = list(dict.fromkeys([*addresses.exact, *addresses.prefixes]))
+    if skipped := [path for path in paths if context.client.skips(site.base.with_path(path))]:
+        outcome.gap(not_opened(skipped))
+        paths = [path for path in paths if path not in skipped]
     tested = paths[:MAX_API_PATHS]
     if len(paths) > len(tested):
         outcome.gap(f"{len(paths)} API addresses were found in the code. The first {MAX_API_PATHS} were tested.")
-    elif not paths:
+    elif not paths and not skipped:
         outcome.note("No API addresses were found in the site's code, so only the start page was tested. Your API may still be open to other websites.")
     if starts := [p for p in tested if p not in addresses.exact and not any(f"{e}/".startswith(f"{p}/") for e in addresses.exact)]:
         outcome.gap(f"For some addresses only the start was known, so that is what was tested: {', '.join(starts)}.")

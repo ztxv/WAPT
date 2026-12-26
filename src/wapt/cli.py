@@ -20,7 +20,7 @@ from wapt.engine import FinishedScan, Settings, run_scan
 from wapt.errors import WaptError
 from wapt.kinds import DEFAULT_KIND, KINDS
 from wapt.masking import RedactingFormatter, clean
-from wapt.report import explanations, needs_a_look, status_words, verdict, when
+from wapt.report import explanations, needs_a_look, status_words, turned_off, verdict, when
 from wapt.rulebook import load_rules
 from wapt.scope import load_scope
 from wapt.urls import guess_url, normalise_host, parse_url
@@ -65,6 +65,8 @@ def print_summary(scan: FinishedScan) -> int:
         if check["status"] != "passed":
             for text in explanations(check):
                 print(f"      {text}")
+    if text := turned_off(result):
+        print(f"  {text}")
     print()
     print(f"Report:  {scan.report.resolve()}")
     print(f"Data:    {(scan.folder / 'result.json').resolve()}")

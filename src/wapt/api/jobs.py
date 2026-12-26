@@ -13,6 +13,7 @@ from wapt.errors import BusyError, OwnershipError, WaptError
 from wapt.kinds import DEFAULT_KIND
 from wapt.masking import clean
 from wapt.models import Outcome
+from wapt.preferences import Preferences, load_preferences
 from wapt.report import site_of, status_words
 from wapt.rulebook import SEVERITIES
 from wapt.storage import new_scan_id
@@ -64,7 +65,8 @@ class Jobs:
         The engine checks all of this again before it reads anything.
         """
         target = guess_url(address)
-        checks = checks_for(kind)
+        preferences = load_preferences(self._settings.preferences_file)
+        checks, _ = checks_for(kind, preferences)
         authorization.queue_job(target, self._settings.scope_file, self._settings.token_file).require()
         with self._lock:
             self._make_sure_nothing_runs()
@@ -73,11 +75,11 @@ class Jobs:
             self._jobs[job.id] = job
             while len(self._jobs) > KEEP:
                 del self._jobs[next(iter(self._jobs))]
-        self._thread = threading.Thread(target=self._run, args=(job, str(target)), daemon=True)
+        self._thread = threading.Thread(target=self._run, args=(job, str(target), preferences), daemon=True)
         self._thread.start()
         return self.get(job.id) or {}
 
-    def _run(self, job: Job, address: str) -> None:
+    def _run(self, job: Job, address: str, preferences: Preferences) -> None:
         def progress(step: int, total: int, text: str) -> None:
             with self._lock:
                 job.step, job.total, job.message = step, total, clean(text)
@@ -89,7 +91,10 @@ class Jobs:
                 entry["result"] = _result_of(check_id, entry["title"], outcome) if outcome else None
 
         try:
-            run_scan(address, self._settings, kind=job.kind, scan_id=job.id, progress=progress, on_check=on_check)
+            # The same choices as the list of checks above, even if somebody changes the settings right now.
+            run_scan(
+                address, self._settings, kind=job.kind, preferences=preferences, scan_id=job.id, progress=progress, on_check=on_check
+            )
             state, message = "finished", "Done"
         except WaptError as error:
             if isinstance(error, OwnershipError):

@@ -208,6 +208,18 @@ details > * + * { margin-top: var(--s3); }
 .settings h1 { margin-bottom: var(--s5); }
 .settings section { padding-block: var(--s5); border-top: 1px solid var(--line); }
 .settings .soft { margin-block: var(--s2); }
+.switches, .skipped { border-top: 1px solid var(--line); margin-top: var(--s3); }
+.switches li + li, .skipped li + li { border-top: 1px solid var(--line); }
+.switch { display: flex; gap: var(--s5); align-items: center; justify-content: space-between; padding: var(--s3) 0; cursor: pointer; }
+.switch > span > span { display: block; color: var(--soft); }
+.settings section > .switch { padding: 0; }
+.switch input { appearance: none; flex: none; width: 46px; height: 28px; margin: 0; padding: var(--s1); border-radius: 14px; background: var(--edge); cursor: pointer; transition: background var(--fast); }
+.switch input::before { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); transition: transform var(--quick) var(--ease); }
+.switch input:checked { background: var(--fg); }
+.switch input:checked::before { transform: translateX(18px); }
+.skipped li { display: flex; gap: var(--s4); align-items: center; justify-content: space-between; padding-block: var(--s1); }
+.skipped code { min-width: 0; }
+.off { margin-top: var(--s4); padding-inline: var(--s3); color: var(--soft); }
 .speed { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s5); align-items: center; }
 .speed output { min-width: 9.5rem; text-align: right; }
 input[type="range"] { appearance: none; width: 100%; height: var(--s6); margin: 0; background: none; cursor: pointer; }

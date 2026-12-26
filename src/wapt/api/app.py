@@ -24,6 +24,7 @@ from pydantic import BaseModel, StringConstraints
 from wapt import __version__, ownership, storage
 from wapt.api.guard import PAGE_POLICY, Guard
 from wapt.api.jobs import Jobs
+from wapt.checks import all_checks
 from wapt.commands import command
 from wapt.compare import compare_saved
 from wapt.engine import Settings
@@ -64,6 +65,9 @@ class SiteRequest(BaseModel):
 class SettingsRequest(BaseModel):
     usual_scan: str | None = None
     requests_per_second: int | None = None
+    checks: dict[str, bool] | None = None  # only the ones to change
+    skip_pages: list[str] | None = None
+    outside_lookups: bool | None = None
 
 
 class Assets(StaticFiles):
@@ -135,6 +139,11 @@ def create_app(settings: Settings, port: int = DEFAULT_PORT, web_dir: Path = WEB
             "scope_file": str(scope.path.resolve()),
             "scope_speed": scope.own_limits.get("requests_per_second"),
             "kinds": [describe(kind, scope) for kind in KINDS.values()],
+            "checks": [
+                {"id": c.id, "title": c.title, "text": c.text, "on": chosen.checks.get(c.id, not c.opt_in)} for c in all_checks()
+            ],
+            "skip_pages": list(chosen.skip_pages),
+            "outside_lookups": chosen.outside_lookups,
         }
 
     @app.put("/api/settings")
@@ -142,6 +151,10 @@ def create_app(settings: Settings, port: int = DEFAULT_PORT, web_dir: Path = WEB
         with writing:
             before = load_preferences(settings.preferences_file)
             changed = {name: value for name, value in body.model_dump().items() if value is not None}
+            if "checks" in changed:
+                if unknown := set(changed["checks"]) - {check.id for check in all_checks()}:
+                    raise WaptError(f"There is no check called {sorted(unknown)[0]!r}.")
+                changed["checks"] = {**before.checks, **changed["checks"]}
             save_preferences(settings.preferences_file, Preferences(**{**asdict(before), **changed}))
         return read_settings()
 

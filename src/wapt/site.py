@@ -13,7 +13,8 @@ from dataclasses import dataclass, field
 from html.parser import HTMLParser
 
 from wapt.client import Response, SafeClient
-from wapt.errors import FetchError, RequestLimitError, ScopeError
+from wapt.errors import FetchError, RequestLimitError, ScopeError, SkippedPageError
+from wapt.skip import not_opened
 from wapt.urls import Url
 
 MAX_SCRIPTS = 40
@@ -147,13 +148,16 @@ def collect(
         site.page_problems.append(
             f"The start page answered with status {start.response.status}, so only that error page was seen."
         )
-    _collect_pages(client, site, on_step)
+    if skipped := _collect_pages(client, site, on_step):
+        site.page_gaps.append(not_opened(skipped))
     if scripts:
         _collect_scripts(client, site, on_step)
     return site
 
 
-def _collect_pages(client: SafeClient, site: SiteContent, on_step: Callable[[str], None]) -> None:
+def _collect_pages(client: SafeClient, site: SiteContent, on_step: Callable[[str], None]) -> set[str]:
+    """Add the pages to `site`. Returns the ones that were left alone because the owner said so."""
+    skipped: set[str] = set()
     seen = {client.target.path, site.start.url.path}
     queue = [site.start]
     most = client.limits.max_pages
@@ -163,14 +167,20 @@ def _collect_pages(client: SafeClient, site: SiteContent, on_step: Callable[[str
         for url in sorted(links):
             if url.path in seen or url.query or looks_like_action(url.path) or NOT_A_PAGE.search(url.path):
                 continue
+            if client.skips(url):
+                skipped.add(url.path)
+                continue
             if len(site.pages) >= most:
                 pages = "page was" if most == 1 else f"{most} pages were"
                 site.page_gaps.append(f"Only the first {pages} looked at, because that is this scan's limit.")
-                return
+                return skipped
             seen.add(url.path)
             on_step(f"Reading {url.path}")
             try:
                 response = client.fetch(url)
+            except SkippedPageError:
+                skipped.add(url.path)  # it redirects to a page on the list
+                continue
             except ScopeError:
                 continue  # the link leads off the site, which is not a problem with the site
             except (FetchError, RequestLimitError) as error:
@@ -181,6 +191,7 @@ def _collect_pages(client: SafeClient, site: SiteContent, on_step: Callable[[str
                 if all(p.url != found.url for p in site.pages):
                     site.pages.append(found)
                     queue.append(found)
+    return skipped
 
 
 def _collect_scripts(client: SafeClient, site: SiteContent, on_step: Callable[[str], None]) -> None:
@@ -194,10 +205,12 @@ def _collect_scripts(client: SafeClient, site: SiteContent, on_step: Callable[[s
             "Some scripts are loaded from other hosts and were not read, because WAPT stays on your site."
         )
     seen: set[Url] = set()
+    if skipped := {url.path for url in declared if client.skips(url)}:
+        site.script_gaps.append(not_opened(skipped))
     queue = [(url, True) for url in sorted(declared)]
     while queue:
         url, certain = queue.pop(0)
-        if url in seen:
+        if url in seen or client.skips(url):
             continue
         if len(seen) >= MAX_SCRIPTS:
             site.script_problems.append(f"Only the first {MAX_SCRIPTS} scripts were read.")

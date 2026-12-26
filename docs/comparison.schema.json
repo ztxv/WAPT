@@ -136,6 +136,12 @@
             "null"
           ]
         },
+        "turned_off": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "started_at": {
           "type": "string"
         },

@@ -6,9 +6,10 @@ The transport receives the exact request the policy approved.
 For each request, in this order:
   1. the method and headers must be on the short read-only list
   2. the host must be in the scope file, on a port this scan is about
-  3. a host that isn't this computer must have been verified as yours, now or before
-  4. the request must fit in the scan's allowance, and waits its turn under the rate limit
-  5. the connection goes to an address checked once per scan, so DNS can't switch it later
+  3. the page must not be on the owner's list of pages to skip
+  4. a host that isn't this computer must have been verified as yours, now or before
+  5. the request must fit in the scan's allowance, and waits its turn under the rate limit
+  6. the connection goes to an address checked once per scan, so DNS can't switch it later
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ import certifi
 from wapt import __version__, authorization, ownership
 from wapt.errors import FetchError, RequestLimitError, ScopeError
 from wapt.scope import Limits, Scope
+from wapt.skip import is_skipped
 from wapt.urls import Url
 
 log = logging.getLogger("wapt.client")
@@ -89,6 +91,7 @@ class SafeClient:
         token_file: Path = ownership.DEFAULT_TOKEN_FILE,
         http_port: int | None = None,
         local_ca_file: Path | None = None,
+        skip_pages: tuple[str, ...] = (),
         resolve: Callable[[str, int], list[str]] = _resolve,
         connect: Callable[[str, int, float], socket.socket] = _connect,
         txt_lookup: Callable[[str], list[str]] = ownership.lookup_txt,
@@ -100,9 +103,10 @@ class SafeClient:
         self.limits: Limits = scope.limits
         self.requests_sent = 0
         self._policy = authorization.ScanPolicy(
-            scope, target, http_port, ownership.Verifier(token_file, txt_lookup), self._reserve
+            scope, target, http_port, ownership.Verifier(token_file, txt_lookup), self._reserve, skip_pages
         )
         self._local_ca_file = local_ca_file
+        self._skip_pages = skip_pages
         self._resolve, self._connect = resolve, connect
         self._clock, self._sleep = clock, sleep
         self._addresses: dict[str, list[str]] = {}
@@ -114,6 +118,10 @@ class SafeClient:
     def check_allowed(self, url: Url) -> None:
         """Raise ScopeError unless this address may be contacted. Sends nothing."""
         self._policy.require_destination(url)
+
+    def skips(self, url: Url) -> bool:
+        """Whether the owner told WAPT not to open this page. A request to it would be refused anyway."""
+        return is_skipped(url.path, self._skip_pages)
 
     def prove_ownership(self, url: Url, *, fresh: bool = False) -> ownership.VerifiedToken | None:
         return self._policy.target(url, fresh=fresh).require()

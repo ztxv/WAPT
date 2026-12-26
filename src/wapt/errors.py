@@ -17,6 +17,10 @@ class NotInScopeError(ScopeError):
     """A site that isn't on this computer and isn't in the scope file. The owner could add it."""
 
 
+class SkippedPageError(ScopeError):
+    """The owner put this page on the list of pages to skip."""
+
+
 class OwnershipError(WaptError):
     """A host that isn't on this computer has no valid ownership token."""
 

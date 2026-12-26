@@ -11,8 +11,9 @@ import re
 
 from wapt.checks import Context
 from wapt.client import Response
-from wapt.errors import FetchError, RequestLimitError, ScopeError
+from wapt.errors import FetchError, RequestLimitError, ScopeError, SkippedPageError
 from wapt.models import Outcome
+from wapt.skip import not_opened
 from wapt.urls import Url
 
 PEEK_BYTES = 16_384
@@ -124,6 +125,9 @@ def _peek(context: Context, url: Url, limit: int, outcome: Outcome) -> str | Non
         reply: Response = context.client.fetch(url, follow=False, max_bytes=limit)
     except (FetchError, RequestLimitError) as error:
         outcome.problem(f"{url.path}: {error}")
+        return None
+    except SkippedPageError:
+        outcome.gap(not_opened([url.path]))
         return None
     except ScopeError:
         return None

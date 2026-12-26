@@ -44,6 +44,8 @@ export interface ScanInfo {
   target: string;
   status: "complete" | "incomplete" | "failed";
   error: string | null;
+  /** Checks that were off in Settings. Not there in older results and source code scans. */
+  turned_off?: string[];
   started_at: string;
   finished_at: string;
 }
@@ -132,6 +134,19 @@ export interface Settings {
   scope_file: string;
   scope_speed: number | null;
   kinds: Kind[];
+  checks: { id: string; title: string; text: string; on: boolean }[];
+  skip_pages: string[];
+  /** WAPT may ask public services about a site's domain. */
+  outside_lookups: boolean;
+}
+
+/** What can be saved. `checks` only holds the ones to change. */
+export interface SettingsChanges {
+  usual_scan?: KindId;
+  requests_per_second?: number;
+  checks?: Record<string, boolean>;
+  skip_pages?: string[];
+  outside_lookups?: boolean;
 }
 
 export const CHANGES = ["fixed", "new", "still_there", "not_checked"] as const;
