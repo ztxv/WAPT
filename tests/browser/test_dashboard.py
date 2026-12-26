@@ -114,18 +114,41 @@ def test_what_was_fixed_and_what_is_new(site, open_page):
     expect(page.locator("#list-title")).to_have_text("Everything found, worst first")
 
 
-def test_a_scan_that_is_not_allowed_leads_to_the_proof(site, open_page, tmp_path):
+def test_a_scan_that_is_not_allowed_leads_to_the_proof(site, open_page, tmp_path, monkeypatch):
     from wapt.ownership import remember_proof
     from wapt.scope import add_site
     from wapt.urls import parse_url
 
     add_site(tmp_path / "scope.toml", parse_url("https://mine.example/"))
-    remember_proof(tmp_path / "tokens.json", "mine.example", "a file")  # as if it was proven once
+    remember_proof(tmp_path / "tokens.json", "mine.example", "dns")
+
+    def entry_deleted(*args, **kwargs):
+        (tmp_path / "proofs.json").unlink()
+        raise OwnershipError("Not proven any more.")
+
+    monkeypatch.setattr("wapt.api.jobs.run_scan", entry_deleted)
     page = open_page(site)
     page.get_by_role("group", name="Your sites").get_by_role("button", name="mine.example").click()
     page.get_by_role("button", name="Start scan").click()
     page.get_by_role("button", name="Show how to prove it's yours").click()
     expect(page.get_by_role("heading", name="First, prove mine.example is yours")).to_be_visible()
+
+
+def test_a_site_verified_before_is_scanned_without_proving_it_again(site, open_page, tmp_path, monkeypatch):
+    from wapt.ownership import remember_proof
+
+    started = []
+
+    def no_scan(address, settings, **kwargs):
+        started.append(address)
+        raise OwnershipError("Stopped by the test.")
+
+    monkeypatch.setattr("wapt.api.jobs.run_scan", no_scan)
+    remember_proof(tmp_path / "tokens.json", "mine.example", "file")  # verified, but no longer in the scope file
+    page = open_page(site)
+    scan(page, "mine.example")
+    expect(page.get_by_text("Stopped by the test.").first).to_be_visible()
+    assert started == ["https://mine.example/"] and "mine.example" in (tmp_path / "scope.toml").read_text("utf-8")
 
 
 @pytest.mark.parametrize("address, words", [("http://192.168.0.5/", "private"), ("ftp://localhost/", "http"), ("", "Type an address first")])

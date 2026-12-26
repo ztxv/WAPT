@@ -11,7 +11,7 @@ from wapt.urls import parse_url
 TARGET = parse_url("https://app.example/")
 
 
-def test_queue_decision_preserves_the_reason_and_never_grants_live_access(tmp_path):
+def test_queue_decision_preserves_the_reason_until_the_site_is_verified(tmp_path):
     settings = settings_for(tmp_path, TARGET.host)
     outside = authorization.queue_job(parse_url("https://other.example"), settings.scope_file, settings.token_file)
     assert outside.allowed is False and not outside
@@ -26,11 +26,6 @@ def test_queue_decision_preserves_the_reason_and_never_grants_live_access(tmp_pa
     ownership.remember_proof(settings.token_file, TARGET.host, "dns")
     queued = authorization.queue_job(TARGET, settings.scope_file, settings.token_file)
     assert queued.allowed is True and queued
-    client = client_for(tmp_path, str(TARGET), TARGET.host, txt_lookup=pytest.fail, resolve=pytest.fail)
-    with pytest.raises(OwnershipError):
-        client.fetch(TARGET)
-    assert client.requests_sent == 0
-    assert not ownership.load_proofs(settings.token_file)
 
 
 def test_even_a_direct_proof_check_requires_scope(tmp_path):

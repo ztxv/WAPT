@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { draft, start } from "../actions";
-import { addSite, checkSite, connection, getProof, RefusedError, removeSite, type Proof, type Verification } from "../api";
+import { addSite, checkSite, connection, getProof, RefusedError, removeSite, type Verification } from "../api";
 import { Copy, Notice } from "../parts/basics";
 import { EyeView } from "../parts/EyeView";
 import { KindChoice } from "../parts/KindChoice";
 import { router, type Page } from "../router";
 import { noFindings } from "../text";
-import type { KindId, Site } from "../types";
+import type { KindId, Proof, Site } from "../types";
 
 /** What the space under the address box says, if anything. */
 type Verified = Extract<Verification, { state: "verified" }>;
@@ -50,11 +50,12 @@ export function NewScan({ page }: { page: Extract<Page, { screen: "new" }> }) {
     setAnswer({ kind: "no", title: NEXT_STEPS[reason] ?? NEXT_STEPS.other!, text: (error as Error).message });
   };
 
-  /** Show how to prove a site is yours, and put it in the scope file first if it isn't there. */
-  async function showProof(address: string, listed: boolean) {
+  /** Show how to prove a site is yours, and put it in the scope file first if it isn't there. True if it was verified before. */
+  async function showProof(address: string, listed: boolean): Promise<boolean> {
     const proof = listed ? await getProof(hostOf(address)) : await addSite(address);
-    setAnswer({ kind: "proof", proof });
+    setAnswer(proof.proven ? null : { kind: "proof", proof });
     void router.refresh();
+    return proof.proven;
   }
 
   async function submit(event?: FormEvent) {
@@ -70,8 +71,14 @@ export function NewScan({ page }: { page: Extract<Page, { screen: "new" }> }) {
       await start(wanted, kind);
     } catch (error) {
       const reason = error instanceof RefusedError ? error.reason : "";
-      if (reason === "not_in_scope" || reason === "not_proven") await showProof(wanted, reason === "not_proven").catch(refuse);
-      else refuse(error);
+      if (reason === "not_in_scope" || reason === "not_proven") {
+        try {
+          // A site that was verified before and then removed only had to be listed again.
+          if (await showProof(wanted, reason === "not_proven")) await start(wanted, kind);
+        } catch (again) {
+          refuse(again);
+        }
+      } else refuse(error);
     } finally {
       setBusy(false);
     }
@@ -205,7 +212,7 @@ function Sites({ title, sites, choose }: { title: string; sites: Site[]; choose:
   );
 }
 
-/** The two ways to prove a site is yours, with everything ready to copy. */
+/** How to prove a site is yours, with everything ready to copy. */
 function Prove({ proof, proven, removed }: { proof: Proof; proven: (result: Verified) => void; removed: () => void }) {
   const [state, setState] = useState<"idle" | "checking" | "removing">("idle");
   const [problem, setProblem] = useState<string | null>(null);

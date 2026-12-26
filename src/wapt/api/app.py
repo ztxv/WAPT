@@ -167,7 +167,7 @@ def create_app(settings: Settings, port: int = DEFAULT_PORT, web_dir: Path = WEB
 
     @app.post("/api/sites/{host}/check")
     def check_site(host: str) -> dict:
-        """Look for the token now. It's the same look the engine takes before every scan."""
+        """Look for the token in DNS now, and remember the site if it's there."""
         proof = jobs.look_for_token(listed(host).host)
         return {"proven": True, "how": proof.how, "token": proof.token}
 

@@ -17,8 +17,8 @@ Choices made while building WAPT, with the reason for each. The newest step is a
   can lead WAPT into a different app on another port. Sites that aren't local may also use 80 and 443.
 - **A site name that points to a private network address is refused**, even with a token. This means
   WAPT can't scan another machine on your home network.
-- **The ownership token is checked in DNS first**, because that involves no contact with the site.
-  If it isn't there, the token file is the only thing requested until it's proved.
+- **The ownership token is only checked in DNS**, because that involves no contact with the site. A site is verified once:
+  the result is saved in `.wapt/proofs.json`, and later scans accept it without looking again.
 - **The scope file can lower the limits freely but can't go past fixed maximums**: 10 requests a
   second, 30 seconds, 500 requests and 25 pages.
 - **WAPT follows links to at most 10 pages.** It skips links that have a query string or an
@@ -324,8 +324,8 @@ Choices made while building WAPT, with the reason for each. The newest step is a
 
 - **This changes a round 1 rule.** The dashboard may now write to the scope file, but only to add a site as "not proven yet", or
   to remove one that it added itself. Sites and settings written by hand are never changed.
-- **Being in the file gives a site nothing.** The engine still looks for the token before every scan. The list of proven
-  sites only decides what the page shows, so editing it doesn't get anyone past the check.
+- **Being in the scope file gives a site nothing.** It must also be in the list of verified sites, `.wapt/proofs.json`, or pass
+  the DNS check. That list is a plain file, so it stops mistakes, not somebody who can already edit files on this computer.
 - **Private addresses and one-word names are refused before anything is saved.** A public name that points into a private network is
   still refused by the engine when it scans, as before.
 

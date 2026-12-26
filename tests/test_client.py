@@ -7,7 +7,7 @@ from helpers import HTML, client_for, pretend_remote, serve
 
 from wapt.client import USER_AGENT
 from wapt.errors import FetchError, OwnershipError, RequestLimitError, ScopeError
-from wapt.ownership import create_token, proof_text
+from wapt.ownership import create_token, proof_text, remember_proof
 from wapt.urls import parse_url
 
 OK = (200, HTML, "<p>hello</p>")
@@ -97,6 +97,25 @@ def test_the_dns_record_unlocks_the_host(tmp_path):
         client.fetch(client.target)
         client.fetch(client.target)
     assert asked == ["_wapt.myapp.example"] and site.paths == ["/", "/"]
+
+
+@pytest.mark.parametrize("how", ["dns", "file"])
+def test_a_site_verified_before_is_scanned_without_looking_in_dns(tmp_path, how):
+    remember_proof(tmp_path / "tokens.json", "myapp.example", how)
+    with serve({"/": OK}) as site:
+        client = remote(tmp_path, site.port, txt_lookup=pytest.fail)
+        client.fetch(client.target)
+    assert site.paths == ["/"]
+
+
+@pytest.mark.parametrize("saved", ['{"other.example": {"how": "dns"}}', '{"myapp.example": true}', "[]", "not json"])
+def test_a_saved_proof_for_another_site_or_a_damaged_list_unlocks_nothing(tmp_path, saved):
+    create_token("myapp.example", tmp_path / "tokens.json")
+    (tmp_path / "proofs.json").write_text(saved, "utf-8")
+    client = remote(tmp_path, 1, resolve=pytest.fail, connect=pytest.fail)
+    with pytest.raises(OwnershipError, match="_wapt.myapp.example"):
+        client.fetch(client.target)
+    assert client.requests_sent == 0
 
 
 def test_a_redirect_to_a_second_host_needs_its_own_token(tmp_path):

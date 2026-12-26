@@ -33,7 +33,7 @@ class Job:
     step: int = 0
     total: int = 1
     message: str = "Starting"
-    reason: str | None = None  # not_proven, if the site's token is gone
+    reason: str | None = None  # not_proven, if the site was never verified
     checks: list[dict] = field(default_factory=list)  # each check, and its result as soon as it has one
 
 
@@ -61,7 +61,7 @@ class Jobs:
     def start(self, address: str, kind: str = DEFAULT_KIND) -> dict:
         """Start a scan. What isn't allowed is refused here, before any thread starts.
 
-        The engine checks all of this again, and looks for the site's token before it reads anything.
+        The engine checks all of this again before it reads anything.
         """
         target = guess_url(address)
         checks = checks_for(kind)

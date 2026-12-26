@@ -65,7 +65,6 @@ class ScanPolicy:
         target: Url,
         http_port: int | None,
         verifier: ownership.Verifier,
-        send: Callable[[ApprovedRequest], object],  # Retained for existing callers. DNS needs no HTTP transport.
         reserve: Callable[[Url], list[str]],
     ):
         self._scope = scope
@@ -81,14 +80,14 @@ class ScanPolicy:
                 f"Refused: port {url.port} on {url.host} is a different app from the one being scanned."
             )
 
-    def _require_target(self, url: Url) -> ownership.VerifiedToken | None:
+    def _require_target(self, url: Url, *, fresh: bool = False) -> ownership.VerifiedToken | None:
         self.require_destination(url)
-        return self._verifier.prove(url)
+        return self._verifier.prove(url, fresh=fresh)
 
-    def target(self, url: Url) -> Decision[ownership.VerifiedToken | None]:
+    def target(self, url: Url, *, fresh: bool = False) -> Decision[ownership.VerifiedToken | None]:
         """Check scope, port and ownership. This alone never authorizes a send."""
         try:
-            return Decision(self._require_target(url))
+            return Decision(self._require_target(url, fresh=fresh))
         except WaptError as error:
             return Decision(error)
 

@@ -6,7 +6,7 @@ The transport receives the exact request the policy approved.
 For each request, in this order:
   1. the method and headers must be on the short read-only list
   2. the host must be in the scope file, on a port this scan is about
-  3. a host that isn't this computer must have proved its ownership token
+  3. a host that isn't this computer must have been verified as yours, now or before
   4. the request must fit in the scan's allowance, and waits its turn under the rate limit
   5. the connection goes to an address checked once per scan, so DNS can't switch it later
 """
@@ -100,7 +100,7 @@ class SafeClient:
         self.limits: Limits = scope.limits
         self.requests_sent = 0
         self._policy = authorization.ScanPolicy(
-            scope, target, http_port, ownership.Verifier(token_file, txt_lookup), self._send, self._reserve
+            scope, target, http_port, ownership.Verifier(token_file, txt_lookup), self._reserve
         )
         self._local_ca_file = local_ca_file
         self._resolve, self._connect = resolve, connect
@@ -115,8 +115,8 @@ class SafeClient:
         """Raise ScopeError unless this address may be contacted. Sends nothing."""
         self._policy.require_destination(url)
 
-    def prove_ownership(self, url: Url) -> ownership.VerifiedToken | None:
-        return self._policy.target(url).require()
+    def prove_ownership(self, url: Url, *, fresh: bool = False) -> ownership.VerifiedToken | None:
+        return self._policy.target(url, fresh=fresh).require()
 
     def _pinned_addresses(self, url: Url) -> list[str]:
         """Look the host up once per scan and refuse addresses that don't fit the kind of host."""

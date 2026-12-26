@@ -122,8 +122,9 @@ These rules live in the engine, so the dashboard and API can't get around them. 
 
 - **Scope.** WAPT only contacts hosts listed in `scope.toml`, which ships with only `localhost`. It doesn't follow
   links or redirects anywhere else. A site added from the dashboard is saved as "not proven yet".
-- **Proof of ownership.** A site that isn't on your computer should publish a token that only its owner could. WAPT looks
-+  for one first and refuses without it, but `WAPT_ALLOW_ANY_HOST=1` scans anyway and marks the site unproven.
+- **Proof of ownership.** Before the first scan of a site that isn't on your computer, WAPT looks for a DNS record that only
+  the site's owner can add, and refuses without it. Verified sites are saved in `.wapt/proofs.json`, so you only do this once.
+  To take that back, delete the site's entry there.
 - **No address tricks.** WAPT looks a site's address up once, checks it, and connects to exactly that address. A public
   name can't be used to reach a private network.
 - **Gentle.** Read-only requests, 5 a second and 200 in total for a standard scan, with fixed maximums. The user agent honestly

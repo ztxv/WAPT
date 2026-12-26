@@ -1,16 +1,15 @@
 """Site ownership for the dashboard, CLI and scans.
 
-Start at Verifier.prove for a live check. Each SafeClient has its own verifier.
-verify checks the host's DNS TXT records without contacting its web server.
-The dashboard uses saved proofs to list sites and queue jobs. Every new scan
-checks the site again before reading it.
+A site is verified once. verify checks the host's DNS TXT records without contacting
+its web server, and a success is saved in proofs.json next to the tokens. After that,
+Verifier.prove accepts the saved proof, so scans don't look in DNS again.
+Remove a site's entry from proofs.json to make WAPT ask for proof again.
 """
 
 from __future__ import annotations
 
 import hmac
 import json
-import logging
 import secrets
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -27,8 +26,6 @@ if TYPE_CHECKING:
     from wapt.client import SafeClient
     from wapt.scope import Site
 
-log = logging.getLogger("wapt.client")
-
 DEFAULT_TOKEN_FILE = Path(".wapt") / "tokens.json"
 DNS_LABEL = "_wapt"
 _PREFIX = "wapt-verification="
@@ -44,22 +41,22 @@ class VerifiedToken:
 
 
 class Verifier:
-    """Reuse a successful check only within the client that made it."""
+    """Accept a site that was verified before, and check any other in DNS."""
 
     def __init__(self, token_file: Path, txt_lookup: Callable[[str], list[str]]):
         self._token_file = token_file
         self._txt_lookup = txt_lookup
         self._verified: set[str] = set()
 
-    def prove(self, url: Url) -> VerifiedToken | None:
-        if url.is_local or url.host in self._verified:
+    def prove(self, url: Url, *, fresh: bool = False) -> VerifiedToken | None:
+        """Return what a DNS check found, or None if none was needed. `fresh` ignores earlier proofs."""
+        if url.is_local:
+            return None
+        if not fresh and (url.host in self._verified or url.host in load_proofs(self._token_file)):
+            self._verified.add(url.host)
             return None
 
-        try:
-            proof = verify(url.host, self._token_file, self._txt_lookup)
-        except OwnershipError:
-            remember_proof(self._token_file, url.host, None)
-            raise
+        proof = verify(url.host, self._token_file, self._txt_lookup)
         remember_proof(self._token_file, url.host, proof.how)
         self._verified.add(url.host)
         return proof
@@ -67,7 +64,7 @@ class Verifier:
 
 def check_site(client: SafeClient) -> VerifiedToken:
     """The dashboard's Check again action uses a fresh, scope-checked client."""
-    proof = client.prove_ownership(client.target)
+    proof = client.prove_ownership(client.target, fresh=True)
     if proof is None:
         raise ScopeError(f"{client.target.host} is local and needs no ownership token.")
     return proof
@@ -152,7 +149,7 @@ def site_entry(site: Site, proofs: dict[str, dict]) -> dict:
 
 
 def require_previous_proof(target: Url, token_file: Path) -> None:
-    """Only the dashboard requires a previous check before queuing a job."""
+    """The dashboard refuses to queue a job for a site that was never verified."""
     if not target.is_local and target.host not in load_proofs(token_file):
         raise OwnershipError(f"Refused: WAPT hasn't found the token on {target.host} yet, so it can't tell that the site is yours.")
 
@@ -162,7 +159,7 @@ def _proofs_file(token_file: Path) -> Path:
 
 
 def load_proofs(token_file: Path) -> dict[str, dict]:
-    """Which sites had their token in place the last time WAPT looked."""
+    """Which sites have been verified. A file that can't be read counts as none."""
     try:
         data = json.loads(_proofs_file(token_file).read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -170,15 +167,10 @@ def load_proofs(token_file: Path) -> dict[str, dict]:
     return {host: entry for host, entry in data.items() if isinstance(entry, dict)} if isinstance(data, dict) else {}
 
 
-def remember_proof(token_file: Path, host: str, how: str | None) -> None:
-    """Note how a site was proven, or with None that its token is gone."""
+def remember_proof(token_file: Path, host: str, how: str) -> None:
+    """Note how and when a site was verified."""
     proofs = load_proofs(token_file)
-    if how is None:
-        if host not in proofs:
-            return
-        del proofs[host]
-    else:
-        proofs[host] = {"how": how, "when": datetime.now(UTC).isoformat(timespec="seconds")}
+    proofs[host] = {"how": how, "when": datetime.now(UTC).isoformat(timespec="seconds")}
     write_text_atomic(_proofs_file(token_file), json.dumps(proofs, indent=2, sort_keys=True) + "\n")
 
 
@@ -204,4 +196,4 @@ Add a DNS record where you manage your domain:
   Value: {proof_text(token)}
 
 The token isn't a password. It only shows that you can change this site, so it's fine for
-other people to see it. You can remove it after scanning."""
+other people to see it. You can remove it once WAPT has verified the site."""

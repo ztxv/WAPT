@@ -1,4 +1,4 @@
-import type { Comparison, Job, KindId, PastScan, Proof as SiteProof, Result, Session, Settings, Site } from "./types";
+import type { Comparison, Job, KindId, PastScan, Proof, Result, Session, Settings, Site } from "./types";
 
 // The first number of the result formats this dashboard can show. The API brings format 1 up to date.
 const KNOWN_FORMATS = ["1", "2"];
@@ -87,7 +87,6 @@ async function change<T>(method: "POST" | "PUT" | "DELETE", path: string, body?:
 const at = encodeURIComponent;
 
 export const getSites = () => request<{ file: string; sites: Site[] }>("/api/scope");
-export type Proof = Site & Pick<SiteProof, "dns">;
 export const addSite = (address: string) => change<Proof>("POST", "/api/sites", { address });
 export const removeSite = (host: string) => change<unknown>("DELETE", `/api/sites/${at(host)}`);
 export const getProof = (host: string) => request<Proof>(`/api/sites/${at(host)}/proof`);

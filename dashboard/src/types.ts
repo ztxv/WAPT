@@ -82,9 +82,8 @@ export interface Site {
   proven: boolean;
 }
 
-/** The two ways to show that a site is yours. */
+/** The DNS record that shows a site is yours. */
 export interface Proof extends Site {
-  file: { address: string; path: string; text: string };
   dns: { type: string; name: string; value: string };
 }
 

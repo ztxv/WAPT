@@ -114,30 +114,23 @@ def api_for(tmp_path, web, *hosts):
     return client
 
 
-def test_queued_job_can_still_be_refused_by_live_policy(tmp_path, web, monkeypatch):
+def test_a_failed_check_again_does_not_forget_a_verified_site(tmp_path, web, monkeypatch):
     api = api_for(tmp_path, web, "app.example")
     ownership.create_token("app.example", tmp_path / "tokens.json")
-    ownership.remember_proof(tmp_path / "tokens.json", "app.example", "dns")
+    ownership.remember_proof(tmp_path / "tokens.json", "app.example", "file")  # verified before DNS became the only way
     lookups = []
 
-    def missing_record(name):
-        lookups.append(name)
-        return []
-
-    def only_check_proof(address, settings, **kwargs):
+    def missing_record(host, settings):
         from wapt.engine import check_ownership
-        from wapt.urls import parse_url
 
-        options = {"txt_lookup": missing_record, "resolve": lambda *_: [], "connect": pytest.fail}
-        check_ownership(parse_url(address).host, settings, client_options=options)
+        options = {"txt_lookup": lambda name: lookups.append(name) or [], "resolve": pytest.fail, "connect": pytest.fail}
+        return check_ownership(host, settings, client_options=options)
 
-    monkeypatch.setattr("wapt.api.jobs.run_scan", only_check_proof)
-    job_id = run(api, "https://app.example/")
-    job = api.get(f"/api/scans/{job_id}/progress").json()
+    monkeypatch.setattr("wapt.api.jobs.check_ownership", missing_record)
+    reply = send(api, "POST", "/api/sites/app.example/check")
+    assert reply.status_code == 403 and reply.json()["reason"] == "not_proven"
     assert lookups == ["_wapt.app.example"]
-    assert job["state"] == "refused" and job["reason"] == "not_proven"
-    assert "_wapt.app.example" in job["message"] and "wapt token app.example" in job["message"]
-    assert api.get("/api/scope").json()["sites"][0]["proven"] is False
+    assert api.get("/api/scope").json()["sites"][0]["proven"] is True
 
 
 def test_the_api_cannot_get_around_ownership(tmp_path, web, monkeypatch):
@@ -145,8 +138,8 @@ def test_the_api_cannot_get_around_ownership(tmp_path, web, monkeypatch):
     api = api_for(tmp_path, web, "myapp.example")
     reply = start(api, "https://myapp.example/")
     assert reply.status_code == 403 and reply.json()["reason"] == "not_proven"
-    # Even if the note that a site was proven is wrong, the engine looks for the token itself.
-    ownership.remember_proof(tmp_path / "tokens.json", "myapp.example", "dns")
+    # Even if the queue lets a job through, the engine refuses a site that was never verified.
+    monkeypatch.setattr("wapt.ownership.require_previous_proof", lambda *_: None)
     job = api.get(f"/api/scans/{run(api, 'https://myapp.example/')}/progress").json()
     assert job["state"] == "refused" and job["reason"] == "not_proven" and "wapt token myapp.example" in job["message"]
     assert api.get("/api/scope").json()["sites"][0]["proven"] is False
