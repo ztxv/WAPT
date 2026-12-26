@@ -1,7 +1,7 @@
 """The only code in WAPT that opens a network connection to a site.
 
-Every safety rule about network traffic is enforced here, on every request and on every
-step of a redirect. Checks receive a `SafeClient` and have no other way to reach a site.
+SafeClient enforces ScanPolicy on every request and every step of a redirect.
+The transport receives the exact request the policy approved.
 
 For each request, in this order:
   1. the method and headers must be on the short read-only list
@@ -26,16 +26,14 @@ from pathlib import Path
 
 import certifi
 
-from wapt import __version__, ownership
-from wapt.errors import FetchError, OwnershipError, RequestLimitError, ScopeError
+from wapt import __version__, authorization, ownership
+from wapt.errors import FetchError, RequestLimitError, ScopeError
 from wapt.scope import Limits, Scope
 from wapt.urls import Url
 
 log = logging.getLogger("wapt.client")
 
 USER_AGENT = f"WAPT/{__version__} (web app security scanner; run by the site's owner)"
-ALLOWED_METHODS = frozenset({"GET", "OPTIONS"})
-ALLOWED_EXTRA_HEADERS = frozenset({"Origin", "Access-Control-Request-Method"})
 MAX_REDIRECTS = 5
 MAX_BODY = 5_000_000
 _REDIRECT_STATUSES = frozenset({301, 302, 303, 307, 308})
@@ -101,12 +99,12 @@ class SafeClient:
         self.target = target
         self.limits: Limits = scope.limits
         self.requests_sent = 0
-        self._token_file = token_file
-        self._ports = {target.port} | ({http_port} if http_port else set())
+        self._policy = authorization.ScanPolicy(
+            scope, target, http_port, ownership.Verifier(token_file, txt_lookup), self._send, self._reserve
+        )
         self._local_ca_file = local_ca_file
         self._resolve, self._connect = resolve, connect
-        self._txt_lookup, self._clock, self._sleep = txt_lookup, clock, sleep
-        self._owned: dict[str, str] = {}
+        self._clock, self._sleep = clock, sleep
         self._addresses: dict[str, list[str]] = {}
         self._tls: dict[bool, ssl.SSLContext] = {}
         self._next_slot = clock()
@@ -115,32 +113,10 @@ class SafeClient:
 
     def check_allowed(self, url: Url) -> None:
         """Raise ScopeError unless this address may be contacted. Sends nothing."""
-        self.scope.require(url)
-        allowed = self._ports if url.is_local else self._ports | {80, 443}
-        if url.port not in allowed:
-            raise ScopeError(
-                f"Refused: port {url.port} on {url.host} is a different app from the one being scanned."
-            )
+        self._policy.require_destination(url)
 
-    def prove_ownership(self, url: Url) -> None:
-        if url.is_local or url.host in self._owned:
-            return
-
-        def fetch_file() -> str | None:
-            try:
-                reply = self._send(url.with_path(ownership.WELL_KNOWN_PATH), "GET", {}, 1_000)
-            except FetchError as error:
-                log.info("Ownership file could not be fetched: %s", error)
-                return None
-            return reply.text if reply.status == 200 else None
-
-        try:
-            how = ownership.verify(url.host, self._token_file, fetch_file, self._txt_lookup)
-        except OwnershipError:
-            ownership.remember_proof(self._token_file, url.host, None)
-            raise
-        self._owned[url.host] = how
-        ownership.remember_proof(self._token_file, url.host, how)
+    def prove_ownership(self, url: Url) -> ownership.VerifiedToken | None:
+        return self._policy.target(url).require()
 
     def _pinned_addresses(self, url: Url) -> list[str]:
         """Look the host up once per scan and refuse addresses that don't fit the kind of host."""
@@ -149,6 +125,8 @@ class SafeClient:
                 addresses = self._resolve(url.host, url.port)
             except OSError:
                 raise FetchError("dns", f"The name {url.host} could not be found.") from None
+            if not addresses:
+                raise FetchError("dns", f"The name {url.host} could not be found.")
             for address in addresses:
                 ip = ipaddress.ip_address(address.split("%")[0])
                 if url.is_local and not ip.is_loopback:
@@ -174,6 +152,11 @@ class SafeClient:
 
     # -- sending -------------------------------------------------------------------------
 
+    def _reserve(self, url: Url) -> list[str]:
+        addresses = self._pinned_addresses(url)
+        self._take_turn()
+        return addresses
+
     def fetch(
         self,
         url: Url,
@@ -184,17 +167,11 @@ class SafeClient:
         max_bytes: int = MAX_BODY,
     ) -> Response:
         """Send one read-only request, following redirects only while they stay in scope."""
-        headers = headers or {}
-        if method not in ALLOWED_METHODS:
-            raise ScopeError(f"Refused: WAPT only sends read-only requests, not {method}.")
-        if not set(headers) <= ALLOWED_EXTRA_HEADERS:
-            raise ScopeError("Refused: WAPT doesn't send custom headers beyond its CORS test.")
-
+        headers = dict(headers or {})
         history: list[Response] = []
         while True:
-            self.check_allowed(url)
-            self.prove_ownership(url)
-            reply = self._send(url, method, headers, max_bytes)
+            decision = self._policy.request(url, method, headers, max_bytes)
+            reply = self._send(decision.require())
             location = reply.redirect_target
             if not follow or location is None:
                 return Response(
@@ -205,13 +182,12 @@ class SafeClient:
                 raise FetchError("redirects", f"{history[0].url.display} redirects too many times.")
             url = url.join(location)
 
-    def _send(self, url: Url, method: str, headers: dict[str, str], max_bytes: int) -> Response:
-        addresses = self._pinned_addresses(url)
-        self._take_turn()
+    def _send(self, request: authorization.ApprovedRequest) -> Response:
+        url, method = request.url, request.method
         log.info("%s %s", method, url.display)
         connection = http.client.HTTPConnection(url.host, url.port, timeout=self.limits.timeout_seconds)
         try:
-            connection.sock = self._open(url, addresses)
+            connection.sock = self._open(url, request.addresses)
             connection.putrequest(method, url.request_path, skip_host=True, skip_accept_encoding=True)
             for name, value in {
                 "Host": url.host_header,
@@ -219,12 +195,12 @@ class SafeClient:
                 "Accept": "*/*",
                 "Accept-Encoding": "gzip, identity",
                 "Connection": "close",
-                **headers,
+                **dict(request.headers),
             }.items():
                 connection.putheader(name, value)
             connection.endheaders()
             raw = connection.getresponse()
-            body, cut_short = self._read(raw, max_bytes)
+            body, cut_short = self._read(raw, request.max_bytes)
             return Response(url, raw.status, tuple(raw.getheaders()), body, cut_short)
         except TimeoutError:
             raise FetchError("timeout", f"{url.display} took too long to answer.") from None
@@ -243,7 +219,7 @@ class SafeClient:
         finally:
             connection.close()
 
-    def _open(self, url: Url, addresses: list[str]) -> socket.socket:
+    def _open(self, url: Url, addresses: tuple[str, ...]) -> socket.socket:
         failure: OSError = ConnectionRefusedError()
         for address in addresses:
             try:

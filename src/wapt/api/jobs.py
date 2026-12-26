@@ -7,7 +7,7 @@ import threading
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 
-from wapt import ownership
+from wapt import authorization, ownership
 from wapt.engine import Settings, check_ownership, checks_for, run_scan
 from wapt.errors import BusyError, OwnershipError, WaptError
 from wapt.kinds import DEFAULT_KIND
@@ -15,7 +15,6 @@ from wapt.masking import clean
 from wapt.models import Outcome
 from wapt.report import site_of, status_words
 from wapt.rulebook import SEVERITIES
-from wapt.scope import load_scope
 from wapt.storage import new_scan_id
 from wapt.urls import guess_url
 
@@ -66,9 +65,7 @@ class Jobs:
         """
         target = guess_url(address)
         checks = checks_for(kind)
-        load_scope(self._settings.scope_file).require(target)
-        if not target.is_local and target.host not in ownership.load_proofs(self._settings.token_file):
-            raise OwnershipError(f"Refused: WAPT hasn't found the token on {target.host} yet, so it can't tell that the site is yours.")
+        authorization.queue_job(target, self._settings.scope_file, self._settings.token_file).require()
         with self._lock:
             self._make_sure_nothing_runs()
             waiting = [{"id": c.id, "title": c.title, "state": "waiting", "result": None} for c in checks]
@@ -104,7 +101,7 @@ class Jobs:
         with self._lock:
             job.state, job.message = state, message
 
-    def look_for_token(self, host: str) -> str:
+    def look_for_token(self, host: str) -> ownership.VerifiedToken:
         """Check whether a site publishes its token. Never at the same time as a scan or another check."""
         with self._lock:
             self._make_sure_nothing_runs()

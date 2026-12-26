@@ -49,7 +49,11 @@ async function ask(path: string, options: RequestInit = {}, seconds = 10): Promi
   let reply: Response;
   try {
     reply = await fetch(path, { ...options, signal: AbortSignal.timeout(seconds * 1000) });
-  } catch {
+  } catch (error) {
+    // A slow site can outlast the check deadline even while the dashboard is online.
+    if (error instanceof DOMException && error.name === "TimeoutError" && path.startsWith("/api/sites/") && path.endsWith("/check")) {
+      throw new RefusedError("The ownership check timed out.", "verification_timeout");
+    }
     connection.setOnline(false);
     throw new OfflineError("WAPT isn't answering.");
   }
@@ -90,8 +94,34 @@ export const getSites = () => request<{ file: string; sites: Site[] }>("/api/sco
 export const addSite = (address: string) => change<Proof>("POST", "/api/sites", { address });
 export const removeSite = (host: string) => change<unknown>("DELETE", `/api/sites/${at(host)}`);
 export const getProof = (host: string) => request<Proof>(`/api/sites/${at(host)}/proof`);
-// This one visits the site and asks a DNS server, so it can take a while.
-export const checkSite = (host: string) => change<{ how: string }>("POST", `/api/sites/${at(host)}/check`, {}, 60);
+
+export type Verification =
+  | { state: "verified"; how: "dns" | "file"; token: string }
+  | { state: "local-override" | "timeout" };
+
+export async function checkSite(host: string): Promise<Verification> {
+  try {
+    const result = await change<{ proven: boolean; how: string; token: string }>(
+      "POST", `/api/sites/${at(host)}/check`, {}, 60,
+    );
+    if (
+      result?.proven !== true ||
+      (result.how !== "dns" && result.how !== "file") ||
+      typeof result.token !== "string" ||
+      !result.token.trim()
+    ) {
+      throw new Error("WAPT did not return a verified token.");
+    }
+    return { state: "verified", how: result.how, token: result.token };
+  } catch (error) {
+    // Only a missing challenge file enters this UI state. An API 404 may mean an unknown site.
+    if (error instanceof RefusedError) {
+      if (error.reason === "file_missing") return { state: "local-override" };
+      if (error.reason === "verification_timeout") return { state: "timeout" };
+    }
+    throw error;
+  }
+}
 
 export const getSettings = () => request<Settings>("/api/settings");
 export const saveSettings = (changes: Partial<Pick<Settings, "usual_scan" | "requests_per_second">>) =>

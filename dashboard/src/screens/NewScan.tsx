@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { draft, start } from "../actions";
-import { addSite, checkSite, connection, getProof, RefusedError, removeSite } from "../api";
+import { addSite, checkSite, connection, getProof, RefusedError, removeSite, type Verification } from "../api";
 import { Copy, Notice } from "../parts/basics";
 import { EyeView } from "../parts/EyeView";
 import { KindChoice } from "../parts/KindChoice";
@@ -9,7 +9,11 @@ import { noFindings } from "../text";
 import type { KindId, Proof, Site } from "../types";
 
 /** What the space under the address box says, if anything. */
-type Answer = { kind: "proof"; proof: Proof } | { kind: "no"; title: string; text: string } | { kind: "yes"; text: string };
+type Verified = Extract<Verification, { state: "verified" }>;
+type Answer =
+  | { kind: "proof"; proof: Proof }
+  | { kind: "no"; title: string; text: string }
+  | { kind: "verified"; host: string; result: Verified };
 
 const NEXT_STEPS: Record<string, string> = {
   busy: "The scan can't start yet",
@@ -141,8 +145,8 @@ export function NewScan({ page }: { page: Extract<Page, { screen: "new" }> }) {
                   <Prove
                     key={answer.proof.host}
                     proof={answer.proof}
-                    proven={() => {
-                      setAnswer({ kind: "yes", text: `WAPT found the token, so ${answer.proof.host} is proven. You can scan it now.` });
+                    proven={(result) => {
+                      setAnswer({ kind: "verified", host: answer.proof.host, result });
                       void router.refresh();
                       button.current?.focus();
                     }}
@@ -158,9 +162,12 @@ export function NewScan({ page }: { page: Extract<Page, { screen: "new" }> }) {
                     <p>{answer.text}</p>
                   </Notice>
                 )}
-                {answer?.kind === "yes" && (
-                  <Notice title="It's yours">
-                    <p>{answer.text}</p>
+                {answer?.kind === "verified" && (
+                  <Notice title="Verified">
+                    <p data-verification={answer.result.state}>
+                      WAPT verified {answer.host} through {answer.result.how === "dns" ? "DNS" : "the file on your site"}.
+                    </p>
+                    <Copy text={answer.result.token} label="the verified token" />
                   </Notice>
                 )}
               </div>
@@ -199,19 +206,35 @@ function Sites({ title, sites, choose }: { title: string; sites: Site[]; choose:
 }
 
 /** The two ways to prove a site is yours, with everything ready to copy. */
-function Prove({ proof, proven, removed }: { proof: Proof; proven: () => void; removed: () => void }) {
-  const [state, setState] = useState<"idle" | "checking">("idle");
+function Prove({ proof, proven, removed }: { proof: Proof; proven: (result: Verified) => void; removed: () => void }) {
+  const [state, setState] = useState<"idle" | "checking" | "removing" | "local-override" | "timeout">("idle");
   const [problem, setProblem] = useState<string | null>(null);
-  const run = async (action: () => Promise<unknown>, done: () => void) => {
-    setState("checking");
+  const active = useRef(true);
+  useEffect(() => {
+    active.current = true;
+    return () => { active.current = false; };
+  }, []);
+
+  const busy = state === "checking" || state === "removing";
+  const run = async (action: "checking" | "removing") => {
+    if (busy) return;
+    setState(action);
     setProblem(null);
     try {
-      await action();
-      done();
+      if (action === "removing") {
+        await removeSite(proof.host);
+        if (active.current) removed();
+        return;
+      }
+      const result = await checkSite(proof.host);
+      if (!active.current) return;
+      if (result.state === "verified") proven(result);
+      else setState(result.state);
     } catch (error) {
+      if (!active.current) return;
+      setState("idle");
       setProblem((error as Error).message);
     }
-    setState("idle");
   };
   return (
     <section className="notice" aria-labelledby="prove">
@@ -253,13 +276,23 @@ function Prove({ proof, proven, removed }: { proof: Proof; proven: () => void; r
         </li>
       </ol>
       <p className="choices">
-        <button type="button" className="go" disabled={state === "checking"} onClick={() => void run(() => checkSite(proof.host), proven)}>
+        <button type="button" className="go" disabled={busy} onClick={() => void run("checking")}>
           {state === "checking" ? "Looking for it" : "Check again"}
         </button>
-        <button type="button" className="quiet" disabled={state === "checking"} onClick={() => void run(() => removeSite(proof.host), removed)}>
+        <button type="button" className="quiet" disabled={busy} onClick={() => void run("removing")}>
           Remove this site
         </button>
       </p>
+      {state === "local-override" && (
+        <p role="status" data-verification={state}>
+          <strong>Local Override</strong> · The file returned 404. Verification is pending. Check again once the file is online.
+        </p>
+      )}
+      {state === "timeout" && (
+        <p role="status" data-verification={state}>
+          The ownership check timed out. Check again when the connection improves.
+        </p>
+      )}
       {problem && (
         <p className="reason" role="alert">
           {problem}

@@ -94,14 +94,7 @@ Type the address your app runs at, such as `http://localhost:3000`, and press **
 
 They only differ in how much they look at. None of them attacks anything. If `scope.toml` sets lower limits, those win.
 
-### A site of yours that's online
 
-Type its address on the **New scan** page. WAPT shows two ways to prove the site is yours, a small file or a DNS record,
-with a copy button for each. Put one of them in place and press **Check again**. WAPT won't scan the site until it finds
-that proof, and it looks again before every scan.
-
-The same thing in a terminal: add the site to `scope.toml`, run `wapt token myapp.example.com`, follow the steps, then
-run `wapt scan https://myapp.example.com/`.
 
 ### Every command
 
@@ -114,7 +107,7 @@ run `wapt scan https://myapp.example.com/`.
 | `wapt compare` | Show what changed since the scan before: fixed, still there, new, and not checked this time |
 | `wapt history` | List past scans |
 | `wapt scope` | Show which sites can be scanned |
-| `wapt token myapp.example.com` | Show how to prove a site is yours |
+
 | `wapt rules` | List every rule |
 | `wapt benchmark` | Measure what WAPT catches and misses in its own sample apps |
 | `wapt self-scan` | Scan WAPT's own dashboard |
@@ -129,8 +122,8 @@ These rules live in the engine, so the dashboard and API can't get around them. 
 
 - **Scope.** WAPT only contacts hosts listed in `scope.toml`, which ships with only `localhost`. It doesn't follow
   links or redirects anywhere else. A site added from the dashboard is saved as "not proven yet".
-- **Proof of ownership.** A site that isn't on your computer needs a token that only its owner could publish. No token,
-  no scan.
+- **Proof of ownership.** A site that isn't on your computer should publish a token that only its owner could. WAPT looks
++  for one first and refuses without it, but `WAPT_ALLOW_ANY_HOST=1` scans anyway and marks the site unproven.
 - **No address tricks.** WAPT looks a site's address up once, checks it, and connects to exactly that address. A public
   name can't be used to reach a private network.
 - **Gentle.** Read-only requests, 5 a second and 200 in total for a standard scan, with fixed maximums. The user agent honestly

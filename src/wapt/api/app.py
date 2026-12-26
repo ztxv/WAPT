@@ -32,8 +32,8 @@ from wapt.kinds import DEFAULT_KIND, KINDS, describe, limits_for
 from wapt.pages import render_plain
 from wapt.preferences import FASTEST, SLOWEST, Preferences, load_preferences, save_preferences
 from wapt.report import file_name, render_report, site_of
-from wapt.scope import add_site, load_scope, remove_site
-from wapt.urls import guess_url, is_local_host, normalise_host
+from wapt.scope import Site, add_site, load_scope, remove_site
+from wapt.urls import guess_url, normalise_host
 
 ADDRESS = "127.0.0.1"  # this computer only; there is deliberately no option to change it
 DEFAULT_PORT = 8787
@@ -82,6 +82,8 @@ def _refusal(error: WaptError) -> tuple[int, str]:
         return 409, "busy"
     if isinstance(error, NotInScopeError):
         return 403, "not_in_scope"
+    if isinstance(error, ownership.ProofPending):
+        return 403, error.reason
     if isinstance(error, OwnershipError):
         return 403, "not_proven"
     return (403, "not_allowed") if isinstance(error, ScopeError) else (400, "other")
@@ -103,26 +105,12 @@ def create_app(settings: Settings, port: int = DEFAULT_PORT, web_dir: Path = WEB
         status, reason = _refusal(error)
         return JSONResponse({"detail": str(error), "reason": reason}, status)
 
-    def site_entry(site) -> dict:
-        local = is_local_host(site.host)
-        proof = ownership.load_proofs(settings.token_file).get(site.host)
-        return {"host": site.host, "name": site.name, "url": site.url, "local": local, "proven": local or proof is not None}
-
-    def proof_of(host: str) -> dict:
-        """Where the owner has to put the token. Makes the token if there isn't one yet."""
-        token = ownership.create_token(host, settings.token_file)
-        site = next(site for site in load_scope(settings.scope_file).sites if site.host == host)
-        return {
-            **site_entry(site),
-            "file": {"address": ownership.file_url(host), "path": ownership.WELL_KNOWN_PATH, "text": ownership.proof_text(token)},
-            "dns": {"type": "TXT", "name": f"{ownership.DNS_LABEL}.{host}", "value": ownership.proof_text(token)},
-        }
-
-    def listed(host: str) -> str:
+    def listed(host: str) -> Site:
         host = normalise_host(host)
-        if not load_scope(settings.scope_file).allows(host):
+        site = next((site for site in load_scope(settings.scope_file).sites if site.host == host), None)
+        if site is None:
             raise HTTPException(404, f"{host} isn't in the scope file.")
-        return host
+        return site
 
     @app.get("/api/session")
     def session() -> dict:
@@ -164,26 +152,26 @@ def create_app(settings: Settings, port: int = DEFAULT_PORT, web_dir: Path = WEB
     @app.get("/api/scope")
     def scope() -> dict:
         loaded = load_scope(settings.scope_file)
-        return {"file": str(loaded.path.resolve()), "sites": [site_entry(site) for site in loaded.sites]}
+        proofs = ownership.load_proofs(settings.token_file)
+        return {"file": str(loaded.path.resolve()), "sites": [ownership.site_entry(site, proofs) for site in loaded.sites]}
 
     @app.post("/api/sites", status_code=201)
     def add(body: SiteRequest) -> dict:
         """List a site that isn't proven yet, and say how to prove it. Nothing is sent to the site."""
         with writing:
-            return proof_of(add_site(settings.scope_file, guess_url(body.address)).host)
+            site = add_site(settings.scope_file, guess_url(body.address))
+            return ownership.challenge(site, settings.token_file)
 
     @app.get("/api/sites/{host}/proof")
     def proof(host: str) -> dict:
-        host = listed(host)
         with writing:
-            return proof_of(host)
+            return ownership.challenge(listed(host), settings.token_file)
 
     @app.post("/api/sites/{host}/check")
     def check_site(host: str) -> dict:
         """Look for the token now. It's the same look the engine takes before every scan."""
-        host = listed(host)
-        how = jobs.look_for_token(host)
-        return {"proven": True, "how": how}
+        proof = jobs.look_for_token(listed(host).host)
+        return {"proven": True, "how": proof.how, "token": proof.token}
 
     @app.delete("/api/sites/{host}")
     def forget_site(host: str) -> dict:

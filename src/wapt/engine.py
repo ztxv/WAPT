@@ -92,8 +92,6 @@ def run_scan(
         local_ca_file=local_ca_file,
         **(client_options or {}),
     )
-    client.check_allowed(target)
-
     checks = checks_for(kind)
     total = len(checks) + 2
     started = datetime.now(UTC)
@@ -153,15 +151,13 @@ def run_scan(
     return FinishedScan(result, folder)
 
 
-def check_ownership(host: str, settings: Settings, *, client_options: dict | None = None) -> str:
-    """Look for a listed site's token right now. Returns how it was found, or raises and says what to do."""
+def check_ownership(host: str, settings: Settings, *, client_options: dict | None = None) -> ownership.VerifiedToken:
+    """Return only proof observed during this check, never a saved display record."""
     scope = load_scope(settings.scope_file)
     site = next((site for site in scope.sites if site.host == host), None)
     target = parse_url(site.url if site and site.url else f"https://{f'[{host}]' if ':' in host else host}/")
     client = SafeClient(scope, target, token_file=settings.token_file, **(client_options or {}))
-    client.check_allowed(target)
-    client.prove_ownership(target)
-    return ownership.load_proofs(settings.token_file).get(host, {}).get("how", "file")
+    return ownership.check_site(client)
 
 
 def _run_check(check: Check, context: Context) -> Outcome:
