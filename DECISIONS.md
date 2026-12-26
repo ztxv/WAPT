@@ -485,3 +485,20 @@ No step was skipped. These parts have limits you should know about:
   open tables are Info, because many tables are meant to be public.
 - **WAPT never tries to add, change or delete a row**, so it can't say if strangers could.
 - **Tested against stand-ins that follow the two companies' documentation**, not against a real Supabase or Firebase project.
+
+## Round 4: open ports
+
+- **The check is off until somebody turns it on.** A DNS record proves that a domain is yours, not the machine behind it.
+- **Servers that a company runs for many sites are skipped**: Vercel, Netlify, Cloudflare and the like, and the well-known shared hosts.
+  Their open ports aren't the owner's to fix, and trying them isn't the owner's to allow. If WAPT can't look the host up at all, it
+  skips the check too. If it looked and couldn't tell, it goes ahead and says so.
+- **This computer is skipped**, because its other ports belong to its owner's other programs and aren't open to the internet.
+- **A port's number never decides the severity.** A database counts only if it answers in its own language. It's Critical if it let WAPT
+  in without a password, and Medium if it asked for a login. A port that says nothing is Info and marked "Needs a look".
+- **WAPT never tries a password.** `ports.py` holds every greeting it may send, and `authorization.py` refuses anything else.
+- **If ten or more ports and over a quarter of those tried are open, none are judged**, because that's a firewall answering for all of them.
+- **If the site stops answering during the check, nothing is judged**, because closed ports would then prove nothing.
+- **The 1,000 ports are WAPT's own list**, not Nmap's: the 100 that web apps and their tools use, then the ranges around them. Nmap's
+  list has its own license, and it leaves out ports such as Redis, MongoDB and Docker.
+- **Opening a port is five times faster than a page request**, so a deep scan's ports take about 40 seconds at the normal speed.
+- **Tested against stand-ins that speak like the real services**, not against real ones.

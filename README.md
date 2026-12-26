@@ -24,6 +24,7 @@ Sample reports are in [`examples/`](examples). Download that folder and open `in
 | Front-end secrets | Secret keys in JavaScript, told apart from keys that are meant to be public |
 | CORS | APIs that let any website read a logged-in visitor's data |
 | Open database (off until you turn it on in Settings) | Supabase and Firebase tables that anyone can read. WAPT asks for names and counts, and never for what's in a table |
+| Open ports (off until you turn it on in Settings) | Databases and remote logins that your server leaves open to the internet, told apart from ports that are fine. Only for a server of your own, not one that a company such as Vercel shares between sites |
 | Source code | Routes with no visible login or input check; logins with no limit on attempts, unsafe cookies or telling answer times; CORS open to every website with logins; Supabase tables without row-level security; outdated packages |
 
 Each finding has a severity, a confidence level, where it was found, the evidence, why it matters, how to fix it, and an
@@ -95,6 +96,8 @@ Each problem has a **Copy prompt** button that puts everything a coding assistan
 | **Light** | The first page only: headers, cookies and HTTPS | 1 page, 20 requests |
 | **Standard** | Every check that's on in Settings | 10 pages, 200 requests |
 | **Deep** | The same, with a longer list of files that shouldn't be public | 25 pages, 500 requests |
+
+If you turn on **Open ports** in Settings, light tries 20 ports, standard 100 and deep 1,000.
 
 They only differ in how much they look at. None of them attacks anything. If `scope.toml` sets lower limits, those win.
 
@@ -215,6 +218,14 @@ These numbers are measured, not claimed. WAPT's repository holds five small samp
 | HEADERS-007 | No referrer policy is set | 1 | 0 | 0 |
 | HEADERS-008 | Full page addresses are shared with other sites | 1 | 0 | 0 |
 | HTTPS-001 | The site also works without encryption | 1 | 0 | 0 |
+| PORTS-001 | A database on your server is open without a password | not measured | not measured | 0 |
+| PORTS-002 | Anyone can take control of your server | not measured | not measured | 0 |
+| PORTS-003 | Your database can be reached from the internet | not measured | not measured | 0 |
+| PORTS-004 | Remote control of your server is open to everyone | not measured | not measured | 0 |
+| PORTS-005 | SSH or FTP login is open to everyone | not measured | not measured | 0 |
+| PORTS-006 | Other services on your server answer from the internet | not measured | not measured | 0 |
+| PORTS-007 | Open ports that WAPT doesn't recognise | not measured | not measured | 0 |
+| PORTS-008 | The ports for web pages are open | not measured | not measured | 0 |
 | SECRETS-001 | Secret key in code that anyone can read | 2 | 0 | 0 |
 | SECRETS-002 | Test-mode secret key in public code | not measured | not measured | 0 |
 | SECRETS-003 | Google API key may need restrictions | not measured | not measured | 0 |

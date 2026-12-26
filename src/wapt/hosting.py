@@ -67,6 +67,13 @@ _RENTED = {
     "ovh.net": "OVH", "contaboserver.net": "Contabo", "cloudapp.azure.com": "Azure", "hstgr.cloud": "Hostinger",
 }  # fmt: skip
 
+# The same, for companies that put many customers on one server.
+_SHARES = {
+    "bluehost.com": "Bluehost", "hostgator.com": "HostGator", "secureserver.net": "GoDaddy", "dreamhost.com": "DreamHost", "sgvps.net": "SiteGround",
+    "siteground.eu": "SiteGround", "web-hosting.com": "Namecheap", "main-hosting.eu": "Hostinger", "hosting.ovh.net": "OVH", "kasserver.com": "All-Inkl",
+    "kundenserver.de": "IONOS", "perfora.net": "IONOS", "infomaniak.ch": "Infomaniak", "one.com": "one.com", "a2hosting.com": "A2 Hosting",
+}  # fmt: skip
+
 
 def _ending(name: str, endings: dict[str, str]) -> tuple[str, str] | None:
     name = name.lower().rstrip(".")
@@ -100,6 +107,8 @@ def find_host(host: str, answer: Response, addresses: list[str], cnames: list[st
     if company:
         return Host(company, True, f"The address is one of {company}'s.", True)
     for name in server_names:
+        if match := _ending(name, _SHARES):
+            return Host(match[1], False, f"The server's own name in DNS is {name.rstrip('.')}.", True)
         if match := _ending(name, _RENTED):
             return Host(match[1], False, f"The server's own name in DNS is {name.rstrip('.')}.", False)
     return None

@@ -1,0 +1,124 @@
+# Open ports on the site's server. This check is off until somebody turns it on.
+# A port's number never decides how serious it is. Only what answered on it does.
+
+[[rule]]
+id = "PORTS-001"
+check = "ports"
+title = "A database on your server is open without a password"
+severity = "critical"
+confidence = "high"
+trigger = "Redis, Memcached, MongoDB, PostgreSQL, Elasticsearch or CouchDB answers on an open port and does what WAPT asks without a login."
+what = "WAPT connected to this database from the internet and it answered without asking for a password. WAPT only said hello. It didn't read any data."
+why = "Anybody can read, change or delete what's in it. Automated scanners find databases like this within hours. It's only a false alarm if your firewall lets this computer in and nobody else."
+fix = """
+Close the port to the internet today, then add a password.
+1. In your firewall or your host's network settings, block this port for everybody except the servers that need it.
+2. Make the database listen on 127.0.0.1 or a private address only. In Docker, publish the port as 127.0.0.1:6379:6379, not 6379:6379.
+3. Turn on a password or login.
+4. Treat what was in the database as leaked, and check that nothing was changed."""
+references = ["OWASP A02:2025", "CWE-306"]
+
+[[rule]]
+id = "PORTS-002"
+check = "ports"
+title = "Anyone can take control of your server"
+severity = "critical"
+confidence = "high"
+trigger = "Docker's control port or VNC screen sharing answers on an open port and lets WAPT in without a login."
+what = "A service that controls the whole server answers from the internet without asking for a password."
+why = "Whoever connects can run programs on the server and read everything on it. It's only a false alarm if your firewall lets this computer in and nobody else."
+fix = """
+Close this port to the internet right now.
+1. Block the port in your firewall or your host's network settings.
+2. For Docker, remove the tcp://0.0.0.0:2375 address from its settings and use SSH to control it from elsewhere.
+3. For VNC, set a password and only allow it through a VPN or an SSH tunnel.
+4. Check the server for programs you don't know. If you find any, build a new one."""
+references = ["OWASP A02:2025", "CWE-306"]
+
+[[rule]]
+id = "PORTS-003"
+check = "ports"
+title = "Your database can be reached from the internet"
+severity = "medium"
+confidence = "high"
+trigger = "A database answers on an open port and asks for a login, or turns the visitor away without one."
+what = "A database answers anybody who connects, and asks for a login."
+why = "Attackers can guess passwords all day, and one weak password or one bug in the database is enough. It's fine if your app runs somewhere else and has to connect this way, and the database has a strong password and is up to date."
+fix = """
+Only let your own servers reach the database.
+1. In your firewall or your host's network settings, allow this port only from the addresses that need it.
+2. If the app and the database are on the same server, make the database listen on 127.0.0.1 only.
+3. If it has to stay open, use a long random password, encryption and the newest version."""
+references = ["OWASP A02:2025", "CWE-200"]
+
+[[rule]]
+id = "PORTS-004"
+check = "ports"
+title = "Remote control of your server is open to everyone"
+severity = "medium"
+confidence = "high"
+trigger = "Windows Remote Desktop, VNC or Telnet answers on an open port and asks for a login."
+what = "A way to control the server's screen or command line answers anybody who connects, and asks for a login."
+why = "These are among the first things attackers try, with passwords from other leaks. Telnet also sends the password without encryption. It's fine for a short time if you need it and the password is strong."
+fix = """
+Only let yourself reach it.
+1. Allow this port only from your own address, or put it behind a VPN.
+2. Replace Telnet with SSH.
+3. Turn on two-step login for Remote Desktop, and lock accounts after a few wrong passwords."""
+references = ["OWASP A02:2025", "CWE-200"]
+
+[[rule]]
+id = "PORTS-005"
+check = "ports"
+title = "SSH or FTP login is open to everyone"
+severity = "low"
+confidence = "high"
+trigger = "SSH or FTP answers on an open port."
+what = "Anybody can reach this login. That's normal for SSH, because it's how you manage a server."
+why = "Bots try passwords on it all the time. It's fine if SSH only accepts keys. FTP is worse, because it often sends passwords without encryption."
+fix = """
+Make guessing passwords useless.
+1. Let SSH accept keys only: set PasswordAuthentication no, and restart it. Make sure your key works first.
+2. If you can, only allow the port from your own address.
+3. Replace FTP with SFTP, which comes with SSH, and close the FTP port."""
+references = ["OWASP A02:2025", "CWE-200"]
+
+[[rule]]
+id = "PORTS-006"
+check = "ports"
+title = "Other services on your server answer from the internet"
+severity = "info"
+confidence = "high"
+trigger = "An open port answers like a web server, an email server or another service that isn't a database or a remote login."
+what = "WAPT recognised what is on these ports. None of them is a problem by itself."
+why = "A forgotten test version or admin page often runs on a port like these. It's fine if you meant to publish each one."
+fix = """
+Check that you know every service on this list.
+Close the port of anything that only you or your other servers need."""
+references = ["OWASP A02:2025"]
+
+[[rule]]
+id = "PORTS-007"
+check = "ports"
+title = "Open ports that WAPT doesn't recognise"
+severity = "info"
+confidence = "low"
+trigger = "A port accepts connections, but nothing on it answered in a way that WAPT knows."
+what = "Something accepts connections here, but it didn't say what it is. The usual use of a port is only a hint."
+why = "It could be a service you forgot. It's often harmless: a firewall that answers for a closed port, or a service that only talks to its own program."
+fix = """
+Find out what uses each port.
+On the server, run sudo ss -tlnp to see which program listens on it. Close the port if nobody outside needs it."""
+references = ["OWASP A02:2025"]
+
+[[rule]]
+id = "PORTS-008"
+check = "ports"
+title = "The ports for web pages are open"
+severity = "info"
+confidence = "high"
+trigger = "Port 80 or 443, or the port the site itself runs on, accepts connections."
+what = "This is how visitors reach your site."
+why = "There's nothing wrong with this. It's here so the list of open ports is complete."
+fix = "Nothing to fix. Leave these ports open."
+references = ["OWASP A02:2025"]

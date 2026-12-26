@@ -133,6 +133,46 @@
       "missed": 0,
       "false_alarms": 0
     },
+    "PORTS-001": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "PORTS-002": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "PORTS-003": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "PORTS-004": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "PORTS-005": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "PORTS-006": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "PORTS-007": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
+    "PORTS-008": {
+      "caught": 0,
+      "missed": 0,
+      "false_alarms": 0
+    },
     "SECRETS-001": {
       "caught": 2,
       "missed": 0,

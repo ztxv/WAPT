@@ -70,7 +70,7 @@ export function SettingsScreen({ page }: { page: Extract<Page, { screen: "settin
       </section>
       <section>
         <h2>What to check</h2>
-        <p className="soft">For every scan. A light scan only does headers, cookies and HTTPS.</p>
+        <p className="soft">For every scan. A light scan only does headers, cookies, HTTPS and open ports.</p>
         <ul className="switches">
           {settings.checks.map(({ id, title, text }) => (
             <li key={id}>

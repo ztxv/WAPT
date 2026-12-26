@@ -11,8 +11,9 @@ For each request, in this order:
   5. the request must fit in the scan's allowance, and waits its turn under the rate limit
   6. the connection goes to an address checked once per scan, so DNS can't switch it later
 
-The one exception to 1 to 3 is ask_database: the check for open databases, which is off until somebody turns it on, may ask
-the Supabase or Firebase project in the site's own code a few fixed questions. databases.py lists them.
+There are two exceptions, for two checks that are off until somebody turns them on. Both need the site itself to be allowed and
+verified first. open_ports and greet_port try other ports of the site's own server; ports.py lists them, and what may be said.
+ask_database may ask the Supabase or Firebase project in the site's own code a few fixed questions, listed in databases.py.
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ import ssl
 import time
 import zlib
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -39,6 +41,8 @@ from wapt.urls import Url
 log = logging.getLogger("wapt.client")
 
 USER_AGENT = f"WAPT/{__version__} (web app security scanner; run by the site's owner)"
+PORT_SECONDS = 2  # how long a port gets to answer
+PORTS_PER_REQUEST = 5  # opening a port is much less work for a server than a page, so it goes this much faster
 MAX_REDIRECTS = 5
 MAX_BODY = 5_000_000
 _REDIRECT_STATUSES = frozenset({301, 302, 303, 307, 308})
@@ -196,6 +200,44 @@ class SafeClient:
             if len(history) > MAX_REDIRECTS:
                 raise FetchError("redirects", f"{history[0].url.display} redirects too many times.")
             url = url.join(location)
+
+    def open_ports(self, ports: tuple[int, ...]) -> set[int]:
+        """Which of these ports accept a connection. Nothing is sent, and each connection is closed at once."""
+        self._policy.port(ports).require()
+        address = self._pinned_addresses(self.target)[0]
+
+        def is_open(port: int) -> bool:
+            try:
+                self._connect(address, port, PORT_SECONDS).close()
+            except OSError:
+                return False
+            return True
+
+        pause = 1 / (self.limits.requests_per_second * PORTS_PER_REQUEST)
+        with ThreadPoolExecutor(50) as pool:
+            answers = {}
+            for port in ports:
+                answers[port] = pool.submit(is_open, port)
+                self._sleep(pause)
+            return {port for port, answer in answers.items() if answer.result()}
+
+    def greet_port(self, port: int, message: bytes) -> bytes:
+        """Say one greeting to a port and return the first few thousand bytes of the answer. An empty greeting only listens."""
+        self._policy.port((port,), message).require()
+        address = self._pinned_addresses(self.target)[0]
+        log.info("port %s on %s", port, self.target.host)
+        reply, deadline = b"", self._clock() + 3 * PORT_SECONDS
+        try:
+            with self._connect(address, port, PORT_SECONDS) as sock:
+                sock.settimeout(PORT_SECONDS)
+                if message:
+                    sock.sendall(message)
+                while len(reply) < 4096 and self._clock() < deadline and (chunk := sock.recv(4096)):
+                    reply += chunk
+                    sock.settimeout(0.5)  # it has started to talk, so the rest comes quickly
+        except OSError:
+            pass  # silence is an answer too
+        return reply
 
     def ask_database(self, url: Url, *, method: str = "GET", headers: dict[str, str] | None = None) -> Response:
         """Ask the site's database one of the questions in databases.py. Redirects aren't followed."""

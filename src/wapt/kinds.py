@@ -22,6 +22,7 @@ class Kind:
     checks: tuple[str, ...] | None = None  # None means every check
     more_files: bool = False  # try the longer list of files that shouldn't be public
 
+
 KINDS = {
     kind.id: kind
     for kind in (
@@ -32,7 +33,7 @@ KINDS = {
             "Checks the first page for security headers, cookies, and HTTPS.",
             max_pages=1,
             max_requests=20,
-            checks=("headers", "cookies", "https"),
+            checks=("headers", "cookies", "https", "ports"),
         ),
         Kind("standard", "Standard", "The everyday scan.", "Every check that's on in Settings.", max_pages=10, max_requests=200),
         Kind(

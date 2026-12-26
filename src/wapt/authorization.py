@@ -6,8 +6,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from wapt import ownership
-from wapt.databases import require_harmless
+from wapt import databases, ownership, ports
 from wapt.errors import ScopeError, WaptError
 from wapt.scope import Scope, load_scope
 from wapt.skip import require_not_skipped
@@ -110,15 +109,25 @@ class ScanPolicy:
         except WaptError as error:
             return Decision(error)
 
+    def port(self, numbers: tuple[int, ...], message: bytes = ports.LISTEN) -> Decision[None]:
+        """Authorize opening ports on the site's own server, and saying one of the greetings in ports.py. Never on this computer."""
+        try:
+            self._scope.require(self._site)
+            self._verifier.prove(self._site)
+            ports.require_harmless(self._site, numbers, message)
+        except WaptError as error:
+            return Decision(error)
+        return Decision(None)
+
     def database(self, url: Url, method: str, headers: dict[str, str], max_bytes: int) -> Decision[ApprovedRequest]:
-        """Authorize one question to the database behind the site. It's the only request that may leave the scope file.
+        """Authorize one question to the database behind the site. It's the only thing that may go to a host outside the scope file.
 
         The site itself still has to be allowed and verified, and only the questions listed in databases.py may be asked.
         """
         try:
             self._scope.require(self._site)
             self._verifier.prove(self._site)
-            require_harmless(self._site, url, method, headers)
+            databases.require_harmless(self._site, url, method, headers)
             addresses = tuple(self._reserve(url))
             return Decision(ApprovedRequest(url, method, tuple(headers.items()), max_bytes, addresses))
         except WaptError as error:

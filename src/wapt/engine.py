@@ -135,7 +135,7 @@ def run_scan(
         }
         progress(1, total, "Looking up who hosts the site")
         info = _site_info(client, site, preferences, lookups)
-        context = Context(client, site, rules, http_port, depth.more_files)
+        context = Context(client, site, rules, http_port, depth.more_files, depth.id, info.host if info else None, info is not None)
         for number, check in enumerate(checks, start=2):
             progress(number, total, f"Checking: {check.title}")
             on_check(check.id, None)
