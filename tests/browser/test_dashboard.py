@@ -201,7 +201,8 @@ def test_checks_and_skipped_pages_can_be_chosen(site, open_page):
     expect(page.get_by_role("switch", name="Use outside lookups")).not_to_be_checked()
     page.get_by_role("button", name="Stop skipping /admin").click()
     expect(page.locator(".skipped")).to_have_count(0)
-    page.get_by_role("switch", name="Cookies").click()
+    with page.expect_response(lambda reply: reply.request.method == "PUT"):  # reloading sooner would cut the saving short
+        page.get_by_role("switch", name="Cookies").click()
     page.reload()
     expect(page.get_by_role("switch", name="Cookies")).to_be_checked()
 

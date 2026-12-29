@@ -114,8 +114,11 @@ def test_a_key_the_database_refuses_and_a_database_that_is_down_are_never_a_pass
     result, _ = look_at_supabase(tmp_path, {"users": (3, {"email": 3})}, 'c.from("users")', key="another")
     said = check(result, "database")
     assert said["status"] == "nothing_to_check" and "doesn't accept the public key" in " ".join(said["gaps"])
-    with serve(page(f'createClient("http://localhost:1","{PUBLISHABLE}");c.from("users")')) as site:
-        assert check(look(tmp_path, site.url), "database")["status"] == "could_not_check"
+    with serve({}) as gone:
+        pass  # it has stopped, so nothing answers on its port any more
+    with serve(page(f'createClient("{gone.url}","{PUBLISHABLE}");c.from("users")')) as site:
+        said = check(look(tmp_path, site.url), "database")
+        assert said["status"] == "could_not_check" and gone.url in " ".join(said["problems"])
 
 
 def test_a_site_without_a_database_and_a_local_site_with_a_hosted_one(tmp_path):
