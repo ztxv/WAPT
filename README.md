@@ -1,44 +1,60 @@
+<div align="center">
+
+<img src="docs/images/logo.svg" width="84" height="84" alt="WAPT logo: an eye with a colored iris">
+
 # WAPT
 
-WAPT checks web apps you own for common security mistakes, shows the evidence, and explains each fix in plain
-English. It's aimed at apps built quickly with AI tools, where things like a public `.env` file or a secret key in
-the front-end code are easy to miss.
+**Find the holes before somebody else does.**
 
-It's defensive only: it reads public pages, slowly, and never exploits anything. There's no AI inside. Every check is
-a fixed rule, so the same app always gets the same report.
+A security scanner for web apps you own. It runs on your computer, shows the evidence for every problem, and explains each fix in plain English. Made for apps built fast with AI tools, where a public `.env` file or a secret key in the front-end code is easy to miss.
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/images/dashboard-light.png">
-  <img src="docs/images/dashboard.png" alt="The dashboard after scanning the insecure demo app: 18 problems, listed from worst to least, with the fix for the first one open">
-</picture>
+[![Tests](https://github.com/ztxv/WAPT/actions/workflows/tests.yml/badge.svg)](https://github.com/ztxv/WAPT/actions/workflows/tests.yml)
+![Version 1.1.1](https://img.shields.io/badge/version-1.1.1-f4525c)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-local%20API-009688?logo=fastapi&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-dashboard-3178C6?logo=typescript&logoColor=white)
+![Read-only](https://img.shields.io/badge/scans-read--only-549ceb)
+![Telemetry: none](https://img.shields.io/badge/telemetry-none-f0c648)
 
-Sample reports are in [`examples/`](examples). Download that folder and open `index.html` in a browser.
+[Quick start](#quick-start) &nbsp;·&nbsp; [What it checks](#what-it-checks) &nbsp;·&nbsp; [Using it](#using-it) &nbsp;·&nbsp; [Safety](#how-it-stays-safe) &nbsp;·&nbsp; [Accuracy](#how-accurate-is-it) &nbsp;·&nbsp; [Limits](#what-it-cant-detect)
 
-## What it checks
+</div>
 
-| Area | Examples |
-|---|---|
-| Security headers | Missing Content Security Policy, HSTS, or protection against being framed |
-| Exposed files | `.env`, `.git`, database backups, source maps |
-| Cookies and HTTPS | Login cookies without `Secure`, `HttpOnly` or `SameSite`; HTTP that doesn't redirect to HTTPS |
-| Front-end secrets | Secret keys in JavaScript, told apart from keys that are meant to be public |
-| CORS | APIs that let any website read a logged-in visitor's data |
-| Open database (off until you turn it on in Settings) | Supabase and Firebase tables that anyone can read. WAPT asks for names and counts, and never for what's in a table |
-| Open ports (off until you turn it on in Settings) | Databases and remote logins that your server leaves open to the internet, told apart from ports that are fine. Only for a server of your own, not one that a company such as Vercel shares between sites |
-| Source code | Routes with no visible login or input check; logins with no limit on attempts, unsafe cookies or telling answer times; CORS open to every website with logins; Supabase tables without row-level security; outdated packages |
+<p align="center">
+  <img src="docs/images/hero.png" width="860" alt="The WAPT dashboard in dark mode after a scan: an eye whose iris shows 18 problems by severity, next to a public .env file with the steps to fix it. The same scan in light mode on a phone.">
+</p>
 
-Each finding has a severity, a confidence level, where it was found, the evidence, why it matters, how to fix it, and an
-OWASP or CWE reference.
+<p align="center"><sub>WAPT scanning its own practice app. Every key, file and flaw in it is fake.</sub></p>
 
-A check only says "Passed" if it looked at something and missed nothing. Otherwise it says "Partly checked", "Nothing to
-check" or "Couldn't check", and why. None of those are passes.
+---
 
-Source code findings are all marked "Needs a look", because rules can't truly understand code.
+## About
 
-## Install it
+You ship something in a weekend with an AI assistant, it works, and you move on. Meanwhile the database backup is sitting
+in the public folder. WAPT looks at your app the way a stranger would, and tells you what they'd find.
 
-You need [Python](https://www.python.org/downloads/) 3.12 or newer and [Git](https://git-scm.com/downloads). You don't
-need Node. You only do this once.
+It's defensive only. It reads public pages, slowly, and never exploits anything. There's no AI inside: every check is a
+fixed rule, so the same app always gets the same report.
+
+> [!IMPORTANT]
+> Only scan sites you own. WAPT asks for proof before it scans anything that isn't on your own computer.
+
+## Features
+
+- 👁️ **One look tells you how bad it is.** The iris fills with your problems by severity, and the list starts with the worst.
+- 🧾 **Evidence, not guesses.** Every finding says where it is, what WAPT saw, why it matters, how sure it is, and which OWASP or
+  CWE entry it belongs to.
+- 🤖 **Copy prompt.** One click puts everything a coding assistant needs on your clipboard.
+- ✅ **Check again.** When the fix is live, WAPT looks at just that problem and says if it's gone.
+- 🔎 **Source code mode.** Points at routes with no login check, logins with no limit on attempts, and outdated packages.
+- 🧭 **About this site.** Who hosts it and what it's built with, with the reason behind every "probably".
+- 📄 **Reports that work anywhere.** Each scan is saved as one HTML file that opens without WAPT.
+- 🔒 **Private.** No account, no cloud, no tracking. Results stay on your computer.
+
+## Quick start
+
+You need [Python](https://www.python.org/downloads/) 3.12 or newer and [Git](https://git-scm.com/downloads). You don't need Node.
 
 ### Windows (PowerShell)
 
@@ -49,12 +65,6 @@ py -m pip install --user pipx
 py -m pipx install --editable ".[all]"
 py -m pipx ensurepath
 ```
-
-Close that window and open a new one. `wapt` now works in every new window, in any folder.
-
-[pipx](https://pipx.pypa.io/) gives WAPT its own space, so it can't get in the way of other Python programs. Keep the
-`WAPT` folder where it is, because the `wapt` command runs from it. To update later, run `git pull` in that folder. If
-WAPT then says a package is missing, run `py -m pipx reinstall wapt` too.
 
 ### Mac
 
@@ -68,17 +78,15 @@ pipx install --editable ".[all]"
 pipx ensurepath
 ```
 
-Then open a new window.
+### Then
 
-## Use it
-
-See it work first. This starts a deliberately insecure practice app on your computer, scans it, and opens the report:
+Close that window and open a new one. See it work on a deliberately insecure practice app first:
 
 ```
 wapt demo --open
 ```
 
-Then open the dashboard and scan your own app:
+Then open the dashboard and scan your own:
 
 ```
 wapt serve --open
@@ -86,24 +94,70 @@ wapt serve --open
 
 Type the address your app runs at, such as `http://localhost:3000`, and press **Start scan**.
 
-Each problem has a **Copy prompt** button that puts everything a coding assistant needs on your clipboard. When the fix is live,
-**Check again** looks at just that problem and says whether it's gone.
+Keep the `WAPT` folder where it is, because the `wapt` command runs from it. To update, run `git pull` in that folder. If WAPT
+then says a package is missing, run `pipx reinstall wapt` too (`py -m pipx reinstall wapt` on Windows).
+
+Want to look before installing? Sample reports are in [`examples/`](examples). Download that folder and open `index.html`.
+
+## What it checks
+
+| | Area | Examples |
+|:--:|---|---|
+| 🛡️ | **Security headers** | Missing Content Security Policy or HSTS, or no protection against being framed |
+| 📂 | **Exposed files** | `.env`, `.git`, database backups, source maps |
+| 🍪 | **Cookies** | Login cookies without `Secure`, `HttpOnly` or `SameSite` |
+| 🔐 | **HTTPS** | HTTP that doesn't redirect to HTTPS |
+| 🔑 | **Front-end secrets** | Secret keys in JavaScript, told apart from keys that are meant to be public |
+| 🌐 | **CORS** | APIs that let any website read a logged-in visitor's data |
+| 🗄️ | **Open database** (off at first) | Supabase and Firebase tables that anyone can read. WAPT asks for names and counts, never for what's in a table |
+| 🔌 | **Open ports** (off at first) | Databases and remote logins your server leaves open to the internet. Only for a server of your own, not one that a company such as Vercel shares between sites |
+| 💻 | **Source code** | Routes with no visible login or input check, unsafe login code, open CORS, Supabase tables without row-level security, outdated packages |
+
+A check only says "Passed" if it looked at something and missed nothing. Otherwise it says "Partly checked", "Nothing to
+check" or "Couldn't check", and why. None of those are passes. Source code findings are all marked "Needs a look", because
+rules can't truly understand code.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/new-scan.png" alt="The New scan page: a closed eye, an address field, and the choice between light, standard and deep"></td>
+    <td width="50%"><img src="docs/images/open-ports.png" alt="A Redis database open without a password on port 6379, with the evidence"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Pick how far to look</sub></td>
+    <td align="center"><sub>An open database, on a pretend server</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/settings.png" alt="The Settings page, with a switch for each check"></td>
+    <td><img src="docs/images/light.png" alt="A finished scan in light mode"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Choose what gets checked</sub></td>
+    <td align="center"><sub>Light mode</sub></td>
+  </tr>
+</table>
+
+## Using it
 
 ### Three kinds of scan
 
-| | Looks at | At most |
-|---|---|---|
-| **Light** | The first page only: headers, cookies and HTTPS | 1 page, 20 requests |
-| **Standard** | Every check that's on in Settings | 10 pages, 200 requests |
-| **Deep** | The same, with a longer list of files that shouldn't be public | 25 pages, 500 requests |
+| | Looks at | At most | Open ports, if on |
+|---|---|---|---|
+| **Light** | The first page only: headers, cookies and HTTPS | 1 page, 20 requests | 20 ports |
+| **Standard** | Every check that's on in Settings | 10 pages, 200 requests | 100 ports |
+| **Deep** | The same, with a longer list of files that shouldn't be public | 25 pages, 500 requests | 1,000 ports |
 
-If you turn on **Open ports** in Settings, light tries 20 ports, standard 100 and deep 1,000.
+They only differ in how much they look at. None of them attacks anything.
 
-They only differ in how much they look at. None of them attacks anything. If `scope.toml` sets lower limits, those win.
+### Scanning a site that's online
 
-In **Settings** you can turn each check on or off, and list pages WAPT must never open. `/admin` covers everything under it,
-on every site. A report always names the checks that were off and the pages that were skipped, so neither looks like a pass.
+Type its address on **New scan**. The first time, WAPT shows a DNS record that only the site's owner can add. Add it where your
+domain is managed, then press the button to check. You only do this once per site. You need a domain of your own: a free address
+such as `something.vercel.app` can't be proven this way.
 
+### Settings
+
+Turn each check on or off, and list pages WAPT must never open. `/admin` covers everything under it, on every site. A report
+always names the checks that were off and the pages that were skipped, so neither looks like a pass.
 
 ### Every command
 
@@ -114,23 +168,22 @@ on every site. A report always names the checks that were off and the pages that
 | `wapt scan http://localhost:3000` | Scan your own app while it runs. Add `--kind light` or `--kind deep` to change how far it looks |
 | `wapt source path/to/project` | Look through a project's source code |
 | `wapt compare` | Show what changed since the scan before: fixed, still there, new, and not checked this time |
-| `wapt history` | List past scans |
+| `wapt token myapp.example.com` | Make the DNS record that proves a site is yours |
 | `wapt scope` | Show which sites can be scanned |
-
+| `wapt history` | List past scans |
 | `wapt rules` | List every rule |
 | `wapt benchmark` | Measure what WAPT catches and misses in its own sample apps |
 | `wapt self-scan` | Scan WAPT's own dashboard |
 
-Scans are saved in the `scans` folder inside `WAPT`. Open `index.html` there to see every report, even when nothing is
-running. To keep a report somewhere else or send it to someone, use **Download report** on its page in the dashboard. That
-file works on its own. Times are your computer's, and reports also say which time zone that is.
+Scans are saved in the `scans` folder inside `WAPT`. Open `index.html` there to see every report, even when nothing is running.
+To send one to someone, use **Download report** in the dashboard.
 
 ## How it stays safe
 
 These rules live in the engine, so the dashboard and API can't get around them. Each one has tests.
 
-- **Scope.** WAPT only contacts hosts listed in `scope.toml`, which ships with only `localhost`. It doesn't follow
-  links or redirects anywhere else. A site added from the dashboard is saved as "not proven yet".
+- **Scope.** WAPT only contacts hosts listed in `scope.toml`, which starts with only `localhost`. It doesn't follow
+  links or redirects anywhere else. Your own list of sites is saved there too, so don't publish that file.
 - **Proof of ownership.** Before the first scan of a site that isn't on your computer, WAPT looks for a DNS record that only
   the site's owner can add, and refuses without it. Verified sites are saved in `.wapt/proofs.json`, so you only do this once.
   To take that back, delete the site's entry there.
@@ -166,7 +219,7 @@ flowchart LR
 
 | Folder | What's there |
 |---|---|
-| `src/wapt/` | The engine. `client.py` is the only engine file that opens connections |
+| `src/wapt/` | The engine. `client.py` is the only file that contacts the site you scan |
 | `src/wapt/checks/` | One file for each area above |
 | `src/wapt/source/` | Source code mode |
 | `src/wapt/benchmark/` | The sample apps with planted flaws, and what WAPT should find in each |
@@ -179,8 +232,6 @@ flowchart LR
 The engine works without the API or dashboard. Results are JSON in a
 [documented format](docs/results-format.md), and [`DECISIONS.md`](DECISIONS.md) explains the main choices.
 
-<img src="docs/images/phone.png" alt="One finding on a phone-sized screen" width="280">
-
 ## How accurate is it?
 
 These numbers are measured, not claimed. WAPT's repository holds five small sample apps: React with Express, Next.js with Supabase, FastAPI, and two that check passwords with their own code, in Express and Flask. Those two are only measured on their source code. Each app has a clean version, plus copies that each have one flaw planted in them. `wapt benchmark` runs WAPT on all of them, offline, and counts what it caught.
@@ -190,6 +241,9 @@ These numbers are measured, not claimed. WAPT's repository holds five small samp
 <!-- benchmark numbers: written by wapt benchmark --update -->
 **43 of 55 planted flaws caught, 12 missed (10 of those are kinds of flaw WAPT has no rule for).**
 1 false alarm on the 5 clean apps.
+
+<details>
+<summary>Every rule, and every flaw it missed</summary>
 
 | Rule | What it looks for | Caught | Missed | False alarms |
 | --- | --- | --- | --- | --- |
@@ -254,7 +308,12 @@ Flaws it missed completely:
 - Anyone logged in can open anyone's event by changing the number in the address (react-express, no rule for this)
 - Search text is pasted into an SQL command (react-express, no rule for this)
 - Event notes are shown as HTML without being cleaned (react-express, no rule for this)
+
+</details>
 <!-- end of benchmark numbers -->
+
+The database and port checks aren't in those numbers. They're tested against stand-ins, and the port check also against real Redis,
+PostgreSQL and MongoDB. They haven't been measured on servers out on the internet yet.
 
 If a change makes WAPT miss a flaw it used to catch, or raise a new false alarm, the tests on GitHub fail.
 
@@ -290,6 +349,8 @@ On a Mac, use `python3 -m venv .venv` and then `./.venv/bin/python` in place of 
 to skip those tests.
 
 After changing a check, run `wapt benchmark`. If the numbers got better, run `wapt benchmark --update` to save them.
+
+What changed in each version is in the [changelog](CHANGELOG.md).
 
 To change the dashboard, use Node 22 or newer:
 

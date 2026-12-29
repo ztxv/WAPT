@@ -1,6 +1,7 @@
-# Runs on pull requests and by hand only, to save a private repo's free minutes.
 name: Tests
 on:
+  push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 

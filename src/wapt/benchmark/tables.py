@@ -55,11 +55,12 @@ def as_text(numbers: dict) -> str:
 
 def as_markdown(numbers: dict) -> str:
     lines = [f"**{line}**" if number == 0 else line for number, line in enumerate(_headline(numbers))]
+    lines += ["", "<details>", "<summary>Every rule, and every flaw it missed</summary>"]  # it's long, so GitHub folds it
     lines += ["", "| Rule | What it looks for | Caught | Missed | False alarms |", "| --- | --- | --- | --- | --- |"]
     lines += [f"| {' | '.join(row)} |" for row in _rows(numbers)]
     lines += ["", "Flaws it missed completely:", ""]
     lines += [f"- {what} ({app}, {rule})" for app, what, rule in _missed(numbers)]
-    return "\n".join(lines)
+    return "\n".join([*lines, "", "</details>"])
 
 
 def readme_with(numbers: dict) -> str:
