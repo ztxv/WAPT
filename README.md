@@ -16,6 +16,7 @@ A security scanner for web apps you own. It runs on your computer, shows the evi
 ![TypeScript](https://img.shields.io/badge/TypeScript-dashboard-3178C6?logo=typescript&logoColor=white)
 ![Read-only](https://img.shields.io/badge/scans-read--only-549ceb)
 ![Telemetry: none](https://img.shields.io/badge/telemetry-none-f0c648)
+[![License: MIT](https://img.shields.io/badge/license-MIT-9ca5af)](LICENSE)
 
 [Quick start](#quick-start) &nbsp;·&nbsp; [What it checks](#what-it-checks) &nbsp;·&nbsp; [Using it](#using-it) &nbsp;·&nbsp; [Safety](#how-it-stays-safe) &nbsp;·&nbsp; [Accuracy](#how-accurate-is-it) &nbsp;·&nbsp; [Limits](#what-it-cant-detect)
 
@@ -367,7 +368,9 @@ After changing the look of the reports, rebuild the examples. The second command
 .\.venv\Scripts\python tools\update_advisories.py
 ```
 
-## Licenses of what's inside
+## License
+
+WAPT is under the [MIT license](LICENSE).
 
 The fonts [Archivo](https://github.com/Omnibus-Type/Archivo) and
 [Sometype Mono](https://github.com/googlefonts/sometype-mono) are used under the SIL Open Font License. Their license files are in

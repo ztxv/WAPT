@@ -8,6 +8,8 @@ version = "1.1.1"
 description = "A defensive security scanner for web apps you own, with plain-English fixes."
 readme = "README.md"
 requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
 # dnspython: looks up the ownership token in DNS TXT records (Python has no built-in way).
 # certifi: a known-good list of HTTPS certificate authorities, so scans behave the same
 #          on Windows and Mac.
